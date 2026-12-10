@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LlegaPR cost per business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Sal paper, ink, flamboyán for LlegaPR's cost; green and red only for profit and loss, always labeled. */
+  --flamboyan: #FF4A1C;
+  --tinta: #14110F;
+  --sal: #F4EFE6;
+  --papel: #FFFFFF;
+  --gris: #6B635A;
+  --linea: #ECE6DC;
+  --bien: #1F8A4C;
+  --mal: #C0392B;
+  --texto: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--sal); color: var(--tinta); font: 400 1rem/1.5 var(--texto); }
+main { max-width: 76rem; margin: 0 auto; padding: 2.5rem clamp(1rem, 3vw, 2.5rem) 3rem; display: grid; gap: 1.25rem; }
+h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.035em; line-height: .95; text-wrap: balance; }
+h1 em { color: var(--flamboyan); font-style: normal; }
+h2 { margin: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
+.lede { margin: .9rem 0 .5rem; max-width: 46rem; font-size: 1.125rem; color: var(--gris); }
+.mono { font: 500 .6875rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.num { font-variant-numeric: tabular-nums; }
+.tarjeta { background: var(--papel); border-radius: 1rem; padding: 1.25rem; border: 1px solid var(--linea); min-width: 0; }
+.sub { color: var(--gris); font-size: .875rem; margin: .15rem 0 0; }
+
+.controles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1.5rem; }
+.control label { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-weight: 600; font-size: .9375rem; }
+.control label output { font-weight: 800; font-size: 1.25rem; font-stretch: 85%; }
+input[type="range"] { width: 100%; margin-top: .6rem; accent-color: var(--flamboyan); }
+.opciones { display: flex; gap: .35rem; margin-top: .55rem; flex-wrap: wrap; }
+.opciones button { font: inherit; font-weight: 600; font-size: .8125rem; padding: .35rem .75rem; border-radius: 99px; border: 1.5px solid var(--linea); background: var(--papel); color: var(--tinta); cursor: pointer; }
+.opciones button[aria-pressed="true"] { background: var(--tinta); color: var(--sal); border-color: var(--tinta); }
+.control .ayuda { margin-top: .4rem; font-size: .75rem; color: var(--gris); }
+:focus-visible { outline: 3px solid var(--flamboyan); outline-offset: 2px; }
+
+.cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.cifra .valor { font-size: 2.4rem; font-weight: 800; font-stretch: 85%; letter-spacing: -.04em; line-height: 1; margin-top: .6rem; }
+.cifra .valor small { font-size: .45em; font-weight: 600; letter-spacing: 0; color: var(--gris); }
+.cifra .nota { margin-top: .5rem; font-size: .8125rem; color: var(--gris); }
+.cifra.bien { border: 2px solid var(--bien); } .cifra.bien .valor { color: var(--bien); }
+.cifra.mal { border: 2px solid var(--mal); } .cifra.mal .valor { color: var(--mal); }
+.estado { display: inline-block; font: 500 .625rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: .3rem .45rem; border-radius: .35rem; margin-left: .3rem; vertical-align: .2em; }
+.estado.bien { background: #E3F2E8; color: #1F6B3E; } .estado.mal { background: #FBE4E1; color: #8E2A20; }
+
+.fila { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1rem; }
+.grafica { position: relative; margin-top: 1rem; }
+.grafica svg { display: block; width: 100%; height: auto; overflow: visible; }
+.eje { font: 400 11px var(--mono); fill: var(--gris); }
+.rejilla { stroke: var(--linea); stroke-width: 1; }
+.clave { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .9rem; font-size: .8125rem; color: var(--gris); }
+.clave span { display: inline-flex; align-items: center; gap: .45rem; }
+.clave i { display: inline-block; width: 1.25rem; height: 0; border-top: 2px solid var(--flamboyan); }
+.clave i.precio { border-top: 2px dashed var(--tinta); }
+.clave i.zona { height: .7rem; border: 0; border-radius: 3px; background: rgba(31, 138, 76, .14); }
+
+.lista { display: grid; gap: .7rem; margin-top: 1rem; }
+.item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 3.75rem; align-items: center; gap: .75rem; font-size: .875rem; }
+.item .barra { height: .75rem; }
+.item .barra i { display: block; height: 100%; background: var(--flamboyan); border-radius: 0 4px 4px 0; min-width: 2px; }
+.item.fijo .barra i { background: var(--tinta); }
+.item b { text-align: right; font-weight: 700; }
+.total { display: flex; justify-content: space-between; border-top: 1.5px solid var(--tinta); margin-top: .9rem; padding-top: .7rem; font-weight: 700; }
+
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; margin-top: .8rem; }
+th { text-align: left; font: 500 .6875rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 0 1rem .6rem 0; }
+td { padding: .65rem 1rem .65rem 0; border-top: 1px solid var(--linea); vertical-align: top; }
+td:last-child, th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.tabla { overflow-x: auto; }
+.pie { color: var(--gris); font-size: .8125rem; max-width: 60rem; }
+
+.globo { position: fixed; z-index: 10; pointer-events: none; background: var(--tinta); color: var(--sal); border-radius: .6rem; padding: .55rem .7rem; font-size: .8125rem; line-height: 1.4; opacity: 0; transition: opacity .12s; }
+.globo.visible { opacity: 1; }
+.globo .mono { color: #B9B1A6; display: block; margin-bottom: .2rem; }
+
+@media (max-width: 60rem) {
+  .controles, .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fila { grid-template-columns: 1fr; }
+}
+@media (max-width: 30rem) {
+  .controles, .cifras { grid-template-columns: 1fr; }
+  .item { grid-template-columns: 6.5rem minmax(0, 1fr) 3.5rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>What LlegaPR costs <em>per business</em></h1>
+    <p class="lede">A fixed monthly bill shared by every business, plus a few dollars of texts and AI replies each. Move the sliders to see when the monthly price covers it.</p>
+  </header>
+
+  <section class="tarjeta controles" aria-label="Assumptions">
+    <div class="control">
+      <label for="n">Businesses <output id="n-v" for="n"></output></label>
+      <input type="range" id="n" min="1" max="60" value="10">
+      <p class="ayuda" id="plan-nota"></p>
+    </div>
+    <div class="control">
+      <label for="precio">Monthly price <output id="precio-v" for="precio"></output></label>
+      <input type="range" id="precio" min="19" max="79" step="5" value="29">
+      <p class="ayuda">What each business pays you</p>
+    </div>
+    <div class="control">
+      <label for="textos">Review texts per business <output id="textos-v" for="textos"></output></label>
+      <input type="range" id="textos" min="0" max="600" step="50" value="300">
+      <p class="ayuda">Per month. 0 = QR stand only</p>
+    </div>
+    <div class="control">
+      <span id="acentos-l" style="font-weight:600;font-size:.9375rem">Text wording</span>
+      <div class="opciones" role="group" aria-labelledby="acentos-l" id="acentos">
+        <button type="button" aria-pressed="false" data-s="1">No accents · 1 part</button>
+        <button type="button" aria-pressed="true" data-s="2">With accents · 2 parts</button>
+      </div>
+      <p class="ayuda">Accents bill a text in 70-character parts instead of 160</p>
+    </div>
+  </section>
+
+  <div class="cifras" id="cifras"></div>
+
+  <div class="fila">
+    <section class="tarjeta">
+      <h2>Cost per business, as LlegaPR grows</h2>
+      <p class="sub">Fixed bill shared by every business, plus each one's usage. Hover the line for any number of businesses.</p>
+      <div class="grafica" id="curva"></div>
+      <div class="clave">
+        <span><i></i>Your cost per business</span>
+        <span><i class="precio"></i>Monthly price</span>
+        <span><i class="zona"></i>Price covers the cost</span>
+      </div>
+    </section>
+    <section class="tarjeta">
+      <h2 id="reparto-t">Where each business's cost goes</h2>
+      <p class="sub">Per month, at the number of businesses above</p>
+      <div class="lista" id="reparto"></div>
+      <div class="total"><span>Total per business</span><span class="num" id="reparto-total"></span></div>
+    </section>
+  </div>
+
+  <section class="tarjeta">
+    <h2>The prices behind it</h2>
+    <p class="sub">From HighLevel's pricing and help pages, checked 10 Dec 2026. The stand is an estimate.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>What</th><th>Fixed or per business</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>HighLevel Agency Unlimited (unlimited sub-accounts)</td><td>Fixed</td><td>$297/month</td></tr>
+        <tr><td>HighLevel Starter (used here for 1–2 businesses, if still capped at 3 sub-accounts)</td><td>Fixed</td><td>$97/month</td></tr>
+        <tr><td>Texting registration with carriers (A2P 10DLC), one for LlegaPR</td><td>Fixed</td><td>about $64 once + $10.50/month</td></tr>
+        <tr><td>LlegaPR's text number</td><td>Fixed</td><td>about $1.50/month</td></tr>
+        <tr><td>Cloudflare: links, database, dashboards</td><td>Fixed</td><td>free</td></tr>
+        <tr><td>Each text part, with carrier fees</td><td>Per business</td><td>about $0.012</td></tr>
+        <tr><td>New-review alerts to the owner (40 a month, 2 parts each)</td><td>Per business</td><td>about $0.96/month</td></tr>
+        <tr><td>AI review replies (Reviews AI), 40 a month</td><td>Per business</td><td>$0.01 each</td></tr>
+        <tr><td>Counter stand, printed</td><td>Per business, once</td><td>about $20–30</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <p class="pie">Not counted: your own time, card fees, and taxes. The one-time costs (the $64 registration and each stand) are left out of the monthly figures; a ~$99 setup fee per business covers them.</p>
+</main>
+<div class="globo" id="globo" role="status"></div>
+
+<script>
+(function () {
+  var PARTE = 0.012, ALERTAS = 40 * 2 * PARTE, RESPUESTAS = 40 * 0.01, A2P = 10.5, NUMERO = 1.5;
+  var plan = function (n) { return n <= 2 ? { nombre: 'Starter', precio: 97 } : { nombre: 'Unlimited', precio: 297 }; };
+  var fijo = function (n) { return plan(n).precio + A2P + NUMERO; };
+  var S = { n: 10, precio: 29, textos: 300, partes: 2 };
+  var uso = function () { return S.textos * S.partes * PARTE + ALERTAS + RESPUESTAS; };
+  var costo = function (n) { return fijo(n) / n + uso(); };
+  var dinero = function (v, dec) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); };
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function equilibrio() { for (var n = 1; n <= 500; n++) if (S.precio >= costo(n)) return n; return null; }
+
+  var globo = $('globo');
+  function mostrar(html, x, y) { globo.innerHTML = html; globo.classList.add('visible'); globo.style.left = Math.min(innerWidth - globo.offsetWidth - 8, x + 14) + 'px'; globo.style.top = Math.max(8, y - globo.offsetHeight - 14) + 'px'; }
+  function ocultar() { globo.classList.remove('visible'); }
+
+  function cifras() {
+    var n = S.n, c = costo(n), ingreso = S.precio * n, gasto = c * n, gan = ingreso - gasto, eq = equilibrio();
+    var bien = gan >= 0;
+    $('cifras').innerHTML =
+      '<div class="tarjeta cifra"><span class="mono">Cost per business</span><div class="valor num">' + dinero(c, 2) + '<small> /month</small></div><p class="nota">' + dinero(fijo(n) / n, 2) + ' fixed share + ' + dinero(uso(), 2) + ' usage</p></div>' +
+      '<div class="tarjeta cifra"><span class="mono">You collect</span><div class="valor num">' + dinero(ingreso) + '<small> /month</small></div><p class="nota">' + n + (n === 1 ? ' business' : ' businesses') + ' × ' + dinero(S.precio) + '</p></div>' +
+      '<div class="tarjeta cifra ' + (bien ? 'bien' : 'mal') + '"><span class="mono">' + (bien ? 'Profit' : 'Loss') + '<span class="estado ' + (bien ? 'bien">▲ covered' : 'mal">▼ not covered') + '</span></span><div class="valor num">' + (bien ? '' : '−') + dinero(Math.abs(gan)) + '<small> /month</small></div><p class="nota">After the ' + dinero(gasto) + ' it all costs</p></div>' +
+      '<div class="tarjeta cifra"><span class="mono">Price covers costs from</span><div class="valor num">' + (eq ? eq + '<small> businesses</small>' : '–') + '</div><p class="nota">' + (eq ? 'At ' + dinero(S.precio) + ' a month each' : 'Raise the price or cut texts') + '</p></div>';
+    $('n-v').textContent = n; $('precio-v').textContent = dinero(S.precio); $('textos-v').textContent = S.textos;
+    $('plan-nota').textContent = 'HighLevel ' + plan(n).nombre + ' plan (' + dinero(plan(n).precio) + '/month)';
+  }
+
+  function reparto() {
+    var n = S.n, filas = [
+      ['Share of HighLevel', plan(n).precio / n, true],
+      ['Share of texting setup', (A2P + NUMERO) / n, true],
+      ['Review-request texts', S.textos * S.partes * PARTE, false],
+      ['Owner alerts', ALERTAS, false],
+      ['AI replies', RESPUESTAS, false],
+    ];
+    var max = Math.max.apply(null, filas.map(function (f) { return f[1]; }));
+    $('reparto').innerHTML = filas.map(function (f) {
+      return '<div class="item' + (f[2] ? ' fijo' : '') + '"><span>' + f[0] + '</span><div class="barra"><i style="width:' + (f[1] / max * 100) + '%"></i></div><b class="num">' + dinero(f[1], 2) + '</b></div>';
+    }).join('');
+    $('reparto-total').textContent = dinero(costo(n), 2);
+    $('reparto-t').textContent = 'Where each business\'s cost goes, at ' + n + (n === 1 ? ' business' : ' businesses');
+  }
+
+  function curva() {
+    var caja = $('curva'); caja.innerHTML = '';
+    var W = Math.max(300, caja.clientWidth), H = W < 520 ? 230 : 300, m = { t: 14, r: 16, b: 30, l: 44 };
+    var N = 60, TOPE = 120;
+    var x = function (n) { return m.l + (n - 1) / (N - 1) * (W - m.l - m.r); };
+    var y = function (v) { return H - m.b - Math.min(v, TOPE) / TOPE * (H - m.t - m.b); };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Cost per business falls as businesses are added; the monthly price line shows where it is covered' }, caja);
+    var clip = el('clipPath', { id: 'area' }, el('defs', {}, svg)); el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b }, clip);
+    [0, 30, 60, 90, 120].forEach(function (v) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'rejilla' }, svg);
+      el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'eje' }, svg).textContent = '$' + v;
+    });
+    [1, 10, 20, 30, 40, 50, 60].forEach(function (n) { el('text', { x: x(n), y: H - 8, 'text-anchor': n === 1 ? 'start' : n === 60 ? 'end' : 'middle', class: 'eje' }, svg).textContent = n; });
+    el('text', { x: W - m.r, y: H - 20, 'text-anchor': 'end', class: 'eje' }, svg).textContent = 'businesses';
+    var pts = []; for (var n = 1; n <= N; n++) pts.push([x(n), y(costo(n))]);
+    // Zona donde el precio cubre el costo.
+    var zona = ''; for (n = 1; n <= N; n++) if (S.precio >= costo(n)) { zona += (zona ? 'L' : 'M') + x(n) + ' ' + y(costo(n)); }
+    var eq = equilibrio();
+    if (eq && eq <= N) {
+      var ys = y(S.precio);
+      el('path', { d: zona + 'L' + x(N) + ' ' + ys + 'L' + x(eq) + ' ' + ys + 'Z', fill: '#1F8A4C', 'fill-opacity': .14, 'clip-path': 'url(#area)' }, svg);
+    }
+    el('line', { x1: m.l, x2: W - m.r, y1: y(S.precio), y2: y(S.precio), stroke: '#14110F', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }, svg);
+    el('text', { x: W - m.r, y: y(S.precio) - 7, 'text-anchor': 'end', class: 'eje', style: 'fill:#14110F;font-weight:500' }, svg).textContent = 'price ' + dinero(S.precio);
+    el('path', { d: 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'), fill: 'none', stroke: '#FF4A1C', 'stroke-width': 2, 'stroke-linejoin': 'round', 'clip-path': 'url(#area)' }, svg);
+    if (N >= 3) el('text', { x: x(3) + 8, y: Math.max(m.t + 10, y(costo(3)) + 4), class: 'eje' }, svg).textContent = '3rd business: move to the Unlimited plan';
+    if (costo(1) > TOPE) el('text', { x: x(1) + 6, y: m.t + 12, class: 'eje' }, svg).textContent = '↑ ' + dinero(costo(1)) + ' with 1';
+    if (eq && eq <= N) {
+      el('line', { x1: x(eq), x2: x(eq), y1: y(S.precio), y2: H - m.b, stroke: '#1F8A4C', 'stroke-width': 1 }, svg);
+      el('text', { x: x(eq) + 6, y: H - m.b - 8, class: 'eje', style: 'fill:#1F6B3E;font-weight:500' }, svg).textContent = 'covered from ' + eq;
+    }
+    var cx = x(S.n), cy = y(costo(S.n));
+    el('circle', { cx: cx, cy: cy, r: 5, fill: '#FF4A1C', stroke: '#fff', 'stroke-width': 2 }, svg);
+    el('text', { x: cx + (S.n > 45 ? -9 : 9), y: cy - 9, 'text-anchor': S.n > 45 ? 'end' : 'start', class: 'eje', style: 'fill:#14110F;font-weight:500' }, svg).textContent = S.n + ' → ' + dinero(costo(S.n), 2);
+    var cruz = el('line', { y1: m.t, y2: H - m.b, stroke: '#14110F', opacity: 0 }, svg);
+    var hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    hit.addEventListener('pointermove', function (e) {
+      var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W;
+      var k = Math.max(1, Math.min(N, Math.round((px - m.l) / (W - m.l - m.r) * (N - 1) + 1)));
+      cruz.setAttribute('x1', x(k)); cruz.setAttribute('x2', x(k)); cruz.setAttribute('opacity', .2);
+      var c = costo(k), g = (S.precio - c) * k;
+      mostrar('<span class="mono">' + k + (k === 1 ? ' business' : ' businesses') + ' · ' + plan(k).nombre + '</span><b>' + dinero(c, 2) + ' per business</b><br>' + (g >= 0 ? 'Profit ' : 'Loss −') + dinero(Math.abs(g)) + ' a month', e.clientX, e.clientY);
+    });
+    hit.addEventListener('pointerleave', function () { cruz.setAttribute('opacity', 0); ocultar(); });
+  }
+
+  function todo() { cifras(); reparto(); curva(); }
+  ['n', 'precio', 'textos'].forEach(function (id) { $(id).addEventListener('input', function () { S[id] = +this.value; todo(); }); });
+  $('acentos').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    S.partes = +b.dataset.s;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    todo();
+  });
+  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(curva, 150); });
+  todo();
+})();
+</script>
+</body>
+</html>
