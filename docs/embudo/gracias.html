@@ -34,6 +34,10 @@
 
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
 .contador { background: var(--tinta); color: var(--sal); border-radius: 1.5rem; padding: 1.5rem; display: grid; gap: .5rem; }
+.compartir { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .4rem; }
+.compartir .wa { background: #25D366; color: #0B2E13; text-decoration: none; font-weight: 800; padding: .8rem 1.1rem; border-radius: .9rem; }
+.compartir .copiar { background: transparent; color: var(--sal); border: 1.5px solid #5A514A; font: 700 .95rem var(--texto); padding: .8rem 1.1rem; border-radius: .9rem; cursor: pointer; }
+.mensaje { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.3; color: var(--sal); border-left: 3px solid var(--sol); padding-left: .8rem; }
 .contador .num { font-size: 5rem; font-weight: 800; font-stretch: 74%; letter-spacing: -.05em; line-height: 1; color: var(--sol); font-variant-numeric: tabular-nums; }
 .bono { background: #FFF8E1; border: 2px solid var(--tinta); border-radius: 1.5rem; padding: 1.5rem; display: grid; gap: .5rem; align-content: start; }
 .proximo { margin-top: 2.5rem; border: 1px dashed var(--gris); border-radius: 1.5rem; padding: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
@@ -89,8 +93,14 @@
   <div class="dos">
     <div class="contador">
       <span class="mono gris">Tu enlace de reseñas · ya funciona</span>
-      <b style="display:block;margin:.6rem 0;font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.02em;word-break:break-all">llegapr.com/tu-negocio/resena</b>
-      <p class="gris">Mándalo hoy por WhatsApp a los clientes de esta semana. Cuando llegue el stand, abre lo mismo con un toque.</p>
+      <b id="enlace" style="display:block;margin:.4rem 0;font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.02em;word-break:break-all">llegapr.com/tu-negocio/resena</b>
+      <p class="gris">No esperes al stand. Mándaselo hoy a los clientes de esta semana: ya viene escrito, solo escoges a quién.</p>
+      <div class="compartir">
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Mandarlo por WhatsApp</a>
+        <button class="copiar" id="copiar" type="button">Copiar mensaje</button>
+      </div>
+      <p class="mensaje" id="mensaje"></p>
+      <p class="gris" style="font-size:.8rem">Mándalo igual a todos, sin escoger solo a los contentos y sin ofrecer nada a cambio.</p>
     </div>
     <div class="bono">
       <span class="mono" style="color:var(--flamboyan)">Tu garantía</span>
@@ -101,5 +111,24 @@
 
   <footer class="pie" style="margin-top:3rem"><span>LlegaPR.com · Escanea y llega.</span><span>Hecho por Estable Studio</span></footer>
 </div>
+<script>
+// En la página real, HighLevel pasa el negocio: gracias?negocio=cafe&nombre=Café del Pueblo
+(() => {
+  const q = new URLSearchParams(location.search);
+  const negocio = (q.get('negocio') || 'tu-negocio').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const nombre = q.get('nombre') || 'nuestro negocio';
+  const enlace = `llegapr.com/${negocio}/resena`;
+  const texto = `¡Gracias por visitarnos en ${nombre}! Si te gustó, ¿nos dejas una reseña en Google? Es un toque: https://${enlace}`;
+  document.getElementById('enlace').textContent = enlace;
+  document.getElementById('mensaje').textContent = texto;
+  document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+  const b = document.getElementById('copiar');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(texto); b.textContent = '¡Copiado!'; }
+    catch { b.textContent = 'Selecciona el mensaje y cópialo'; }
+    setTimeout(() => { b.textContent = 'Copiar mensaje'; }, 2500);
+  });
+})();
+</script>
 </body>
 </html>

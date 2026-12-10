@@ -18,6 +18,7 @@ This repo is the link service behind it: `llegapr.com/<business>/<use>` looks up
 | `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `llegapr.com/panel/demo`. |
 | `resenas.js` | The owner's reviews page: star rating, new reviews per month, AI replies waiting for the owner's OK, recent reviews with their replies. Demo with sample data at `llegapr.com/panel/demo/resenas`. |
 | `schema.sql` | Cloudflare D1 tables: `links`, `visits`, `places` and `review_counts`. |
+| `buscarNegocios.js` | `/api/negocios?q=`: business search for the order form (Google Places Autocomplete, Puerto Rico only). The buyer picks their business and we get its exact Place ID. The Google key stays on the server. |
 | `resenasGoogle.js` | Daily job that records each business's Google review total (Places API), and `resenasNuevas()`: new reviews since the stand arrived. |
 | `scripts/nuevo.js` | Makes a link and its print-ready QR (SVG). |
 | `reporte.sql` | Monthly report queries. |
@@ -92,6 +93,18 @@ To change or remove a link, edit the `links` table with `npx wrangler d1 execute
 - A visit stores link, time (UTC), city, device and scanned-or-typed. No IP addresses, no names, no cookies.
 - Bots and link previews are forwarded but not counted. Expired links are not counted.
 - Tags the visitor brings (an affiliate id, say) pass through to the destination. The link's own campaign tags win over the visitor's.
+
+## Business search on the order form
+
+The order form asks the buyer to pick their business from Google's list instead of typing it, so the stand is programmed with the right review page. The form calls `llegapr.com/api/negocios?q=<text>`, and the Worker asks Google (Places API (New) Autocomplete, Puerto Rico only, Spanish).
+
+- Uses the same `GOOGLE_PLACES_KEY` secret as the review count. Autocomplete has 10,000 free requests a month, then $2.83 per 1,000.
+- Only llegapr.com may call it. If the checkout runs on another domain (HighLevel), add it:
+  ```bash
+  npx wrangler secret put ORIGENES_PERMITIDOS
+  ```
+  with a value like `https://pago.tudominio.com` (comma-separated for more than one).
+- `api` and `panel` can't be business names (`scripts/nuevo.js` refuses them).
 
 ## How reviews are counted
 

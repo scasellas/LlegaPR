@@ -16,6 +16,8 @@ import { parseArgs } from 'node:util';
 import QRCode from 'qrcode';
 
 const NOMBRE = /^[a-z0-9][a-z0-9-]*$/;
+// Rutas del propio sitio: no pueden ser nombre de negocio.
+const RESERVADOS = new Set(['api', 'panel', 'robots.txt']);
 
 export function crearEnlace({ business, use = '', destination, opciones = {} }) {
   if (opciones.resena) { use = 'resena'; destination = `https://search.google.com/local/writereview?placeid=${encodeURIComponent(opciones.resena)}`; }
@@ -28,6 +30,7 @@ export function crearEnlace({ business, use = '', destination, opciones = {} }) 
   }
 
   if (!NOMBRE.test(business || '')) throw new Error('El nombre del negocio solo lleva minúsculas, números y guiones: cafe, cafe-del-pueblo.');
+  if (RESERVADOS.has(business)) throw new Error(`"${business}" está reservado para el sitio. Usa otro nombre.`);
   if (use && !NOMBRE.test(use)) throw new Error('El uso solo lleva minúsculas, números y guiones: resena, mapa, bb1.');
   if (!destination) throw new Error('Falta el destino: una URL, o --resena, --mapa o --wa.');
   for (const u of [destination, opciones.respaldo]) {

@@ -3,6 +3,7 @@ import { paginaPrincipal } from './home.js';
 import { datosDeEjemplo, paginaPanel } from './panel.js';
 import { paginaResenas, resenasDeEjemplo } from './resenas.js';
 import { contarResenas } from './resenasGoogle.js';
+import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
 const NO_EXISTE = 'Este enlace no existe o ya terminó.';
@@ -19,6 +20,15 @@ export default {
     if (url.hostname.startsWith('www.')) {
       url.hostname = url.hostname.slice(4);
       return Response.redirect(url.toString(), 301);
+    }
+    // Buscador de negocios del formulario de compra (la ruta "api" no puede ser un negocio).
+    if (url.pathname === '/api/negocios') {
+      if (request.method === 'OPTIONS') {
+        const origen = request.headers.get('Origin');
+        if (!origen || !origenPermitido(origen, env)) return new Response(null, { status: 403 });
+        return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': origen, 'Access-Control-Allow-Methods': 'GET', Vary: 'Origin', 'Access-Control-Max-Age': '86400' } });
+      }
+      if (request.method === 'GET') return buscarNegocios(request, env);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Método no permitido', { status: 405, headers: { Allow: 'GET, HEAD' } });

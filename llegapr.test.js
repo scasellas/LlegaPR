@@ -7,6 +7,7 @@ import worker from './worker.js';
 import { crearEnlace, qrSVG } from './scripts/nuevo.js';
 import { datosDesdeD1 } from './panel.js';
 import { contarResenas, resenasNuevas, tocaContar } from './resenasGoogle.js';
+import { buscarNegocios } from './buscarNegocios.js';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1';
 
@@ -191,4 +192,36 @@ test('solo consulta Google cuando hace falta', () => {
   assert.equal(tocaContar({ hoy: lunes, desde: null, ultimo: '2026-12-07T10:13:00Z' }), true);
   assert.equal(tocaContar({ hoy: jueves, desde: '2026-12-10T00:00:00Z', ultimo: '2026-12-16T10:13:00Z' }), true);
   assert.equal(tocaContar({ hoy: jueves, desde: '2026-11-01T00:00:00Z', ultimo: '2026-12-16T10:13:00Z' }), false);
+});
+
+test('el buscador de negocios llama a Google desde el servidor y devuelve nombre, lugar y Place ID', async () => {
+  const llamadas = [];
+  const fetcher = async (url, init) => {
+    llamadas.push({ url, init });
+    return new Response(JSON.stringify({ suggestions: [
+      { placePrediction: { placeId: 'ChIJcafe', text: { text: 'Café del Pueblo, Ponce' }, structuredFormat: { mainText: { text: 'Café del Pueblo' }, secondaryText: { text: 'Calle Isabel, Ponce' } } } },
+      { queryPrediction: { text: { text: 'cafe' } } },
+    ] }));
+  };
+  const env = { GOOGLE_PLACES_KEY: 'k', ORIGENES_PERMITIDOS: 'https://pago.llegapr.com' };
+  const pedir = (q, origen) => new Request(`https://llegapr.com/api/negocios?q=${encodeURIComponent(q)}&sesion=abc-123`, { headers: origen ? { Origin: origen } : {} });
+
+  const res = await buscarNegocios(pedir('cafe del pue', 'https://pago.llegapr.com'), env, { fetcher });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://pago.llegapr.com');
+  assert.deepEqual(await res.json(), { negocios: [{ placeId: 'ChIJcafe', nombre: 'Café del Pueblo', lugar: 'Calle Isabel, Ponce' }] });
+  const cuerpo = JSON.parse(llamadas[0].init.body);
+  assert.deepEqual(cuerpo, { input: 'cafe del pue', includedRegionCodes: ['pr'], languageCode: 'es', sessionToken: 'abc-123' });
+  assert.equal(llamadas[0].init.headers['X-Goog-Api-Key'], 'k');
+
+  // Menos de 3 letras: no gasta una llamada.
+  assert.deepEqual(await (await buscarNegocios(pedir('ca'), env, { fetcher })).json(), { negocios: [] });
+  assert.equal(llamadas.length, 1);
+  // Otro sitio no puede usar nuestra clave.
+  assert.equal((await buscarNegocios(pedir('cafe', 'https://otro.com'), env, { fetcher })).status, 403);
+  // Sin clave configurada.
+  assert.equal((await buscarNegocios(pedir('cafe'), {}, { fetcher })).status, 503);
+  // La ruta pasa por el worker, y "api" no puede ser un negocio.
+  assert.equal((await worker.fetch(pedir('ca'), env, { waitUntil() {} })).status, 200);
+  assert.throws(() => crearEnlace({ business: 'api', destination: 'https://x.com' }), /reservado/);
 });

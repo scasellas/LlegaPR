@@ -241,6 +241,29 @@ details p { margin-top: .6rem; color: var(--gris); }
 .valor { display: inline-block; margin-top: .55rem; font: 500 .62rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--sal); color: var(--tinta); padding: .3rem .5rem; border-radius: .35rem; }
 @media (max-width: 780px) { .vs { grid-template-columns: 1fr; } .aviso, .aviso + .aviso { transform: none; margin-left: 0; } }
 
+
+/* Buscador de negocio en el formulario */
+.buscador { position: relative; }
+.buscador ul { position: absolute; z-index: 5; left: 0; right: 0; top: 4.6rem; margin: 0; padding: .35rem; list-style: none; background: var(--papel); border: 1px solid var(--linea); border-radius: .8rem; box-shadow: 0 18px 40px rgba(20,17,15,.14); }
+.buscador li { padding: .6rem .7rem; border-radius: .55rem; cursor: pointer; display: grid; gap: .1rem; font-weight: 400; }
+.buscador li b { font-weight: 700; }
+.buscador li span { font-size: .8rem; color: var(--gris); }
+.buscador li[aria-selected="true"], .buscador li:hover { background: var(--sal); }
+.buscador .ayuda { font-size: .78rem; font-weight: 400; color: var(--gris); }
+.buscador .elegido { font-size: .85rem; font-weight: 600; color: var(--bien); }
+.buscador .elegido::before { content: "✓ "; }
+
+/* Botón fijo en el celular */
+.fijo { position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 20; display: none; }
+.fijo a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--flamboyan); color: var(--papel); text-decoration: none; font-weight: 800; padding: .95rem 1.2rem; border-radius: 1rem; box-shadow: 0 6px 0 var(--flamboyan-osc), 0 18px 40px rgba(20,17,15,.3); letter-spacing: -.01em; }
+.fijo a small { font-weight: 500; font-size: .78rem; opacity: .92; }
+@media (max-width: 780px) {
+  .fijo { display: block; transform: translateY(160%); transition: transform .3s ease; }
+  .fijo.ver { transform: none; }
+  body { padding-bottom: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .fijo { transition: none; } }
+
 @media (max-width: 860px) {
   .pasos6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -273,8 +296,8 @@ details p { margin-top: .6rem; color: var(--gris); }
     </div>
     <div class="portada-grid">
       <div>
-        <h1>Tú eres mejor. <em class="s">Google no lo sabe.</em></h1>
-        <p class="sub">Tus clientes salen contentos y no dicen ná. No es que no quieran: es que dejarte una reseña les toma seis pasos, y nadie se lo pide. El Stand Llega lo baja a uno. Acercan el celular en tu counter y se abre tu reseña, con las cinco estrellas listas.</p>
+        <h1 id="gancho">Tú eres mejor. <em class="s">Google no lo sabe.</em></h1>
+        <p class="sub" id="gancho-sub">Tus clientes salen contentos y no dicen ná. No es que no quieran: es que dejarte una reseña les toma seis pasos, y nadie se lo pide. El Stand Llega lo baja a uno. Acercan el celular en tu counter y se abre tu reseña, con las cinco estrellas listas.</p>
         <a class="boton" href="#orden">Quiero mi Stand Llega · $47<small>Envío incluido · Si no funciona, es gratis</small></a>
         <div class="mini"><span>Pago único</span><span>Llega programado con tu negocio</span><span>Garantía de 14 días</span></div>
       </div>
@@ -525,7 +548,7 @@ details p { margin-top: .6rem; color: var(--gris); }
 <section id="orden">
   <div class="envoltura">
     <div class="fila-mono"><span class="mono">Tu orden</span><span class="mono">$47 · envío incluido</span></div>
-    <h2>Tu enlace hoy. <em class="s" style="color:var(--flamboyan)">Tu stand en la caja.</em></h2>
+    <h2>Tu enlace hoy. <em class="s" style="color:var(--flamboyan)">Tu stand en el counter.</em></h2>
     <div class="checkout">
       <div>
         <div class="reglas">
@@ -537,7 +560,14 @@ details p { margin-top: .6rem; color: var(--gris); }
         </div>
       </div>
       <form class="orden" action="oto.html" aria-label="Orden del Stand Llega">
-        <label class="campo">Nombre de tu negocio (como sale en Google)<input type="text" placeholder="Café del Pueblo, Ponce" autocomplete="organization"></label>
+        <div class="campo buscador">
+          <label for="negocio">Busca tu negocio en Google</label>
+          <input id="negocio" type="text" placeholder="Escribe el nombre: Café del Pueblo" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="negocios-lista" required>
+          <input type="hidden" name="place_id" id="place-id">
+          <ul id="negocios-lista" role="listbox" hidden></ul>
+          <p class="elegido" id="elegido" hidden></p>
+          <p class="ayuda" id="negocio-ayuda">Escoge tu negocio de la lista. Así programamos el stand con tu página de reseñas exacta.</p>
+        </div>
         <label class="campo">Tu email (ahí te llega el enlace y el número de rastreo)<input type="email" placeholder="tu@negocio.com" autocomplete="email"></label>
         <label class="campo">Dirección para el correo<input type="text" placeholder="Calle, número, pueblo, código postal" autocomplete="street-address"></label>
         <div class="linea"><span>Stand Llega programado + enlace hoy + 7 palabras + garantía, envío incluido</span><b>$47</b></div>
@@ -587,6 +617,8 @@ details p { margin-top: .6rem; color: var(--gris); }
   </div>
 </section>
 
+<div class="fijo" id="fijo" aria-hidden="true"><a href="#orden" tabindex="-1"><span>Quiero mi Stand · $47</span><small>Si no funciona, es gratis →</small></a></div>
+
 <div class="envoltura"><footer class="pie"><span>LlegaPR.com · Escanea y llega.</span><span>Hecho por Estable Studio</span></footer></div>
 
 <script>
@@ -617,6 +649,100 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   vistos.forEach(el => io.observe(el));
 } else vistos.forEach(el => el.classList.add('visto'));
+
+// ---- Gancho según el anuncio: llegapr.com/stand?a=empleado ----
+const GANCHOS = {
+  empleado: ['Se busca: empleado que nunca se olvida de pedir. <em class="s">Paga: $47. Una vez.</em>',
+    'Le pide la reseña a cada cliente desde tu counter, todo el día, sin cansarse y sin vergüenza. Llega programado con tu negocio: lo sacas de la caja y funciona.'],
+  garantia: ['Si no funciona, <em class="s">es gratis.</em>',
+    'Pon el Stand Llega en tu counter. Si en 14 días no llega ni una reseña nueva en Google, te devolvemos los $47 y te lo quedas. Así de seguros estamos.'],
+  pasos: ['Dejarte una reseña les toma seis pasos. <em class="s">Bájalo a uno.</em>',
+    'Tus clientes contentos no te escriben porque buscarte en Google es mucho bregar. Con el Stand Llega acercan el celular en tu counter y se abre tu reseña, con las cinco estrellas listas.'],
+  contrario: ['Comprarlas no. Regalar algo tampoco. <em class="s">Pedirlas bien, a todos.</em>',
+    'Comprar reseñas te mete en problemas con Google y regalar algo va contra sus reglas. El Stand Llega se lo pide a cada cliente, igual para todos, como lo pide Google.'],
+  frase: ['Siete palabras al cobrar. <em class="s">Y te dejan la reseña.</em>',
+    '«Si te gustó, déjanos una reseña aquí.» Tu gente la dice, señala el Stand Llega y el cliente acerca el celular. Sin descuentos, sin regalos, sin sonar desesperado.'],
+  cuenta: ['¿Cuántas reseñas <em class="s">estás dejando ir?</em>',
+    'Por tu counter pasan cientos de clientes al mes y casi ninguno te deja reseña. No porque no quieran: porque nadie se lo pide. El Stand Llega se lo pide a todos, con un toque del celular.'],
+};
+const gancho = GANCHOS[new URLSearchParams(location.search).get('a')];
+if (gancho) { $('gancho').innerHTML = gancho[0]; $('gancho-sub').textContent = gancho[1]; }
+
+// ---- Botón fijo en el celular: aparece después del gancho, se esconde en la orden ----
+const fijo = $('fijo');
+if ('IntersectionObserver' in window && fijo) {
+  let pasoGancho = false, enOrden = false;
+  const pinta = () => fijo.classList.toggle('ver', pasoGancho && !enOrden);
+  new IntersectionObserver((es) => { const e = es[es.length - 1]; pasoGancho = !e.isIntersecting && e.boundingClientRect.top < 0; pinta(); }).observe(document.querySelector('.portada .boton'));
+  new IntersectionObserver((es) => { enOrden = es[es.length - 1].isIntersecting; pinta(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('orden'));
+}
+
+// ---- Buscador de negocio: /api/negocios en llegapr.com (la clave de Google se queda en el servidor) ----
+(() => {
+  const campo = $('negocio'), lista = $('negocios-lista'), oculto = $('place-id'), elegido = $('elegido'), ayuda = $('negocio-ayuda');
+  if (!campo) return;
+  const sesion = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
+  const API = location.hostname.endsWith('llegapr.com') ? '/api/negocios' : null;
+  // En el borrador (sin servidor) se ven ejemplos para probar cómo funciona.
+  const EJEMPLOS = [
+    { placeId: 'ejemplo-1', nombre: 'Café del Pueblo', lugar: 'Calle Isabel, Ponce' },
+    { placeId: 'ejemplo-2', nombre: 'Café del Pueblo Express', lugar: 'Ave. Las Américas, Ponce' },
+    { placeId: 'ejemplo-3', nombre: 'Panadería del Pueblo', lugar: 'Calle Comercio, Mayagüez' },
+  ];
+  let resultados = [], activo = -1, espera;
+  const cierra = () => { lista.hidden = true; campo.setAttribute('aria-expanded', 'false'); activo = -1; };
+  const muestra = () => {
+    lista.innerHTML = '';
+    resultados.forEach((n, i) => {
+      const li = document.createElement('li');
+      li.role = 'option'; li.id = 'neg-' + i; li.setAttribute('aria-selected', i === activo);
+      const b = document.createElement('b'); b.textContent = n.nombre;
+      const sp = document.createElement('span'); sp.textContent = n.lugar;
+      li.append(b, sp);
+      li.addEventListener('mousedown', (ev) => { ev.preventDefault(); escoge(i); });
+      lista.append(li);
+    });
+    lista.hidden = !resultados.length; campo.setAttribute('aria-expanded', String(!!resultados.length));
+  };
+  const escoge = (i) => {
+    const n = resultados[i]; if (!n) return;
+    campo.value = n.nombre; oculto.value = n.placeId;
+    elegido.textContent = `${n.nombre} · ${n.lugar}`; elegido.hidden = false; ayuda.hidden = true;
+    campo.setCustomValidity(''); cierra();
+  };
+  const busca = async (q) => {
+    if (q.length < 3) { resultados = []; return muestra(); }
+    if (!API) {
+      const norm = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      resultados = EJEMPLOS.filter((n) => norm(n.nombre + ' ' + n.lugar).includes(norm(q))).slice(0, 5);
+      if (!resultados.length) resultados = EJEMPLOS;
+      return muestra();
+    }
+    try {
+      const r = await fetch(`${API}?q=${encodeURIComponent(q)}&sesion=${sesion}`);
+      resultados = (await r.json()).negocios || [];
+    } catch { resultados = []; }
+    muestra();
+  };
+  campo.addEventListener('input', () => {
+    oculto.value = ''; elegido.hidden = true; ayuda.hidden = false; campo.setCustomValidity('');
+    clearTimeout(espera); espera = setTimeout(() => busca(campo.value.trim()), 300);
+  });
+  campo.addEventListener('keydown', (e) => {
+    if (lista.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      activo = (activo + (e.key === 'ArrowDown' ? 1 : -1) + resultados.length) % resultados.length;
+      muestra(); campo.setAttribute('aria-activedescendant', 'neg-' + activo);
+    } else if (e.key === 'Enter' && activo >= 0) { e.preventDefault(); escoge(activo); }
+    else if (e.key === 'Escape') cierra();
+  });
+  campo.addEventListener('blur', () => setTimeout(cierra, 100));
+  // Sin escoger de la lista no se puede pagar: el stand se programaría con el negocio equivocado.
+  campo.form.addEventListener('submit', (e) => {
+    if (!oculto.value) { e.preventDefault(); e.stopImmediatePropagation(); campo.setCustomValidity('Escoge tu negocio de la lista.'); campo.reportValidity(); }
+  }, true);
+})();
 </script>
 </body>
 </html>
