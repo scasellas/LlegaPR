@@ -31,7 +31,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | LlegaPR has **its own brand**: colours, type and logo (see Brand and copy). | 2026-12-10 |
 | **AI answers reviews.** Suggested: 4–5 stars publish on their own; 1–3 stars wait for the owner's OK. | 2026-12-10 |
 | **Customers opt in to LlegaPR**, not to each business. One opt-in covers every LlegaPR business they visit; texts come from LlegaPR's number. Review requests go only for businesses the person actually visited. | 2026-12-10 |
-| **Owners can log in** and see their numbers (scans, reviews, star rating). Wanted from the start, not only after dozens of businesses. | 2026-12-10 |
+| **Owners can log in** from the start: a trimmed, LlegaPR-branded HighLevel with only Reviews switched on. Scan numbers appear inside it as a menu link to a small LlegaPR page. Own dashboard only later. | 2026-12-10 |
 
 ## The product
 
@@ -153,7 +153,8 @@ Before fixing prices, add up the cost per business: HighLevel sub-account, texts
 - Its own HighLevel account, or Estable Studio's? Its own is cleaner for billing and branding.
 - Opt-in wording for texts from LlegaPR: have a lawyer check it, and confirm with HighLevel that one LlegaPR texting registration can cover messages that name many businesses.
 - Does a business get its customers' phone numbers, or does LlegaPR keep the list?
-- Owner login: our own dashboard on llegapr.com (scans plus Google rating), with reviews and replies in a trimmed HighLevel until Google approves Business Profile API access?
+- Check in HighLevel: custom menu links in sub-accounts (for the scans page), and how the Reviews reporting looks in Spanish.
+- If review-request texts go out from one central LlegaPR account, the business's own Reviews area won't count the requests sent. Acceptable, or send from each sub-account?
 - Google only at first, or Facebook too?
 - When a business cancels: suggested, the review link keeps working; the report and replies stop.
 - Legal entity, bank account and taxes for the new business.
