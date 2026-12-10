@@ -38,6 +38,43 @@ What this means:
 
 The pages are in `docs/embudo/`: map (`index.html`), ads, sales page (`kit.html`), upsell (`oto.html`), thank-you page, emails.
 
+## What people pay (market research, 2026-12-10)
+
+No survey of Puerto Rico owners exists that we could find, so this is what the market already charges, from sellers' own pages and roundups read today.
+
+**A plain review stand, bought one at a time**
+
+| Where | Price |
+|---|---|
+| Amazon, generic NFC stand ([compact white](https://www.amazon.com/Compact-1-STAND-Customer-Feedback-Subscription/dp/B0D9QRQPJW)) | $16.99 |
+| Amazon, [Review Highway](https://www.amazon.com/Google-Review-Stand-Reusable-Business/dp/B0DQFKK1SB) | $19.90 (list $29.90) |
+| TAPro | $24 (list $39); 2-pack $59 |
+| Tap Tag retail | from $29.95; custom two-large stand $44.95 (list $99.95) |
+| Zappy, Powered Cards | $40 |
+| TapFive | from $49.95 |
+| Tapt | $50 |
+| TAPiTAG | €49.99 to €85 |
+
+Sources: [Reviewflowz roundup](https://www.reviewflowz.com/blog/best-nfc-review-cards), [Powered Cards](https://marketingpowered.ai/cards), [Tap Tag](https://taptag.shop/products/tap-review-card), [TAPro](https://taprocard.com/pages/google-review-card-supplier).
+
+**What owners pay monthly for review software**
+
+| Tool | Price |
+|---|---|
+| NiceJob | $75 to $135 a month (sources disagree on the exact tiers) |
+| Birdeye | about $299 to $449 a month |
+| Podium | about $300 to $600 a month |
+
+Sources: [Blur Studio](https://www.blurstudio.ai/knowledge/nicejob-vs-birdeye), [RightResponse](https://www.rightresponseai.com/blog/nicejob-pricing), [GoodMarks](https://goodmarks.io/blog/birdeye-vs-podium), [Chris Brannan](https://cwbrannan.com/blog/podium-vs-birdeye-vs-nicejob).
+
+**What a better rating is worth.** Michael Luca (Harvard Business School) matched Yelp ratings to Washington State revenue records for Seattle restaurants: one more star went with 5% to 9% more revenue. It is one study, of restaurants on Yelp, not Google, so use it as direction, not as a promise on the page.
+
+**What it means for the price**
+- **"A stand" tops out around $50.** Anyone who searches Amazon sees $17 to $20. At $47 we are already at the top of that bracket; what carries the price is everything that isn't the plastic: we find the business, program it, ship it in its own box, the guarantee, and it's in Puerto Rican Spanish. None of the stands above bundles all of that, but nobody has measured what that bundle is worth to a buyer.
+- **Above $50 the buyer stops comparing us to stands and starts comparing us to service.** Against $75+ a month, $55 or $57 once is still less than one month of the cheapest software.
+- **The decision rule:** money per visitor = conversion rate × margin. At $57 the margin is $23.23; at $47 it is $14.22. **$57 earns more unless it cuts sales by more than 39%.** $55 ($21.42) wins unless it cuts sales by more than 34%.
+- **Recommendation: launch at $57, keep $47 as the fallback.** Run the first 30 to 50 sales at $57. If cost per buyer stays under about $23, keep it. If conversion falls by more than a third, go back to $47. The page needs a few changes for $57 (the price block, the order total, the minimum-wage anchor: $57 is about 5½ hours at $10.50).
+
 ## Order bumps and upsell: how they work
 
 | Step | Offer | Price | Tap Tag cost | Profit each |
