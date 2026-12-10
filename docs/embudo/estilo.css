@@ -1,0 +1,74 @@
+/* LlegaPR funnel: shared styles. Brand: flamboyán, tinta, sal, sol. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@1&family=DM+Mono:wght@400;500&display=swap");
+:root {
+  --flamboyan: #FF4A1C; --flamboyan-osc: #B8300F; --tinta: #14110F; --sal: #F4EFE6; --sol: #FFC400;
+  --papel: #FFFFFF; --gris: #6B635A; --linea: #E4DCCF; --bien: #1F8A4C;
+  --texto: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; scroll-behavior: smooth; }
+body { margin: 0; background: var(--sal); color: var(--tinta); font: 400 1.0625rem/1.55 var(--texto); }
+p { margin: 0; }
+img, svg { display: block; }
+.envoltura { max-width: 64rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+.estrecha { max-width: 44rem; }
+.mono { font: 500 .75rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.gris { color: var(--gris); }
+em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+h1, h2, h3 { margin: 0; font-stretch: 80%; letter-spacing: -.04em; line-height: .96; text-wrap: balance; font-weight: 800; }
+h1 { font-size: clamp(2.5rem, 6.4vw, 4.75rem); }
+h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+h3 { font-size: 1.375rem; letter-spacing: -.02em; line-height: 1.1; }
+section { padding: clamp(3rem, 7vw, 5rem) 0; }
+.etiqueta { color: var(--flamboyan); margin-bottom: .75rem; display: block; }
+
+/* Barra de borrador y navegación del embudo */
+.borrador { background: var(--sol); color: var(--tinta); padding: .5rem 1rem; font: 500 .72rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; display: flex; gap: .35rem 1rem; justify-content: center; flex-wrap: wrap; }
+.borrador a { color: inherit; }
+.borrador b { font-weight: 500; text-decoration: underline; }
+
+/* Cabecera */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; gap: 1rem; }
+.logo { display: inline-flex; align-items: center; gap: .45rem; font-weight: 800; font-size: 1.375rem; letter-spacing: -.03em; color: inherit; text-decoration: none; }
+.logo svg { width: 1.15rem; height: 1.45rem; }
+.logo em { font-family: var(--serif); font-weight: 400; font-style: italic; }
+
+/* Botones */
+.boton { display: inline-flex; flex-direction: column; align-items: center; gap: .1rem; background: var(--flamboyan); color: var(--papel); text-decoration: none; font-weight: 800; padding: 1.05rem 1.8rem; border-radius: 1rem; font-size: 1.125rem; letter-spacing: -.01em; box-shadow: 0 6px 0 var(--flamboyan-osc); border: 0; cursor: pointer; font-family: var(--texto); text-align: center; }
+.boton small { font-weight: 500; font-size: .8125rem; opacity: .92; letter-spacing: 0; }
+.boton:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--flamboyan-osc); }
+.boton.tinta { background: var(--tinta); box-shadow: 0 6px 0 #000; }
+.boton.ancho { width: 100%; }
+.enlace-no { display: block; margin-top: 1rem; color: var(--gris); text-align: center; font-size: .9375rem; }
+
+/* Tarjetas */
+.tarjeta { background: var(--papel); border: 1px solid var(--linea); border-radius: 1.25rem; padding: 1.5rem; }
+.oscuro { background: var(--tinta); color: var(--sal); }
+.oscuro .gris { color: #A69C90; }
+.rojo { background: var(--flamboyan); color: var(--papel); }
+
+/* Sello de garantía */
+.sello { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; background: var(--tinta); color: var(--papel); border-radius: 1.25rem; padding: 1rem 1.4rem 1rem 1rem; }
+.sello .disco { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--sol); color: var(--tinta); display: grid; place-items: center; text-align: center; font-weight: 800; font-stretch: 78%; line-height: .9; font-size: .92rem; letter-spacing: -.02em; transform: rotate(-8deg); }
+.sello b { display: block; font-size: 1.15rem; letter-spacing: -.02em; }
+.sello span { color: #CFC6BA; font-size: .9375rem; }
+
+/* Teléfono para textos */
+.telefono { width: min(100%, 22rem); margin: 0 auto; background: var(--tinta); border-radius: 2.6rem; padding: .7rem; box-shadow: 0 30px 60px rgba(20,17,15,.25); }
+.pantalla { background: #F7F4EF; border-radius: 2rem; overflow: hidden; }
+.pantalla .barra { background: var(--papel); padding: 1rem 1rem .75rem; text-align: center; border-bottom: 1px solid var(--linea); }
+.pantalla .barra b { display: block; font-size: .95rem; }
+.pantalla .barra span { font-size: .75rem; color: var(--gris); }
+.chat { padding: 1rem .9rem 1.25rem; display: grid; gap: .55rem; }
+.chat .dia { text-align: center; font: 500 .65rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); margin: .5rem 0 .1rem; }
+.msj { max-width: 85%; padding: .6rem .8rem; border-radius: 1.1rem; font-size: .875rem; line-height: 1.35; background: #E9E4DC; justify-self: start; border-bottom-left-radius: .3rem; }
+.msj.yo { background: var(--flamboyan); color: var(--papel); justify-self: end; border-radius: 1.1rem; border-bottom-right-radius: .3rem; }
+.msj b { font-weight: 800; }
+
+footer.pie { padding: 2rem 0; color: var(--gris); font-size: .875rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .dos { grid-template-columns: 1fr !important; }
+}

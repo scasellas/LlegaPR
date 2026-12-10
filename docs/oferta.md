@@ -2,7 +2,7 @@
 
 Rebuilt with the frameworks in the "Info Product Folder Template" (Drive): Hormozi's value equation and guarantees, Jake Setterlun's Bridge and Purple Ocean, Miles Stutz's "sell the fix" and next-problem ladder, the Ugly Offer template, and the honesty rules learned on Tranqui. Nothing from those courses is copied into the product; they are thinking tools.
 
-Spanish pages: `docs/kit.html` (the $17 front door) and `docs/oferta.html` (Doble o Nada, the service).
+The whole funnel as Spanish pages: start at `docs/embudo/index.html` (map), then `anuncios.html`, `kit.html`, `oto.html`, `gracias.html`, `textos.html`, and `docs/oferta.html` (Doble o Nada).
 
 ---
 
@@ -136,7 +136,11 @@ The service is three fragments: Pide, Contesta, Sube. The front-end product is *
 | **Reto 7 días**: a one-page plan, one action a day | The "Duolingo checkmark": a new review the first day. |
 | **Weekly scan text, free**: "Tu QR se escaneó 23 veces esta semana" | The ascension hook. |
 
-**Guarantee:** $17 back if it doesn't help, no questions (keeps cold traffic safe; costs almost nothing).
+**Guarantee: "Garantía Primera Reseña".** Put the card at the register; if no new Google review arrives in 7 days, the $17 comes back and they keep everything.
+
+**Launch price (real urgency):** $17 for the first 100 kits, then $27.
+
+**Bonus for the first 100: "Radiografía del Barrio".** We look up the buyer and the 3 nearest businesses of the same kind on Google Maps and text one image: who has more reviews, more stars, and who answers. Done by hand, hence the limit. It shows the gap and plants "who answers?" before the day-7 offer.
 
 Consumed in under 30 minutes. Result the same day. Raw, not polished (Miles: "user manual, not a course").
 
@@ -202,10 +206,10 @@ Bold result, the mechanism and the price, one action. Start at $10/day, Puerto R
 
 | Piece | Status |
 |---|---|
-| Sales page (`docs/kit.html`, draft) + GHL order form with 2 bumps + OTO/downsell pages | Draft page done; order form in GHL to do |
+| Funnel pages (`docs/embudo/`: ads, sales page with the lost-reviews calculator, checkout, OTO + downsell, thank-you, text sequence) | Drafts done; build the order form and pages in GHL |
 | Link + QR per buyer | Built (`scripts/nuevo.js`); needs the buyer's Google profile link from the order form. Manual at first (same day), automatic later |
 | Print files: counter card, table cards | To make (QR SVG exists) |
-| "Las 7 palabras", Reto 7 días, Las 50 Respuestas, Perfil Llega guide | To write |
+| "Las 7 palabras" (written: "Si te gustó, déjanos una reseña aquí."), Reto 7 días (written), Las 50 Respuestas, Perfil Llega guide | Last two to write |
 | Weekly scan text | To build: a weekly D1 query → HighLevel text |
 | Ascension texts (day 0, 2, 7, 14, 30) | To write, as a HighLevel workflow |
 

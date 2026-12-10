@@ -103,7 +103,7 @@ Link naming: business short name, then the use.
 
 ## Pricing (suggestions, not decided)
 
-**Proposed offer (2026-12-10): "Doble o Nada".** Full reasoning in `docs/oferta.md`, Spanish pages: `docs/kit.html` (front door) and `docs/oferta.html` (service). Replaces the old $99 setup + $29/month.
+**Proposed offer (2026-12-10): "Doble o Nada".** Full reasoning in `docs/oferta.md`, Full funnel drafts in `docs/embudo/` (start at `index.html`); service page `docs/oferta.html`. Replaces the old $99 setup + $29/month.
 
 | Item | Proposal |
 |---|---|

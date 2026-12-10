@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espera: tu kit va en camino</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
+.pasos span { padding: .35rem .8rem; border-radius: 999px; background: var(--papel); border: 1px solid var(--linea); color: var(--gris); }
+.pasos .hecho { background: var(--bien); border-color: var(--bien); color: var(--papel); }
+.pasos .ahora { background: var(--tinta); border-color: var(--tinta); color: var(--sol); font-weight: 700; }
+.cabeza { text-align: center; padding: 2rem 0 1rem; }
+.cabeza .alerta { display: inline-block; background: var(--sol); font-weight: 800; padding: .45rem 1rem; border-radius: .7rem; transform: rotate(-2deg); }
+.cabeza h1 { margin: 1.25rem auto 0; max-width: 16ch; font-size: clamp(2.3rem, 6vw, 4.2rem); }
+.cabeza h1 em.s { color: var(--flamboyan); }
+.cabeza p { margin: 1.25rem auto 0; max-width: 38rem; font-size: 1.15rem; color: #3B342F; }
+
+.antes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.perfil { background: var(--papel); border-radius: 1.25rem; padding: 1.25rem; border: 1px solid var(--linea); display: grid; gap: .7rem; align-content: start; }
+.perfil .cab { display: flex; justify-content: space-between; align-items: center; }
+.perfil .tag { font: 500 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .35rem .6rem; border-radius: 99px; }
+.perfil.mal .tag { background: #F6E2DD; color: #A3321A; }
+.perfil.bien .tag { background: #DCF0E3; color: var(--bien); }
+.perfil .nombre { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+.fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
+.fotos i { aspect-ratio: 1; border-radius: .5rem; background: var(--linea); }
+.perfil.bien .fotos i:nth-child(1) { background: #E7A27C; } .perfil.bien .fotos i:nth-child(2) { background: #C96B43; }
+.perfil.bien .fotos i:nth-child(3) { background: #8E5A3C; } .perfil.bien .fotos i:nth-child(4) { background: #F2C48D; }
+.dato { display: flex; gap: .6rem; font-size: .925rem; align-items: baseline; }
+.dato .ic { width: 1.1rem; text-align: center; font-weight: 800; }
+.perfil.mal .dato .ic { color: #C0392B; }
+.perfil.bien .dato .ic { color: var(--bien); }
+.perfil.mal .dato span:last-child { color: var(--gris); }
+
+.oferta { margin-top: 2.5rem; background: var(--tinta); color: var(--sal); border-radius: 1.75rem; padding: clamp(1.5rem, 5vw, 3rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
+.oferta h2 em.s { color: var(--sol); }
+.lista { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: .65rem; }
+.lista li { padding-left: 1.75rem; position: relative; }
+.lista li::before { content: "★"; position: absolute; left: 0; color: var(--sol); }
+.caja-precio { background: var(--papel); color: var(--tinta); border-radius: 1.25rem; padding: 1.5rem; display: grid; gap: .9rem; align-content: start; }
+.caja-precio .precio { display: flex; align-items: baseline; gap: .5rem; }
+.caja-precio .precio b { font-size: 4.5rem; font-weight: 800; font-stretch: 76%; letter-spacing: -.05em; line-height: 1; }
+.caja-precio .nota { font-size: .875rem; color: var(--gris); }
+.caja-precio .nota b { color: var(--tinta); }
+
+.downsell { display: none; margin-top: 2rem; border: 2px dashed var(--flamboyan); background: #FFF6F2; border-radius: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+.downsell.visible { display: grid; }
+.downsell b.p { font-size: 2.5rem; font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; }
+@media (max-width: 780px) { .antes, .oferta, .downsell { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="kit.html">2 Página de venta</a><b>3 Oferta única</b><a href="gracias.html">4 Gracias</a><a href="textos.html">5 Textos</a><a href="../oferta.html">6 Doble o Nada</a></div>
+
+<div class="envoltura">
+  <div class="pasos" aria-label="Progreso"><span class="hecho">✓ Pago</span><span class="ahora">2 · Una sola oferta</span><span>3 · Tu kit</span></div>
+
+  <div class="cabeza">
+    <span class="alerta">¡Pago recibido! No cierres esta página.</span>
+    <h1>Van a escanear tu QR. <em class="s">¿Qué van a ver?</em></h1>
+    <p>Cada persona que escanea para dejarte una reseña cae en tu perfil de Google. Y lo mismo la gente que te busca porque vio tus estrellas. Si el horario está mal o no hay fotos, se van.</p>
+  </div>
+
+  <div class="antes">
+    <div class="perfil mal">
+      <div class="cab"><span class="nombre">Tu perfil hoy</span><span class="tag">Lo típico</span></div>
+      <div class="fotos"><i></i><i></i><i></i><i></i></div>
+      <div class="dato"><span class="ic">✕</span><span>Horario de antes de la pandemia</span></div>
+      <div class="dato"><span class="ic">✕</span><span>3 fotos, una borrosa del letrero</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Categoría equivocada: "Tienda"</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Sin menú, sin servicios, sin descripción</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Reseñas de hace años sin contestar</span></div>
+    </div>
+    <div class="perfil bien">
+      <div class="cab"><span class="nombre">En 72 horas</span><span class="tag">Perfil Llega</span></div>
+      <div class="fotos"><i></i><i></i><i></i><i></i></div>
+      <div class="dato"><span class="ic">✓</span><span>Horario correcto, días feriados incluidos</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Fotos que dan ganas de ir</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Las categorías con las que te buscan</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Menú o servicios y descripción en español</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Tu primera publicación, lista</span></div>
+    </div>
+  </div>
+
+  <div class="oferta">
+    <div>
+      <span class="mono" style="color:var(--sol)">Oferta única · solo en esta página</span>
+      <h2 style="margin-top:.75rem">Perfil Llega: lo arreglamos <em class="s">por ti.</em></h2>
+      <p class="gris" style="margin-top:1rem;font-size:1.0625rem">Tú nos das acceso y nos mandas 10 fotos desde tu celular. Nosotros hacemos el resto.</p>
+      <ul class="lista">
+        <li>Horario, teléfono, dirección y enlace correctos</li>
+        <li>Categorías principales y secundarias bien escogidas</li>
+        <li>Tus fotos subidas y ordenadas</li>
+        <li>Menú, productos o servicios con precios</li>
+        <li>Descripción en español que dice lo que haces</li>
+        <li>Tu primera publicación de Google, escrita y lista</li>
+      </ul>
+    </div>
+    <div class="caja-precio">
+      <span class="mono gris">Se añade a tu orden con un clic</span>
+      <div class="precio"><b>$97</b><span>una vez</span></div>
+      <p class="nota">Listo en <b>72 horas</b>. Si no te gusta cómo quedó, te devolvemos los $97.</p>
+      <a class="boton ancho" href="gracias.html">Sí, arréglenme el perfil<small>Se cobra a la misma tarjeta</small></a>
+      <a class="enlace-no" href="#no" id="no">No gracias, prefiero dejar mi perfil como está</a>
+    </div>
+  </div>
+
+  <div class="downsell" id="downsell" role="region" aria-label="Otra opción">
+    <div>
+      <span class="mono" style="color:var(--flamboyan)">¿Prefieres hacerlo tú?</span>
+      <h3 style="margin-top:.5rem;font-size:1.6rem">La guía Perfil Llega, paso a paso.</h3>
+      <p class="gris" style="margin-top:.5rem">Los mismos 6 pasos que hacemos nosotros, con capturas de pantalla, en una lista que puedes seguir desde el celular en una tarde.</p>
+    </div>
+    <div style="text-align:center">
+      <b class="p">$27</b>
+      <a class="boton ancho" href="gracias.html" style="margin-top:.5rem">Sí, quiero la guía</a>
+      <a class="enlace-no" href="gracias.html">No gracias, ir a mi kit</a>
+    </div>
+  </div>
+
+  <footer class="pie" style="margin-top:3rem"><span>LlegaPR.com · Escanea y llega.</span><span>Hecho por Estable Studio</span></footer>
+</div>
+<script>
+document.getElementById('no').addEventListener('click', e => {
+  e.preventDefault();
+  const d = document.getElementById('downsell');
+  d.classList.add('visible');
+  d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>

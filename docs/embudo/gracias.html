@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Kit Llega está listo</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
+.pasos span { padding: .35rem .8rem; border-radius: 999px; background: var(--bien); color: var(--papel); }
+.pasos .ahora { background: var(--tinta); color: var(--sol); font-weight: 700; }
+.cabeza { text-align: center; padding: 2rem 0 .5rem; }
+.cabeza h1 { margin: 0 auto; max-width: 15ch; }
+.cabeza h1 em.s { color: var(--flamboyan); }
+.cabeza p { margin: 1rem auto 0; max-width: 34rem; font-size: 1.15rem; color: #3B342F; }
+.reloj { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; background: var(--papel); border: 1px solid var(--linea); border-radius: 999px; padding: .45rem 1rem; font-weight: 700; }
+
+.pasos-kit { display: grid; gap: 1rem; margin-top: 2.5rem; }
+.paso { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center; background: var(--papel); border: 1px solid var(--linea); border-radius: 1.25rem; padding: 1.4rem 1.5rem; }
+.paso .n { width: 3rem; height: 3rem; border-radius: 50%; background: var(--flamboyan); color: var(--papel); display: grid; place-items: center; font-weight: 800; font-size: 1.25rem; }
+.paso h3 { font-size: 1.3rem; }
+.paso p { color: var(--gris); margin-top: .25rem; }
+.paso .acc { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+.chico { display: inline-block; background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 700; padding: .65rem 1rem; border-radius: .75rem; font-size: .9375rem; white-space: nowrap; }
+.chico.claro { background: var(--sal); color: var(--tinta); }
+
+.palabras { margin-top: 2.5rem; background: var(--flamboyan); color: var(--papel); border-radius: 1.75rem; padding: clamp(1.5rem, 5vw, 3rem); text-align: center; }
+.palabras .frase { font-size: clamp(2rem, 5.6vw, 3.8rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; line-height: 1; margin: 1rem auto 0; max-width: 16ch; }
+.palabras .frase span { display: inline-block; position: relative; margin: 0 .08em; }
+.palabras .frase span sup { position: absolute; top: -.9em; left: 50%; transform: translateX(-50%); font: 500 .7rem/1 var(--mono); color: var(--sol); }
+.palabras .cuando { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; text-align: left; }
+.palabras .cuando div { background: rgba(0,0,0,.14); border-radius: 1rem; padding: 1rem; font-size: .95rem; }
+.palabras .cuando b { display: block; color: var(--sol); font: 500 .72rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .4rem; }
+
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.contador { background: var(--tinta); color: var(--sal); border-radius: 1.5rem; padding: 1.5rem; display: grid; gap: .5rem; }
+.contador .num { font-size: 5rem; font-weight: 800; font-stretch: 74%; letter-spacing: -.05em; line-height: 1; color: var(--sol); font-variant-numeric: tabular-nums; }
+.bono { background: #FFF8E1; border: 2px solid var(--tinta); border-radius: 1.5rem; padding: 1.5rem; display: grid; gap: .5rem; align-content: start; }
+.proximo { margin-top: 2.5rem; border: 1px dashed var(--gris); border-radius: 1.5rem; padding: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+.proximo p { color: var(--gris); margin-top: .35rem; }
+@media (max-width: 780px) {
+  .paso { grid-template-columns: auto 1fr; }
+  .paso .acc { grid-column: 1 / -1; justify-content: flex-start; }
+  .palabras .cuando, .dos, .proximo { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="kit.html">2 Página de venta</a><a href="oto.html">3 Oferta única</a><b>4 Gracias</b><a href="textos.html">5 Textos</a><a href="../oferta.html">6 Doble o Nada</a></div>
+
+<div class="envoltura">
+  <div class="pasos" aria-label="Progreso"><span>✓ Pago</span><span>✓ Oferta</span><span class="ahora">3 · Tu kit</span></div>
+
+  <div class="cabeza">
+    <h1>Tu kit está listo. <em class="s">Ponlo hoy.</em></h1>
+    <p>Te lo mandamos también por texto y email. Sigue estos 3 pasos ahora y empieza a pedir reseñas antes de cerrar.</p>
+    <span class="reloj">⏱ Unos 15 minutos</span>
+  </div>
+
+  <div class="pasos-kit">
+    <div class="paso">
+      <span class="n">1</span>
+      <div><h3>Imprime tu cartel</h3><p>Ya tiene tu QR. Imprímelo en casa o mándalo a cualquier imprenta. Las tarjetas son para mesas y bolsas.</p></div>
+      <div class="acc"><a class="chico" href="#">Cartel (PDF)</a><a class="chico claro" href="#">Tarjetas (PDF)</a></div>
+    </div>
+    <div class="paso">
+      <span class="n">2</span>
+      <div><h3>Ponlo donde se paga</h3><p>Al lado de la caja o la máquina de tarjetas, a la altura de los ojos. Es donde el cliente espera sin hacer nada.</p></div>
+      <div class="acc"><a class="chico claro" href="#">Ver ejemplos</a></div>
+    </div>
+    <div class="paso">
+      <span class="n">3</span>
+      <div><h3>Dile las 7 palabras a tu equipo</h3><p>Están aquí abajo. Mándales esta página por WhatsApp.</p></div>
+      <div class="acc"><a class="chico" href="#">Compartir por WhatsApp</a></div>
+    </div>
+  </div>
+
+  <div class="palabras">
+    <span class="mono" style="color:var(--sol)">Las 7 palabras</span>
+    <p class="frase"><span><sup>1</sup>Si</span> <span><sup>2</sup>te</span> <span><sup>3</sup>gustó,</span> <span><sup>4</sup>déjanos</span> <span><sup>5</sup>una</span> <span><sup>6</sup>reseña</span> <span><sup>7</sup>aquí.</span></p>
+    <p style="margin-top:1rem;font-size:1.0625rem">Y señalas el cartel. Nada más.</p>
+    <div class="cuando">
+      <div><b>Cuándo</b>Al entregar el cambio o el recibo. El cliente ya pagó y está contento.</div>
+      <div><b>A quién</b>A todos, igual. No escojas a los que se ven contentos: así lo pide Google.</div>
+      <div><b>Nunca</b>Ofrecer descuentos ni regalos por la reseña. Va contra las reglas y tus reseñas pierden valor.</div>
+    </div>
+  </div>
+
+  <div class="dos">
+    <div class="contador">
+      <span class="mono gris">Tu QR · escaneos</span>
+      <span class="num">0</span>
+      <p class="gris">Cuando lo pongas, aquí verás cuántas personas lo escanearon. Cada lunes te lo mandamos por texto.</p>
+    </div>
+    <div class="bono">
+      <span class="mono" style="color:var(--flamboyan)">Tu bono</span>
+      <h3>Radiografía del Barrio</h3>
+      <p>Te llega por texto en 48 horas: tú contra los 3 negocios más cercanos de tu tipo en Google. Reseñas, estrellas y quién contesta.</p>
+    </div>
+  </div>
+
+  <div class="proximo">
+    <div>
+      <span class="mono gris">Para después</span>
+      <h3 style="margin-top:.4rem">Cuando empiecen a llegar, alguien tiene que contestarlas.</h3>
+      <p>Si prefieres no hacerlo tú, nosotros contestamos cada reseña y el cartel nunca deja de pedir. Pruébalo 60 días: no pagas nada si tus reseñas no se duplican.</p>
+    </div>
+    <a class="chico" href="../oferta.html">Ver Doble o Nada</a>
+  </div>
+
+  <footer class="pie" style="margin-top:3rem"><span>LlegaPR.com · Escanea y llega.</span><span>Hecho por Estable Studio</span></footer>
+</div>
+</body>
+</html>
