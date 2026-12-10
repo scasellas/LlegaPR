@@ -51,3 +51,20 @@ Next steps:
 1. Order 1 ABC RFID stand and ask 2–3 Alibaba suppliers for a sample of a custom acrylic stand with a blank chip, a quote for 100 with shipping to Puerto Rico, and whether they do variable (serial) QR and chip encoding.
 2. Keep Tap Tag for the first 10 service stands.
 3. If the serial route works, add `/s/<serial>` to the link server before the factory order.
+
+## Links
+
+ABC RFID:
+- Google review cards and stands: https://www.abcrfid.com/product-category/google-review-cards/
+- Custom printing (cards): https://www.abcrfid.com/customized-rfid-access-cards/
+- Home page and contact: https://www.abcrfid.com/
+
+Alibaba, custom NFC review stands and cards (listings change often; message 2–3 suppliers):
+- Custom acrylic NFC review stand: https://www.alibaba.com/product-detail/Custom-Acrylic-Google-Review-Nfc-Stand_1600887261105.html
+- Supplier store, NFC review stands ($2.10–3.93): https://hkcxj.en.alibaba.com/productgrouplist-964013164/NFC_Google_Review_Stand.html
+- Supplier store, acrylic/PVC review stand ($0.55–0.80, MOQ 50): https://rfidlabel.en.alibaba.com/productgrouplist-940075726/NFC_Google_Review.html
+- Supplier store, NFC review cards ($0.70–2.50, MOQ 25): https://cshintec.en.alibaba.com/productgrouplist-959083488-1/Google_Review_Products.html
+- Custom NFC review card, NTAG213 ($0.82–2.45 at 100): https://www.alibaba.com/product-detail/Custom-NFC-Google-Review-Card-NTAG213_1601161648055.html
+- Custom printed PVC review card: https://www.alibaba.com/product-detail/Custom-Printed-PVC-RFID-Review-Tag213_1601396106951.html
+- Blank PVC NFC review stand, L style, custom QR and logo: https://www.alibaba.com/product-detail/GSC-Blank-White-Pvc-Nfc-Google_1601408347758.html
+- Search: https://www.alibaba.com/trade/search?SearchText=custom+nfc+google+review+stand
