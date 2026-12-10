@@ -1,13 +1,13 @@
 # The product funnel: Stand Llega, fulfilled by Tap Tag (decided 2026-12-10)
 
-## Profit check (2026-12-10): $37 loses money; $47 is the floor
+## Profit check (2026-12-10): $37 loses money; $47 is the floor; price set at $57
 
 Per buyer, at the target take rates (sticker bump 25%, 50 Respuestas 30%, upsell 10%, downsell 10% of the rest) and 7% guarantee refunds. Tap Tag partner prices from the pasted table (1–9 tier for single units, 10–99 for the 10-sticker upsell), $8 shipping per order, Stripe 2.9% + 30¢. Script: the numbers below come from a small Python model.
 
 | Offer | Margin per buyer before ads | After ads at $20 / $35 / $50 per buyer |
 |---|---|---|
 | $37 stand | $13.21 | −$6.79 / −$21.79 / −$36.79 |
-| **$47 stand (chosen)** | **$22.22** | $2.22 / −$12.78 / −$27.78 |
+| $47 stand (first choice, before the box) | **$22.22** | $2.22 / −$12.78 / −$27.78 |
 | $67 stand + door sticker | $26.72 | $6.72 / −$8.28 / −$23.28 |
 | $47 stand, Puerto Rico charged $38 shipping | −$7.78 | dead |
 | $47 stand, 15% refunds | $18.46 | |
@@ -19,22 +19,22 @@ Stand alone, no extras, no refunds: $37 leaves $6.66 an order; $47 leaves $16.37
 
 | Price | Margin per buyer, with the box | After ads at $20 |
 |---|---|---|
-| **$47 (current)** | **$14.22** | −$5.78 |
+| $47 (fallback) | $14.22 | −$5.78 |
 | $49 | $16.02 | −$3.98 |
 | $55 | $21.42 | +$1.42 |
-| $57 | $23.23 | +$3.23 |
+| **$57 (chosen)** | **$23.23** | +$3.23 |
 
-At $47 the ads must now find a buyer for **$14 or less**. $55 brings the line back to about $21.
+At $57 (the price since the market research below) the ads must find a buyer for **$23 or less**. At $47 it would be $14.
 
 What this means:
-- **The ads must find a buyer for $22 or less** at $47 without the custom box, **$14 or less with it** (see below). That is the break-even line. Run 100 sales; if cost per buyer is above $22, stop and fix the offer or the price.
+- **The ads must find a buyer for $22 or less** at $47 without the custom box, **$14 or less with it** (see below); at $57 with the box, **$23 or less**. That is the break-even line. Run 100 sales; if cost per buyer is above $22, stop and fix the offer or the price.
 - **Fixed cost:** HighLevel $97/month (about $3.23 a buyer at 30 buyers a month, $0.97 at 100).
 - **The single biggest risk is Puerto Rico shipping.** If Tap Tag charges $38 instead of $8, every order loses money. Confirm before anything else.
-- **IVU (11.5%)** goes on top of the price at checkout ("$47 + IVU"), so it doesn't eat the margin. Confirm with the accountant how it applies.
+- **IVU (11.5%)** goes on top of the price at checkout ("$57 + IVU"), so it doesn't eat the margin. Confirm with the accountant how it applies.
 - **The real lever is cost, not price.** Tap Tag one-at-a-time costs $28.97 delivered. Shipping our own Alibaba stands from PR (estimate: ~$4 stand + chip, ~$6 USPS) would add roughly $19 per order, but means doing the fulfillment ourselves. Worth it once the funnel is proven.
 - **No follow-up emails** (decided 2026-12-10): the stand ships pre-programmed and the buyer gets only the receipt and the tracking email. The review count stays on our server, used only to check a guarantee claim.
 
-**Decision:** option B below. The funnel sells only the product: the **Stand Llega, $47 with shipping included** (was $37; see the profit check), with the guarantee as the hook ("Si no funciona, es gratis": no new review in 14 days → refund, keep the stand). Not "free + $40 shipping": calling a price "shipping" is a disguised price under the FTC's rule on "free" (16 CFR 251).
+**Decision:** option B below. The funnel sells only the product: the **Stand Llega, $57 with shipping included** (was $37, then $47; see the profit check and the market research), with the guarantee as the hook ("Si no funciona, es gratis": no new review in 14 days → refund, keep the stand). Not "free + $40 shipping": calling a price "shipping" is a disguised price under the FTC's rule on "free" (16 CFR 251).
 
 The pages are in `docs/embudo/`: map (`index.html`), ads, sales page (`kit.html`), upsell (`oto.html`), thank-you page, emails.
 
@@ -73,19 +73,19 @@ Sources: [Blur Studio](https://www.blurstudio.ai/knowledge/nicejob-vs-birdeye), 
 - **"A stand" tops out around $50.** Anyone who searches Amazon sees $17 to $20. At $47 we are already at the top of that bracket; what carries the price is everything that isn't the plastic: we find the business, program it, ship it in its own box, the guarantee, and it's in Puerto Rican Spanish. None of the stands above bundles all of that, but nobody has measured what that bundle is worth to a buyer.
 - **Above $50 the buyer stops comparing us to stands and starts comparing us to service.** Against $75+ a month, $55 or $57 once is still less than one month of the cheapest software.
 - **The decision rule:** money per visitor = conversion rate × margin. At $57 the margin is $23.23; at $47 it is $14.22. **$57 earns more unless it cuts sales by more than 39%.** $55 ($21.42) wins unless it cuts sales by more than 34%.
-- **Recommendation: launch at $57, keep $47 as the fallback.** Run the first 30 to 50 sales at $57. If cost per buyer stays under about $23, keep it. If conversion falls by more than a third, go back to $47. The page needs a few changes for $57 (the price block, the order total, the minimum-wage anchor: $57 is about 5½ hours at $10.50).
+- **Decided (2026-12-10): launch at $57, keep $47 as the fallback.** Run the first 30 to 50 sales at $57. If cost per buyer stays under about $23, keep it. If conversion falls by more than a third, go back to $47. All pages now say $57; the minimum-wage line says "menos que seis horas" ($57 is about 5½ hours at $10.50).
 
 ## Order bumps and upsell: how they work
 
 | Step | Offer | Price | Tap Tag cost | Profit each |
 |---|---|---|---|---|
-| Checkout | Stand Llega (Standup Sign, small) | $47 | $20.97 + $8 shipping + $8 custom box | $8.37 |
+| Checkout | Stand Llega (Standup Sign, small) | $57 | $20.97 + $8 shipping + $8 custom box | $18.08 |
 | Bump 1 | Sticker Llega for the door or the second register (Review Sticky Tag), same box | +$19 | $11.87 | $6.58 |
 | Bump 2 | Las 50 Respuestas Salvavidas (digital, sent by email) | +$9 | — | $8.74 |
 | Upsell (one click) | Paquete Local: 10 stickers for the tables, same box | $127 | $84.80 (10+ in one order is 50% off) | $38.52 |
 | Downsell | Paquete Mesas: 3 stickers | $49 | $35.61 | $11.97 |
 
-Per 100 buyers at the target take rates (bump 1 25%, bump 2 30%, upsell 10%, downsell 10% of the rest, 5% refunds): **about $22 per buyer before ads** at $47 (7% refunds), **about $14 with the $8 custom box**. So the ads must find a buyer for $14 or less. These are targets, not results.
+Per 100 buyers at the target take rates (bump 1 25%, bump 2 30%, upsell 10%, downsell 10% of the rest, 5% refunds): **about $23 per buyer before ads** at $57 with the $8 custom box (7% refunds); it was about $14 at $47. So the ads must find a buyer for $23 or less. These are targets, not results.
 
 How it runs:
 1. **HighLevel order form** (included in the Starter account): two bump checkboxes, then the one-click upsell page charged to the same card, then the downsell.

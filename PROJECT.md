@@ -26,10 +26,11 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | **Its own business**, separate from Estable Studio (same owner). | 2026-12-10 |
 | Messages to customers and owners are **text (SMS) only**. No WhatsApp. | 2026-12-10 |
 | Owners never get the full HighLevel. | 2026-12-10 |
-| **The funnel is product-only:** Stand Llega, $47 with shipping (raised from $37: $37 loses money after ads), printed and shipped by Tap Tag, with order bumps (sticker $19, 50 Respuestas $9) and an upsell (10 stickers $127). Hook, Story, Offer. Not "free + inflated shipping". See docs/embudo-taptag.md. | 2026-12-10 |
+| **The funnel is product-only:** Stand Llega, $57 with shipping (raised from $37, then $47: see the profit check and market research in docs/embudo-taptag.md), printed and shipped by Tap Tag, with order bumps (sticker $19, 50 Respuestas $9) and an upsell (10 stickers $127). Hook, Story, Offer. Not "free + inflated shipping". See docs/embudo-taptag.md. | 2026-12-10 |
 | **No follow-up emails to stand buyers.** The stand ships pre-programmed; buyers get the receipt and tracking only. Review counts stay internal, used to check guarantee claims. | 2026-12-10 |
 | **Stands are programmed with the business's direct Google review link**, not a llegapr.com redirect. Nothing on the counter depends on our site staying up. Trade-off accepted: no tap counts, and a broken link means a replacement stand, not a server fix. | 2026-12-10 |
-| **Every stand ships in Tap Tag's custom box (+$8 per order).** At $47 that leaves about $14 per buyer before ads, so ads must find a buyer for ≤ $14 unless the price goes up. | 2026-12-10 |
+| **Every stand ships in Tap Tag's custom box (+$8 per order).** At $57 that leaves about $23 per buyer before ads, so ads must find a buyer for ≤ $23. | 2026-12-10 |
+| **Price raised to $57** after the market research: plain stands sell for $17–50, review software for $75+ a month. $57 earns more than $47 unless it cuts sales by more than 39%. Fallback: $47 if conversion falls by more than a third in the first 30–50 sales. | 2026-12-10 |
 | **No texts at the top of the funnel.** Kit buyers get email only; texts are for paying clients (and their customers) who opted in. | 2026-12-10 |
 | **Ad tracking stays an Estable Studio service**, built on llegapr.com links. Every printed code shows LlegaPR.com: free promotion for LlegaPR. | 2026-12-10 |
 | The home page at llegapr.com **sells the review service**, with a small "Hecho por Estable Studio" credit. | 2026-12-10 |

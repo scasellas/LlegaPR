@@ -2,7 +2,7 @@
 
 Rebuilt with the frameworks in the "Info Product Folder Template" (Drive): Hormozi's value equation and guarantees, Jake Setterlun's Bridge and Purple Ocean, Miles Stutz's "sell the fix" and next-problem ladder, the Ugly Offer template, and the honesty rules learned on Tranqui. Nothing from those courses is copied into the product; they are thinking tools.
 
-**Update 2026-12-10: the funnel is now product-only.** It sells the $47 Stand Llega, fulfilled by Tap Tag, with order bumps (see `docs/embudo-taptag.md`). The $17 Kit Llega, postcard and Doble o Nada sections below are kept for reference; the service page is `docs/oferta.html`. The funnel pages: `docs/embudo/index.html` (map), `anuncios.html`, `kit.html`, `oto.html`, `gracias.html`, `correos.html`.
+**Update 2026-12-10: the funnel is now product-only.** It sells the $57 Stand Llega, fulfilled by Tap Tag, with order bumps (see `docs/embudo-taptag.md`). The $17 Kit Llega, postcard and Doble o Nada sections below are kept for reference; the service page is `docs/oferta.html`. The funnel pages: `docs/embudo/index.html` (map), `anuncios.html`, `kit.html`, `oto.html`, `gracias.html`, `correos.html`.
 
 ---
 
