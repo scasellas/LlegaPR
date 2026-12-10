@@ -275,7 +275,7 @@ Bold result, the mechanism and the price, one action. Start at $10/day, Puerto R
 | Funnel pages (`docs/embudo/`: ads, sales page with the lost-reviews calculator, checkout, OTO + downsell, thank-you, text sequence) | Drafts done; build the order form and pages in GHL |
 | Link + QR per buyer | Built (`scripts/nuevo.js`); needs the buyer's Google profile link from the order form. Manual at first (same day), automatic later |
 | Postal Llega: design (5×7, fold, "Toca aquí" over the chip, QR beside), print + NTAG213 quotes, one test mailing | To do. NFC tap counting is built (`?nfc` → `via = 'nfc'`, `urlNFC` in `scripts/nuevo.js`) |
-| "Las 7 palabras" (written: "Si te gustó, déjanos una reseña aquí."), Reto 7 días (written), Las 50 Respuestas, Perfil Llega guide | Last two to write |
+| "Las 7 palabras" (written: "¿Nos dejas tu reseña? Es aquí mismo."; was "Si te gustó…", changed because it reads as asking only happy customers), Reto 7 días (written), Las 50 Respuestas, Perfil Llega guide | Last two to write |
 | Weekly tap and scan email | To build: a weekly D1 query (`reporte.sql` already splits escaneadas / tocadas) → HighLevel email |
 | Ascension texts (day 0, 2, 7, 14, 30) | To write, as a HighLevel workflow |
 

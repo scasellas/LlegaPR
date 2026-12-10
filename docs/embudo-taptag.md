@@ -159,7 +159,7 @@ The real competition is Amazon, where review stands and cards sell for $15–30.
 1. **Backstory.** A good business with few reviews; the place next door, with worse food, gets the customers who search on Google.
 2. **The wall.** They tried asking out loud. Staff forget, and customers say "sí, ahorita" and never do it, because finding your Google page takes 6 steps.
 3. **The epiphany.** People don't refuse. They just don't want to search. If one touch of the phone opens the review box, they write the review while they're still at the counter.
-4. **The new way.** A stand at the register with a chip and a QR, plus 7 words for staff to say when they charge: "Si te gustó, déjanos una reseña aquí." Nothing to install, no app.
+4. **The new way.** A stand at the register with a chip and a QR, plus 7 words for staff to say when they charge: "¿Nos dejas tu reseña? Es aquí mismo." (was "Si te gustó, déjanos una reseña aquí."). Nothing to install, no app.
 5. **The result.** We have no real numbers yet. Use the 2 pilot businesses' numbers here, and until then tell the story without inventing figures.
 
 ### Offer (the stack)

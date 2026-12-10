@@ -25,7 +25,7 @@
 .chico.claro { background: var(--sal); color: var(--tinta); }
 
 .palabras { margin-top: 2.5rem; background: var(--flamboyan); color: var(--papel); border-radius: 1.75rem; padding: clamp(1.5rem, 5vw, 3rem); text-align: center; }
-.palabras .frase { font-size: clamp(2rem, 5.6vw, 3.8rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; line-height: 1; margin: 1rem auto 0; max-width: 16ch; }
+.palabras .frase { font-size: clamp(2rem, 5.6vw, 3.8rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; line-height: 1.55; margin: 1rem auto 0; max-width: 16ch; }
 .palabras .frase span { display: inline-block; position: relative; margin: 0 .08em; }
 .palabras .frase span sup { position: absolute; top: -.9em; left: 50%; transform: translateX(-50%); font: 500 .7rem/1 var(--mono); color: var(--sol); }
 .palabras .cuando { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; text-align: left; }
@@ -81,10 +81,10 @@
 
   <div class="palabras">
     <span class="mono" style="color:var(--sol)">Las 7 palabras</span>
-    <p class="frase"><span><sup>1</sup>Si</span> <span><sup>2</sup>te</span> <span><sup>3</sup>gustó,</span> <span><sup>4</sup>déjanos</span> <span><sup>5</sup>una</span> <span><sup>6</sup>reseña</span> <span><sup>7</sup>aquí.</span></p>
+    <p class="frase"><span><sup>1</sup>¿Nos</span> <span><sup>2</sup>dejas</span> <span><sup>3</sup>tu</span> <span><sup>4</sup>reseña?</span> <span><sup>5</sup>Es</span> <span><sup>6</sup>aquí</span> <span><sup>7</sup>mismo.</span></p>
     <p style="margin-top:1rem;font-size:1.0625rem">Y señalas el stand. Nada más.</p>
     <div class="cuando">
-      <div><b>Cuándo</b>Al entregar el cambio o el recibo. El cliente ya pagó y está contento.</div>
+      <div><b>Cuándo</b>Al entregar el cambio o el recibo. El cliente ya pagó y todavía está contigo.</div>
       <div><b>A quién</b>A todos, igual. No escojas a los que se ven contentos: así lo pide Google.</div>
       <div><b>Nunca</b>Ofrecer descuentos ni regalos por la reseña. Va contra las reglas y tus reseñas pierden valor.</div>
     </div>
@@ -119,7 +119,7 @@
   const nombre = q.get('nombre') || 'nuestro negocio';
   // El enlace directo de Google, el mismo que lleva el stand.
   const enlace = 'https://search.google.com/local/writereview?placeid=' + (placeId || 'TU-PLACE-ID');
-  const texto = `¡Gracias por visitarnos en ${nombre}! Si te gustó, ¿nos dejas una reseña en Google? Es un toque: ${enlace}`;
+  const texto = `¡Gracias por visitarnos en ${nombre}! ¿Nos dejas tu reseña en Google? Nos ayuda muchísimo. Es un toque: ${enlace}`;
   document.getElementById('enlace').textContent = enlace.replace('https://', '');
   document.getElementById('mensaje').textContent = texto;
   document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
