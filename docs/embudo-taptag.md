@@ -1,4 +1,32 @@
-# Idea: a product-only funnel fulfilled by Tap Tag (checked 2026-12-10)
+# The product funnel: Stand Llega, fulfilled by Tap Tag (decided 2026-12-10)
+
+**Decision:** option B below. The funnel sells only the product: the **Stand Llega, $37 with shipping included**, with the guarantee as the hook ("Si no funciona, es gratis": no new review in 14 days → refund, keep the stand). Not "free + $40 shipping": calling a price "shipping" is a disguised price under the FTC's rule on "free" (16 CFR 251).
+
+The pages are in `docs/embudo/`: map (`index.html`), ads, sales page (`kit.html`), upsell (`oto.html`), thank-you page, emails.
+
+## Order bumps and upsell: how they work
+
+| Step | Offer | Price | Tap Tag cost | Profit each |
+|---|---|---|---|---|
+| Checkout | Stand Llega (Standup Sign, small) | $37 | $20.97 + $8 shipping | $6.66 |
+| Bump 1 | Sticker Llega for the door or the second register (Review Sticky Tag), same box | +$19 | $11.87 | $6.58 |
+| Bump 2 | Las 50 Respuestas Salvavidas (digital, sent by email) | +$9 | — | $8.74 |
+| Upsell (one click) | Paquete Local: 10 stickers for the tables, same box | $127 | $84.80 (10+ in one order is 50% off) | $38.52 |
+| Downsell | Paquete Mesas: 3 stickers | $49 | $35.61 | $11.97 |
+
+Per 100 buyers at the target take rates (bump 1 25%, bump 2 30%, upsell 10%, downsell 10% of the rest, 5% refunds): **about $14 per buyer before ads**. So the ads must find a buyer for $14 or less. These are targets, not results.
+
+How it runs:
+1. **HighLevel order form** (included in the Starter account): two bump checkboxes, then the one-click upsell page charged to the same card, then the downsell.
+2. When the buyer finishes (or after 30 minutes), a **HighLevel workflow sends a webhook** to our Cloudflare Worker.
+3. The Worker creates the business's link (same as `scripts/nuevo.js`) and sends **one order** to Tap Tag's API: the stand plus every sticker, all programmed with `llegapr.com/<negocio>/resena?nfc`. One order means one $8 shipping charge, and stickers from bump 1 plus the upsell count together toward the 10+ price.
+4. Tap Tag's "shipped" webhook comes back to the Worker, which triggers the tracking email.
+
+Not built yet: the Worker route (needs Tap Tag's API guide from the partner settings page) and the HighLevel form and workflow.
+
+---
+
+# Earlier analysis: can Tap Tag fulfil a product funnel? (checked 2026-12-10)
 
 The idea: a Russell Brunson style funnel that sells only the review product. Tap Tag prints, programs and ships it, so we never touch fulfillment. The front end would be "free, just pay shipping".
 
