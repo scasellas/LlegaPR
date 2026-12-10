@@ -103,11 +103,18 @@ Link naming: business short name, then the use.
 
 ## Pricing (suggestions, not decided)
 
-| Item | Suggestion |
+**Proposed offer (2026-12-10): "Doble o Nada".** Full reasoning in `docs/oferta.md`, Spanish offer page in `docs/oferta.html`. Replaces the old $99 setup + $29/month.
+
+| Item | Proposal |
 |---|---|
-| Setup, including one counter stand | ~$99 |
-| Monthly | ~$29 |
-| Extra stands | ~$35–45 each |
+| Setup, visit, counter stand | $0 |
+| Guarantee | No payment until day 60, and only if new Google reviews doubled vs. the 60 days before (minimum 10, provisional until the pilot) |
+| Plan Llega (Pide · Contesta · Sube) | $49/month, month to month |
+| Founding price, first 20 businesses | $39/month, locked 12 months |
+| Extra stand / 10 table cards / second location | $35 / $25 / $29 a month |
+| Upsell after 10 businesses: Perfil Llega (Google profile cleanup) | $149 once |
+
+Pilot first: 2 businesses free on HighLevel Starter ($97) to get real before/after numbers, then the founding 20 on Unlimited.
 
 ### Cost per business (prices checked 2026-12-10 on HighLevel's site and help pages)
 
@@ -124,7 +131,7 @@ Link naming: business short name, then the use.
 
 Example business: 300 review-request texts a month at 2 segments, 40 owner alerts, 40 AI replies: about $8.50/month. With QR stand only, no texts: under $1/month.
 
-Fixed costs of about $310/month spread over the businesses: 5 → $62 each, 10 → $31, 20 → $16, 50 → $6. At $29/month per business, LlegaPR covers its costs at about 15 businesses on the Unlimited plan.
+Fixed costs of about $310/month spread over the businesses: 5 → $62 each, 10 → $31, 20 → $16, 50 → $6. At $29/month per business, LlegaPR covers its costs at about 15 businesses on the Unlimited plan; at $49, about 8.
 
 Before fixing prices, add up the cost per business: HighLevel sub-account, texts (any accented letter cuts a billed text from 160 characters to 70), Google API lookups, stand printing.
 
