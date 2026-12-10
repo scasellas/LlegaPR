@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker from './worker.js';
 import { crearEnlace, qrSVG } from './scripts/nuevo.js';
+import { datosDesdeD1 } from './panel.js';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1';
 
@@ -116,4 +117,32 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   for (const consulta of readFileSync(new URL('./reporte.sql', import.meta.url), 'utf8').split(';')) {
     if (consulta.replace(/--.*$/gm, '').trim()) db.prepare(consulta).all();
   }
+});
+
+test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async () => {
+  const { db, DB } = nuevaBase();
+  const hoy = new Date('2026-12-10T16:00:00Z');
+  const ins = db.prepare('INSERT INTO visits (business, use, ts, city, device, via) VALUES (?, ?, ?, ?, ?, ?)');
+  ins.run('cafe', 'resena', '2026-12-10T14:05:00Z', 'Ponce', 'iphone', 'qr');      // jueves 10 a. m. en PR
+  ins.run('cafe', 'resena', '2026-12-10T02:30:00Z', 'Ponce', 'android', 'qr');     // todavía miércoles 9 en PR
+  ins.run('cafe', 'bb1', '2026-12-01T20:00:00Z', null, 'computadora', 'escrito');
+  ins.run('cafe', 'resena', '2026-10-20T15:00:00Z', 'Ponce', 'iphone', 'qr');      // período anterior
+  ins.run('otro', 'resena', '2026-12-10T14:00:00Z', 'Ponce', 'iphone', 'qr');      // otro negocio
+
+  const d = await datosDesdeD1(DB, 'cafe', 'Café del Pueblo', hoy);
+  assert.equal(d.dias.length, 30);
+  assert.equal(d.dias.at(-1), '2026-12-10');
+  assert.deepEqual([d.total.at(-1), d.total.at(-2)], [1, 1]);
+  assert.equal(d.total.reduce((a, b) => a + b), 3);
+  assert.equal(d.qr.reduce((a, b) => a + b), 2);
+  assert.equal(d.anterior, 1);
+  assert.equal(d.horas[4][10], 1);
+  assert.deepEqual(d.ciudades.map((c) => [c.nombre, c.total]), [['Ponce', 2], ['Desconocida', 1]]);
+  assert.deepEqual(d.enlaces.map((e) => e.nombre).sort(), ['Reseña en Google', 'Valla 1']);
+
+  const res = await visitar(DB, '/panel/demo');
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /Datos de ejemplo/);
+  assert.equal((await visitar(DB, '/panel/cafe')).status, 404);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });

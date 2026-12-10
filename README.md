@@ -15,6 +15,7 @@ This repo is the link service behind it: `llegapr.com/<business>/<use>` looks up
 |---|---|
 | `worker.js` | Cloudflare Worker: looks up the link, records the visit, forwards with campaign tags. |
 | `home.js` | The home page. `CONTACTO` at the top sets where the button goes. |
+| `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `llegapr.com/panel/demo`. |
 | `schema.sql` | Cloudflare D1 tables: `links` and `visits`. |
 | `scripts/nuevo.js` | Makes a link and its print-ready QR (SVG). |
 | `reporte.sql` | Monthly report queries. |

@@ -123,6 +123,7 @@ Before fixing prices, add up the cost per business: HighLevel sub-account, texts
 |---|---|
 | `worker.js` | Cloudflare Worker. `llegapr.com/<business>[/<use>]` looks up the link, records the visit, forwards with campaign tags; passes the visitor's own tags through (e.g. an affiliate id). Expired links go to a fallback page. Bots and link previews are not counted. Unknown links get the home page with "Este enlace no existe o ya terminó." `robots.txt` lets search engines index only the home page. |
 | `home.js` | The home page: sells the review service (how it works, the three rules, button to get in touch), footer credit to Estable Studio. **Its button points to Estable Studio's booking calendar** until LlegaPR has its own (`CONTACTO`, top of the file). |
+| `panel.js` | The owner's scans page: visits per day, per link, cities, phone, and when people scan. Demo with sample data at `llegapr.com/panel/demo`. The real per-business page still needs a signed link so owners only see their own numbers. |
 | `schema.sql` | Cloudflare D1 tables: `links` and `visits`. |
 | `scripts/nuevo.js` | Makes a link and its print-ready QR (SVG, captioned "LlegaPR.com/cafe/resena · Escanea y llega."). Shortcuts: `--resena <Place ID>`, `--mapa <Place ID>`, `--wa <phone>`. |
 | `reporte.sql` | Monthly report queries: visits per link, per week, top cities, device. |

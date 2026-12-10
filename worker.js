@@ -1,5 +1,6 @@
 // LlegaPR: llegapr.com/<negocio>[/<uso>] busca el enlace, anota la visita y reenvía.
 import { paginaPrincipal } from './home.js';
+import { datosDeEjemplo, paginaPanel } from './panel.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
 const NO_EXISTE = 'Este enlace no existe o ya terminó.';
@@ -25,6 +26,12 @@ export default {
       return new Response('User-agent: *\nAllow: /$\nDisallow: /\n', {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
       });
+    }
+    if (partes[0] === 'panel') {
+      // Por ahora solo la demostración. El panel real de cada negocio necesita
+      // un enlace firmado para que nadie vea los números de otro.
+      if (partes.length === 2 && partes[1] === 'demo') return html(paginaPanel(datosDeEjemplo()));
+      return html(paginaPrincipal(NO_EXISTE), 404);
     }
     if (partes.length > 2) return html(paginaPrincipal(NO_EXISTE), 404);
 
