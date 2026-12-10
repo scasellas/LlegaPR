@@ -154,11 +154,11 @@ Better than free: Google's own profile has a free review link. The kit is better
 | Piece | Cost each | Source / note |
 |---|---|---|
 | NTAG213 NFC sticker | $0.08–0.22 | Bulk rolls of 1,000 (Alibaba listings). Ultra-thin inlays are 0.15 mm. |
-| 5×7 card, thick stock, scored, 2 sides | $0.15–0.40 | Local or online print run of 250–500 |
+| 5×7 card, 16 pt, scored, 2 sides | $0.52 at 250 (FullColorPR, PR); ~$0.08 at 5,000 | Full research in `docs/postal-llega.md` |
 | Encoding | ~10 seconds by phone app | NFC Tools or similar; can be batch-written and locked |
 | Envelope | ~$0.07 | |
 | Postage | $0.78 metered / $0.82 stamp (1 oz letter, July 2026) | With a chip, a card is likely over the 0.016" postcard thickness limit, so mail it as a letter in an envelope. Two cards may pass 1 oz: weigh a sample, an extra ounce adds a little. |
-| **Kit (2 postcards, one envelope)** | **≈ $2.00–2.50 all in** | vs. the $29 acrylic stand bump, which cost ~$22 |
+| **Kit (2 postcards, one envelope)** | **≈ $2.25–2.45 at a 250 run; ≈ $1.25–1.70 at 1,000+** (+$0.49 if the post office calls it nonmachinable) | vs. the $29 acrylic stand bump, which cost ~$22 |
 
 Test before launch: mail one to yourself, check it arrives flat and the chip still reads; check a Forever stamp is accepted at that thickness (non-machinable surcharge applies to rigid or uneven letters).
 
