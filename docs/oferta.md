@@ -1,8 +1,8 @@
-# The LlegaPR offer (proposal, 2026-12-10)
+# The LlegaPR offer (proposal, 2026-12-10, v2 with the RAS front door)
 
 Rebuilt with the frameworks in the "Info Product Folder Template" (Drive): Hormozi's value equation and guarantees, Jake Setterlun's Bridge and Purple Ocean, Miles Stutz's "sell the fix" and next-problem ladder, the Ugly Offer template, and the honesty rules learned on Tranqui. Nothing from those courses is copied into the product; they are thinking tools.
 
-The Spanish offer page an owner would see is `docs/oferta.html`.
+Spanish pages: `docs/kit.html` (the $17 front door) and `docs/oferta.html` (Doble o Nada, the service).
 
 ---
 
@@ -116,22 +116,105 @@ Honesty rule: **no invented "value" totals.** The anchor is what the real altern
 
 Why $49 and not $29: with the guarantee the owner sees results before paying, so a low price is no longer needed to get a yes. $49 is still about a sixth of Birdeye. If pilot owners push back hard, test $39 for everyone.
 
-## 9. The ladder: each step reveals the next problem (Miles, Brunson)
+## 9. The front door: a $17 Rapid Ascension Offer (Miles' RAS system)
 
-| Step | Offer | Price | The next problem it reveals |
+Version 1 had a hole: the only way in was a walk-in visit or a free trial. Free trials attract people who never pay, and walk-ins don't scale. Miles' RAS (Rapid Ascension System, "72 Hour Install") says: **turn strangers into buyers first, with a small paid product that solves one problem the same day, then ascend the buyers.** Someone who paid $17 is far more likely to pay $49 a month than someone who filled in a form.
+
+### Fragment strategy: sell "Pide" on its own
+
+The service is three fragments: Pide, Contesta, Sube. The front-end product is **Pide alone, done by the owner**. Solving it creates exactly the problem the service solves: once reviews start arriving, someone has to answer every one, keep asking every customer and track what works.
+
+### The product: "Kit Llega: tu primera reseña nueva hoy"
+
+6-year-old test: *"Pon este cartel en tu caja hoy y recibe una reseña nueva antes de cerrar."*
+
+| Inside | Why |
+|---|---|
+| **Your own QR and link** (`llegapr.com/tu-negocio/resena`) that opens your Google review box directly | Built already (`scripts/nuevo.js --resena`). Also puts the buyer on LlegaPR's system (see "the hook" below). |
+| **Print-ready counter card and table cards** in LlegaPR's design, "Escanea y llega" | Print at home or any print shop today. |
+| **"Las 7 palabras"**: the exact sentence staff say at the register, in Spanish | The real reason customers don't review: nobody asks. |
+| **Reto 7 días**: a one-page plan, one action a day | The "Duolingo checkmark": a new review the first day. |
+| **Weekly scan text, free**: "Tu QR se escaneó 23 veces esta semana" | The ascension hook. |
+
+**Guarantee:** $17 back if it doesn't help, no questions (keeps cold traffic safe; costs almost nothing).
+
+Consumed in under 30 minutes. Result the same day. Raw, not polished (Miles: "user manual, not a course").
+
+Better than free: Google's own profile has a free review link. The kit is better because it's already designed, printable today, has the words to say and the 7-day plan, and counts scans. Say that honestly if asked.
+
+### Checkout: order bumps (aim for a 30–40% take rate)
+
+Miles' bump structure: a results-driven "Yes" button, a reason for the low price, and "getting X, Y and EVEN Z will require this". Honesty rule: no fake "99% off". The reason for the price is real: these normally come only with the monthly plan.
+
+| Bump | Price | "Yes" button |
+|---|---|---|
+| **Las 50 Respuestas**: a ready reply for every kind of review, including the angry 1-star and the fake one | $9 | "Sí, quiero contestar cada reseña en 30 segundos" |
+| **Stand acrílico a tu puerta** (shipped in PR) | $29 | "Sí, quiero el stand listo sin imprimir nada" |
+
+Check the stand's real cost with shipping before setting $29 (estimate: $20–30).
+
+### After payment: one-time offer (romantic stage)
+
+| OTO | Price | What it is |
+|---|---|---|
+| **Perfil Llega**: we fix your Google profile (hours, categories, photos, products, first post) | $97 | Done for you. More people will see your reviews now; make sure what they see sells. |
+| Downsell if no: **Perfil Llega guide** | $27 | The same steps as a checklist. |
+
+### The hook: honeymoon engineering
+
+Miles: ascend buyers in the honeymoon phase, when the first results appear and confidence is highest. The kit's QR goes through llegapr.com, so **LlegaPR knows when a buyer is getting scans**: a buyer whose QR is being scanned is the warmest lead there is.
+
+| When | Text to the buyer (with their consent at checkout) |
+|---|---|
+| Day 0 | Delivery link + "Pon el cartel hoy. Mañana te digo cuántos lo escanearon." |
+| Day 2 | "Tu QR se escaneó 9 veces. ¿Ya llegó la primera reseña?" |
+| Day 7 | "14 escaneos esta semana. Cada reseña que no contestas es un cliente que ve silencio. ¿Quieres que las contestemos por ti?" → Doble o Nada |
+| Day 14, 30 | Weekly scan count + Doble o Nada, with the kit buyer bonus (below) |
+
+**Kit buyer bonus on Doble o Nada:** the acrylic stand is free and the $17 is credited. The guarantee baseline is the 60 days **before the kit purchase**, so the kit's own results don't make the goal harder.
+
+## 10. The full ladder (Miles' three tiers)
+
+| Tier | Offer | Price | The next problem it reveals |
 |---|---|---|---|
-| Front door | Doble o Nada: 60 days | $0 | "This works. I want it to keep going." |
-| Core | Plan Llega | $49/month | "More people find me on Maps, but my profile has old photos and wrong hours." |
-| Upsell | **Perfil Llega**: we fix the Google profile (photos, hours, categories, products, first 4 posts) | $149 once | "They find me and like me, but my website / WhatsApp loses them." |
-| Estable Studio | Website, ad tracking codes (llegapr.com/x/bb1) | Estable's prices | — |
+| **1. Rapid Ascension** | Kit Llega + 2 bumps + Perfil Llega OTO | $17 (+$9, +$29, +$97) | "Reviews are coming in. Who answers them? My staff forget to ask." |
+| **2. On-ramp** | **Doble o Nada**: 60 days free, then Plan Llega | $0 → $49/month | "More people find me, but my website / WhatsApp loses them." |
+| **3. High ticket** | **Estable Studio**: website + ads measured with LlegaPR codes | $1,500+ (Estable's prices) | — |
 
-Launch with only the front door, the core and the two checkout add-ons. Add Perfil Llega after the first 10 businesses (Miles: launch simple, add steps once data comes in).
+Two roads into tier 2:
+- **Ads → kit → texts → Doble o Nada** (scales; island-wide at $10/day).
+- **Walk-in → Doble o Nada directly** (the founding 20, before ads).
 
-## 10. Rollout
+### Funnel math (targets, not results)
+
+- **Average order per buyer:** $17 + 40% × $9 + 20% × $29 + 10% × $97 ≈ **$36**. After the stand's cost and the OTO work, about $30 kept.
+- **Ads goal:** cost per buyer ≤ $30, so the front end pays for its own ads (Miles: profit is in ascension, not the front end).
+- **Ascension, per 100 buyers:** if 10 start Doble o Nada and 7 keep paying $49 for a year, that's about **$4,100** on top of a break-even front end.
+- Every number above is a guess until real buyers exist. Replace with real numbers after the first 100.
+
+### Ads (Miles' minimum viable ad)
+
+> **"Dueños de negocio en PR: una reseña nueva en Google hoy mismo. Kit Llega, $17."** → Learn more
+
+Bold result, the mechanism and the price, one action. Start at $10/day, Puerto Rico only (only PR buyers can ascend to the service). The kit could later sell to any Spanish-speaking business as a product on its own.
+
+### What has to be built
+
+| Piece | Status |
+|---|---|
+| Sales page (`docs/kit.html`, draft) + GHL order form with 2 bumps + OTO/downsell pages | Draft page done; order form in GHL to do |
+| Link + QR per buyer | Built (`scripts/nuevo.js`); needs the buyer's Google profile link from the order form. Manual at first (same day), automatic later |
+| Print files: counter card, table cards | To make (QR SVG exists) |
+| "Las 7 palabras", Reto 7 días, Las 50 Respuestas, Perfil Llega guide | To write |
+| Weekly scan text | To build: a weekly D1 query → HighLevel text |
+| Ascension texts (day 0, 2, 7, 14, 30) | To write, as a HighLevel workflow |
+
+## 11. Rollout
 
 1. **Pilot, Starter plan ($97/month), 2 businesses, free.** Run Doble o Nada for real. Collect: reviews before and after, the owner's own words (a short video if they agree), and how much they replied "SÍ". Confirm the "minimum 10".
-2. **Founding 20.** Upgrade to Unlimited ($297) at the 3rd signup. Sell in person with the stand in hand (script below), starting with Estable's clients and Christian's ad clients.
-3. **Ads** only after real before/after proof exists (Tranqui rule: proof before ads). Offer straight on the image: "Restaurantes en Ponce: el doble de reseñas en Google en 60 días o no pagas."
+2. **Kit Llega live** (once the kit files exist): sell it to the pilot owners' friends first, then $10/day ads after the pilot proof.
+3. **Founding 20.** Upgrade to Unlimited ($297) at the 3rd signup. Sell in person with the stand in hand (script below), starting with Estable's clients and Christian's ad clients.
+4. **Scale ads** only after real before/after proof exists (Tranqui rule: proof before ads). Offer straight on the image: "Restaurantes en Ponce: el doble de reseñas en Google en 60 días o no pagas."
 
 ### Walk-in script (Jake: lead with the offer)
 
@@ -139,7 +222,7 @@ Launch with only the front door, the core and the two checkout add-ons. Add Perf
 
 The numbers come from looking the business up on Google Maps before walking in. It is an opener, not a product. Miles: never sell the audit, sell the fix.
 
-## 11. Money
+## 12. Money
 
 | | Old ($29) | New ($49) | Founding ($39) |
 |---|---|---|---|
@@ -149,10 +232,12 @@ The numbers come from looking the business up on Google Maps before walking in. 
 
 The trade: no setup fee and a 60-day wait for the first payment. In return, almost every owner who tries it and sees it work keeps paying, at a price that covers costs with half as many businesses.
 
-## 12. Honesty check
+## 13. Honesty check
 
 - [x] No invented value totals: the anchor is real competitor prices, marked for re-checking.
 - [x] Real scarcity only: 20 founding spots, stop at 20.
 - [x] No "lifetime": the founding price is locked for 12 months.
+- [x] No fake "99% off" on bumps: the stated reason (normally part of the monthly plan) is true.
+- [x] Funnel numbers are labeled as targets.
 - [x] No result claims until the pilot produces them. The guarantee does the convincing, not made-up testimonials.
 - [x] No rewards for reviewers, no gating, no fake reviews (Rules 1–3 in PROJECT.md).

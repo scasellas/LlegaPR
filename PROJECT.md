@@ -103,7 +103,7 @@ Link naming: business short name, then the use.
 
 ## Pricing (suggestions, not decided)
 
-**Proposed offer (2026-12-10): "Doble o Nada".** Full reasoning in `docs/oferta.md`, Spanish offer page in `docs/oferta.html`. Replaces the old $99 setup + $29/month.
+**Proposed offer (2026-12-10): "Doble o Nada".** Full reasoning in `docs/oferta.md`, Spanish pages: `docs/kit.html` (front door) and `docs/oferta.html` (service). Replaces the old $99 setup + $29/month.
 
 | Item | Proposal |
 |---|---|
@@ -112,7 +112,7 @@ Link naming: business short name, then the use.
 | Plan Llega (Pide · Contesta · Sube) | $49/month, month to month |
 | Founding price, first 20 businesses | $39/month, locked 12 months |
 | Extra stand / 10 table cards / second location | $35 / $25 / $29 a month |
-| Upsell after 10 businesses: Perfil Llega (Google profile cleanup) | $149 once |
+| **Front door (Miles' RAS): Kit Llega**, own QR + print files + "Las 7 palabras" + Reto 7 días + weekly scan text | $17, bumps $9 (50 Respuestas) and $29 (acrylic stand), OTO $97 Perfil Llega (downsell $27 guide) |
 
 Pilot first: 2 businesses free on HighLevel Starter ($97) to get real before/after numbers, then the founding 20 on Unlimited.
 
