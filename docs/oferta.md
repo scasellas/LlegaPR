@@ -2,7 +2,7 @@
 
 Rebuilt with the frameworks in the "Info Product Folder Template" (Drive): Hormozi's value equation and guarantees, Jake Setterlun's Bridge and Purple Ocean, Miles Stutz's "sell the fix" and next-problem ladder, the Ugly Offer template, and the honesty rules learned on Tranqui. Nothing from those courses is copied into the product; they are thinking tools.
 
-The whole funnel as Spanish pages: start at `docs/embudo/index.html` (map), then `anuncios.html`, `kit.html`, `oto.html`, `gracias.html`, `textos.html`, and `docs/oferta.html` (Doble o Nada).
+The whole funnel as Spanish pages: start at `docs/embudo/index.html` (map), then `anuncios.html`, `kit.html`, `oto.html`, `gracias.html`, `correos.html`, and `docs/oferta.html` (Doble o Nada).
 
 ---
 
@@ -134,10 +134,10 @@ The service is three fragments: Pide, Contesta, Sube. The front-end product is *
 |---|---|
 | **Your own QR and link** (`llegapr.com/tu-negocio/resena`) that opens your Google review box directly | Built already (`scripts/nuevo.js --resena`). Also puts the buyer on LlegaPR's system (see "the hook" below). |
 | **2 Postales Llega, mailed**: 5×7 card on thick stock, scored to fold into a counter tent. An NFC sticker (NTAG213) under "Toca aquí", encoded with `llegapr.com/tu-negocio/resena?nfc`, and the QR (`?qr`) beside it | One for the register, one for the door or a table. The `?nfc` / `?qr` markers let the weekly count say taps vs. scans (built: `via = 'nfc'`). iPhone XS and newer read tags without an app; most Android phones with NFC on do too. |
-| **The link by text, today** | The postcards take a few days; the link works now. Day-0 action: send it by WhatsApp to 10 customers from this week. Keeps "úsalo hoy" true. |
+| **The link, today** | Shown on the thank-you page and sent by email. The postcards take a few days; the link works now. Day-0 action: the owner shares it with 10 customers from this week. Keeps "úsalo hoy" true. |
 | **"Las 7 palabras"**: the exact sentence staff say at the register, in Spanish | The real reason customers don't review: nobody asks. |
 | **Reto 7 días**: a one-page plan, one action a day | The "Duolingo checkmark": a new review the first day. |
-| **Weekly count text, free**: "Tu postal se tocó 19 veces y se escaneó 6 esta semana" | The ascension hook. |
+| **Weekly count email, free**: "Tu postal: 19 toques y 6 escaneos esta semana" | The ascension hook. |
 
 **Guarantee: "Garantía Primera Reseña".** Put the postcard at the register; if no new Google review arrives in the 7 days after it arrives, the $17 comes back and they keep everything.
 
@@ -231,13 +231,15 @@ Cost about $3–4 (cards plus maybe one more ounce of postage), so most of the $
 
 Miles: ascend buyers in the honeymoon phase, when the first results appear and confidence is highest. The kit's chip and QR go through llegapr.com, so **LlegaPR knows when a buyer's postcard is being tapped**: that is the warmest lead there is. Mail time shifts the clock: the honeymoon starts when the postcard arrives (about day 3–5), so the day-7 offer lands after a few days of taps.
 
-| When | Text to the buyer (with their consent at checkout) |
+**No texts at the top of the funnel (decided 2026-12-10).** The kit buyer asked for a $17 kit, not messages on their phone. Everything goes by email; texts start only when someone joins Doble o Nada and agrees to them. Simpler, too: no consent box at checkout, no STOP handling, no A2P cost for buyers who never ascend. Five emails (`docs/embudo/correos.html`):
+
+| When | Email to the buyer |
 |---|---|
-| Day 0 | "Tus postales salen mañana. Empieza hoy: manda tu enlace a 10 clientes por WhatsApp. Mañana te digo cuántos lo abrieron." |
-| Day 1–2 | Link opens so far + the 7 words; Radiografía bonus |
-| Day 4 | "¿Llegaron las postales? Una en la caja, otra en la puerta." No taps in 3 days → ask for a photo of where it is. |
-| Day 7 | "14 toques y escaneos esta semana. Cada reseña que no contestas es un cliente que ve silencio. ¿Quieres que las contestemos por ti?" → Doble o Nada |
-| Day 14, 30 | Weekly tap and scan count + Doble o Nada, with the kit buyer bonus (below) |
+| Day 0 | "Tu enlace ya funciona (las postales salen mañana)": the link, the sentence for staff, the mail date |
+| Day 2 | Radiografía del Barrio (bonus, first 100) |
+| Every Monday | Taps, scans and new reviews, ending with "¿Ya las contestaste?" |
+| Day 7 | "Semana 1: 6 reseñas nuevas. ¿Las contestamos por ti?" → Doble o Nada, with the kit buyer bonus (below) |
+| Day 30 | Month vs. before, founding price. After that, only the Monday count |
 
 **Kit buyer bonus on Doble o Nada:** the acrylic stand (now with an NFC chip too) is free and the $17 is credited. The guarantee baseline is the 60 days **before the kit purchase**, so the kit's own results don't make the goal harder.
 
@@ -274,7 +276,7 @@ Bold result, the mechanism and the price, one action. Start at $10/day, Puerto R
 | Link + QR per buyer | Built (`scripts/nuevo.js`); needs the buyer's Google profile link from the order form. Manual at first (same day), automatic later |
 | Postal Llega: design (5×7, fold, "Toca aquí" over the chip, QR beside), print + NTAG213 quotes, one test mailing | To do. NFC tap counting is built (`?nfc` → `via = 'nfc'`, `urlNFC` in `scripts/nuevo.js`) |
 | "Las 7 palabras" (written: "Si te gustó, déjanos una reseña aquí."), Reto 7 días (written), Las 50 Respuestas, Perfil Llega guide | Last two to write |
-| Weekly tap and scan text | To build: a weekly D1 query (`reporte.sql` already splits escaneadas / tocadas) → HighLevel text |
+| Weekly tap and scan email | To build: a weekly D1 query (`reporte.sql` already splits escaneadas / tocadas) → HighLevel email |
 | Ascension texts (day 0, 2, 7, 14, 30) | To write, as a HighLevel workflow |
 
 ## 11. Rollout

@@ -26,6 +26,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | **Its own business**, separate from Estable Studio (same owner). | 2026-12-10 |
 | Messages to customers and owners are **text (SMS) only**. No WhatsApp. | 2026-12-10 |
 | Owners never get the full HighLevel. | 2026-12-10 |
+| **No texts at the top of the funnel.** Kit buyers get email only; texts are for paying clients (and their customers) who opted in. | 2026-12-10 |
 | **Ad tracking stays an Estable Studio service**, built on llegapr.com links. Every printed code shows LlegaPR.com: free promotion for LlegaPR. | 2026-12-10 |
 | The home page at llegapr.com **sells the review service**, with a small "Hecho por Estable Studio" credit. | 2026-12-10 |
 | LlegaPR has **its own brand**: colours, type and logo (see Brand and copy). | 2026-12-10 |
@@ -113,7 +114,7 @@ Link naming: business short name, then the use.
 | Plan Llega (Pide · Contesta · Sube) | $49/month, month to month |
 | Founding price, first 20 businesses | $39/month, locked 12 months |
 | Extra stand / 10 table cards / second location | $35 / $25 / $29 a month |
-| **Front door (Miles' RAS): Kit Llega**, 2 mailed NFC + QR postcards (fold into a counter tent) + the link by text the same day + "Las 7 palabras" + Reto 7 días + weekly tap/scan text | $17 with shipping, bumps $9 (50 Respuestas) and $19 (Paquete Mesas: 6 more postcards), OTO $97 Perfil Llega (downsell $27 guide) |
+| **Front door (Miles' RAS): Kit Llega**, 2 mailed NFC + QR postcards (fold into a counter tent) + the link on the thank-you page and by email + "Las 7 palabras" + Reto 7 días + weekly tap/scan email. **No texts to kit buyers**; texting starts only in the paid service | $17 with shipping, bumps $9 (50 Respuestas) and $19 (Paquete Mesas: 6 more postcards), OTO $97 Perfil Llega (downsell $27 guide) |
 
 Pilot first: 2 businesses free on HighLevel Starter ($97) to get real before/after numbers, then the founding 20 on Unlimited.
 
