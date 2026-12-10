@@ -36,6 +36,8 @@ What this means:
 
 **Decision:** option B below. The funnel sells only the product: the **Stand Llega, $57 with shipping included** (was $37, then $47; see the profit check and the market research), with the guarantee as the hook ("Si no funciona, es gratis": no new review in 14 days → refund, keep the stand). Not "free + $40 shipping": calling a price "shipping" is a disguised price under the FTC's rule on "free" (16 CFR 251).
 
+**The price shows only at checkout** (decided 2026-12-10): ads and the sales page say "un solo pago, envío incluido"; $57 first appears in the order form.
+
 The pages are in `docs/embudo/`: map (`index.html`), ads, sales page (`kit.html`), upsell (`oto.html`), thank-you page, emails.
 
 ## What people pay (market research, 2026-12-10)

@@ -31,6 +31,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | **Stands are programmed with the business's direct Google review link**, not a llegapr.com redirect. Nothing on the counter depends on our site staying up. Trade-off accepted: no tap counts, and a broken link means a replacement stand, not a server fix. | 2026-12-10 |
 | **Every stand ships in Tap Tag's custom box (+$8 per order).** At $57 that leaves about $23 per buyer before ads, so ads must find a buyer for ≤ $23. | 2026-12-10 |
 | **Price raised to $57** after the market research: plain stands sell for $17–50, review software for $75+ a month. $57 earns more than $47 unless it cuts sales by more than 39%. Fallback: $47 if conversion falls by more than a third in the first 30–50 sales. | 2026-12-10 |
+| **The price shows only at checkout.** Ads and the sales page never name it; the first place the buyer sees $57 is the order form. Copy says "un solo pago, envío incluido" and "te devolvemos tu dinero" instead. | 2026-12-10 |
 | **No texts at the top of the funnel.** Kit buyers get email only; texts are for paying clients (and their customers) who opted in. | 2026-12-10 |
 | **Ad tracking stays an Estable Studio service**, built on llegapr.com links. Every printed code shows LlegaPR.com: free promotion for LlegaPR. | 2026-12-10 |
 | The home page at llegapr.com **sells the review service**, with a small "Hecho por Estable Studio" credit. | 2026-12-10 |
