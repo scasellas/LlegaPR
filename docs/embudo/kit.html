@@ -5,32 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stand Llega: reseñas en Google con un toque del teléfono</title>
 <link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 4.5rem); }
-.pre { display: inline-block; background: var(--tinta); color: var(--sol); border-radius: 999px; padding: .4rem .95rem; font-weight: 700; font-size: .9375rem; }
-.hero h1 { margin-top: 1rem; }
-.hero h1 em.s { color: var(--flamboyan); }
-.sub { margin-top: 1.25rem; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); color: #3B342F; max-width: 34rem; }
-.hero .boton { margin-top: 1.75rem; }
+/* ---------- Sistema de la página (inspiración Awwwards: tipo gigante, índices mono, bloques de color) ---------- */
+body { overflow-x: hidden; }
+.fila-mono { display: flex; justify-content: space-between; gap: 1rem; border-top: 1.5px solid currentColor; padding-top: .7rem; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.fila-mono .mono:last-child { text-align: right; }
+.oscuro .fila-mono, .rojo .fila-mono { border-color: rgba(255,255,255,.35); }
+.confirma { background: #FFF1B8; border-bottom: 2px dotted var(--flamboyan); padding: 0 .15em; color: inherit; }
+.nota-borrador { font: 500 .7rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--sol); color: var(--tinta); display: inline-block; padding: .35rem .6rem; border-radius: .4rem; margin-bottom: 1.25rem; }
+
+/* Revelar al bajar (sin JS o con movimiento reducido, todo se ve) */
+.js .revela { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .revela.visto { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .revela { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- 1. GANCHO ---------- */
+.portada { padding: clamp(.5rem, 2vw, 1.5rem) 0 0; }
+.marcador { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: end; gap: 1rem; line-height: .78; }
+.marcador div { display: grid; gap: .6rem; }
+.marcador div:last-child { text-align: right; justify-items: end; }
+.marcador .num { font-weight: 800; font-stretch: 72%; letter-spacing: -.07em; font-size: clamp(7rem, 27vw, 21rem); font-variant-numeric: tabular-nums; }
+.marcador .tu .num { color: var(--tinta); }
+.marcador .lado .num { color: var(--flamboyan); }
+.marcador .mono { color: var(--gris); }
+.marcador .lado .mono { color: var(--flamboyan); }
+.portada-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: stretch; margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+.portada h1 { font-size: clamp(2.8rem, 7.6vw, 6rem); line-height: .9; letter-spacing: -.05em; }
+.portada h1 em.s { color: var(--flamboyan); display: block; }
+.sub { margin-top: 1.25rem; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); color: #3B342F; max-width: 32rem; }
+.portada .boton { margin-top: 1.75rem; }
 .mini { margin-top: .9rem; color: var(--gris); font-size: .9rem; display: flex; gap: .4rem 1rem; flex-wrap: wrap; }
 .mini span::before { content: "✓ "; color: var(--flamboyan); font-weight: 800; }
 
-/* Mockup: el stand de Tap Tag (L de PVC) con el teléfono */
-.kit { position: relative; aspect-ratio: 1 / 1; }
-.stand { position: absolute; left: 22%; top: 8%; width: 50%; height: 74%; background: var(--papel); border-radius: .9rem; box-shadow: 0 22px 40px rgba(20,17,15,.18); transform: rotate(-3deg);
-  display: grid; align-content: space-between; justify-items: center; text-align: center; padding: 1.4rem 1rem 1.1rem; }
-.stand .est { color: var(--sol); font-size: 1.35rem; letter-spacing: .1em; }
-.stand b { font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.03em; line-height: 1; }
-.stand .nfc { width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--tinta); color: var(--sol); display: grid; place-items: center; }
+/* Producto en bloque de color */
+.escena { position: relative; background: var(--flamboyan); border-radius: 1.75rem; min-height: 26rem; overflow: hidden; }
+.escena .esq { position: absolute; font: 500 .66rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.escena .esq.a { left: 1.1rem; top: 1rem; } .escena .esq.b { right: 1.1rem; top: 1rem; } .escena .esq.c { left: 1.1rem; bottom: 1rem; } .escena .esq.d { right: 1.1rem; bottom: 1rem; }
+.stand { position: absolute; left: 22%; top: 13%; width: 46%; height: 68%; background: var(--papel); border-radius: .9rem; box-shadow: 0 28px 50px rgba(20,17,15,.28); transform: rotate(-4deg);
+  display: grid; align-content: space-between; justify-items: center; text-align: center; padding: 1.3rem .9rem 1rem; }
+.stand .est { color: var(--sol); font-size: 1.25rem; letter-spacing: .1em; }
+.stand b { font-size: clamp(1rem, 2vw, 1.4rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.03em; line-height: 1; }
+.stand .nfc { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--tinta); color: var(--sol); display: grid; place-items: center; }
 .stand .nfc svg { width: 55%; }
-.stand .q { width: 42%; aspect-ratio: 1; }
-.stand small { font: 500 .62rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
-.base { position: absolute; left: 20%; top: 80%; width: 56%; height: 7%; background: #E9E3D9; border-radius: .4rem; transform: rotate(-3deg) skewX(-20deg); box-shadow: 0 14px 24px rgba(20,17,15,.12); }
-.tel { position: absolute; z-index: 3; width: 21%; aspect-ratio: 9 / 18; left: 66%; top: 30%; background: var(--tinta); border-radius: 1rem; border: .3rem solid #2a2420; transform: rotate(12deg); box-shadow: 0 18px 36px rgba(20,17,15,.3); display: grid; place-items: center; }
-.tel i { width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--sol); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 1.5rem; color: var(--tinta); }
-.burbuja { position: absolute; left: 0; top: 0; z-index: 2; background: var(--tinta); color: var(--papel); border-radius: 1rem 1rem 1rem .25rem; padding: .7rem .9rem; font-size: .85rem; max-width: 11rem; box-shadow: 0 12px 30px rgba(20,17,15,.25); transform: rotate(-3deg); }
-.burbuja b { color: var(--sol); }
-.ilus { position: absolute; right: 0; bottom: 0; font: 500 .62rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.stand .q { width: 40%; aspect-ratio: 1; }
+.stand small { font: 500 .6rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.tel { position: absolute; z-index: 3; width: 20%; aspect-ratio: 9 / 18; left: 63%; top: 34%; background: var(--tinta); border-radius: 1rem; border: .3rem solid #2a2420; transform: rotate(14deg); box-shadow: 0 18px 36px rgba(20,17,15,.35); display: grid; place-items: center; }
+.tel i { width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--sol); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 1.4rem; color: var(--tinta); }
+.ondas { position: absolute; z-index: 2; left: 58%; top: 40%; width: 18%; aspect-ratio: 1; }
+.ondas span { position: absolute; inset: 0; border: 2px solid var(--sol); border-radius: 50%; opacity: 0; animation: onda 2.4s ease-out infinite; }
+.ondas span:nth-child(2) { animation-delay: .8s; } .ondas span:nth-child(3) { animation-delay: 1.6s; }
+@keyframes onda { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ondas span { animation: none; opacity: .5; } }
+
+/* Cinta */
+.cinta { background: var(--tinta); color: var(--sol); overflow: hidden; white-space: nowrap; padding: .9rem 0; margin-top: clamp(3rem, 6vw, 4.5rem); }
+.cinta div { display: inline-flex; gap: 2rem; animation: corre 28s linear infinite; font-weight: 800; font-stretch: 78%; font-size: clamp(1.25rem, 3vw, 2rem); letter-spacing: -.02em; text-transform: uppercase; }
+.cinta em { font-family: var(--serif); font-weight: 400; text-transform: none; color: var(--sal); letter-spacing: 0; }
+@keyframes corre { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .cinta div { animation: none; } }
+
+/* ---------- 2. PROBLEMA: seis pasos contra uno ---------- */
+.pasos6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; margin-top: 2rem; counter-reset: p; }
+.pasos6 li { list-style: none; background: var(--papel); border: 1px solid var(--linea); border-radius: 1rem; padding: 1rem .9rem 1.1rem; position: relative; min-height: 9.5rem; display: grid; align-content: space-between; }
+.pasos6 li::before { counter-increment: p; content: counter(p, decimal-leading-zero); font: 500 .72rem/1 var(--mono); letter-spacing: .1em; color: var(--gris); }
+.pasos6 li span { font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.pasos6 li::after { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 3px; background: var(--flamboyan); transform: rotate(-12deg) scaleX(0); transform-origin: left; transition: transform .5s ease; }
+.pasos6.visto li::after, .no-js-tachado li::after { transform: rotate(-12deg) scaleX(1); }
+.pasos6 li:nth-child(2)::after { transition-delay: .12s; } .pasos6 li:nth-child(3)::after { transition-delay: .24s; } .pasos6 li:nth-child(4)::after { transition-delay: .36s; } .pasos6 li:nth-child(5)::after { transition-delay: .48s; } .pasos6 li:nth-child(6)::after { transition-delay: .6s; }
+.pasos6 { padding: 0; }
+.uno { margin-top: 1rem; background: var(--sol); border-radius: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); display: grid; grid-template-columns: auto 1fr; gap: clamp(1rem, 3vw, 2rem); align-items: center; }
+.uno .grande { font-weight: 800; font-stretch: 72%; font-size: clamp(5rem, 14vw, 9rem); line-height: .8; letter-spacing: -.06em; }
+.uno b { display: block; font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.03em; line-height: 1.05; }
+.uno p { margin-top: .4rem; color: #3B342F; }
+.remate { margin-top: 2rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.08; max-width: 28ch; }
 
 /* Calculadora */
 .calc { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
@@ -45,38 +93,86 @@ input[type=range] { width: 100%; margin-top: .6rem; accent-color: var(--flamboya
 .barra-vis { height: 1.1rem; background: rgba(255,255,255,.25); border-radius: 99px; overflow: hidden; }
 .barra-vis i { display: block; height: 100%; background: var(--sol); border-radius: 99px; min-width: .5rem; transition: width .3s; }
 
-/* Historia */
-.historia { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.25rem, 4vw, 2.5rem); align-items: start; }
-.firma { width: 5.5rem; height: 5.5rem; border-radius: 50%; background: var(--flamboyan); color: var(--papel); display: grid; place-items: center; font-weight: 800; font-size: 1.6rem; letter-spacing: -.03em; }
-.historia p + p { margin-top: 1rem; }
-.historia .cita { font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; color: var(--flamboyan); margin: 1.25rem 0; }
+/* ---------- 3. HISTORIA ---------- */
+.historia h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.historia p { font-size: 1.125rem; }
+.historia p + p { margin-top: 1.1rem; }
+.historia .cita { font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1; color: var(--flamboyan); margin: clamp(1.75rem, 4vw, 2.5rem) 0; letter-spacing: -.01em; }
+.historia .golpe { font-weight: 800; font-stretch: 82%; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.03em; line-height: 1.1; }
 
-/* Lo que recibes */
-.dentro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
-.item { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; background: var(--sal); border-radius: 1.25rem; padding: 1.4rem; }
-.item .n { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--papel); display: grid; place-items: center; font-weight: 800; color: var(--flamboyan); }
-.item b { display: block; font-size: 1.125rem; letter-spacing: -.015em; }
-.item p { color: var(--gris); margin-top: .25rem; font-size: .975rem; }
-.bono { margin-top: 1rem; border: 2px solid var(--tinta); border-radius: 1.25rem; padding: 1.4rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; background: #FFF8E1; }
-.bono .tag { background: var(--sol); font-weight: 800; padding: .5rem .8rem; border-radius: .7rem; transform: rotate(-4deg); font-size: .95rem; text-align: center; line-height: 1.05; }
-.bono b { font-size: 1.15rem; letter-spacing: -.015em; }
-.bono p { color: #3B342F; margin-top: .25rem; }
+/* ---------- 4. CREENCIAS ---------- */
+.creencia { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(1rem, 4vw, 3rem); padding: clamp(1.75rem, 4vw, 2.75rem) 0; border-top: 1.5px solid rgba(255,255,255,.25); }
+.creencia:last-child { border-bottom: 1.5px solid rgba(255,255,255,.25); }
+.creencia .idx { font-weight: 800; font-stretch: 72%; font-size: clamp(4rem, 10vw, 7.5rem); line-height: .8; letter-spacing: -.06em; color: var(--flamboyan); }
+.creencia h3 { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.05; letter-spacing: -.01em; color: var(--sal); }
+.creencia p { color: #D9D0C4; font-size: 1.0625rem; }
+.creencia p + p { margin-top: .9rem; }
+.creencia p b { color: var(--sol); }
 
 /* Cómo funciona */
-.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
-.tres div { border-top: 2px solid var(--sal); padding-top: 1rem; }
-.tres .mono { color: var(--sol); }
-.tres h3 { margin-top: .5rem; color: var(--sal); }
-.tres p { margin-top: .4rem; color: #D9D0C4; }
-.frase7 { margin-top: 2rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.05; color: var(--sol); }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.tres div { background: var(--papel); border-radius: 1.25rem; padding: 1.4rem; }
+.tres .mono { color: var(--flamboyan); }
+.tres h3 { margin-top: .6rem; }
+.tres p { margin-top: .4rem; color: var(--gris); }
+.frase7 { margin-top: 1rem; background: var(--tinta); color: var(--sol); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 2.5rem); font-family: var(--serif); font-style: italic; font-size: clamp(1.9rem, 5vw, 3.4rem); line-height: 1.02; }
+.frase7 small { display: block; margin-top: .9rem; font: 500 .75rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: #A69C90; }
 
-/* Garantía y por qué $17 */
-.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
-.garantia { background: var(--papel); border: 2px solid var(--tinta); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 2.25rem); }
-.garantia .grande { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin-top: .75rem; }
-.porque { background: var(--tinta); color: var(--sal); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 2.25rem); }
-.porque p + p { margin-top: .9rem; }
-.porque b { color: var(--sol); }
+/* ---------- 5. EL LUNES ---------- */
+.lunes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.lunes p + p { margin-top: 1rem; }
+.lunes p { font-size: 1.125rem; }
+.correo { background: var(--papel); border-radius: 1.25rem; box-shadow: 0 30px 60px rgba(20,17,15,.14); overflow: hidden; transform: rotate(1.5deg); }
+.correo .cab { padding: 1rem 1.25rem; border-bottom: 1px solid var(--linea); display: grid; gap: .2rem; }
+.correo .cab b { font-size: 1.05rem; letter-spacing: -.01em; }
+.correo .cab span { font-size: .8rem; color: var(--gris); }
+.correo .cuerpo { padding: 1.25rem; display: grid; gap: .9rem; }
+.cifras { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.cifras div { background: var(--sal); border-radius: .9rem; padding: .9rem; }
+.cifras b { display: block; font-size: 2.6rem; font-weight: 800; font-stretch: 74%; letter-spacing: -.05em; line-height: .9; color: var(--flamboyan); }
+.cifras span { font-size: .85rem; color: var(--gris); }
+.correo .ej { font: 500 .62rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+
+/* Para quién */
+.quien { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.quien > div { border-radius: 1.5rem; padding: clamp(1.4rem, 4vw, 2rem); }
+.quien .si { background: var(--papel); border: 2px solid var(--tinta); }
+.quien .no { background: transparent; border: 2px dashed var(--gris); }
+.quien ul { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
+.quien li { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; }
+.quien .si li::before { content: "✓"; color: var(--bien); font-weight: 800; }
+.quien .no li::before { content: "✕"; color: var(--flamboyan); font-weight: 800; }
+
+/* ---------- 6. LA OFERTA ---------- */
+.recibo { margin-top: 1rem; border-top: 1.5px solid var(--tinta); }
+.recibo .r { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--linea); align-items: start; }
+.recibo .r .mono { color: var(--flamboyan); padding-top: .35rem; }
+.recibo .r b { display: block; font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 800; font-stretch: 84%; letter-spacing: -.025em; line-height: 1.1; }
+.recibo .r p { color: var(--gris); margin-top: .3rem; max-width: 40rem; }
+.recibo .r .cuando { font: 500 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); text-align: right; padding-top: .35rem; white-space: nowrap; }
+.precio { margin-top: 1.5rem; background: var(--flamboyan); color: var(--papel); border-radius: 1.75rem; padding: clamp(1.5rem, 5vw, 3rem); display: grid; grid-template-columns: auto 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: center; overflow: hidden; }
+.precio .cifra { font-weight: 800; font-stretch: 70%; font-size: clamp(7rem, 22vw, 14rem); line-height: .78; letter-spacing: -.04em; }
+.precio .cifra sup { font-size: .35em; vertical-align: top; position: relative; top: .25em; letter-spacing: 0; margin-right: .04em; }
+.precio b { display: block; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.03em; line-height: 1.05; }
+.precio p { margin-top: .6rem; opacity: .95; }
+.precio .boton { margin-top: 1.25rem; }
+
+/* Garantía */
+.garantia-g { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.25rem, 4vw, 3rem); align-items: center; }
+.estrella { width: clamp(9rem, 22vw, 14rem); aspect-ratio: 1; background: var(--sol); clip-path: polygon(50% 0, 61% 18%, 82% 8%, 82% 30%, 100% 38%, 88% 55%, 100% 72%, 80% 76%, 78% 98%, 60% 88%, 50% 100%, 40% 88%, 22% 98%, 20% 76%, 0 72%, 12% 55%, 0 38%, 18% 30%, 18% 8%, 39% 18%); display: grid; place-items: center; text-align: center; color: var(--tinta); font-weight: 800; font-stretch: 74%; line-height: .85; font-size: clamp(2.6rem, 6vw, 4rem); letter-spacing: -.05em; transform: rotate(-8deg); }
+.estrella small { display: block; font: 500 .65rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-top: .3rem; }
+.garantia-g h2 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); }
+.garantia-g p { margin-top: 1rem; font-size: 1.125rem; max-width: 36rem; }
+.garantia-g p b { color: var(--sol); }
+
+.esperar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.esperar > div { border-radius: 1.5rem; padding: clamp(1.4rem, 4vw, 2rem); }
+.esperar .costo { background: #241E1A; color: var(--sal); border: 1px solid #3A322C; }
+.esperar .costo .grande { font-weight: 800; font-stretch: 72%; font-size: clamp(3.5rem, 9vw, 5.5rem); line-height: .85; letter-spacing: -.06em; color: var(--sol); margin: .5rem 0; font-variant-numeric: tabular-nums; }
+.esperar .amazon { background: var(--papel); color: var(--tinta); border: 1px solid var(--linea); }
+.esperar .amazon .gris { color: var(--gris); }
+.esperar .amazon p + p { margin-top: .8rem; }
+.esperar .amazon b { color: var(--flamboyan); }
 
 /* Orden */
 .checkout { display: grid; grid-template-columns: 1fr 1.05fr; gap: 1.25rem; margin-top: 2rem; align-items: start; }
@@ -85,35 +181,46 @@ input[type=range] { width: 100%; margin-top: .6rem; accent-color: var(--flamboya
 .orden input[type=text], .orden input[type=email] { font: inherit; font-weight: 400; padding: .75rem .85rem; border: 1px solid var(--linea); border-radius: .7rem; background: var(--sal); }
 .linea { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--linea); padding-bottom: .75rem; }
 .linea b { font-variant-numeric: tabular-nums; }
-.linea s { color: var(--gris); font-weight: 400; margin-right: .4rem; }
 .bump { border: 2px dashed var(--flamboyan); background: #FFF6F2; border-radius: 1rem; padding: 1rem 1.1rem; display: grid; gap: .45rem; }
 .bump label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 800; letter-spacing: -.01em; cursor: pointer; line-height: 1.25; }
 .bump input { width: 1.25rem; height: 1.25rem; accent-color: var(--flamboyan); flex: none; margin-top: .05rem; }
 .bump .por { font: 500 .7rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--flamboyan); }
 .bump p { font-size: .925rem; color: #3B342F; }
 .total { display: flex; justify-content: space-between; font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
-.consent { font-size: .78rem; color: var(--gris); display: flex; gap: .5rem; align-items: flex-start; }
-.consent input { margin-top: .2rem; accent-color: var(--flamboyan); }
-.reglas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.consent { font-size: .78rem; color: var(--gris); }
+.reglas { display: flex; flex-wrap: wrap; gap: .5rem; }
 .reglas span { background: var(--papel); border: 1px solid var(--linea); border-radius: 999px; padding: .4rem .85rem; font-size: .9rem; }
+.resumen { margin-top: 1.25rem; display: grid; gap: .6rem; }
+.resumen p { color: var(--gris); }
 
 /* Preguntas */
 .preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
 details { background: var(--papel); border: 1px solid var(--linea); border-radius: 1rem; padding: 1.1rem 1.25rem; }
 summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--flamboyan); font-weight: 800; }
 details[open] summary::after { content: "–"; }
 details p { margin-top: .6rem; color: var(--gris); }
 
-.cierre { text-align: center; }
-.cierre h2 { max-width: 18ch; margin: 0 auto; font-size: clamp(2.2rem, 6vw, 4rem); }
-.cierre p { margin: 1.25rem auto 1.75rem; max-width: 34rem; font-size: 1.125rem; }
+/* Cierre */
+.cierre h2 { font-size: clamp(2.6rem, 8vw, 6rem); line-height: .9; max-width: 14ch; }
+.cierre h2 em.s { color: var(--tinta); }
+.cierre .boton { margin-top: 2rem; }
+.pd { margin-top: clamp(2.5rem, 6vw, 4rem); border-top: 1.5px solid rgba(255,255,255,.4); padding-top: 1.5rem; display: grid; gap: 1rem; max-width: 42rem; font-size: 1.0625rem; }
+.pd b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.4rem; }
 
+@media (max-width: 860px) {
+  .pasos6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 780px) {
-  .hero, .calc, .dentro, .checkout, .preguntas { grid-template-columns: 1fr; }
-  .kit { max-width: 24rem; width: 100%; margin: 0 auto; }
-  .tres { grid-template-columns: 1fr; }
-  .historia { grid-template-columns: 1fr; }
+  .portada-grid, .calc, .checkout, .preguntas, .lunes, .quien, .tres, .esperar, .creencia { grid-template-columns: 1fr; }
+  .escena { min-height: 22rem; }
+  .pasos6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pasos6 li { min-height: 7.5rem; }
+  .uno, .precio, .garantia-g { grid-template-columns: 1fr; }
+  .recibo .r { grid-template-columns: 2.2rem 1fr; }
+  .recibo .r .cuando { grid-column: 2; text-align: left; padding-top: 0; }
+  .correo { transform: none; }
 }
 </style>
 </head>
@@ -123,38 +230,68 @@ details p { margin-top: .6rem; color: var(--gris); }
 <div class="envoltura">
   <header class="top">
     <a class="logo" href="#"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#FF4A1C" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><path fill="#FFC400" d="M12 4.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg><span>Llega<em>PR</em></span></a>
-    <span class="mono gris">Para dueños de negocio en PR</span>
+    <span class="mono gris">Stand Llega · Nº 01</span>
   </header>
 
-  <!-- GANCHO -->
-  <div class="hero">
-    <div>
-      <span class="pre">Para restaurantes, salones, talleres y tiendas</span>
-      <h1>El de al lado tiene 212 reseñas. Tú tienes 23. <em class="s">Y tú eres mejor.</em></h1>
-      <p class="sub">Tus clientes contentos sí te dejarían una reseña. Pero nadie se la pide, y buscarte en Google les toma seis pasos. El Stand Llega va al lado de tu caja: el cliente acerca el teléfono y se abre tu caja de reseñas. Ahí mismo, mientras espera el cambio.</p>
-      <a class="boton" href="#orden">Quiero mi Stand Llega · $37<small>Envío incluido · Si no funciona, es gratis</small></a>
-      <div class="mini"><span>Pago único</span><span>Llega programado con tu negocio</span><span>Garantía de 14 días</span></div>
+  <!-- 1. GANCHO -->
+  <div class="portada">
+    <div class="marcador" aria-label="Tú: 23 reseñas. El de al lado: 212 reseñas.">
+      <div class="tu"><span class="num">23</span><span class="mono">Reseñas · tú</span></div>
+      <div class="lado"><span class="num">212</span><span class="mono">Reseñas · el de al lado</span></div>
     </div>
-    <div class="kit" aria-label="Ilustración del Stand Llega en el mostrador, con un teléfono que lo toca">
-      <div class="base"></div>
-      <div class="stand"><span class="est">★★★★★</span><b>¿Te gustó? Déjanos tu reseña</b><span class="nfc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg></span><svg class="q" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path fill="#14110F" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#14110F" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v2H8zM9 6h3v2H9zM0 8h3v2H0zM4 8h2v3H4zM7 9h3v2H7zM12 8h4v2h-4zM17 8h4v2h-4zM8 12h2v4H8zM11 11h3v2h-3zM15 11h2v3h-2zM18 11h3v2h-3zM11 14h2v3h-2zM14 15h3v2h-3zM18 14h2v3h-2zM8 17h2v4H8zM11 18h4v2h-4zM16 18h2v3h-2zM19 18h2v2h-2z"/></svg><small>Toca o escanea</small></div>
-      <div class="tel" aria-hidden="true"><i>★</i></div>
-      <div class="burbuja">Tu stand se tocó <b>19 veces</b> esta semana.</div>
-      <span class="ilus">Ilustración</span>
+    <div class="portada-grid">
+      <div>
+        <h1>Tú eres mejor. <em class="s">Google no lo sabe.</em></h1>
+        <p class="sub">Tus clientes salen contentos y no te dejan nada. No es que no quieran. Es que dejarte una reseña les toma seis pasos, y nadie se los pide. El Stand Llega lo baja a uno: acercan el teléfono en tu caja y se abre tu reseña, con las cinco estrellas listas.</p>
+        <a class="boton" href="#orden">Quiero mi Stand Llega · $37<small>Envío incluido · Si no funciona, es gratis</small></a>
+        <div class="mini"><span>Pago único</span><span>Llega programado con tu negocio</span><span>Garantía de 14 días</span></div>
+      </div>
+      <div class="escena" aria-label="Ilustración: el Stand Llega en el mostrador y un teléfono que lo toca">
+        <span class="esq a">Stand Llega</span><span class="esq b">Chip + QR</span><span class="esq c">Ilustración</span><span class="esq d">PR · $37</span>
+        <div class="stand"><span class="est">★★★★★</span><b>¿Te gustó? Déjanos tu reseña</b><span class="nfc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg></span><svg class="q" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path fill="#14110F" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#14110F" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v2H8zM9 6h3v2H9zM0 8h3v2H0zM4 8h2v3H4zM7 9h3v2H7zM12 8h4v2h-4zM17 8h4v2h-4zM8 12h2v4H8zM11 11h3v2h-3zM15 11h2v3h-2zM18 11h3v2h-3zM11 14h2v3h-2zM14 15h3v2h-3zM18 14h2v3h-2zM8 17h2v4H8zM11 18h4v2h-4zM16 18h2v3h-2zM19 18h2v2h-2z"/></svg><small>Toca o escanea</small></div>
+        <div class="ondas" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="tel" aria-hidden="true"><i>★</i></div>
+      </div>
     </div>
   </div>
 </div>
 
+<div class="cinta" aria-hidden="true"><div>
+  <span>★ Acerca el teléfono</span><span><em>y ya</em></span><span>★ Sin app</span><span>★ Sin buscarte</span><span>★ Sin regalar nada</span><span><em>siete palabras</em></span><span>★ A todos igual</span>
+  <span>★ Acerca el teléfono</span><span><em>y ya</em></span><span>★ Sin app</span><span>★ Sin buscarte</span><span>★ Sin regalar nada</span><span><em>siete palabras</em></span><span>★ A todos igual</span>
+</div></div>
+
+<!-- 2. PROBLEMA -->
+<section>
+  <div class="envoltura">
+    <div class="fila-mono"><span class="mono">Nº 02 · Por qué no te llegan</span><span class="mono">El problema</span></div>
+    <h2 class="revela">Para dejarte una reseña hoy, tu cliente tiene que hacer <em class="s" style="color:var(--flamboyan)">seis cosas.</em></h2>
+    <ol class="pasos6" id="pasos6">
+      <li><span>Sacar el teléfono y abrir Google</span></li>
+      <li><span>Escribir el nombre de tu negocio</span></li>
+      <li><span>Encontrarte entre los otros</span></li>
+      <li><span>Bajar hasta las reseñas</span></li>
+      <li><span>Tocar «Escribir una reseña»</span></li>
+      <li><span>Acordarse de hacerlo, ya en el carro</span></li>
+    </ol>
+    <div class="uno revela">
+      <span class="grande">1</span>
+      <div><b>Con el Stand Llega: acercar el teléfono.</b><p>Sale un aviso, lo toca, y ya está en tu página de reseñas con las estrellas para marcar. Mientras espera el cambio, en tu caja.</p></div>
+    </div>
+    <p class="remate revela">El cliente que te dice «ahorita» no te está diciendo que no. Te está diciendo que es mucho trabajo.</p>
+  </div>
+</section>
+
 <section class="oscuro">
   <div class="envoltura">
-    <span class="mono etiqueta" style="color:var(--sol)">Haz la cuenta</span>
+    <div class="fila-mono"><span class="mono" style="color:var(--sol)">Haz la cuenta</span><span class="mono">Tus números</span></div>
     <h2>¿Cuántas reseñas <em class="s">estás dejando ir?</em></h2>
     <div class="calc" style="margin-top:2rem">
       <div class="controles">
         <div class="control"><label for="clientes">Clientes que atiendes al día <output id="o-clientes">40</output></label><input id="clientes" type="range" min="5" max="300" step="5" value="40"></div>
         <div class="control"><label for="dias">Días abierto a la semana <output id="o-dias">6</output></label><input id="dias" type="range" min="1" max="7" value="6"></div>
         <div class="control"><label for="resenas">Reseñas nuevas que recibiste el mes pasado <output id="o-resenas">3</output></label><input id="resenas" type="range" min="0" max="60" value="3"></div>
-        <p class="gris" style="font-size:.9rem">Míralo en tu Google: abre tus reseñas y ordénalas por "Más recientes".</p>
+        <p class="gris" style="font-size:.9rem">Míralo en tu Google: abre tus reseñas y ordénalas por «Más recientes».</p>
       </div>
       <div class="resultado" aria-live="polite">
         <span class="mono">Este mes pasaron por tu caja</span>
@@ -167,79 +304,186 @@ details p { margin-top: .6rem; color: var(--gris); }
   </div>
 </section>
 
-<!-- HISTORIA -->
+<!-- 3. HISTORIA (Epiphany Bridge) -->
 <section>
-  <div class="envoltura estrecha">
-    <span class="mono etiqueta">Por qué hicimos esto</span>
-    <div class="historia">
-      <div class="firma" aria-hidden="true">E</div>
-      <div>
-        <h2 style="font-size:clamp(1.7rem,3.6vw,2.4rem)">Los mejores negocios que conozco tienen menos reseñas que el de al lado.</h2>
-        <p style="margin-top:1.25rem">Con Estable Studio hacemos páginas web y anuncios para negocios aquí en Puerto Rico. Y siempre vemos lo mismo: un sitio con un servicio buenísimo, clientes que vuelven cada semana… y 20 reseñas en Google. Al lado, uno del montón con 200.</p>
-        <p>Les decíamos: "pídanlas". Lo intentaban. El empleado se olvidaba, y el cliente decía "ahorita" y nunca lo hacía. No porque no quisiera: para dejarte una reseña tiene que abrir Google, buscarte, encontrarte, bajar, tocar "Escribir una reseña"… Cuando llega a su carro, ya se le olvidó.</p>
-        <p class="cita">La gente no dice que no. Lo que no quiere es buscarte.</p>
-        <p>Entonces quitamos la búsqueda. Un stand en la caja con un chip: el cliente acerca el teléfono y se abre tu caja de reseñas, ya con las estrellas para tocar. Tu empleado dice siete palabras y señala el stand. Eso es todo.</p>
-      </div>
-    </div>
+  <div class="envoltura estrecha historia">
+    <div class="fila-mono"><span class="mono">Nº 03 · De dónde salió esto</span><span class="mono">La historia</span></div>
+    <span class="nota-borrador">Borrador: lo resaltado hay que confirmarlo. Si no pasó así, se cambia por lo que sí pasó.</span>
+    <h2 class="revela">Les dijimos «pídanlas». <em class="s" style="color:var(--flamboyan)">No funcionó.</em></h2>
+    <p style="margin-top:1.5rem">Con Estable Studio hacemos páginas web y anuncios para negocios aquí en Puerto Rico. Y siempre nos topábamos con lo mismo: un sitio con un servicio buenísimo, clientes que vuelven cada semana… y veintipico reseñas en Google. Al lado, uno del montón con doscientas.</p>
+    <p>Eso nos dolía por una razón práctica: antes de ir a un sitio nuevo, la gente mira las reseñas. Podíamos hacerle el mejor anuncio del mundo a un negocio, pero si al buscarlo salían 20 reseñas de hace dos años, la persona se iba con el otro.</p>
+    <p>Así que les decíamos lo obvio: «pídanlas». <mark class="confirma">Lo intentaban. El empleado se olvidaba a la segunda semana. Probamos tarjetitas con un QR en la caja y terminaban en una gaveta.</mark> Y el cliente, cuando se lo pedían, decía «ahorita»… y nunca lo hacía.</p>
+    <p>Hasta que nos fijamos en <mark class="confirma">un cliente que sí dijo que sí, sacó el teléfono, abrió Google, escribió el nombre, se equivocó de negocio, volvió, bajó… y a mitad de camino lo llamaron y guardó el teléfono.</mark></p>
+    <p class="cita revela">La gente no dice que no. Lo que no quiere es buscarte.</p>
+    <p class="golpe">El problema nunca fue pedir. Era todo lo que venía después de pedir.</p>
+    <p>Entonces quitamos la búsqueda. Un stand en la caja con un chip adentro: el cliente acerca el teléfono y cae directo en tu página de reseñas, con las estrellas para tocar. Sin escribir nada. Y para que nadie se olvide de pedir, siete palabras que tu empleado dice al cobrar, a todos igual.</p>
+    <p><mark class="confirma">Aquí va el resultado real de la primera prueba, con el permiso del negocio (ej.: cuántas reseñas tenía y cuántas tenía 30 días después).</mark></p>
+    <p>Ese es el stand que te enviamos. Programado con tu negocio, listo para poner en la caja.</p>
   </div>
 </section>
 
+<!-- 4. CREENCIAS FALSAS -->
 <section class="oscuro">
   <div class="envoltura">
-    <span class="mono etiqueta" style="color:var(--sol)">Cómo funciona</span>
-    <h2>Dos minutos para ponerlo. <em class="s">Después pide solo.</em></h2>
-    <div class="tres">
-      <div><span class="mono">01</span><h3>Nos dices tu negocio</h3><p>Al pedirlo. Lo programamos con tu página de reseñas de Google antes de enviarlo.</p></div>
-      <div><span class="mono">02</span><h3>Lo pones en la caja</h3><p>Se para solo. Al lado de la máquina de tarjetas, de frente al cliente.</p></div>
-      <div><span class="mono">03</span><h3>Dices 7 palabras</h3><p>Al cobrar, a cada cliente, y señalas el stand. Sin regalar nada.</p></div>
+    <div class="fila-mono"><span class="mono" style="color:var(--sol)">Nº 04 · Lo que estás pensando</span><span class="mono">Tres dudas</span></div>
+    <h2 class="revela" style="max-width:20ch">Tres razones para no comprarlo. <em class="s" style="color:var(--sol)">Y por qué no aguantan.</em></h2>
+    <div style="margin-top:2.5rem">
+      <div class="creencia revela">
+        <div><span class="idx">01</span><h3>«Un stand no va a cambiar nada.»</h3></div>
+        <div>
+          <p>Tienes razón en algo: el stand, solo, es un pedazo de plástico. Lo que cambia las cosas es quitar los seis pasos.</p>
+          <p>Tu cliente contento no necesita que lo convenzas. Necesita que sea fácil. Cuando dejar la reseña es <b>acercar el teléfono mientras espera el cambio</b>, deja de ser una tarea para después y se vuelve algo que hace ahí mismo.</p>
+        </div>
+      </div>
+      <div class="creencia revela">
+        <div><span class="idx">02</span><h3>«Me da cosa pedir. Y mi gente se olvida.»</h3></div>
+        <div>
+          <p>Por eso no pides tú: <b>pide el stand</b>. Está ahí todo el día, de frente al cliente, aunque nadie diga nada.</p>
+          <p>Y cuando tu empleado sí lo dice, son siete palabras, a todos igual: «Si te gustó, déjanos una reseña aquí». Sin rogar, sin explicar tecnología, sin regalar nada. Se dice en lo que entregas el recibo.</p>
+        </div>
+      </div>
+      <div class="creencia revela">
+        <div><span class="idx">03</span><h3>«Mis clientes no son de tecnología. ¿Y si me ponen una mala?»</h3></div>
+        <div>
+          <p>Si tienen teléfono, pueden. Casi todos los teléfonos de hoy leen el chip con solo acercarlos, <b>sin bajar ninguna app</b>. Y el que no, escanea el QR con la cámara, que abre lo mismo.</p>
+          <p>¿Las malas? Como le pides a todos igual, llega la foto real de tu negocio. Y la foto real de un buen negocio son muchas cinco estrellas de gente que antes no escribía porque nadie se lo pedía. Si llega una mala, se contesta con calma, y eso también lo ve la gente.</p>
+        </div>
+      </div>
     </div>
-    <p class="frase7">"Si te gustó, déjanos una reseña aquí."</p>
   </div>
 </section>
 
-<!-- OFERTA -->
-<section style="background:var(--papel)">
-  <div class="envoltura">
-    <span class="mono etiqueta">Lo que recibes</span>
-    <h2>Un stand que pide <em class="s">y un enlace para hoy.</em></h2>
-    <div class="dentro">
-      <div class="item"><span class="n">1</span><div><b>El Stand Llega, por correo</b><p>Un stand de mostrador con chip y código QR, ya programado con tu página de reseñas de Google. El cliente lo toca con el teléfono; si su teléfono no lee el chip, escanea el QR.</p></div></div>
-      <div class="item"><span class="n">2</span><div><b>Tu enlace de reseñas, hoy</b><p>El mismo que abre el stand. Lo ves al pagar y te llega por email: compártelo con tus clientes de esta semana mientras llega el stand.</p></div></div>
-      <div class="item"><span class="n">3</span><div><b>Las 7 palabras</b><p>La frase exacta que dice tu equipo al cobrar, y cuándo decirla. Natural, sin sonar desesperado, sin regalar nada.</p></div></div>
-      <div class="item"><span class="n">4</span><div><b>Tu conteo cada lunes, por email</b><p>Cuántas personas tocaron o escanearon tu stand esa semana. Sabes si está funcionando sin abrir nada.</p></div></div>
-    </div>
-  </div>
-</section>
-
+<!-- CÓMO FUNCIONA -->
 <section>
   <div class="envoltura">
-    <span class="mono etiqueta">Sin riesgo</span>
-    <h2>Si no funciona, <em class="s">es gratis.</em></h2>
-    <div class="dos">
-      <div class="garantia">
-        <div class="sello" style="max-width:none"><div class="disco">14<br>días</div><div><b>Garantía Primera Reseña</b><span>Te quedas el stand</span></div></div>
-        <p class="grande">Pon el stand en tu caja. Si en los 14 días después de que te llegue no recibes ni una reseña nueva en Google, te devolvemos los $37 y te quedas con el stand.</p>
-        <p class="gris" style="margin-top:.75rem">Solo contestas el email. Sin preguntas.</p>
+    <div class="fila-mono"><span class="mono">Cómo funciona</span><span class="mono">2 minutos</span></div>
+    <h2 class="revela">Dos minutos para ponerlo. <em class="s" style="color:var(--flamboyan)">Después pide solo.</em></h2>
+    <div class="tres" style="margin-top:2rem">
+      <div class="revela"><span class="mono">01</span><h3>Nos dices tu negocio</h3><p>Al pedirlo. Lo programamos con tu página de reseñas de Google antes de enviarlo.</p></div>
+      <div class="revela"><span class="mono">02</span><h3>Lo pones en la caja</h3><p>Se para solo. Al lado de la máquina de tarjetas, de frente al cliente.</p></div>
+      <div class="revela"><span class="mono">03</span><h3>Dices 7 palabras</h3><p>Al cobrar, a cada cliente, y señalas el stand. Sin regalar nada.</p></div>
+    </div>
+    <p class="frase7 revela">«Si te gustó, déjanos una reseña aquí.»<small>Las 7 palabras · a todos igual</small></p>
+  </div>
+</section>
+
+<!-- 5. FUTURO: el lunes -->
+<section style="background:var(--papel)">
+  <div class="envoltura">
+    <div class="fila-mono"><span class="mono">Nº 05 · Dentro de unas semanas</span><span class="mono">Imagínalo</span></div>
+    <div class="lunes">
+      <div>
+        <h2 class="revela">Imagina el lunes <em class="s" style="color:var(--flamboyan)">por la mañana.</em></h2>
+        <p style="margin-top:1.5rem">Abres tu email antes de abrir el negocio. Ahí está tu conteo de la semana: cuánta gente tocó o escaneó tu stand, y cuántas reseñas nuevas tienes en Google desde que llegó.</p>
+        <p>No tuviste que acordarte de nada. No tuviste que perseguir a nadie. Tu empleado dijo siete palabras y el stand hizo el resto.</p>
+        <p>Y la próxima persona que te busque en Google ve reseñas de esta semana, no de hace dos años.</p>
       </div>
-      <div class="porque">
-        <span class="mono" style="color:var(--sol)">¿Por qué no uno de Amazon?</span>
-        <p style="margin-top:.75rem;font-size:1.125rem">Puedes. Hay stands de reseñas por $20 o $30.</p>
-        <p>La diferencia: el tuyo <b>llega ya programado con tu negocio</b>, sin apps ni configurar nada. Viene con las palabras exactas para pedir la reseña en español. Y cada lunes te decimos cuánta gente lo tocó, para que sepas si está funcionando.</p>
+      <div class="correo revela" aria-label="Ejemplo del correo de los lunes">
+        <div class="cab"><b>Tu semana con el Stand Llega</b><span>LlegaPR · lunes, 7:00 a. m.</span></div>
+        <div class="cuerpo">
+          <div class="cifras">
+            <div><b>19</b><span>toques y escaneos esta semana</span></div>
+            <div><b>+4</b><span>reseñas nuevas en Google desde que llegó</span></div>
+          </div>
+          <p style="font-size:.95rem">Tu negocio pasó de 23 a 27 reseñas. El día más fuerte fue el sábado. ¿Ya contestaste las nuevas?</p>
+          <span class="ej">Ejemplo de cómo se ve. Tus números serán los tuyos.</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="orden" style="padding-top:0">
+<!-- PARA QUIÉN -->
+<section>
   <div class="envoltura">
-    <span class="mono etiqueta">Tu orden</span>
-    <h2>Tu enlace hoy. <em class="s">Tu stand en la caja.</em></h2>
+    <div class="fila-mono"><span class="mono">Para quién es</span><span class="mono">Y para quién no</span></div>
+    <div class="quien">
+      <div class="si revela">
+        <h3>Es para ti si…</h3>
+        <ul>
+          <li>Atiendes gente en persona, en una caja o un mostrador.</li>
+          <li>Tus clientes salen contentos, pero casi nunca te escriben.</li>
+          <li>Ya tienes tu negocio en Google (tu perfil de Google Business).</li>
+          <li>Quieres reseñas de verdad, de clientes de verdad.</li>
+        </ul>
+      </div>
+      <div class="no revela">
+        <h3>No es para ti si…</h3>
+        <ul>
+          <li>Quieres comprar reseñas o esconder las malas. Eso no lo hacemos.</li>
+          <li>Quieres regalar algo a cambio de reseñas. Google no lo permite.</li>
+          <li>Casi no atiendes gente en persona (por ejemplo, vendes solo en línea).</li>
+          <li>Todavía no tienes perfil en Google. Primero hay que crearlo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. LA OFERTA -->
+<section style="padding-top:0">
+  <div class="envoltura">
+    <div class="fila-mono"><span class="mono">Nº 06 · Lo que recibes</span><span class="mono">La oferta</span></div>
+    <h2 class="revela">Todo lo que necesitas para que <em class="s" style="color:var(--flamboyan)">te pidan solos.</em></h2>
+    <div class="recibo">
+      <div class="r revela"><span class="mono">01</span><div><b>El Stand Llega, programado con tu negocio</b><p>Stand de mostrador con chip y código QR. Al tocarlo o escanearlo, se abre tu página de reseñas de Google. Llega listo: sin apps, sin configurar nada.</p></div><span class="cuando">Por correo</span></div>
+      <div class="r revela"><span class="mono">02</span><div><b>Tu enlace de reseñas, desde hoy</b><p>El mismo que abre el stand. Lo ves al pagar y te llega por email. Compártelo con tus clientes de esta semana mientras llega el stand.</p></div><span class="cuando">Hoy</span></div>
+      <div class="r revela"><span class="mono">03</span><div><b>Las 7 palabras</b><p>La frase exacta que dice tu equipo al cobrar, y cuándo decirla. Natural, sin sonar desesperado, sin regalar nada.</p></div><span class="cuando">Hoy</span></div>
+      <div class="r revela"><span class="mono">04</span><div><b>Tu conteo cada lunes</b><p>Cuánta gente tocó o escaneó tu stand, y cuántas reseñas nuevas tiene tu negocio en Google desde que llegó. Sabes si funciona sin abrir nada.</p></div><span class="cuando">Cada lunes</span></div>
+      <div class="r revela"><span class="mono">05</span><div><b>La Garantía Primera Reseña</b><p>Si en 14 días no llega ni una reseña nueva, te devolvemos el dinero y te quedas el stand. Abajo te explicamos cómo.</p></div><span class="cuando">14 días</span></div>
+    </div>
+    <div class="precio revela">
+      <span class="cifra"><sup>$</sup>37</span>
+      <div>
+        <b>Una vez. Envío incluido. Sin mensualidad.</b>
+        <p>Sin contrato, sin cobros cada mes. El conteo de los lunes viene incluido y te das de baja con un clic.</p>
+        <a class="boton tinta" href="#orden">Quiero mi Stand Llega<small>Tu enlace funciona desde hoy</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTÍA -->
+<section class="oscuro">
+  <div class="envoltura">
+    <div class="fila-mono"><span class="mono" style="color:var(--sol)">Sin riesgo</span><span class="mono">Garantía Primera Reseña</span></div>
+    <div class="garantia-g">
+      <div class="estrella revela">14<small>días</small></div>
+      <div>
+        <h2 class="revela">Si no funciona, <em class="s" style="color:var(--sol)">es gratis.</em></h2>
+        <p>El día que te llega el stand, anotamos cuántas reseñas tiene tu negocio en Google. A los 14 días volvemos a contar. <b>Si no subió ni una, te escribimos nosotros para devolverte los $37.</b> No tienes que pedirlo ni probar nada. Y te quedas el stand.</p>
+        <p class="gris" style="font-size:1rem">Lo único que te pedimos: ponlo en la caja y di las siete palabras.</p>
+      </div>
+    </div>
+    <div class="esperar">
+      <div class="costo revela">
+        <span class="mono" style="color:var(--sol)">Lo que cuesta esperar</span>
+        <div class="grande" id="r-semana">240</div>
+        <p>clientes por semana se van de tu caja contentos sin que nadie les pida nada. Según los números que pusiste arriba. Cada semana que pasa, esos ya no vuelven a pasar por ahí.</p>
+      </div>
+      <div class="amazon revela">
+        <span class="mono gris">¿Por qué no uno de Amazon?</span>
+        <p style="margin-top:.75rem;font-size:1.125rem">Puedes. Hay stands de reseñas por $20 o $30.</p>
+        <p>La diferencia: el tuyo <b>llega ya programado con tu negocio</b>, sin apps ni configurar nada. Viene con las palabras exactas para pedir la reseña en español. Cada lunes te decimos cuánta gente lo tocó y cuántas reseñas nuevas tienes. Y si no llega ninguna, te devolvemos el dinero.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDEN -->
+<section id="orden">
+  <div class="envoltura">
+    <div class="fila-mono"><span class="mono">Tu orden</span><span class="mono">$37 · envío incluido</span></div>
+    <h2>Tu enlace hoy. <em class="s" style="color:var(--flamboyan)">Tu stand en la caja.</em></h2>
     <div class="checkout">
       <div>
         <div class="reglas">
           <span>Reseñas reales</span><span>A todos se les pide igual</span><span>Nunca regalos por reseñas</span><span>Así lo pide Google</span>
         </div>
-        <p class="gris" style="margin-top:1.25rem">El stand sale el próximo día laborable y llega por correo en 1 a 2 semanas. Tu enlace funciona desde hoy. Los extras son opcionales y van en la misma caja, sin envío adicional.</p>
+        <div class="resumen">
+          <p>El stand sale el próximo día laborable y llega por correo en 1 a 2 semanas. Tu enlace funciona desde hoy.</p>
+          <p>Los extras son opcionales y van en la misma caja, sin envío adicional.</p>
+        </div>
       </div>
       <form class="orden" action="oto.html" aria-label="Orden del Stand Llega">
         <label class="campo">Nombre de tu negocio (como sale en Google)<input type="text" placeholder="Café del Pueblo, Ponce" autocomplete="organization"></label>
@@ -266,9 +510,10 @@ details p { margin-top: .6rem; color: var(--gris); }
 
 <section style="padding-top:0">
   <div class="envoltura">
-    <span class="mono etiqueta">Preguntas</span>
+    <div class="fila-mono"><span class="mono">Preguntas</span><span class="mono">Lo que todos preguntan</span></div>
     <h2>Lo que todos preguntan.</h2>
     <div class="preguntas">
+      <details><summary>¿Cómo sé cuántas reseñas me trajo?</summary><p>Cada lunes te decimos cuántas veces se tocó o escaneó tu stand, y cuántas reseñas nuevas tiene tu negocio en Google desde que llegó. Google no dice de dónde vino cada reseña, así que te damos el total de nuevas, no solo las del stand.</p></details>
       <details><summary>¿Y si me dejan una reseña mala?</summary><p>Le pides a todos igual, así que ves la foto real. Y la mayoría de tus clientes están contentos: son los que nunca escriben porque nadie se lo pide. Con Las 50 Respuestas sabes qué contestar si llega una mala.</p></details>
       <details><summary>¿Esto lo permite Google?</summary><p>Sí. Clientes reales, a todos se les pide igual y nadie recibe premios por reseñar. Es exactamente lo que Google pide.</p></details>
       <details><summary>¿Tengo que saber de tecnología?</summary><p>No. Abres la caja y pones el stand al lado de la caja registradora. Llega programado con tu negocio. Son 2 minutos.</p></details>
@@ -276,16 +521,18 @@ details p { margin-top: .6rem; color: var(--gris); }
       <details><summary>¿Hay mensualidad?</summary><p>No. Son $37 una vez, con envío. El conteo de los lunes es gratis y te das de baja con un clic.</p></details>
       <details><summary>¿Le doy algo al cliente por la reseña?</summary><p>No, nunca. Dar premios por reseñas va contra las reglas de Google y de la FTC. Las 7 palabras funcionan sin regalar nada.</p></details>
       <details><summary>¿Cuándo llega?</summary><p>Sale el próximo día laborable y llega por correo en 1 a 2 semanas. Tu enlace funciona desde que pagas, para que empieces hoy.</p></details>
-      <details><summary>¿Y si no llega ninguna reseña?</summary><p>Te devolvemos los $37 y te quedas el stand. Tienes 14 días desde que te llega.</p></details>
     </div>
   </div>
 </section>
 
 <section class="rojo cierre">
   <div class="envoltura">
-    <h2>Tus clientes ya quieren dejarte la reseña. <em class="s" style="color:var(--tinta)">Ponla a un toque.</em></h2>
-    <p>$37 una vez, con envío. Si no llega ni una reseña en los 14 días después de recibirlo, te devolvemos todo y te lo quedas.</p>
-    <a class="boton tinta" href="#orden">Quiero mi Stand Llega · $37</a>
+    <h2>Tus clientes ya quieren dejarte la reseña. <em class="s">Ponla a un toque.</em></h2>
+    <a class="boton tinta" href="#orden">Quiero mi Stand Llega · $37<small>Envío incluido · Si no funciona, es gratis</small></a>
+    <div class="pd">
+      <p><b>P.D.</b> Si bajaste directo hasta aquí: tus clientes contentos no te dejan reseñas porque buscarte les toma seis pasos. El Stand Llega lo baja a uno. Son $37 con envío, una sola vez. Tu enlace funciona desde hoy, y cada lunes te decimos cuántas reseñas nuevas tienes.</p>
+      <p><b>P.P.D.</b> Si en los 14 días después de recibirlo no llega ni una reseña nueva, te devolvemos los $37 sin que lo pidas, y te quedas el stand. El único riesgo es seguir como estás.</p>
+    </div>
   </div>
 </section>
 
@@ -304,6 +551,7 @@ function calcula() {
     ? 'clientes. Ninguno te dejó reseña.'
     : `clientes. Te ${r === 1 ? 'dejó reseña 1' : 'dejaron reseña ' + r}. Eso es 1 de cada ${fmt(uno)}.`;
   $('r-barra').style.width = Math.max(1, Math.min(100, r / mes * 100)) + '%';
+  $('r-semana').textContent = fmt(Math.max(0, c * d - Math.round(r / 4.3)));
 }
 ['clientes', 'dias', 'resenas'].forEach(id => $(id).addEventListener('input', calcula));
 calcula();
@@ -312,6 +560,12 @@ cajas.forEach(c => c.addEventListener('change', () => {
   let t = 37; cajas.forEach(x => { if (x.checked) t += +x.dataset.p; });
   $('total').textContent = '$' + t;
 }));
+// Revelar al bajar
+const vistos = document.querySelectorAll('.revela, #pasos6');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  vistos.forEach(el => io.observe(el));
+} else vistos.forEach(el => el.classList.add('visto'));
 </script>
 </body>
 </html>

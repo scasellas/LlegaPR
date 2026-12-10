@@ -17,7 +17,8 @@ This repo is the link service behind it: `llegapr.com/<business>/<use>` looks up
 | `home.js` | The home page. `CONTACTO` at the top sets where the button goes. |
 | `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `llegapr.com/panel/demo`. |
 | `resenas.js` | The owner's reviews page: star rating, new reviews per month, AI replies waiting for the owner's OK, recent reviews with their replies. Demo with sample data at `llegapr.com/panel/demo/resenas`. |
-| `schema.sql` | Cloudflare D1 tables: `links` and `visits`. |
+| `schema.sql` | Cloudflare D1 tables: `links`, `visits`, `places` and `review_counts`. |
+| `resenasGoogle.js` | Daily job that records each business's Google review total (Places API), and `resenasNuevas()`: new reviews since the stand arrived. |
 | `scripts/nuevo.js` | Makes a link and its print-ready QR (SVG). |
 | `reporte.sql` | Monthly report queries. |
 | `llegapr.test.js` | `npm test`: runs the worker against the real schema in local SQLite. |
@@ -92,13 +93,34 @@ To change or remove a link, edit the `links` table with `npx wrangler d1 execute
 - Bots and link previews are forwarded but not counted. Expired links are not counted.
 - Tags the visitor brings (an affiliate id, say) pass through to the destination. The link's own campaign tags win over the visitor's.
 
+## How reviews are counted
+
+Google doesn't say which review came from a tap, so we count the business's **total** reviews on Google and report how many are new since the stand arrived. A tap count plus a rise in total reviews is as close as anyone can get.
+
+1. Get a Places API key in Google Cloud (enable "Places API (New)"; restrict the key to that API). Save it as a secret, never in code:
+   ```bash
+   npx wrangler secret put GOOGLE_PLACES_KEY
+   ```
+2. Add each buyer once (the Place ID is the same one used for `--resena`). Set `desde` the day the stand is delivered:
+   ```bash
+   npx wrangler d1 execute llegapr --remote --command "INSERT INTO places (business, place_id) VALUES ('cafe', 'ChIJ...')"
+   ```
+   ```bash
+   npx wrangler d1 execute llegapr --remote --command "UPDATE places SET desde = '2026-12-15T00:00:00Z' WHERE business = 'cafe'"
+   ```
+3. The daily cron (6:13 a.m. PR) checks a business only when needed: Mondays, every day during its first 15 days with the stand, or if it has no count yet.
+
+Cost: `rating` and `userRatingCount` fall under Place Details Enterprise, which has 1,000 free calls a month, then $20 per 1,000. About 100 buyers come to roughly 600 calls a month, which is free.
+
+Google's terms limit how long Places data (other than the Place ID) may be kept, so the job deletes counts older than 30 days. The 14-day guarantee fits inside that window; after 30 days, "new" means new in the last ~30 days. Check the current Google Maps Platform terms before launch.
+
 ## Monthly report
 
 ```bash
 npm run reporte
 ```
 
-Covers the previous calendar month in Puerto Rico time: visits per link, per week, top cities, device. Review count and star rating are not built yet (see PROJECT.md).
+Covers the previous calendar month in Puerto Rico time: visits per link, per week, top cities, device. Review counts are recorded in `review_counts` (see above); they are not in this report yet.
 
 ## Develop
 

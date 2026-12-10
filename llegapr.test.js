@@ -6,6 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import worker from './worker.js';
 import { crearEnlace, qrSVG } from './scripts/nuevo.js';
 import { datosDesdeD1 } from './panel.js';
+import { contarResenas, resenasNuevas, tocaContar } from './resenasGoogle.js';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1';
 
@@ -154,4 +155,40 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   assert.match(await resenas.text(), /Esperan tu OK/);
   assert.equal((await visitar(DB, '/panel/cafe')).status, 404);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
+});
+
+test('cuenta las reseñas de Google y calcula las nuevas desde que llegó el stand', async () => {
+  const { db, DB } = nuevaBase();
+  db.exec("INSERT INTO places (business, place_id, desde) VALUES ('cafe', 'ChIJabc', '2026-12-01T00:00:00Z'), ('taller', 'ChIJxyz', NULL)");
+  db.exec("INSERT INTO review_counts (business, ts, total, rating) VALUES ('cafe', '2026-11-23T10:13:00Z', 20, 4.6), ('taller', '2026-12-09T10:13:00Z', 50, 4.8)");
+  const pedidos = [];
+  const totales = { ChIJabc: [23, 27], ChIJxyz: [51] };
+  const fetcher = async (url, init) => {
+    pedidos.push({ url, init });
+    const id = url.split('/').pop();
+    return new Response(JSON.stringify({ userRatingCount: totales[id].shift(), rating: 4.7 }));
+  };
+  const env = { DB, GOOGLE_PLACES_KEY: 'k' };
+
+  // Día de llegada (martes): cuenta el café (primeros 15 días); el taller ya se contó hace poco y no es lunes.
+  assert.deepEqual(await contarResenas(env, { hoy: new Date('2026-12-01T10:13:00Z'), fetcher }), ['cafe']);
+  assert.equal(pedidos[0].init.headers['X-Goog-FieldMask'], 'rating,userRatingCount');
+  assert.match(pedidos[0].url, /places\.googleapis\.com\/v1\/places\/ChIJabc$/);
+  // El mismo día no se repite.
+  assert.deepEqual(await contarResenas(env, { hoy: new Date('2026-12-01T18:00:00Z'), fetcher }), []);
+  // Lunes 14: cuentan los dos.
+  assert.deepEqual((await contarResenas(env, { hoy: new Date('2026-12-14T10:13:00Z'), fetcher })).sort(), ['cafe', 'taller']);
+
+  assert.deepEqual(await resenasNuevas(DB, 'cafe'), { antes: 23, ahora: 27, nuevas: 4, rating: 4.7, desde: '2026-12-01T00:00:00Z', al: '2026-12-14T10:13:00Z' });
+  assert.equal(await resenasNuevas(DB, 'taller'), null); // aún no le llega el stand
+  await assert.rejects(contarResenas({ DB }), /GOOGLE_PLACES_KEY/);
+});
+
+test('solo consulta Google cuando hace falta', () => {
+  const lunes = new Date('2026-12-14T10:13:00Z'), jueves = new Date('2026-12-17T10:13:00Z');
+  assert.equal(tocaContar({ hoy: jueves, desde: null, ultimo: null }), true);
+  assert.equal(tocaContar({ hoy: jueves, desde: null, ultimo: '2026-12-14T10:13:00Z' }), false);
+  assert.equal(tocaContar({ hoy: lunes, desde: null, ultimo: '2026-12-07T10:13:00Z' }), true);
+  assert.equal(tocaContar({ hoy: jueves, desde: '2026-12-10T00:00:00Z', ultimo: '2026-12-16T10:13:00Z' }), true);
+  assert.equal(tocaContar({ hoy: jueves, desde: '2026-11-01T00:00:00Z', ultimo: '2026-12-16T10:13:00Z' }), false);
 });

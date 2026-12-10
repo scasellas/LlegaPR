@@ -2,6 +2,7 @@
 import { paginaPrincipal } from './home.js';
 import { datosDeEjemplo, paginaPanel } from './panel.js';
 import { paginaResenas, resenasDeEjemplo } from './resenas.js';
+import { contarResenas } from './resenasGoogle.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
 const NO_EXISTE = 'Este enlace no existe o ya terminó.';
@@ -66,6 +67,11 @@ export default {
     }
 
     return reenviar(destino(link, url.searchParams));
+  },
+
+  // Trabajo programado (wrangler.toml → [triggers]): anota el total de reseñas en Google.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(contarResenas(env, { hoy: new Date(event.scheduledTime) }));
   },
 };
 

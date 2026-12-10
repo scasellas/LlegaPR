@@ -12,3 +12,8 @@ binding = "DB"
 database_name = "llegapr"
 # Pega aquí el id que devuelve `npx wrangler d1 create llegapr`.
 database_id = "PEGAR-ID-AQUI"
+
+# Cuenta las reseñas de Google cada día a las 6:13 a. m. de PR (10:13 UTC).
+# Solo consulta los negocios que tocan ese día (ver resenasGoogle.js).
+[triggers]
+crons = ["13 10 * * *"]

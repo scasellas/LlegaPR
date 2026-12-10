@@ -27,3 +27,21 @@ CREATE TABLE IF NOT EXISTS visits (
 );
 
 CREATE INDEX IF NOT EXISTS visits_link_ts ON visits (business, use, ts);
+
+-- Conteo de reseñas: el total que Google muestra de cada negocio, anotado por el
+-- trabajo programado (ver resenasGoogle.js). Google no dice de qué toque vino cada
+-- reseña: medimos el total de nuevas desde que llegó el stand, no las "del stand".
+CREATE TABLE IF NOT EXISTS places (
+  business TEXT PRIMARY KEY,               -- el mismo nombre corto de links: 'cafe'
+  place_id TEXT NOT NULL,                  -- Place ID de Google: 'ChIJ...'
+  desde    TEXT                            -- fecha (UTC) en que llegó el stand; NULL = aún no llega
+);
+
+CREATE TABLE IF NOT EXISTS review_counts (
+  business TEXT NOT NULL,
+  ts       TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),  -- UTC
+  total    INTEGER NOT NULL,               -- userRatingCount
+  rating   REAL                            -- promedio de estrellas
+);
+
+CREATE INDEX IF NOT EXISTS review_counts_business_ts ON review_counts (business, ts);
