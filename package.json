@@ -1,0 +1,21 @@
+{
+  "name": "llegapr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LlegaPR: enlaces cortos con QR para pedir reseñas en Google.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "test": "node --test --no-warnings",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "nuevo": "node scripts/nuevo.js",
+    "reporte": "wrangler d1 execute llegapr --remote --file reporte.sql"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

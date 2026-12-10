@@ -1,0 +1,119 @@
+// Corre el worker contra el esquema real en SQLite local.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import worker from './worker.js';
+import { crearEnlace, qrSVG } from './scripts/nuevo.js';
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1';
+
+// Imita la interfaz de Cloudflare D1 sobre node:sqlite.
+function nuevaBase() {
+  const db = new DatabaseSync(':memory:');
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  const DB = {
+    prepare: (sql) => ({
+      bind: (...args) => ({
+        first: async () => db.prepare(sql).get(...args) ?? null,
+        run: async () => db.prepare(sql).run(...args),
+        all: async () => ({ results: db.prepare(sql).all(...args) }),
+      }),
+    }),
+  };
+  return { db, DB };
+}
+
+async function visitar(DB, ruta, { ua = IPHONE, city = 'Ponce' } = {}) {
+  const pendientes = [];
+  const request = new Request(`https://llegapr.com${ruta}`, { headers: ua ? { 'User-Agent': ua } : {} });
+  Object.defineProperty(request, 'cf', { value: { city } });
+  const res = await worker.fetch(request, { DB }, { waitUntil: (p) => pendientes.push(p) });
+  await Promise.all(pendientes);
+  return res;
+}
+
+test('reenvía, añade las etiquetas de campaña, pasa las del visitante y anota la visita', async () => {
+  const { db, DB } = nuevaBase();
+  db.exec(crearEnlace({ business: 'cafe', use: 'bb1', destination: 'https://cafe.example/menu?x=1', opciones: { fuente: 'billboard', campana: 'verano' } }).sql);
+
+  const res = await visitar(DB, '/Cafe/bb1/?qr&afiliado=77&utm_source=otro');
+  assert.equal(res.status, 302);
+  const destino = new URL(res.headers.get('Location'));
+  assert.equal(destino.origin + destino.pathname, 'https://cafe.example/menu');
+  assert.deepEqual(Object.fromEntries(destino.searchParams), { x: '1', afiliado: '77', utm_source: 'billboard', utm_campaign: 'verano' });
+
+  await visitar(DB, '/cafe/bb1', { ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', city: null });
+  const visitas = db.prepare('SELECT * FROM visits ORDER BY id').all();
+  assert.equal(visitas.length, 2);
+  assert.deepEqual({ ...visitas[0], id: 0, ts: '' }, { id: 0, business: 'cafe', use: 'bb1', ts: '', city: 'Ponce', device: 'iphone', via: 'qr' });
+  assert.match(visitas[0].ts, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  assert.deepEqual([visitas[1].city, visitas[1].device, visitas[1].via], [null, 'computadora', 'escrito']);
+  // Privacidad: la tabla no tiene dónde guardar IP ni nombres.
+  assert.deepEqual(Object.keys(visitas[0]).sort(), ['business', 'city', 'device', 'id', 'ts', 'use', 'via']);
+});
+
+test('los atajos --resena, --mapa y --wa apuntan a Google y WhatsApp', async () => {
+  const { db, DB } = nuevaBase();
+  db.exec(crearEnlace({ business: 'cafe', opciones: { resena: 'ChIJabc123' } }).sql);
+  db.exec(crearEnlace({ business: 'cafe', opciones: { mapa: 'ChIJabc123' } }).sql);
+  db.exec(crearEnlace({ business: 'cafe', opciones: { wa: '(787) 555-1234' } }).sql);
+
+  assert.equal((await visitar(DB, '/cafe/resena?qr')).headers.get('Location'), 'https://search.google.com/local/writereview?placeid=ChIJabc123');
+  assert.equal((await visitar(DB, '/cafe/mapa')).headers.get('Location'), 'https://www.google.com/maps/dir/?api=1&destination=cafe&destination_place_id=ChIJabc123');
+  assert.equal((await visitar(DB, '/cafe/wa')).headers.get('Location'), 'https://wa.me/17875551234');
+
+  const enlace = crearEnlace({ business: 'cafe', opciones: { resena: 'ChIJabc123' } });
+  assert.equal(enlace.urlQR, 'https://llegapr.com/cafe/resena?qr');
+  const svg = await qrSVG(enlace);
+  assert.match(svg, /LlegaPR\.com\/cafe\/resena/);
+  assert.match(svg, /Escanea y llega\./);
+  assert.throws(() => crearEnlace({ business: "ca'fe", destination: 'https://x.example' }));
+});
+
+test('un enlace vencido va a su página de respaldo y no se cuenta', async () => {
+  const { db, DB } = nuevaBase();
+  db.exec(crearEnlace({ business: 'cafe', use: 'promo', destination: 'https://cafe.example/promo', opciones: { vence: '2020-01-31', respaldo: 'https://cafe.example/' } }).sql);
+  db.exec(crearEnlace({ business: 'cafe', use: 'viejo', destination: 'https://cafe.example/viejo', opciones: { vence: '2020-01-31' } }).sql);
+  db.exec(crearEnlace({ business: 'cafe', use: 'vivo', destination: 'https://cafe.example/vivo', opciones: { vence: '2999-01-31' } }).sql);
+
+  assert.equal((await visitar(DB, '/cafe/promo')).headers.get('Location'), 'https://cafe.example/');
+  const sinRespaldo = await visitar(DB, '/cafe/viejo');
+  assert.equal(sinRespaldo.status, 410);
+  assert.match(await sinRespaldo.text(), /Este enlace no existe o ya terminó\./);
+  assert.equal((await visitar(DB, '/cafe/vivo')).headers.get('Location'), 'https://cafe.example/vivo');
+  assert.deepEqual(db.prepare('SELECT use FROM visits').all().map((v) => v.use), ['vivo']);
+});
+
+test('los bots y las vistas previas de enlaces se reenvían pero no se cuentan', async () => {
+  const { db, DB } = nuevaBase();
+  db.exec(crearEnlace({ business: 'cafe', opciones: { resena: 'ChIJabc123' } }).sql);
+  for (const ua of ['Googlebot/2.1 (+http://www.google.com/bot.html)', 'facebookexternalhit/1.1', 'WhatsApp/2.23.20 A', 'Slackbot-LinkExpanding 1.0', '']) {
+    assert.equal((await visitar(DB, '/cafe/resena', { ua })).status, 302);
+  }
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM visits').get().n, 0);
+});
+
+test('página principal, enlace desconocido y robots.txt', async () => {
+  const { db, DB } = nuevaBase();
+  const inicio = await visitar(DB, '/');
+  assert.equal(inicio.status, 200);
+  const html = await inicio.text();
+  assert.match(html, /Más reseñas en Google/);
+  assert.match(html, /Quiero más reseñas/);
+  assert.match(html, /Hecho por Estable Studio/);
+  assert.doesNotMatch(html, /Este enlace no existe/);
+
+  for (const ruta of ['/nadie', '/nadie/resena', '/a/b/c']) {
+    const res = await visitar(DB, ruta);
+    assert.equal(res.status, 404);
+    assert.match(await res.text(), /Este enlace no existe o ya terminó\./);
+  }
+  assert.equal(await (await visitar(DB, '/robots.txt')).text(), 'User-agent: *\nAllow: /$\nDisallow: /\n');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM visits').get().n, 0);
+
+  // Las consultas del reporte corren contra el esquema.
+  for (const consulta of readFileSync(new URL('./reporte.sql', import.meta.url), 'utf8').split(';')) {
+    if (consulta.replace(/--.*$/gm, '').trim()) db.prepare(consulta).all();
+  }
+});

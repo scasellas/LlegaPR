@@ -1,0 +1,151 @@
+# LlegaPR: project brief
+
+Everything decided about LlegaPR as of 2026-12-10, written to start it as its own project. Copy this file and the code in this folder to the new project; nothing here depends on anything outside it.
+
+## In one line
+
+**LlegaPR gets a business more Google reviews, and makes sure each one gets a reply.**
+
+In Spanish: *servicio de reseñas*. The business that gets you reviews and answers them for you.
+
+## What it is, and what it is not
+
+| It is | It is not |
+|---|---|
+| A service that **asks** every customer for a review (counter stand, QR, text after the sale) | A public review site like Yelp |
+| A way for the owner to **see** their own Google and Facebook reviews in one place | Scraping Google, Yelp or anyone else |
+| **Reply** drafts for every review, approved by the owner | Copying reviews from one platform to another |
+| A **monthly report**: new reviews, star rating, scans | Rewards or discounts for reviews |
+
+## Decisions
+
+| Decision | Date |
+|---|---|
+| Domain: **llegapr.com** (bought). "Llega" = arrive: good reviews are why people choose a business. | 2026-12-10 |
+| A **review tool for any business** in Puerto Rico. | 2026-12-10 |
+| **Its own business**, separate from Estable Studio (same owner). | 2026-12-10 |
+| Messages to customers and owners are **text (SMS) only**. No WhatsApp. | 2026-12-10 |
+| Owners never get the full HighLevel. | 2026-12-10 |
+| **Ad tracking stays an Estable Studio service**, built on llegapr.com links. Every printed code shows LlegaPR.com: free promotion for LlegaPR. | 2026-12-10 |
+| The home page at llegapr.com **sells the review service**, with a small "Hecho por Estable Studio" credit. | 2026-12-10 |
+
+## The product
+
+### 1. Ask
+- **Counter stand** (acrylic) and table or bag cards with a QR: "Escanea y déjanos tu reseña."
+- The QR opens `llegapr.com/<business>/resena`, which goes straight to the business's Google "write a review" box.
+- **A text after each sale**, sent through HighLevel, with the same link. Draft (trim before use, see texting costs):
+  > Gracias por visitar Café del Pueblo. ¿Nos dejas una reseña? llegapr.com/cafe/resena Responde STOP para no recibir más.
+
+### 2. Watch
+- The owner gets a text for each new review (Google and Facebook), through HighLevel's reputation tools and the official platform connections.
+
+### 3. Reply
+- A drafted reply for each review is texted to the owner, who approves it by replying "SÍ" or with a link.
+- Not verified: whether HighLevel can publish a reply from an SMS "SÍ". If not, approval goes through a link.
+
+### 4. Report
+- Monthly, by text with a link: scans per stand or code, new reviews, star rating, top cities.
+- Scans come from LlegaPR's own database (built). Review count and star rating need Google's data (Places or Business Profile API): **not built yet**.
+
+## Rules that cannot be broken
+
+1. **Ask every customer the same way.** No "happy customers to Google, unhappy ones to a private form" (review gating). Google forbids it, and so does the FTC's 2024 rule on reviews.
+2. **No rewards for reviews.** No discount or gift in exchange for one.
+3. **No fake or moved reviews.** Never re-post a review on another platform as a review.
+4. **Yelp:** as far as we know, Yelp tells businesses not to ask for reviews. Track Yelp, never ask for Yelp reviews. Verify before launch.
+5. **Texts need consent.** Only customers who gave their number and agreed to texts. Every text includes "Responde STOP". US telemarketing law (TCPA) applies in Puerto Rico.
+6. **Register texting with the carriers (A2P 10DLC)** before sending. It is done once inside HighLevel, has small fees and can take days to weeks. Unregistered texts get blocked.
+7. **Privacy:** a visit stores only link, time, city, device and scanned-or-typed. No IP addresses, no names.
+
+The home page states rules 1, 2 and 5 to customers as selling points ("Reseñas reales, hechas bien").
+
+## How owners get in
+
+| Step | When | How |
+|---|---|---|
+| 1. **No login** | First ~10 businesses | Everything by text: new-review alerts, reply approvals, monthly summary with a link. Runs on HighLevel automations. |
+| 2. **Trimmed HighLevel, branded** | When an owner asks for a login | One HighLevel sub-account per business. The owner's user has only **Reviews** (maybe reporting) switched on, language Spanish, on our own address (e.g. `app.llegapr.com`) with the LlegaPR logo. |
+| 3. **Own dashboard** | Only with dozens of paying businesses | A login on llegapr.com, connected straight to Google's Business Profile API. Needs Google's approval for API access; weeks to months of work. |
+
+Checked in HighLevel's API (read only): sub-account users have per-feature switches (`reviewsEnabled`, `conversationsEnabled`, `contactsEnabled` and others) and a `platformLanguage` that can be `es`. HighLevel's public API does **not** expose Google reviews, so step 3 cannot be built on top of HighLevel.
+
+Not checked: whether the HighLevel plan includes the reputation tools, unlimited sub-accounts and a custom app address, and what texts cost.
+
+## Relationship with Estable Studio
+
+- **Separate business:** businesses sign up with and pay LlegaPR.
+- **Ad tracking is Estable's.** Estable sells and bills it (e.g. to the ad seller Christian, Concepta Advertising Group); LlegaPR provides the links (`llegapr.com/<client>/bb1` and so on). No fee between them while both have the same owner. Write one down if either business takes on a partner or is sold.
+- **Free promotion:** every billboard, newspaper ad and radio spot with a tracking code shows or says "LlegaPR.com/…". People who type just `llegapr.com` land on the home page, which sells the review service.
+- **Referrals both ways:** Estable sends its clients to LlegaPR; LlegaPR sends businesses with weak websites to Estable. Fees not set.
+- **Credit:** the home page footer says "Hecho por Estable Studio".
+
+## Brand and copy
+
+- Write the domain as **LlegaPR.com** in print.
+- Print line under every QR: **"Escanea y llega."**
+- Home page headline: **"Más reseñas en Google, *sin tener que pedirlas tú.*"** Button: **"Quiero más reseñas"**.
+- Colours and type currently borrowed from Estable Studio: Figtree, Fraunces italic for emphasis, primary `#2E27B5`, deep `#1A1666`, night `#0D0B2E`, amber `#E8A020` buttons, background `#F6F5FC`. Give LlegaPR its own palette if it should look independent.
+
+Link naming: business short name, then the use.
+
+    llegapr.com/cafe/resena   Google review box             (main product)
+    llegapr.com/cafe/mapa     Google Maps directions
+    llegapr.com/cafe/wa       opens the business's own WhatsApp chat (a link, not a message LlegaPR sends)
+    llegapr.com/cafe/bb1      business website, counted as billboard 1 (Estable's ad tracking)
+
+## Pricing (suggestions, not decided)
+
+| Item | Suggestion |
+|---|---|
+| Setup, including one counter stand | ~$99 |
+| Monthly | ~$29 |
+| Extra stands | ~$35–45 each |
+
+Before fixing prices, add up the cost per business: HighLevel sub-account, texts (any accented letter cuts a billed text from 160 characters to 70), Google API lookups, stand printing.
+
+## Who buys
+
+- Any local business where the customer stands at the counter: restaurants, cafés, salons, barbers, auto shops.
+- First targets: Estable Studio's clients, and businesses Christian's ad sales already reach.
+- Edge over Birdeye, Podium and HighLevel's own review tools: local, Spanish-first, done for the owner, with a physical stand.
+
+## What is built
+
+| File | What it does |
+|---|---|
+| `worker.js` | Cloudflare Worker. `llegapr.com/<business>[/<use>]` looks up the link, records the visit, forwards with campaign tags; passes the visitor's own tags through (e.g. an affiliate id). Expired links go to a fallback page. Bots and link previews are not counted. Unknown links get the home page with "Este enlace no existe o ya terminó." `robots.txt` lets search engines index only the home page. |
+| `home.js` | The home page: sells the review service (how it works, the three rules, button to get in touch), footer credit to Estable Studio. **Its button points to Estable Studio's booking calendar** until LlegaPR has its own (`CONTACTO`, top of the file). |
+| `schema.sql` | Cloudflare D1 tables: `links` and `visits`. |
+| `scripts/nuevo.js` | Makes a link and its print-ready QR (SVG, captioned "LlegaPR.com/cafe/resena · Escanea y llega."). Shortcuts: `--resena <Place ID>`, `--mapa <Place ID>`, `--wa <phone>`. |
+| `reporte.sql` | Monthly report queries: visits per link, per week, top cities, device. |
+| `llegapr.test.js` | `npm test`: five tests run the worker against the real schema in local SQLite. All pass. |
+| `README.md` | Setup and how to add a link. |
+| `capturas/` | Screenshots of the home page, desktop and phone. |
+
+## Not live yet: setup
+
+1. Free Cloudflare account; add llegapr.com; change the nameservers at the registrar.
+2. In the project folder: `npm install`, `npx wrangler login`, `npx wrangler d1 create llegapr`, then paste the id into `wrangler.toml`.
+3. `npx wrangler d1 execute llegapr --remote --file schema.sql`, then `npx wrangler deploy`.
+4. Make a test link, scan it with a phone, and check the visit was recorded.
+
+## Next steps
+
+1. Check the HighLevel plan: reputation tools, sub-accounts, custom app address, text costs.
+2. Start A2P 10DLC text registration in HighLevel (it takes the longest).
+3. Put llegapr.com on Cloudflare and deploy.
+4. Give LlegaPR its own contact: a calendar or number for the home page button.
+5. Build review count and star rating tracking (Google Places API key).
+6. Design the counter stand and get a print quote.
+7. Pilot with 2 or 3 businesses (Estable clients first), free or discounted, for real numbers.
+8. Fix prices from the pilot's real cost per business.
+
+## Open questions
+
+- Its own HighLevel account, or Estable Studio's? Its own is cleaner for billing and branding.
+- Who writes the reply drafts: AI drafts the owner approves, or a person?
+- Google only at first, or Facebook too?
+- When a business cancels: suggested, the review link keeps working; the report and replies stop.
+- Its own colours and logo, or keep Estable's look?
+- Legal entity, bank account and taxes for the new business.

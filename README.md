@@ -1,0 +1,108 @@
+# LlegaPR
+
+**LlegaPR gets a business more Google reviews, and makes sure each one gets a reply.**
+
+This repo is the link service behind it: `llegapr.com/<business>/<use>` looks up a link, records the visit and forwards the visitor. The full brief, decisions and rules are in [PROJECT.md](PROJECT.md).
+
+    llegapr.com/cafe/resena   Google review box
+    llegapr.com/cafe/mapa     Google Maps directions
+    llegapr.com/cafe/wa       the business's own WhatsApp chat
+    llegapr.com/cafe/bb1      business website, counted as billboard 1
+
+## Files
+
+| File | What it does |
+|---|---|
+| `worker.js` | Cloudflare Worker: looks up the link, records the visit, forwards with campaign tags. |
+| `home.js` | The home page. `CONTACTO` at the top sets where the button goes. |
+| `schema.sql` | Cloudflare D1 tables: `links` and `visits`. |
+| `scripts/nuevo.js` | Makes a link and its print-ready QR (SVG). |
+| `reporte.sql` | Monthly report queries. |
+| `llegapr.test.js` | `npm test`: runs the worker against the real schema in local SQLite. |
+| `capturas/` | Screenshots of the home page. |
+
+## Setup (once)
+
+Needs Node 22.5 or newer.
+
+1. Free Cloudflare account; add llegapr.com; change the nameservers at the registrar.
+2. Set `CONTACTO` at the top of `home.js` (calendar link, `tel:` or `mailto:`). Until then the button only scrolls to the bottom of the page.
+3. Install and create the database:
+
+   ```bash
+   npm install
+   ```
+   ```bash
+   npx wrangler login
+   ```
+   ```bash
+   npx wrangler d1 create llegapr
+   ```
+4. Paste the database id into `wrangler.toml`, then:
+
+   ```bash
+   npx wrangler d1 execute llegapr --remote --file schema.sql
+   ```
+   ```bash
+   npx wrangler deploy
+   ```
+5. Make a test link, scan it with a phone, and check the visit was recorded:
+
+   ```bash
+   npx wrangler d1 execute llegapr --remote --command "SELECT * FROM visits ORDER BY id DESC LIMIT 5"
+   ```
+
+## Add a link
+
+The business short name comes first, then the use. Lowercase letters, numbers and hyphens only.
+
+```bash
+node scripts/nuevo.js cafe --resena <Place ID>
+```
+```bash
+node scripts/nuevo.js cafe --mapa <Place ID>
+```
+```bash
+node scripts/nuevo.js cafe --wa 7875551234
+```
+```bash
+node scripts/nuevo.js cafe bb1 https://cafe.com --fuente billboard --campana verano --vence 2027-03-31
+```
+
+Each command saves the link in the live database and writes the QR to `qr/cafe-resena.svg`, captioned "LlegaPR.com/cafe/resena · Escanea y llega."
+
+| Option | Meaning |
+|---|---|
+| `--fuente`, `--medio`, `--campana` | Campaign tags added to the destination (`utm_source`, `utm_medium`, `utm_campaign`). |
+| `--vence <date>` | The link stops at the end of that day, Puerto Rico time. |
+| `--respaldo <URL>` | Where an expired link goes. Without it, the home page with "Este enlace no existe o ya terminó." |
+| `--local` | Save to the local dev database (`npm run dev`) instead of the live one. |
+| `--seco` | Save nothing: print the SQL and write the QR. |
+
+Find a Place ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
+
+To change or remove a link, edit the `links` table with `npx wrangler d1 execute llegapr --remote --command "..."`.
+
+## How visits are counted
+
+- The QR carries `?qr`, the printed text does not. That is how a visit is marked scanned (`qr`) or typed (`escrito`).
+- A visit stores link, time (UTC), city, device and scanned-or-typed. No IP addresses, no names, no cookies.
+- Bots and link previews are forwarded but not counted. Expired links are not counted.
+- Tags the visitor brings (an affiliate id, say) pass through to the destination. The link's own campaign tags win over the visitor's.
+
+## Monthly report
+
+```bash
+npm run reporte
+```
+
+Covers the previous calendar month in Puerto Rico time: visits per link, per week, top cities, device. Review count and star rating are not built yet (see PROJECT.md).
+
+## Develop
+
+```bash
+npm test
+```
+```bash
+npm run dev
+```
