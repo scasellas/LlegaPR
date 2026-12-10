@@ -143,6 +143,9 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   const res = await visitar(DB, '/panel/demo');
   assert.equal(res.status, 200);
   assert.match(await res.text(), /Datos de ejemplo/);
+  const resenas = await visitar(DB, '/panel/demo/resenas');
+  assert.equal(resenas.status, 200);
+  assert.match(await resenas.text(), /Esperan tu OK/);
   assert.equal((await visitar(DB, '/panel/cafe')).status, 404);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });

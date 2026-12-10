@@ -87,6 +87,7 @@ export function datosDeEjemplo(hoy = new Date()) {
     negocio: 'Café del Pueblo',
     business: 'cafe',
     ejemplo: true,
+    enlacesPanel: { resenas: '/panel/demo/resenas', escaneos: '/panel/demo' },
     dias,
     total,
     qr,
@@ -98,22 +99,8 @@ export function datosDeEjemplo(hoy = new Date()) {
   };
 }
 
-const escapar = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-
-export function paginaPanel(datos) {
-  const json = JSON.stringify(datos).replace(/</g, '\\u003c');
-  return `<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Escaneos de ${escapar(datos.negocio)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
+// Estilos, globo de ayuda y pestañas que comparten Escaneos y Reseñas.
+export const ESTILOS = `:root {
   /* Hoja clara que vive dentro de HighLevel: tarjetas blancas sobre sal, un solo acento flamboyán. */
   --flamboyan: #FF4A1C;
   --tinta: #14110F;
@@ -208,12 +195,55 @@ td.total { font-weight: 700; font-size: 1.0625rem; }
   .largo { display: none; }
   .calor { grid-template-columns: 1.75rem repeat(24, minmax(0, 1fr)); gap: 1px; }
 }
+.pestanas { display: flex; width: max-content; gap: .25rem; padding: .25rem; background: var(--papel); border: 1px solid var(--linea); border-radius: 99px; margin-bottom: .9rem; }
+.pestanas a { text-decoration: none; font-weight: 600; font-size: .875rem; padding: .4rem 1rem; border-radius: 99px; color: var(--gris); }
+.pestanas a[aria-current] { background: var(--tinta); color: var(--sal); }
+.pestanas a:not([aria-current]):hover { color: var(--tinta); }
+:focus-visible { outline: 3px solid var(--flamboyan); outline-offset: 2px; }
+`;
+
+export const GLOBO_JS = `  // Globo de ayuda al pasar el puntero.
+  var globo = document.getElementById('globo');
+  function mostrar(html, x, y) {
+    globo.innerHTML = html; globo.classList.add('visible');
+    var w = globo.offsetWidth, h = globo.offsetHeight;
+    globo.style.left = Math.min(innerWidth - w - 8, Math.max(8, x + 14)) + 'px';
+    globo.style.top = Math.max(8, y - h - 14) + 'px';
+  }
+  function ocultar() { globo.classList.remove('visible'); }
+  document.addEventListener('pointerover', function (e) { var t = e.target.closest('[data-globo]'); if (t) mostrar(t.dataset.globo, e.clientX, e.clientY); });
+  document.addEventListener('pointermove', function (e) { var t = e.target.closest('[data-globo]'); if (t) mostrar(t.dataset.globo, e.clientX, e.clientY); });
+  document.addEventListener('pointerout', function (e) { if (e.target.closest('[data-globo]')) ocultar(); });
+`;
+
+export function pestanas(actual, enlaces = { resenas: 'resenas', escaneos: '.' }) {
+  return `<nav class="pestanas" aria-label="Secciones">${[['resenas', 'Reseñas'], ['escaneos', 'Escaneos']]
+    .map(([k, t]) => `<a href="${enlaces[k]}"${k === actual ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+}
+
+const escapar = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+export function paginaPanel(datos) {
+  const json = JSON.stringify(datos).replace(/</g, '\\u003c');
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Escaneos de ${escapar(datos.negocio)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+${ESTILOS}
 </style>
 </head>
 <body>
 <div class="envoltura">
   <header class="cabeza">
     <div>
+      ${pestanas('escaneos', datos.enlacesPanel)}
       <span class="mono">Escaneos · últimos 30 días</span>
       <h1>${escapar(datos.negocio)}</h1>
     </div>
@@ -265,18 +295,7 @@ td.total { font-weight: 700; font-size: 1.0625rem; }
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
-  // Globo de ayuda al pasar el puntero.
-  var globo = document.getElementById('globo');
-  function mostrar(html, x, y) {
-    globo.innerHTML = html; globo.classList.add('visible');
-    var w = globo.offsetWidth, h = globo.offsetHeight;
-    globo.style.left = Math.min(innerWidth - w - 8, Math.max(8, x + 14)) + 'px';
-    globo.style.top = Math.max(8, y - h - 14) + 'px';
-  }
-  function ocultar() { globo.classList.remove('visible'); }
-  document.addEventListener('pointerover', function (e) { var t = e.target.closest('[data-globo]'); if (t) mostrar(t.dataset.globo, e.clientX, e.clientY); });
-  document.addEventListener('pointermove', function (e) { var t = e.target.closest('[data-globo]'); if (t) mostrar(t.dataset.globo, e.clientX, e.clientY); });
-  document.addEventListener('pointerout', function (e) { if (e.target.closest('[data-globo]')) ocultar(); });
+${GLOBO_JS}
 
   // Cifras de arriba.
   var total = sum(D.total), qr = sum(D.qr);
