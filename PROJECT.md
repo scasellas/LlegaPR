@@ -29,6 +29,8 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | **Ad tracking stays an Estable Studio service**, built on llegapr.com links. Every printed code shows LlegaPR.com: free promotion for LlegaPR. | 2026-12-10 |
 | The home page at llegapr.com **sells the review service**, with a small "Hecho por Estable Studio" credit. | 2026-12-10 |
 | LlegaPR has **its own brand**: colours, type and logo (see Brand and copy). | 2026-12-10 |
+| **AI answers reviews.** Suggested: 4–5 stars publish on their own; 1–3 stars wait for the owner's OK. | 2026-12-10 |
+| **Owners can log in** and see their numbers (scans, reviews, star rating). Wanted from the start, not only after dozens of businesses. | 2026-12-10 |
 
 ## The product
 
@@ -148,7 +150,8 @@ Before fixing prices, add up the cost per business: HighLevel sub-account, texts
 ## Open questions
 
 - Its own HighLevel account, or Estable Studio's? Its own is cleaner for billing and branding.
-- Who writes the reply drafts: AI drafts the owner approves, or a person?
+- One opt-in for every business: asked for, but carrier rules don't allow consent to be shared between businesses, and asking a non-customer for a review breaks rule 3. Alternative: a separate, clearly worded opt-in to texts from LlegaPR itself. Decide, and check with a lawyer.
+- Owner login: our own dashboard on llegapr.com (scans plus Google rating), with reviews and replies in a trimmed HighLevel until Google approves Business Profile API access?
 - Google only at first, or Facebook too?
 - When a business cancels: suggested, the review link keeps working; the report and replies stop.
 - Legal entity, bank account and taxes for the new business.
