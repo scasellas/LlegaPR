@@ -95,7 +95,7 @@ To change or remove a link, edit the `links` table with `npx wrangler d1 execute
 
 ## How reviews are counted
 
-Google doesn't say which review came from a tap, so we count the business's **total** reviews on Google and report how many are new since the stand arrived. A tap count plus a rise in total reviews is as close as anyone can get.
+Internal only: nothing is sent to the buyer. We record each buyer's **total** Google reviews so a guarantee claim ("no new review in 14 days") can be checked in seconds. Google doesn't say which review came from a tap, so this is the rise in total reviews, not the reviews "from the stand".
 
 1. Get a Places API key in Google Cloud (enable "Places API (New)"; restrict the key to that API). Save it as a secret, never in code:
    ```bash

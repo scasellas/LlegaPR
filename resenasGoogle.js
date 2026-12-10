@@ -2,7 +2,7 @@
 // Los campos rating y userRatingCount son del SKU Place Details Enterprise:
 // 1,000 llamadas gratis al mes y luego $20 por cada 1,000 (precios de 2026).
 // Para gastar poco, solo se consulta un negocio cuando hace falta:
-//   - los lunes (para el correo del conteo semanal),
+//   - los lunes (para tener un conteo reciente de cada negocio),
 //   - cada día durante sus primeros 15 días con el stand (base y chequeo de la garantía),
 //   - o si todavía no tiene ningún conteo.
 // La clave va como secreto: npx wrangler secret put GOOGLE_PLACES_KEY
@@ -52,7 +52,7 @@ export async function contarResenas(env, { hoy = new Date(), fetcher = fetch } =
 }
 
 // Reseñas nuevas desde que llegó el stand: último total menos el primer total
-// anotado el día de llegada o después. Sirve para el correo del lunes y la garantía.
+// anotado el día de llegada o después. Sirve para revisar la garantía cuando alguien la pide (uso interno, no se le manda al cliente).
 export async function resenasNuevas(DB, business) {
   const lugar = await DB.prepare('SELECT desde FROM places WHERE business = ?').bind(business).first();
   if (!lugar?.desde) return null;

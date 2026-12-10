@@ -26,8 +26,8 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | **Its own business**, separate from Estable Studio (same owner). | 2026-12-10 |
 | Messages to customers and owners are **text (SMS) only**. No WhatsApp. | 2026-12-10 |
 | Owners never get the full HighLevel. | 2026-12-10 |
-| **The funnel is product-only:** Stand Llega, $37 with shipping, printed and shipped by Tap Tag, with order bumps (sticker $19, 50 Respuestas $9) and an upsell (10 stickers $127). Hook, Story, Offer. Not "free + inflated shipping". See docs/embudo-taptag.md. | 2026-12-10 |
-| **Reviews are counted as a total, not attributed.** A daily Places API job records each buyer's Google review total; we report "new since the stand arrived". Google can't tell us which review came from a tap. The guarantee uses the same count. | 2026-12-10 |
+| **The funnel is product-only:** Stand Llega, $47 with shipping (raised from $37: $37 loses money after ads), printed and shipped by Tap Tag, with order bumps (sticker $19, 50 Respuestas $9) and an upsell (10 stickers $127). Hook, Story, Offer. Not "free + inflated shipping". See docs/embudo-taptag.md. | 2026-12-10 |
+| **No follow-up emails to stand buyers.** The stand ships pre-programmed; buyers get the receipt and tracking only. Review counts stay internal, used to check guarantee claims. Ads must find a buyer for ≤ $22. | 2026-12-10 |
 | **No texts at the top of the funnel.** Kit buyers get email only; texts are for paying clients (and their customers) who opted in. | 2026-12-10 |
 | **Ad tracking stays an Estable Studio service**, built on llegapr.com links. Every printed code shows LlegaPR.com: free promotion for LlegaPR. | 2026-12-10 |
 | The home page at llegapr.com **sells the review service**, with a small "Hecho por Estable Studio" credit. | 2026-12-10 |
