@@ -30,6 +30,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | The home page at llegapr.com **sells the review service**, with a small "Hecho por Estable Studio" credit. | 2026-12-10 |
 | LlegaPR has **its own brand**: colours, type and logo (see Brand and copy). | 2026-12-10 |
 | **AI answers reviews.** Suggested: 4–5 stars publish on their own; 1–3 stars wait for the owner's OK. | 2026-12-10 |
+| **Customers opt in to LlegaPR**, not to each business. One opt-in covers every LlegaPR business they visit; texts come from LlegaPR's number. Review requests go only for businesses the person actually visited. | 2026-12-10 |
 | **Owners can log in** and see their numbers (scans, reviews, star rating). Wanted from the start, not only after dozens of businesses. | 2026-12-10 |
 
 ## The product
@@ -57,7 +58,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 2. **No rewards for reviews.** No discount or gift in exchange for one.
 3. **No fake or moved reviews.** Never re-post a review on another platform as a review.
 4. **Yelp:** as far as we know, Yelp tells businesses not to ask for reviews. Track Yelp, never ask for Yelp reviews. Verify before launch.
-5. **Texts need consent.** Only customers who gave their number and agreed to texts. Every text includes "Responde STOP". US telemarketing law (TCPA) applies in Puerto Rico.
+5. **Texts need consent.** Only customers who gave their number and agreed to texts from LlegaPR. One STOP stops all texts from LlegaPR. Every text includes "Responde STOP". US telemarketing law (TCPA) applies in Puerto Rico.
 6. **Register texting with the carriers (A2P 10DLC)** before sending. It is done once inside HighLevel, has small fees and can take days to weeks. Unregistered texts get blocked.
 7. **Privacy:** a visit stores only link, time, city, device and scanned-or-typed. No IP addresses, no names.
 
@@ -150,7 +151,8 @@ Before fixing prices, add up the cost per business: HighLevel sub-account, texts
 ## Open questions
 
 - Its own HighLevel account, or Estable Studio's? Its own is cleaner for billing and branding.
-- One opt-in for every business: asked for, but carrier rules don't allow consent to be shared between businesses, and asking a non-customer for a review breaks rule 3. Alternative: a separate, clearly worded opt-in to texts from LlegaPR itself. Decide, and check with a lawyer.
+- Opt-in wording for texts from LlegaPR: have a lawyer check it, and confirm with HighLevel that one LlegaPR texting registration can cover messages that name many businesses.
+- Does a business get its customers' phone numbers, or does LlegaPR keep the list?
 - Owner login: our own dashboard on llegapr.com (scans plus Google rating), with reviews and replies in a trimmed HighLevel until Google approves Business Profile API access?
 - Google only at first, or Facebook too?
 - When a business cancels: suggested, the review link keeps working; the report and replies stop.
