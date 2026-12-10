@@ -9,33 +9,42 @@
    Impresión a doble cara volteando por el lado largo: el interior queda en espejo izquierda-derecha.
    "Toca aquí" está centrado a 1.03 in del borde izquierdo de la hoja por fuera, así que aquí el chip va a 5.25 − 1.03 = 4.22 in. */
 body { background: var(--sal); }
+/* Como la sección "Cómo funciona" de llegapr.com: números en mono naranja, raya negra arriba, titulares condensados. */
+.dueno .logo { position: absolute; right: .375in; top: .4in; font-size: 10pt; }
+.dueno .logo em { font-size: 11pt; }
 .dueno .mono { position: absolute; left: .375in; top: .42in; color: var(--flamboyan); }
-.dueno h2 { position: absolute; left: .375in; top: .62in; font-weight: 800; font-stretch: 80%; font-size: 17pt; line-height: .95; letter-spacing: -.03em; }
-.dueno h2 em { font: italic 400 19pt var(--serif); color: var(--flamboyan); }
-.dueno ol { position: absolute; left: .375in; top: 1.22in; width: 4.4in; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .14in; }
-.dueno li { font-size: 8pt; line-height: 1.25; }
-.dueno li b { display: grid; place-items: center; width: .26in; height: .26in; border-radius: 50%; background: var(--flamboyan); color: var(--papel); font-size: 9pt; margin-bottom: .06in; }
-.dueno li strong { display: block; font-size: 9pt; margin-bottom: .02in; }
-.dueno .lunes { position: absolute; left: .375in; right: .375in; bottom: .34in; border-top: .6pt solid #d9d2c6; padding-top: .09in; display: flex; justify-content: space-between; font-size: 7.5pt; }
-.dueno .lunes span:last-child { font: 500 6.4pt/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8a8178; }
-.chip .spot { position: absolute; left: calc(4.22in - .62in); top: calc(2.45in - .62in); width: 1.24in; height: 1.24in; border-radius: 50%; border: 1pt dashed #c9c3ba; display: grid; place-items: center; text-align: center; font: 500 6pt/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #b0a89d; }
-.chip .nota { position: absolute; left: .375in; top: 1.95in; width: 2.6in; font-size: 7.5pt; line-height: 1.3; color: #8a8178; }
-.chip .nota b { color: var(--tinta); }
+.dueno h2 { position: absolute; left: .375in; top: .66in; font-weight: 800; font-stretch: 80%; font-size: 24pt; line-height: .92; letter-spacing: -.04em; }
+.dueno h2 em { font: italic 400 26pt/.92 var(--serif); letter-spacing: -.015em; color: var(--flamboyan); }
+.dueno ol { position: absolute; left: .375in; right: .375in; top: 1.2in; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .16in; }
+.dueno li { border-top: 1.5pt solid var(--tinta); padding-top: .08in; font-size: 7.8pt; line-height: 1.3; font-weight: 500; color: #5E574F; }
+.dueno li b { display: block; font: 500 7pt/1 var(--mono); letter-spacing: .1em; color: var(--flamboyan); margin-bottom: .07in; }
+.dueno li strong { display: block; color: var(--tinta); font-weight: 800; font-stretch: 85%; font-size: 12pt; line-height: .95; letter-spacing: -.03em; margin-bottom: .05in; }
+.dueno .lunes { position: absolute; left: .375in; right: .375in; bottom: .34in; background: var(--tinta); color: var(--sal); border-radius: .3in; padding: .1in .1in .1in .2in;
+  display: flex; align-items: center; justify-content: space-between; font-size: 8.5pt; font-weight: 600; }
+.dueno .lunes span:last-child { background: var(--sol); color: var(--tinta); border-radius: .2in; padding: .06in .12in; font: 500 6.2pt/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+/* El chip: detrás del círculo amarillo de "Toca aquí". Por fuera su centro está a 2.115 in del borde izquierdo;
+   la hoja se voltea por el lado largo, así que aquí va a 5.25 − 2.115 = 3.135 in del borde izquierdo, 2.6 in bajo el doblez. */
+.chip .spot { position: absolute; left: calc(3.135in - .55in); top: calc(2.6in - .55in); width: 1.1in; height: 1.1in; border-radius: 50%; border: 1pt dashed var(--flamboyan);
+  display: grid; place-items: center; align-content: center; text-align: center; font: 500 6pt/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--flamboyan); }
+.chip .nota { position: absolute; left: .375in; top: .5in; width: 2.1in; font-size: 8pt; line-height: 1.35; font-weight: 500; color: #5E574F; }
+.chip .nota strong { display: block; color: var(--tinta); font-weight: 800; font-stretch: 85%; font-size: 12pt; line-height: .95; letter-spacing: -.03em; margin-bottom: .06in; }
+.chip .nota strong em { font: italic 400 13pt var(--serif); color: var(--flamboyan); }
 </style>
 </head>
 <body>
 <div class="mitad arriba dueno">
   <span class="mono">Tu Postal Llega</span>
-  <h2>Pónla hoy. <em>Pide desde mañana.</em></h2>
+  <span class="logo"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><path fill="#FFC400" d="M12 4.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg><span>Llega<em>PR</em></span></span>
+  <h2>Ponla hoy <em>y que lleguen.</em></h2>
   <ol>
-    <li><b>1</b><strong>Dóblala</strong>Por la línea del medio, con el lado naranja hacia afuera.</li>
-    <li><b>2</b><strong>Ponla donde se paga</strong>Al lado de la caja. El naranja mira al cliente; el negro, a quien cobra.</li>
-    <li><b>3</b><strong>Di las 7 palabras</strong>Están del lado negro. A todos por igual, sin regalar nada.</li>
+    <li><b>01</b><strong>Dóblala</strong>Por la línea del medio, con el naranja hacia afuera.</li>
+    <li><b>02</b><strong>Ponla donde se paga</strong>Al lado de la caja. El naranja mira al cliente; el negro, a quien cobra.</li>
+    <li><b>03</b><strong>Di las 7 palabras</strong>Están del lado negro. A cada cliente por igual, sin regalar nada.</li>
   </ol>
   <div class="lunes"><span>Cada lunes te mandamos por texto cuántos la tocaron.</span><span>¿Dudas? LlegaPR.com</span></div>
 </div>
 <div class="mitad abajo chip">
-  <p class="nota"><b>Aquí adentro va el chip.</b> No le pongas cinta ni metal encima: el teléfono lo lee a través del papel.</p>
+  <p class="nota"><strong>Aquí adentro <em>va el chip.</em></strong>No le pongas cinta ni metal encima: el teléfono lo lee a través del papel.</p>
   <div class="spot">Chip<br>NFC</div>
 </div>
 <div class="corte"></div><div class="seguro"></div><div class="doblez"></div>
