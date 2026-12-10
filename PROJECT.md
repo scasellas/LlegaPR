@@ -109,6 +109,23 @@ Link naming: business short name, then the use.
 | Monthly | ~$29 |
 | Extra stands | ~$35–45 each |
 
+### Cost per business (prices checked 2026-12-10 on HighLevel's site and help pages)
+
+| Cost | Price | Fixed or per business |
+|---|---|---|
+| HighLevel Agency Unlimited (unlimited sub-accounts) | $297/month | Fixed |
+| HighLevel Starter (few sub-accounts; enough for a 2-business pilot if still capped at 3) | $97/month | Fixed |
+| Texting registration (A2P 10DLC), one for LlegaPR | about $64 once + about $10.50/month | Fixed |
+| LlegaPR's text number | about $1–2/month | Fixed |
+| Texts | about $0.008 per segment plus carrier fees, about $0.012 all-in | Per business |
+| AI review replies (Reviews AI) | $0.01 per reply sent | Per business |
+| Cloudflare (links, database, dashboards) | free tier | Fixed |
+| Counter stand | about $20–30 printed, once (estimate, get a quote) | Per business, once |
+
+Example business: 300 review-request texts a month at 2 segments, 40 owner alerts, 40 AI replies: about $8.50/month. With QR stand only, no texts: under $1/month.
+
+Fixed costs of about $310/month spread over the businesses: 5 → $62 each, 10 → $31, 20 → $16, 50 → $6. At $29/month per business, LlegaPR covers its costs at about 15 businesses on the Unlimited plan.
+
 Before fixing prices, add up the cost per business: HighLevel sub-account, texts (any accented letter cuts a billed text from 160 characters to 70), Google API lookups, stand printing.
 
 ## Who buys
