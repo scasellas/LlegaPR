@@ -64,8 +64,8 @@ export async function qrSVG(enlace) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${ancho + 7}" width="${ancho * 10}" height="${(ancho + 7) * 10}">
 <rect width="100%" height="100%" fill="#fff"/>
 <path d="${d}" fill="#000" shape-rendering="crispEdges"/>
-<text x="${ancho / 2}" y="${ancho + 1}" text-anchor="middle" font-family="Figtree, Helvetica, Arial, sans-serif" font-size="${letra.toFixed(2)}" font-weight="700" fill="#0D0B2E">${enlace.texto}</text>
-<text x="${ancho / 2}" y="${ancho + 4.6}" text-anchor="middle" font-family="Figtree, Helvetica, Arial, sans-serif" font-size="2" fill="#1A1666">Escanea y llega.</text>
+<text x="${ancho / 2}" y="${ancho + 1}" text-anchor="middle" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-size="${letra.toFixed(2)}" font-weight="700" fill="#14110F">${enlace.texto}</text>
+<text x="${ancho / 2}" y="${ancho + 4.6}" text-anchor="middle" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-size="2" fill="#14110F">Escanea y llega.</text>
 </svg>
 `;
 }

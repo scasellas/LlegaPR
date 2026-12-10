@@ -28,6 +28,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | Owners never get the full HighLevel. | 2026-12-10 |
 | **Ad tracking stays an Estable Studio service**, built on llegapr.com links. Every printed code shows LlegaPR.com: free promotion for LlegaPR. | 2026-12-10 |
 | The home page at llegapr.com **sells the review service**, with a small "Hecho por Estable Studio" credit. | 2026-12-10 |
+| LlegaPR has **its own brand**: colours, type and logo (see Brand and copy). | 2026-12-10 |
 
 ## The product
 
@@ -85,7 +86,10 @@ Not checked: whether the HighLevel plan includes the reputation tools, unlimited
 - Write the domain as **LlegaPR.com** in print.
 - Print line under every QR: **"Escanea y llega."**
 - Home page headline: **"Más reseñas en Google, *sin tener que pedirlas tú.*"** Button: **"Quiero más reseñas"**.
-- Colours and type currently borrowed from Estable Studio: Figtree, Fraunces italic for emphasis, primary `#2E27B5`, deep `#1A1666`, night `#0D0B2E`, amber `#E8A020` buttons, background `#F6F5FC`. Give LlegaPR its own palette if it should look independent.
+- **Its own brand** (decided 2026-12-10), no longer Estable Studio's look:
+  - Colours: flamboyán `#FF4A1C` (main), tinta `#14110F`, sal `#F4EFE6` (background), sol `#FFC400` (stars), white.
+  - Type: Bricolage Grotesque (headlines and text), Instrument Serif italic for emphasis, DM Mono for small labels.
+  - Logo: a map pin with a star inside, next to "Llega" in bold and "PR" in italic. It is drawn in `home.js` (`MARCA`).
 
 Link naming: business short name, then the use.
 
@@ -147,5 +151,4 @@ Before fixing prices, add up the cost per business: HighLevel sub-account, texts
 - Who writes the reply drafts: AI drafts the owner approves, or a person?
 - Google only at first, or Facebook too?
 - When a business cancels: suggested, the review link keeps working; the report and replies stop.
-- Its own colours and logo, or keep Estable's look?
 - Legal entity, bank account and taxes for the new business.
