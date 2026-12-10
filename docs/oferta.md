@@ -164,6 +164,8 @@ Test before launch: mail one to yourself, check it arrives flat and the chip sti
 
 ### Make it ourselves or use Tap Tag's white label? (checked 2026-12-10)
 
+Other suppliers (Alibaba factories, ABC RFID, Zappy Cards, Review Zaps, Review Cards and more) are compared in `docs/proveedores-nfc.md`. Short version: Tap Tag for the first 10 service stands, a factory stand with serial QR + chip after that (~$2–4 vs. $22.48).
+
 Tap Tag (taptag.shop/pages/white-label-program) prints and programs NFC products (NTAG213) in New York and blind-ships them with no Tap Tag branding. Free to join, $200 refundable deposit, partner price = retail − 30% (50% off at 10+ of one product in one order, 60% at 100+), flat $8 shipping per US order, USPS Ground 5–7 business days. Their page's example shows a $17.47 partner price + $8 shipping; the real per-product prices are in the table below.
 
 | | Our postcard | Tap Tag review card | Tap Tag L-sign (counter stand) |
