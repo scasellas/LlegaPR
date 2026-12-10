@@ -93,7 +93,7 @@
   <div class="dos">
     <div class="contador">
       <span class="mono gris">Tu enlace de reseñas · ya funciona</span>
-      <b id="enlace" style="display:block;margin:.4rem 0;font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.02em;word-break:break-all">llegapr.com/tu-negocio/resena</b>
+      <b id="enlace" style="display:block;margin:.4rem 0;font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.02em;word-break:break-all">Tu página de reseñas en Google</b>
       <p class="gris">No esperes al stand. Mándaselo hoy a los clientes de esta semana: ya viene escrito, solo escoges a quién.</p>
       <div class="compartir">
         <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Mandarlo por WhatsApp</a>
@@ -112,14 +112,15 @@
   <footer class="pie" style="margin-top:3rem"><span>LlegaPR.com · Escanea y llega.</span><span>Hecho por Estable Studio</span></footer>
 </div>
 <script>
-// En la página real, HighLevel pasa el negocio: gracias?negocio=cafe&nombre=Café del Pueblo
+// En la página real, HighLevel pasa el negocio: gracias?placeid=ChIJ...&nombre=Café del Pueblo
 (() => {
   const q = new URLSearchParams(location.search);
-  const negocio = (q.get('negocio') || 'tu-negocio').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const placeId = (q.get('placeid') || '').replace(/[^A-Za-z0-9_-]/g, '');
   const nombre = q.get('nombre') || 'nuestro negocio';
-  const enlace = `llegapr.com/${negocio}/resena`;
-  const texto = `¡Gracias por visitarnos en ${nombre}! Si te gustó, ¿nos dejas una reseña en Google? Es un toque: https://${enlace}`;
-  document.getElementById('enlace').textContent = enlace;
+  // El enlace directo de Google, el mismo que lleva el stand.
+  const enlace = 'https://search.google.com/local/writereview?placeid=' + (placeId || 'TU-PLACE-ID');
+  const texto = `¡Gracias por visitarnos en ${nombre}! Si te gustó, ¿nos dejas una reseña en Google? Es un toque: ${enlace}`;
+  document.getElementById('enlace').textContent = enlace.replace('https://', '');
   document.getElementById('mensaje').textContent = texto;
   document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
   const b = document.getElementById('copiar');

@@ -15,8 +15,19 @@ Per buyer, at the target take rates (sticker bump 25%, 50 Respuestas 30%, upsell
 
 Stand alone, no extras, no refunds: $37 leaves $6.66 an order; $47 leaves $16.37.
 
+**Custom box added (2026-12-10): +$8 per order** (Tap Tag's custom packaging, price as given by the owner; not yet seen on Tap Tag's pages). It comes off every order:
+
+| Price | Margin per buyer, with the box | After ads at $20 |
+|---|---|---|
+| **$47 (current)** | **$14.22** | −$5.78 |
+| $49 | $16.02 | −$3.98 |
+| $55 | $21.42 | +$1.42 |
+| $57 | $23.23 | +$3.23 |
+
+At $47 the ads must now find a buyer for **$14 or less**. $55 brings the line back to about $21.
+
 What this means:
-- **The ads must find a buyer for $22 or less** at $47. That is the break-even line. Run 100 sales; if cost per buyer is above $22, stop and fix the offer or the price.
+- **The ads must find a buyer for $22 or less** at $47 without the custom box, **$14 or less with it** (see below). That is the break-even line. Run 100 sales; if cost per buyer is above $22, stop and fix the offer or the price.
 - **Fixed cost:** HighLevel $97/month (about $3.23 a buyer at 30 buyers a month, $0.97 at 100).
 - **The single biggest risk is Puerto Rico shipping.** If Tap Tag charges $38 instead of $8, every order loses money. Confirm before anything else.
 - **IVU (11.5%)** goes on top of the price at checkout ("$47 + IVU"), so it doesn't eat the margin. Confirm with the accountant how it applies.
@@ -31,18 +42,18 @@ The pages are in `docs/embudo/`: map (`index.html`), ads, sales page (`kit.html`
 
 | Step | Offer | Price | Tap Tag cost | Profit each |
 |---|---|---|---|---|
-| Checkout | Stand Llega (Standup Sign, small) | $47 | $20.97 + $8 shipping | $16.37 |
+| Checkout | Stand Llega (Standup Sign, small) | $47 | $20.97 + $8 shipping + $8 custom box | $8.37 |
 | Bump 1 | Sticker Llega for the door or the second register (Review Sticky Tag), same box | +$19 | $11.87 | $6.58 |
 | Bump 2 | Las 50 Respuestas Salvavidas (digital, sent by email) | +$9 | — | $8.74 |
 | Upsell (one click) | Paquete Local: 10 stickers for the tables, same box | $127 | $84.80 (10+ in one order is 50% off) | $38.52 |
 | Downsell | Paquete Mesas: 3 stickers | $49 | $35.61 | $11.97 |
 
-Per 100 buyers at the target take rates (bump 1 25%, bump 2 30%, upsell 10%, downsell 10% of the rest, 5% refunds): **about $22 per buyer before ads** at $47 (7% refunds). So the ads must find a buyer for $22 or less. These are targets, not results.
+Per 100 buyers at the target take rates (bump 1 25%, bump 2 30%, upsell 10%, downsell 10% of the rest, 5% refunds): **about $22 per buyer before ads** at $47 (7% refunds), **about $14 with the $8 custom box**. So the ads must find a buyer for $14 or less. These are targets, not results.
 
 How it runs:
 1. **HighLevel order form** (included in the Starter account): two bump checkboxes, then the one-click upsell page charged to the same card, then the downsell.
 2. When the buyer finishes (or after 30 minutes), a **HighLevel workflow sends a webhook** to our Cloudflare Worker.
-3. The Worker creates the business's link (same as `scripts/nuevo.js`) and sends **one order** to Tap Tag's API: the stand plus every sticker, all programmed with `llegapr.com/<negocio>/resena?nfc`. One order means one $8 shipping charge, and stickers from bump 1 plus the upsell count together toward the 10+ price.
+3. The Worker builds the business's **direct Google review link**, `https://search.google.com/local/writereview?placeid=<Place ID>`, from the Place ID the buyer picked in the order form's business search, and sends **one order** to Tap Tag's API: the stand plus every sticker, all programmed with that link (about 75 characters, under Tap Tag's ~130 limit). One order means one $8 shipping charge, and stickers from bump 1 plus the upsell count together toward the 10+ price.
 4. Tap Tag's "shipped" webhook comes back to the Worker, which triggers the tracking email. That and the receipt are the only emails.
 
 Not built yet: the Worker route (needs Tap Tag's API guide from the partner settings page) and the HighLevel form and workflow.
@@ -60,7 +71,7 @@ Sources: Tap Tag's white label page and its Partner FAQ (November 2026), both re
 | Need | Tap Tag |
 |---|---|
 | One unit per customer, shipped to them | Yes. Blind-shipped the next business day in plain packaging, with no Tap Tag name anywhere. |
-| Programmed with each business's link | Yes. We send the link with each order, by API or Shopify webhook. **Send our link** (`llegapr.com/<negocio>/resena?nfc`), not their "Google review finder", so we keep the tap count and the buyer stays on our system. Links must be under about 130 characters, which ours are. |
+| Programmed with each business's link | Yes. We send the link with each order, by API or Shopify webhook. **Decided 2026-12-10: send the direct Google review link** (`search.google.com/local/writereview?placeid=…`), not a llegapr.com redirect, so the stands keep working whatever happens to our site. Links must be under about 130 characters, which it is. |
 | Our own checkout and funnel | Yes. Stripe payments go straight to us, then the API creates the Tap Tag order. Their order form is optional. |
 | Bumps and the upsell in the same box | Yes, if we send the Tap Tag order **after** the upsell page. One order means one $8 shipping charge. |
 | Our own emails | Yes. Webhooks report each step (received, in production, shipped with tracking). Tap Tag never emails our customers. |
