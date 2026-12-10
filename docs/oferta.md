@@ -124,27 +124,56 @@ Version 1 had a hole: the only way in was a walk-in visit or a free trial. Free 
 
 The service is three fragments: Pide, Contesta, Sube. The front-end product is **Pide alone, done by the owner**. Solving it creates exactly the problem the service solves: once reviews start arriving, someone has to answer every one, keep asking every customer and track what works.
 
-### The product: "Kit Llega: tu primera reseña nueva hoy"
+### The product: "Kit Llega": a mailed NFC review postcard
 
-6-year-old test: *"Pon este cartel en tu caja hoy y recibe una reseña nueva antes de cerrar."*
+6-year-old test: *"Pon esta postal en tu caja. Tus clientes la tocan con el teléfono y te dejan la reseña."*
+
+**Why a postcard, not print files (v3, 2026-12-10).** A PDF the owner has to print is homework; half never print it. A physical card that arrives in the mail with their business already on it is a real thing on the counter the day it arrives, it's "tap" instead of "scan" (less friction than opening the camera), and it costs pennies to make and mail. The QR stays on the card as the fallback for phones that don't read NFC.
 
 | Inside | Why |
 |---|---|
 | **Your own QR and link** (`llegapr.com/tu-negocio/resena`) that opens your Google review box directly | Built already (`scripts/nuevo.js --resena`). Also puts the buyer on LlegaPR's system (see "the hook" below). |
-| **Print-ready counter card and table cards** in LlegaPR's design, "Escanea y llega" | Print at home or any print shop today. |
+| **2 Postales Llega, mailed**: 5×7 card on thick stock, scored to fold into a counter tent. An NFC sticker (NTAG213) under "Toca aquí", encoded with `llegapr.com/tu-negocio/resena?nfc`, and the QR (`?qr`) beside it | One for the register, one for the door or a table. The `?nfc` / `?qr` markers let the weekly count say taps vs. scans (built: `via = 'nfc'`). iPhone XS and newer read tags without an app; most Android phones with NFC on do too. |
+| **The link by text, today** | The postcards take a few days; the link works now. Day-0 action: send it by WhatsApp to 10 customers from this week. Keeps "úsalo hoy" true. |
 | **"Las 7 palabras"**: the exact sentence staff say at the register, in Spanish | The real reason customers don't review: nobody asks. |
 | **Reto 7 días**: a one-page plan, one action a day | The "Duolingo checkmark": a new review the first day. |
-| **Weekly scan text, free**: "Tu QR se escaneó 23 veces esta semana" | The ascension hook. |
+| **Weekly count text, free**: "Tu postal se tocó 19 veces y se escaneó 6 esta semana" | The ascension hook. |
 
-**Guarantee: "Garantía Primera Reseña".** Put the card at the register; if no new Google review arrives in 7 days, the $17 comes back and they keep everything.
+**Guarantee: "Garantía Primera Reseña".** Put the postcard at the register; if no new Google review arrives in the 7 days after it arrives, the $17 comes back and they keep everything.
 
 **Launch price (real urgency):** $17 for the first 100 kits, then $27.
 
 **Bonus for the first 100: "Radiografía del Barrio".** We look up the buyer and the 3 nearest businesses of the same kind on Google Maps and text one image: who has more reviews, more stars, and who answers. Done by hand, hence the limit. It shows the gap and plants "who answers?" before the day-7 offer.
 
-Consumed in under 30 minutes. Result the same day. Raw, not polished (Miles: "user manual, not a course").
+Link usable in 10 minutes the same day; postcard up in 2 minutes when it arrives. Raw, not polished (Miles: "user manual, not a course").
 
-Better than free: Google's own profile has a free review link. The kit is better because it's already designed, printable today, has the words to say and the 7-day plan, and counts scans. Say that honestly if asked.
+Better than free: Google's own profile has a free review link. The kit is better because it's a physical card that customers tap, already made and mailed, with the words to say and the 7-day plan, and it counts taps and scans. Say that honestly if asked.
+
+### Unit cost of the postcard (estimates, get quotes)
+
+| Piece | Cost each | Source / note |
+|---|---|---|
+| NTAG213 NFC sticker | $0.08–0.22 | Bulk rolls of 1,000 (Alibaba listings). Ultra-thin inlays are 0.15 mm. |
+| 5×7 card, thick stock, scored, 2 sides | $0.15–0.40 | Local or online print run of 250–500 |
+| Encoding | ~10 seconds by phone app | NFC Tools or similar; can be batch-written and locked |
+| Envelope | ~$0.07 | |
+| Postage | $0.78 metered / $0.82 stamp (1 oz letter, July 2026) | With a chip, a card is likely over the 0.016" postcard thickness limit, so mail it as a letter in an envelope. Two cards may pass 1 oz: weigh a sample, an extra ounce adds a little. |
+| **Kit (2 postcards, one envelope)** | **≈ $2.00–2.50 all in** | vs. the $29 acrylic stand bump, which cost ~$22 |
+
+Test before launch: mail one to yourself, check it arrives flat and the chip still reads; check a Forever stamp is accepted at that thickness (non-machinable surcharge applies to rigid or uneven letters).
+
+### Make it ourselves or use Tap Tag's white label? (checked 2026-12-10)
+
+Tap Tag (taptag.shop/pages/white-label-program) prints and programs NFC products (NTAG213) in New York and blind-ships them with no Tap Tag branding. Free to join, $200 refundable deposit, partner price = retail − 30% (50% off at 10+ of one product in one order, 60% at 100+), flat $8 shipping per US order, USPS Ground 5–7 business days. Their own example: a Google review card at a **$17.47 partner price + $8 shipping**. Real per-product prices only show after signing up (free, starts in test mode).
+
+| | Our postcard | Tap Tag review card | Tap Tag L-sign (counter stand) |
+|---|---|---|---|
+| Cost per kit, delivered | ≈ $2–2.50 | ≈ $25 (example price + $8) | not shown until signup |
+| Fits the $17 kit? | Yes | **No: costs more than the kit sells for** | No |
+| Fits Doble o Nada (we eat the cost, $49/month)? | Yes, as table cards | Maybe, premium card | **Yes, likely: could replace the acrylic stand (~$20–30) with no inventory, no encoding, shipped programmed** |
+| Work for us | Print, encode, stuff, mail | None | None |
+
+Decision: **make the kit postcard ourselves** (the margins only work at about $2). **Try Tap Tag for the service's counter stand** and as a stopgap to launch before our own postcards exist. Two rules if we use them: (1) program the chip with **our** link (`llegapr.com/negocio/resena?nfc`, their "their own website" option), never straight to Google and never their "set up on arrival" dashboard, or we lose the tap count and the customer sees their name; (2) check the real partner price of the L-sign and of a 100-card order after signing up for the free test account.
 
 ### Checkout: order bumps (aim for a 30–40% take rate)
 
@@ -153,9 +182,9 @@ Miles' bump structure: a results-driven "Yes" button, a reason for the low price
 | Bump | Price | "Yes" button |
 |---|---|---|
 | **Las 50 Respuestas**: a ready reply for every kind of review, including the angry 1-star and the fake one | $9 | "Sí, quiero contestar cada reseña en 30 segundos" |
-| **Stand acrílico a tu puerta** (shipped in PR) | $29 | "Sí, quiero el stand listo sin imprimir nada" |
+| **Paquete Mesas**: 6 more postcards, same chip and QR, same envelope | $19 | "Sí, quiero 6 postales más para mis mesas y la barra" |
 
-Check the stand's real cost with shipping before setting $29 (estimate: $20–30).
+Cost about $3–4 (cards plus maybe one more ounce of postage), so most of the $19 is margin. Replaces the $29 acrylic stand, which had ~$7 of margin and shipping risk.
 
 ### After payment: one-time offer (romantic stage)
 
@@ -166,22 +195,23 @@ Check the stand's real cost with shipping before setting $29 (estimate: $20–30
 
 ### The hook: honeymoon engineering
 
-Miles: ascend buyers in the honeymoon phase, when the first results appear and confidence is highest. The kit's QR goes through llegapr.com, so **LlegaPR knows when a buyer is getting scans**: a buyer whose QR is being scanned is the warmest lead there is.
+Miles: ascend buyers in the honeymoon phase, when the first results appear and confidence is highest. The kit's chip and QR go through llegapr.com, so **LlegaPR knows when a buyer's postcard is being tapped**: that is the warmest lead there is. Mail time shifts the clock: the honeymoon starts when the postcard arrives (about day 3–5), so the day-7 offer lands after a few days of taps.
 
 | When | Text to the buyer (with their consent at checkout) |
 |---|---|
-| Day 0 | Delivery link + "Pon el cartel hoy. Mañana te digo cuántos lo escanearon." |
-| Day 2 | "Tu QR se escaneó 9 veces. ¿Ya llegó la primera reseña?" |
-| Day 7 | "14 escaneos esta semana. Cada reseña que no contestas es un cliente que ve silencio. ¿Quieres que las contestemos por ti?" → Doble o Nada |
-| Day 14, 30 | Weekly scan count + Doble o Nada, with the kit buyer bonus (below) |
+| Day 0 | "Tus postales salen mañana. Empieza hoy: manda tu enlace a 10 clientes por WhatsApp. Mañana te digo cuántos lo abrieron." |
+| Day 1–2 | Link opens so far + the 7 words; Radiografía bonus |
+| Day 4 | "¿Llegaron las postales? Una en la caja, otra en la puerta." No taps in 3 days → ask for a photo of where it is. |
+| Day 7 | "14 toques y escaneos esta semana. Cada reseña que no contestas es un cliente que ve silencio. ¿Quieres que las contestemos por ti?" → Doble o Nada |
+| Day 14, 30 | Weekly tap and scan count + Doble o Nada, with the kit buyer bonus (below) |
 
-**Kit buyer bonus on Doble o Nada:** the acrylic stand is free and the $17 is credited. The guarantee baseline is the 60 days **before the kit purchase**, so the kit's own results don't make the goal harder.
+**Kit buyer bonus on Doble o Nada:** the acrylic stand (now with an NFC chip too) is free and the $17 is credited. The guarantee baseline is the 60 days **before the kit purchase**, so the kit's own results don't make the goal harder.
 
 ## 10. The full ladder (Miles' three tiers)
 
 | Tier | Offer | Price | The next problem it reveals |
 |---|---|---|---|
-| **1. Rapid Ascension** | Kit Llega + 2 bumps + Perfil Llega OTO | $17 (+$9, +$29, +$97) | "Reviews are coming in. Who answers them? My staff forget to ask." |
+| **1. Rapid Ascension** | Kit Llega + 2 bumps + Perfil Llega OTO | $17 (+$9, +$19, +$97) | "Reviews are coming in. Who answers them? My staff forget to ask." |
 | **2. On-ramp** | **Doble o Nada**: 60 days free, then Plan Llega | $0 → $49/month | "More people find me, but my website / WhatsApp loses them." |
 | **3. High ticket** | **Estable Studio**: website + ads measured with LlegaPR codes | $1,500+ (Estable's prices) | — |
 
@@ -191,14 +221,14 @@ Two roads into tier 2:
 
 ### Funnel math (targets, not results)
 
-- **Average order per buyer:** $17 + 40% × $9 + 20% × $29 + 10% × $97 ≈ **$36**. After the stand's cost and the OTO work, about $30 kept.
+- **Average order per buyer:** $17 + 40% × $9 + 25% × $19 + 10% × $97 + 13% × $27 ≈ **$38**. After postcards and mail (~$2.50, plus ~$1 for Paquete Mesas takers) and the OTO work, about $33 kept.
 - **Ads goal:** cost per buyer ≤ $30, so the front end pays for its own ads (Miles: profit is in ascension, not the front end).
 - **Ascension, per 100 buyers:** if 10 start Doble o Nada and 7 keep paying $49 for a year, that's about **$4,100** on top of a break-even front end.
 - Every number above is a guess until real buyers exist. Replace with real numbers after the first 100.
 
 ### Ads (Miles' minimum viable ad)
 
-> **"Dueños de negocio en PR: una reseña nueva en Google hoy mismo. Kit Llega, $17."** → Learn more
+> **"Dueños de negocio en PR: una postal que pide reseñas por ti. La tocan con el teléfono y escriben. $17."** → Learn more
 
 Bold result, the mechanism and the price, one action. Start at $10/day, Puerto Rico only (only PR buyers can ascend to the service). The kit could later sell to any Spanish-speaking business as a product on its own.
 
@@ -208,9 +238,9 @@ Bold result, the mechanism and the price, one action. Start at $10/day, Puerto R
 |---|---|
 | Funnel pages (`docs/embudo/`: ads, sales page with the lost-reviews calculator, checkout, OTO + downsell, thank-you, text sequence) | Drafts done; build the order form and pages in GHL |
 | Link + QR per buyer | Built (`scripts/nuevo.js`); needs the buyer's Google profile link from the order form. Manual at first (same day), automatic later |
-| Print files: counter card, table cards | To make (QR SVG exists) |
+| Postal Llega: design (5×7, fold, "Toca aquí" over the chip, QR beside), print + NTAG213 quotes, one test mailing | To do. NFC tap counting is built (`?nfc` → `via = 'nfc'`, `urlNFC` in `scripts/nuevo.js`) |
 | "Las 7 palabras" (written: "Si te gustó, déjanos una reseña aquí."), Reto 7 días (written), Las 50 Respuestas, Perfil Llega guide | Last two to write |
-| Weekly scan text | To build: a weekly D1 query → HighLevel text |
+| Weekly tap and scan text | To build: a weekly D1 query (`reporte.sql` already splits escaneadas / tocadas) → HighLevel text |
 | Ascension texts (day 0, 2, 7, 14, 30) | To write, as a HighLevel workflow |
 
 ## 11. Rollout
@@ -245,3 +275,8 @@ The trade: no setup fee and a 60-day wait for the first payment. In return, almo
 - [x] Funnel numbers are labeled as targets.
 - [x] No result claims until the pilot produces them. The guarantee does the convincing, not made-up testimonials.
 - [x] No rewards for reviewers, no gating, no fake reviews (Rules 1–3 in PROJECT.md).
+
+## Outbound idea: the postcard as a free sample
+
+Because a postcard costs about $1.50 mailed, it can be the cold outreach itself: mail one, already linked to the business's own Google review page, to 50 businesses in a neighborhood with a short note ("Póngala en su caja. Es suya, gratis."). The `?nfc` count shows which ones put it up and got taps. Visit only those, with their own numbers: "Su postal se tocó 14 veces esta semana. ¿Quiere que contestemos las reseñas también?" → Doble o Nada. About $75 for 50 businesses, and the follow-up list picks itself. Legal note: mailing a free sample to a business is fine; still no texts without their consent.
+

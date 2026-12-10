@@ -37,6 +37,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 
 ### 1. Ask
 - **Counter stand** (acrylic) and table or bag cards with a QR: "Escanea y déjanos tu reseña."
+- **Postal Llega**: a mailed 5×7 postcard that folds into a counter tent, with an NFC chip ("Toca aquí", link ends in `?nfc`) and the QR beside it (`?qr`). Taps, scans and typed visits are counted apart (`via`: nfc, qr, escrito).
 - The QR opens `llegapr.com/<business>/resena`, which goes straight to the business's Google "write a review" box.
 - **A text after each sale**, sent through HighLevel, with the same link. Draft (trim before use, see texting costs):
   > Gracias por visitar Café del Pueblo. ¿Nos dejas una reseña? llegapr.com/cafe/resena Responde STOP para no recibir más.
@@ -112,7 +113,7 @@ Link naming: business short name, then the use.
 | Plan Llega (Pide · Contesta · Sube) | $49/month, month to month |
 | Founding price, first 20 businesses | $39/month, locked 12 months |
 | Extra stand / 10 table cards / second location | $35 / $25 / $29 a month |
-| **Front door (Miles' RAS): Kit Llega**, own QR + print files + "Las 7 palabras" + Reto 7 días + weekly scan text | $17, bumps $9 (50 Respuestas) and $29 (acrylic stand), OTO $97 Perfil Llega (downsell $27 guide) |
+| **Front door (Miles' RAS): Kit Llega**, 2 mailed NFC + QR postcards (fold into a counter tent) + the link by text the same day + "Las 7 palabras" + Reto 7 días + weekly tap/scan text | $17 with shipping, bumps $9 (50 Respuestas) and $19 (Paquete Mesas: 6 more postcards), OTO $97 Perfil Llega (downsell $27 guide) |
 
 Pilot first: 2 businesses free on HighLevel Starter ($97) to get real before/after numbers, then the founding 20 on Unlimited.
 
@@ -128,6 +129,7 @@ Pilot first: 2 businesses free on HighLevel Starter ($97) to get real before/aft
 | AI review replies (Reviews AI) | $0.01 per reply sent | Per business |
 | Cloudflare (links, database, dashboards) | free tier | Fixed |
 | Counter stand | about $20–30 printed, once (estimate, get a quote) | Per business, once |
+| Postal Llega (kit: 2 NFC postcards mailed in one envelope) | about $2.00–2.50 all in: NTAG213 chip $0.08–0.22, print $0.15–0.40, envelope ~$0.07, letter postage $0.78 metered | Per kit, once |
 
 Example business: 300 review-request texts a month at 2 segments, 40 owner alerts, 40 AI replies: about $8.50/month. With QR stand only, no texts: under $1/month.
 
@@ -170,7 +172,7 @@ Before fixing prices, add up the cost per business: HighLevel sub-account, texts
 3. Put llegapr.com on Cloudflare and deploy.
 4. Give LlegaPR its own contact: a calendar or number for the home page button.
 5. Build review count and star rating tracking (Google Places API key).
-6. Design the counter stand and get a print quote.
+6. Design the counter stand and the Postal Llega (NFC + QR); get print and chip quotes and mail one test card.
 7. Pilot with 2 or 3 businesses (Estable clients first), free or discounted, for real numbers.
 8. Fix prices from the pilot's real cost per business.
 

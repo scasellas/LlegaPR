@@ -48,6 +48,8 @@ export function crearEnlace({ business, use = '', destination, opciones = {} }) 
     ruta,
     // El QR lleva ?qr para distinguir escaneado de escrito. El texto impreso no.
     urlQR: `https://llegapr.com/${ruta}?qr`,
+    // El chip NFC de la Postal Llega lleva ?nfc: así se cuenta tocado aparte de escaneado.
+    urlNFC: `https://llegapr.com/${ruta}?nfc`,
     texto: `LlegaPR.com/${ruta}`,
     sql: `INSERT INTO links (business, use, destination, utm_source, utm_medium, utm_campaign, expires_at, fallback) VALUES (${valores.map(sql).join(', ')});`,
   };
@@ -90,7 +92,7 @@ async function main() {
   mkdirSync('qr', { recursive: true });
   const archivo = `qr/${enlace.ruta.replace('/', '-')}.svg`;
   writeFileSync(archivo, await qrSVG(enlace));
-  console.log(`Enlace: https://llegapr.com/${enlace.ruta}\nQR:     ${archivo}`);
+  console.log(`Enlace: https://llegapr.com/${enlace.ruta}\nQR:     ${archivo}\nChip NFC (escribir en la etiqueta): ${enlace.urlNFC}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

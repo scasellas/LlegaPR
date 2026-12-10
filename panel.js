@@ -28,7 +28,7 @@ export async function datosDesdeD1(DB, business, nombre, hoy = new Date()) {
   const q = (sql, ...a) => DB.prepare(sql).bind(business, ...a).all().then((r) => r.results);
 
   const [porDia, porEnlace, ciudades, dispositivos, horas, [anterior]] = await Promise.all([
-    q(`SELECT date(ts, '${PR}') AS fecha, COUNT(*) AS total, SUM(via = 'qr') AS qr FROM visits WHERE business = ? AND ts >= ? GROUP BY fecha`, desde),
+    q(`SELECT date(ts, '${PR}') AS fecha, COUNT(*) AS total, SUM(via IN ('qr', 'nfc')) AS qr FROM visits WHERE business = ? AND ts >= ? GROUP BY fecha`, desde),
     q(`SELECT use, date(ts, '${PR}') AS fecha, COUNT(*) AS total FROM visits WHERE business = ? AND ts >= ? GROUP BY use, fecha`, desde),
     q(`SELECT COALESCE(city, 'Desconocida') AS nombre, COUNT(*) AS total FROM visits WHERE business = ? AND ts >= ? GROUP BY nombre ORDER BY total DESC`, desde),
     q(`SELECT device AS nombre, COUNT(*) AS total FROM visits WHERE business = ? AND ts >= ? GROUP BY nombre ORDER BY total DESC`, desde),
@@ -252,7 +252,7 @@ ${ESTILOS}
   <div class="cifras" id="cifras"></div>
   <div class="fila">
     <div class="tarjeta">
-      <div class="titulo"><div><h2>Visitas por día</h2><p class="sub">Escaneos del código QR más visitas escribiendo el enlace</p></div></div>
+      <div class="titulo"><div><h2>Visitas por día</h2><p class="sub">Escaneos del QR o toques de la postal, más visitas escribiendo el enlace</p></div></div>
       <div class="grafica" id="dias"></div>
     </div>
     <div class="tarjeta">
@@ -307,9 +307,9 @@ ${GLOBO_JS}
   document.getElementById('cifras').innerHTML = [
     '<div class="tarjeta cifra"><span class="mono">Visitas</span><div class="valor num">' + fmt.format(total) + '</div><p class="nota">' +
       (cambio === null ? 'Primer mes con datos' : '<span class="delta ' + (cambio >= 0 ? 'sube">▲ ' : 'baja">▼ ') + Math.abs(cambio) + '%</span> vs. los 30 días anteriores') + '</p></div>',
-    '<div class="tarjeta cifra"><span class="mono">Escaneadas</span><div class="valor num">' + pct(qr, total) + '<small>%</small></div>' +
+    '<div class="tarjeta cifra"><span class="mono">Escaneadas o tocadas</span><div class="valor num">' + pct(qr, total) + '<small>%</small></div>' +
       '<div class="partes" aria-hidden="true"><i style="flex:' + qr + ';background:var(--flamboyan)"></i><i style="flex:' + (total - qr) + ';background:var(--resto)"></i></div>' +
-      '<p class="nota">' + fmt.format(qr) + ' con el QR · ' + fmt.format(total - qr) + ' escribiendo</p></div>',
+      '<p class="nota">' + fmt.format(qr) + ' con el QR o la postal · ' + fmt.format(total - qr) + ' escribiendo</p></div>',
     '<div class="tarjeta cifra"><span class="mono">Hora más activa</span><div class="valor">' + (mejor.v > 0 ? SEMANA[mejor.d] + ' <small>' + hora(mejor.h) + '</small>' : '–') + '</div><p class="nota">El día con más visitas fue el ' + (total ? fecha(D.dias[diaPico], true) : '–') + '</p></div>',
     '<div class="tarjeta cifra"><span class="mono">Ciudad principal</span><div class="valor">' + (ciudad ? esc(ciudad.nombre) : '–') + '</div><p class="nota">' + (ciudad ? pct(ciudad.total, total) + '% de las visitas' : 'Sin visitas todavía') + '</p></div>',
   ].join('');
@@ -346,7 +346,7 @@ ${GLOBO_JS}
       var i = Math.max(0, Math.min(ultimo, Math.round((px - m.l) / (W - m.l - m.r) * ultimo)));
       cruz.setAttribute('x1', x(i)); cruz.setAttribute('x2', x(i)); cruz.setAttribute('opacity', .25);
       punto.setAttribute('cx', x(i)); punto.setAttribute('cy', y(D.total[i])); punto.setAttribute('opacity', 1);
-      mostrar('<span class="mono">' + fecha(D.dias[i], true) + '</span><b>' + fmt.format(D.total[i]) + ' visitas</b><br>' + fmt.format(D.qr[i]) + ' con el QR', e.clientX, e.clientY);
+      mostrar('<span class="mono">' + fecha(D.dias[i], true) + '</span><b>' + fmt.format(D.total[i]) + ' visitas</b><br>' + fmt.format(D.qr[i]) + ' con el QR o la postal', e.clientX, e.clientY);
     });
     zona.addEventListener('pointerleave', function () { cruz.setAttribute('opacity', 0); punto.setAttribute('opacity', 0); ocultar(); });
   })();

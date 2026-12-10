@@ -20,6 +20,13 @@
 .carta { position: absolute; background: var(--papel); border-radius: 1rem; box-shadow: 0 18px 40px rgba(20,17,15,.16); display: grid; place-items: center; text-align: center; }
 .stand { width: 54%; height: 76%; left: 23%; top: 10%; background: var(--flamboyan); color: var(--papel); padding: 1.25rem; align-content: space-between; transform: rotate(-3deg); }
 .q { width: 70%; aspect-ratio: 1; background: var(--papel); border-radius: .6rem; margin: 0 auto; padding: 8%; }
+.toca { width: 58%; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: var(--papel); color: var(--flamboyan); display: grid; place-items: center; align-content: center; gap: .2rem; box-shadow: 0 0 0 .5rem rgba(255,255,255,.22), 0 0 0 1.1rem rgba(255,255,255,.12); }
+.toca svg { width: 46%; }
+.toca small { font: 600 .62rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta); }
+.respaldo { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.respaldo .q { width: 2.6rem; padding: .2rem; border-radius: .3rem; margin: 0; }
+.tel { position: absolute; z-index: 3; width: 19%; aspect-ratio: 9 / 18; left: 9%; top: 9%; background: var(--tinta); border-radius: 1rem; border: .3rem solid #2a2420; transform: rotate(-14deg); box-shadow: 0 18px 36px rgba(20,17,15,.3); display: grid; place-items: center; }
+.tel i { width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--sol); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 1.5rem; color: var(--tinta); text-align: center; line-height: 1; }
 .stand b { font-size: clamp(1.05rem, 2.2vw, 1.5rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.03em; line-height: 1; }
 .stand span { font: 500 .66rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .hoja { width: 30%; height: 34%; padding: 1rem; text-align: left; align-content: start; gap: .4rem; }
@@ -28,7 +35,7 @@
 .hoja .l.c { width: 65%; }
 .h1 { left: 0; bottom: 2%; transform: rotate(-8deg); }
 .h2 { right: 0; bottom: 6%; transform: rotate(6deg); }
-.burbuja { position: absolute; right: 0; top: 0; z-index: 2; background: var(--tinta); color: var(--papel); border-radius: 1rem 1rem 1rem .25rem; padding: .7rem .9rem; font-size: .85rem; max-width: 13rem; box-shadow: 0 12px 30px rgba(20,17,15,.25); transform: rotate(3deg); }
+.burbuja { position: absolute; right: 0; top: 0; z-index: 2; background: var(--tinta); color: var(--papel); border-radius: 1rem 1rem 1rem .25rem; padding: .7rem .9rem; font-size: .85rem; max-width: 11rem; box-shadow: 0 12px 30px rgba(20,17,15,.25); transform: rotate(3deg); }
 .burbuja b { color: var(--sol); }
 
 /* Calculadora */
@@ -132,21 +139,22 @@ details p { margin-top: .6rem; color: var(--gris); }
   <div class="hero">
     <div>
       <span class="pre">Para restaurantes, salones, talleres y tiendas</span>
-      <h1>Reseñas nuevas en Google desde hoy, con un cartel de $17. <em class="s">Aunque nunca le hayas pedido una a nadie.</em></h1>
-      <p class="sub">Tus clientes contentos sí te dejarían una reseña. Lo que pasa es que nadie se la pide. El Kit Llega se la pide a cada uno, desde tu caja, sin que tú digas nada.</p>
-      <a class="boton" href="#orden">Quiero mi Kit Llega · $17<small>Lo recibes hoy por texto y email</small></a>
-      <div class="mini"><span>Pago único</span><span>Listo en 15 minutos</span><span>Garantía Primera Reseña</span></div>
+      <h1>Una postal en tu caja que pide reseñas por ti. <em class="s">Tus clientes la tocan y escriben.</em></h1>
+      <p class="sub">Tus clientes contentos sí te dejarían una reseña. Lo que pasa es que nadie se la pide. La Postal Llega se la pide a cada uno: acercan el teléfono, se abre tu página de reseña en Google y escriben. Sin app, sin buscarte. Te llega por correo por $17.</p>
+      <a class="boton" href="#orden">Quiero mi Kit Llega · $17<small>2 postales por correo · tu enlace hoy por texto</small></a>
+      <div class="mini"><span>Pago único</span><span>Envío en PR incluido</span><span>Garantía Primera Reseña</span></div>
     </div>
-    <div class="kit" aria-label="Lo que recibes: cartel con tu QR, dos guías y un texto semanal">
+    <div class="kit" aria-label="Lo que recibes: la Postal Llega con chip y QR, dos guías y un texto semanal">
       <div class="carta stand">
         <span>Tu negocio aquí</span>
-        <div class="q"><svg viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path fill="#14110F" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#14110F" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v2H8zM9 6h3v2H9zM0 8h3v2H0zM4 8h2v3H4zM7 9h3v2H7zM12 8h4v2h-4zM17 8h4v2h-4zM8 12h2v4H8zM11 11h3v2h-3zM15 11h2v3h-2zM18 11h3v2h-3zM11 14h2v3h-2zM14 15h3v2h-3zM18 14h2v3h-2zM8 17h2v4H8zM11 18h4v2h-4zM16 18h2v3h-2zM19 18h2v2h-2z"/></svg></div>
-        <b>Escanea y déjanos tu reseña</b>
-        <span>LlegaPR.com · Escanea y llega</span>
+        <div class="toca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg><small>Toca aquí</small></div>
+        <b>Acerca tu teléfono y déjanos tu reseña</b>
+        <div class="respaldo"><div class="q"><svg viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path fill="#14110F" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#14110F" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v2H8zM9 6h3v2H9zM0 8h3v2H0zM4 8h2v3H4zM7 9h3v2H7zM12 8h4v2h-4zM17 8h4v2h-4zM8 12h2v4H8zM11 11h3v2h-3zM15 11h2v3h-2zM18 11h3v2h-3zM11 14h2v3h-2zM14 15h3v2h-3zM18 14h2v3h-2zM8 17h2v4H8zM11 18h4v2h-4zM16 18h2v3h-2zM19 18h2v2h-2z"/></svg></div><span>o escanea<br>LlegaPR.com</span></div>
       </div>
+      <div class="tel" aria-hidden="true"><i>★</i></div>
       <div class="carta hoja h1"><b>Las 7 palabras</b><div class="l"></div><div class="l c"></div><div class="l"></div></div>
-      <div class="carta hoja h2"><b>Reto 7 días</b><div class="l"></div><div class="l"></div><div class="l c"></div></div>
-      <div class="burbuja">LlegaPR: Tu QR se escaneó <b>23 veces</b> esta semana.</div>
+      <div class="carta hoja h2"><b>2 postales por correo</b><div class="l"></div><div class="l"></div><div class="l c"></div></div>
+      <div class="burbuja">LlegaPR: Tu postal se tocó <b>19 veces</b> y se escaneó 6 esta semana.</div>
     </div>
   </div>
 </div>
@@ -167,7 +175,7 @@ details p { margin-top: .6rem; color: var(--gris); }
         <span class="grande" id="r-clientes">1,032</span>
         <span class="frase" id="r-frase">clientes. Te dejaron reseña 3. Eso es 1 de cada 344.</span>
         <div class="barra-vis" aria-hidden="true"><i id="r-barra" style="width:1%"></i></div>
-        <span class="nota">La barra amarilla son los que te dejaron reseña. El resto se fue contento y nadie le pidió nada. El Kit Llega se lo pide a todos.</span>
+        <span class="nota">La barra amarilla son los que te dejaron reseña. El resto se fue contento y nadie le pidió nada. La postal se lo pide a todos.</span>
       </div>
     </div>
   </div>
@@ -182,7 +190,7 @@ details p { margin-top: .6rem; color: var(--gris); }
         <h2 style="font-size:clamp(1.7rem,3.6vw,2.4rem)">Los mejores negocios que conozco tienen menos reseñas que el de al lado.</h2>
         <p style="margin-top:1.25rem">Con Estable Studio hacemos páginas web y anuncios para negocios aquí en Puerto Rico. Y siempre vemos lo mismo: un sitio con un servicio buenísimo, clientes que vuelven cada semana… y 20 reseñas en Google. Al lado, uno del montón con 200.</p>
         <p class="cita">No es que sea mejor. Es que pide.</p>
-        <p>Así que hicimos lo más simple que funciona: un cartel en la caja con un QR que abre directo la caja de reseñas, y las palabras exactas para pedirla sin sentirte incómodo. Lo empaquetamos en un kit de $17 para que lo pongas hoy.</p>
+        <p>Así que hicimos lo más simple que funciona: una postal en la caja que el cliente toca con el teléfono y le abre directo la caja de reseñas, y las palabras exactas para pedirla sin sentirte incómodo. Te la mandamos por correo en un kit de $17.</p>
       </div>
     </div>
   </div>
@@ -190,13 +198,13 @@ details p { margin-top: .6rem; color: var(--gris); }
 
 <section style="background:var(--papel)">
   <div class="envoltura">
-    <span class="mono etiqueta">Lo que recibes hoy</span>
-    <h2>Todo para pedir reseñas <em class="s">desde esta tarde.</em></h2>
+    <span class="mono etiqueta">Lo que recibes</span>
+    <h2>Dos postales que piden <em class="s">y un enlace para hoy.</em></h2>
     <div class="dentro">
-      <div class="item"><span class="n">1</span><div><b>Tu código QR propio</b><p>Abre directo tu caja de reseñas de Google. El cliente no tiene que buscarte ni escribir tu nombre.</p></div></div>
-      <div class="item"><span class="n">2</span><div><b>El cartel y las tarjetas, listos</b><p>Para la caja, las mesas o las bolsas. Imprímelos en casa o en cualquier imprenta hoy mismo.</p></div></div>
+      <div class="item"><span class="n">1</span><div><b>2 Postales Llega, por correo</b><p>Con tu chip y tu QR ya puestos. Se doblan y se paran solas: una en la caja, otra en la puerta o la mesa. El cliente acerca el teléfono y se abre tu caja de reseñas de Google. El QR es para el teléfono que no lee el chip.</p></div></div>
+      <div class="item"><span class="n">2</span><div><b>Tu enlace de reseñas, hoy</b><p>Mientras llega el correo, te lo mandamos por texto. Envíalo por WhatsApp a tus clientes de esta semana y empieza hoy.</p></div></div>
       <div class="item"><span class="n">3</span><div><b>Las 7 palabras</b><p>La frase exacta que dice tu empleado al cobrar. Natural, sin sonar desesperado, sin regalar nada.</p></div></div>
-      <div class="item"><span class="n">4</span><div><b>Tu conteo semanal por texto, gratis</b><p>Cada lunes: cuántas personas escanearon tu QR. Sabes si está funcionando sin abrir nada.</p></div></div>
+      <div class="item"><span class="n">4</span><div><b>Tu conteo semanal por texto, gratis</b><p>Cada lunes: cuántas personas tocaron tu postal o escanearon el QR. Sabes si está funcionando sin abrir nada.</p></div></div>
     </div>
     <div class="bono">
       <div class="tag">Bono<br>primeros 100</div>
@@ -210,12 +218,12 @@ details p { margin-top: .6rem; color: var(--gris); }
     <span class="mono etiqueta" style="color:var(--sol)">Incluido: Reto 7 días</span>
     <h2>Una cosa al día. <em class="s">Cinco minutos.</em></h2>
     <div class="dias">
-      <div class="dia hoy"><span class="mono">Día 1</span><p>Pon el cartel en la caja. Pide tu primera reseña.</p></div>
+      <div class="dia hoy"><span class="mono">Día 1</span><p>Manda tu enlace por WhatsApp a 10 clientes de esta semana.</p></div>
       <div class="dia"><span class="mono">Día 2</span><p>Enséñale las 7 palabras a tu equipo.</p></div>
-      <div class="dia"><span class="mono">Día 3</span><p>Tarjetas en las mesas o en las bolsas.</p></div>
+      <div class="dia"><span class="mono">Día 3</span><p>Llegó el correo: una postal en la caja, otra en la puerta.</p></div>
       <div class="dia"><span class="mono">Día 4</span><p>Contesta cada reseña nueva.</p></div>
       <div class="dia"><span class="mono">Día 5</span><p>Pon tu QR en Instagram y WhatsApp.</p></div>
-      <div class="dia"><span class="mono">Día 6</span><p>Mira tu conteo de escaneos.</p></div>
+      <div class="dia"><span class="mono">Día 6</span><p>Mira tu conteo: toques y escaneos.</p></div>
       <div class="dia"><span class="mono">Día 7</span><p>Compara: reseñas antes y ahora.</p></div>
     </div>
   </div>
@@ -228,13 +236,13 @@ details p { margin-top: .6rem; color: var(--gris); }
     <div class="dos">
       <div class="garantia">
         <div class="sello" style="max-width:none"><div class="disco">Primera<br>Reseña</div><div><b>Garantía Primera Reseña</b><span>7 días</span></div></div>
-        <p class="grande">Pon el cartel en tu caja. Si en 7 días no recibes ni una reseña nueva en Google, te devolvemos los $17 y te quedas con todo.</p>
+        <p class="grande">Pon la postal en tu caja. Si en los 7 días después de que te llegue no recibes ni una reseña nueva en Google, te devolvemos los $17 y te quedas con todo.</p>
         <p class="gris" style="margin-top:.75rem">Solo nos mandas un texto. Sin preguntas.</p>
       </div>
       <div class="porque">
         <span class="mono" style="color:var(--sol)">¿Por qué solo $17?</span>
         <p style="margin-top:.75rem;font-size:1.125rem">Te lo decimos claro: queremos que lo pruebes hoy, sin pensarlo mucho.</p>
-        <p>Cuando las reseñas empiezan a llegar, muchos dueños nos piden lo próximo: <b>que las contestemos por ellos</b> y que el cartel nunca deje de pedir. Eso es nuestro servicio mensual. Si lo quieres, te lo ofrecemos. Si no, el kit es tuyo y te sirve igual.</p>
+        <p>Cuando las reseñas empiezan a llegar, muchos dueños nos piden lo próximo: <b>que las contestemos por ellos</b> y que la postal nunca deje de pedir. Eso es nuestro servicio mensual. Si lo quieres, te lo ofrecemos. Si no, el kit es tuyo y te sirve igual.</p>
       </div>
     </div>
   </div>
@@ -243,7 +251,7 @@ details p { margin-top: .6rem; color: var(--gris); }
 <section id="orden" style="padding-top:0">
   <div class="envoltura">
     <span class="mono etiqueta">Tu orden</span>
-    <h2>Recíbelo hoy. <em class="s">Úsalo hoy.</em></h2>
+    <h2>Tu enlace hoy. <em class="s">Tus postales esta semana.</em></h2>
     <div class="checkout">
       <div>
         <div class="lanzamiento">
@@ -254,25 +262,26 @@ details p { margin-top: .6rem; color: var(--gris); }
         <div class="reglas">
           <span>Reseñas reales</span><span>A todos se les pide igual</span><span>Nunca regalos por reseñas</span><span>Así lo pide Google</span>
         </div>
-        <p class="gris" style="margin-top:1.25rem">Los dos extras son opcionales. Normalmente vienen incluidos en el plan mensual de LlegaPR; aquí los puedes añadir sueltos.</p>
+        <p class="gris" style="margin-top:1.25rem">Los dos extras son opcionales. Envío por correo en Puerto Rico incluido; tarda unos días hábiles.</p>
       </div>
       <form class="orden" action="oto.html" aria-label="Orden del Kit Llega">
         <label class="campo">Nombre de tu negocio<input type="text" placeholder="Café del Pueblo" autocomplete="organization"></label>
-        <label class="campo">Tu celular (te mandamos el kit por texto)<input type="tel" placeholder="787 555 0123" autocomplete="tel"></label>
-        <div class="linea"><span>Kit Llega + Reto 7 días + conteo semanal</span><b><s>$27</s>$17</b></div>
+        <label class="campo">Tu celular (te mandamos el enlace por texto)<input type="tel" placeholder="787 555 0123" autocomplete="tel"></label>
+        <label class="campo">Dirección para el correo<input type="text" placeholder="Calle, número, pueblo, código postal" autocomplete="street-address"></label>
+        <div class="linea"><span>2 Postales Llega + enlace + Reto 7 días + conteo semanal</span><b><s>$27</s>$17</b></div>
         <div class="bump">
           <span class="por">Extra opcional · Las 50 Respuestas Salvavidas</span>
           <label><input type="checkbox" data-p="9"> Sí, quiero contestar cada reseña en 30 segundos (+$9)</label>
           <p>Conseguir más reseñas, contestarlas rápido y <b>hasta</b> calmar al cliente molesto requiere esto: 50 respuestas listas para cada tipo de reseña, incluida la de 1 estrella y la que parece falsa. Copias, cambias el nombre y listo.</p>
         </div>
         <div class="bump">
-          <span class="por">Extra opcional · Stand Llega acrílico</span>
-          <label><input type="checkbox" data-p="29"> Sí, quiero el stand listo sin imprimir nada (+$29)</label>
-          <p>Te enviamos el stand acrílico de LlegaPR con tu QR, listo para la caja. Se ve profesional, no se moja y no se dobla. Envío en Puerto Rico incluido.</p>
+          <span class="por">Extra opcional · Paquete Mesas</span>
+          <label><input type="checkbox" data-p="19"> Sí, quiero 6 postales más para mis mesas y la barra (+$19)</label>
+          <p>Cada mesa pide sola: el cliente toca la postal mientras espera la cuenta. Van en el mismo sobre, con tu mismo chip y tu mismo QR. Envío incluido.</p>
         </div>
         <div class="total"><span>Total</span><span id="total">$17</span></div>
-        <label class="consent"><input type="checkbox" checked> Acepto recibir textos de LlegaPR sobre mi kit y mi conteo semanal. Responde STOP para salir.</label>
-        <button class="boton ancho" type="submit">Pagar y recibir mi kit<small>Pago seguro · Garantía Primera Reseña</small></button>
+        <label class="consent"><input type="checkbox" checked> Acepto recibir textos de LlegaPR sobre mi kit, mi envío y mi conteo semanal. Responde STOP para salir.</label>
+        <button class="boton ancho" type="submit">Pagar y recibir mi enlace hoy<small>Pago seguro · Garantía Primera Reseña</small></button>
       </form>
     </div>
   </div>
@@ -285,10 +294,11 @@ details p { margin-top: .6rem; color: var(--gris); }
     <div class="preguntas">
       <details><summary>¿Y si me dejan una reseña mala?</summary><p>Le pides a todos igual, así que ves la foto real. Y la mayoría de tus clientes están contentos: son los que nunca escriben porque nadie se lo pide. Con Las 50 Respuestas sabes qué contestar si llega una mala.</p></details>
       <details><summary>¿Esto lo permite Google?</summary><p>Sí. Clientes reales, a todos se les pide igual y nadie recibe premios por reseñar. Es exactamente lo que Google pide.</p></details>
-      <details><summary>¿Tengo que saber de tecnología?</summary><p>No. Te llega un texto con un enlace. Imprimes el cartel, lo pones en la caja y ya. Son 15 minutos.</p></details>
+      <details><summary>¿Tengo que saber de tecnología?</summary><p>No. Abres el sobre, doblas la postal y la pones en la caja. El chip ya viene con tu enlace. Son 2 minutos.</p></details>
+      <details><summary>¿Todos los teléfonos leen el chip?</summary><p>La mayoría de los de hoy: los iPhone desde el XS y casi todos los Android con NFC lo leen con solo acercarlos, sin abrir ninguna app. Si un teléfono no lo lee, al lado está el QR, que abre lo mismo.</p></details>
       <details><summary>¿Hay mensualidad?</summary><p>No. Son $17 una vez. El conteo semanal por texto es gratis y lo puedes parar con STOP.</p></details>
       <details><summary>¿Le doy algo al cliente por la reseña?</summary><p>No, nunca. Dar premios por reseñas va contra las reglas de Google y de la FTC. Las 7 palabras funcionan sin regalar nada.</p></details>
-      <details><summary>¿Cuándo lo recibo?</summary><p>Hoy. Te mandamos el kit por texto y email el mismo día. El stand acrílico, si lo pides, llega por correo en unos días.</p></details>
+      <details><summary>¿Cuándo lo recibo?</summary><p>Tu enlace de reseñas te llega hoy por texto, para que empieces por WhatsApp. Las postales salen por correo en 1 día hábil y llegan en unos días.</p></details>
     </div>
   </div>
 </section>
@@ -296,7 +306,7 @@ details p { margin-top: .6rem; color: var(--gris); }
 <section class="rojo cierre">
   <div class="envoltura">
     <h2>Tus clientes ya quieren dejarte la reseña. <em class="s" style="color:var(--tinta)">Pídesela.</em></h2>
-    <p>$17 una vez. Lo pones hoy. Si no llega ni una en 7 días, te devolvemos todo.</p>
+    <p>$17 una vez, con envío. Si no llega ni una reseña en los 7 días después de recibirla, te devolvemos todo.</p>
     <a class="boton tinta" href="#orden">Quiero mi Kit Llega · $17</a>
   </div>
 </section>

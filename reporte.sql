@@ -4,7 +4,7 @@
 
 -- 1. Visitas por enlace
 SELECT business, use, COUNT(*) AS visitas,
-       SUM(via = 'qr') AS escaneadas, SUM(via = 'escrito') AS escritas
+       SUM(via = 'qr') AS escaneadas, SUM(via = 'nfc') AS tocadas, SUM(via = 'escrito') AS escritas
 FROM visits
 WHERE datetime(ts, '-4 hours') >= date('now', '-4 hours', 'start of month', '-1 month')
   AND datetime(ts, '-4 hours') <  date('now', '-4 hours', 'start of month')

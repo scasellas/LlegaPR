@@ -66,6 +66,12 @@ test('los atajos --resena, --mapa y --wa apuntan a Google y WhatsApp', async () 
 
   const enlace = crearEnlace({ business: 'cafe', opciones: { resena: 'ChIJabc123' } });
   assert.equal(enlace.urlQR, 'https://llegapr.com/cafe/resena?qr');
+  assert.equal(enlace.urlNFC, 'https://llegapr.com/cafe/resena?nfc');
+  // El chip de la postal se cuenta como tocado, y la marca no llega a Google.
+  const tocado = await visitar(DB, '/cafe/resena?nfc');
+  assert.equal(tocado.headers.get('Location'), 'https://search.google.com/local/writereview?placeid=ChIJabc123');
+  const vias = db.prepare("SELECT via FROM visits WHERE use = 'resena' ORDER BY id").all().map((v) => v.via);
+  assert.deepEqual(vias, ['qr', 'nfc']);
   const svg = await qrSVG(enlace);
   assert.match(svg, /LlegaPR\.com\/cafe\/resena/);
   assert.match(svg, /Escanea y llega\./);

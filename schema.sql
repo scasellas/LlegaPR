@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS visits (
   ts       TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),  -- UTC
   city     TEXT,
   device   TEXT NOT NULL,                  -- 'iphone', 'android', 'computadora', 'otro'
-  via      TEXT NOT NULL CHECK (via IN ('qr', 'escrito'))
+  via      TEXT NOT NULL CHECK (via IN ('qr', 'nfc', 'escrito'))  -- escaneado, tocado (chip NFC) o escrito
 );
 
 CREATE INDEX IF NOT EXISTS visits_link_ts ON visits (business, use, ts);

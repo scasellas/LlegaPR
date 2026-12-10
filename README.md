@@ -87,7 +87,7 @@ To change or remove a link, edit the `links` table with `npx wrangler d1 execute
 
 ## How visits are counted
 
-- The QR carries `?qr`, the printed text does not. That is how a visit is marked scanned (`qr`) or typed (`escrito`).
+- The QR carries `?qr`, an NFC chip carries `?nfc` (`urlNFC` from `scripts/nuevo.js`; write it to the tag with any NFC app), the printed text carries neither. That is how a visit is marked scanned (`qr`), tapped (`nfc`) or typed (`escrito`). The marker is never passed on to the destination.
 - A visit stores link, time (UTC), city, device and scanned-or-typed. No IP addresses, no names, no cookies.
 - Bots and link previews are forwarded but not counted. Expired links are not counted.
 - Tags the visitor brings (an affiliate id, say) pass through to the destination. The link's own campaign tags win over the visitor's.

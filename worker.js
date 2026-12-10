@@ -5,8 +5,11 @@ import { paginaResenas, resenasDeEjemplo } from './resenas.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
 const NO_EXISTE = 'Este enlace no existe o ya terminó.';
-// Marca que lleva el código QR impreso. No se reenvía al destino.
+// Marcas que lleva cada enlace impreso: ?qr en el código QR, ?nfc en el chip de la postal.
+// No se reenvían al destino.
 const MARCA_QR = 'qr';
+const MARCA_NFC = 'nfc';
+const MARCAS = new Set([MARCA_QR, MARCA_NFC]);
 
 export default {
   async fetch(request, env, ctx) {
@@ -57,7 +60,7 @@ export default {
         use,
         request.cf?.city ?? null,
         dispositivo(ua),
-        url.searchParams.has(MARCA_QR) ? 'qr' : 'escrito'
+        url.searchParams.has(MARCA_NFC) ? 'nfc' : url.searchParams.has(MARCA_QR) ? 'qr' : 'escrito'
       ).run().catch((e) => console.error('No se anotó la visita:', e));
       ctx.waitUntil(visita);
     }
@@ -71,7 +74,7 @@ export default {
 function destino(link, delVisitante) {
   const d = new URL(link.destination);
   for (const [k, v] of delVisitante) {
-    if (k !== MARCA_QR && !d.searchParams.has(k)) d.searchParams.set(k, v);
+    if (!MARCAS.has(k) && !d.searchParams.has(k)) d.searchParams.set(k, v);
   }
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) {
     if (link[k]) d.searchParams.set(k, link[k]);
