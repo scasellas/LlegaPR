@@ -173,18 +173,26 @@ Tap Tag (taptag.shop/pages/white-label-program) prints and programs NFC products
 | Fits Doble o Nada (we eat the cost, $49/month)? | Yes, as table cards | Maybe, premium card | **Yes, likely: could replace the acrylic stand (~$20–30) with no inventory, no encoding, shipped programmed** |
 | Work for us | Print, encode, stuff, mail | None | None |
 
-**Partner prices, worked out (2026-12-10).** Retail prices read from each product's Shopify listing today; partner price = retail minus their published discount, per order, counting all sizes and colors of one product together. Add **$8 shipping per US order** (one order can hold many units). Their settings page shows the official numbers after signup; these should match.
+**Partner prices, confirmed from Tap Tag's partner price list (2026-12-10).** Per unit, by how many of one product are in one order (all colors and sizes count together). Add **$8 shipping per US order**. Classic cards and products made just for one partner are a flat price at any quantity (the 1–9 price). Relevant products only; the full list is on the partner settings page.
 
-| Product | Retail | 1–9 (−30%) | 10–99 (−50%) | 100–249 (−60%) | 250–499 (−65%) | 1,000+ (−70%) |
-|---|---|---|---|---|---|---|
-| Google Review Tap Card (ready-made, plastic card) | $19.95 | $13.97 | $9.98 | $7.98 | $6.98 | $5.99 |
-| Custom Tap Review Card (our logo) | $29.95 | $20.97 | $14.98 | $11.98 | $10.48 | $8.99 |
-| Google Tap QR Review Standup Sign, small 4×2.75 in | $29.95 | $20.97 | $14.98 | $11.98 | $10.48 | $8.99 |
-| Google Tap QR Review Standup Sign, large 5.75×4 in | $39.95 | $27.97 | $19.98 | $15.98 | $13.98 | $11.99 |
-| Custom Standup Counter Sign, small (our design) | $44.95 | $31.47 | $22.48 | $17.98 | $15.73 | $13.49 |
-| Custom Standup Counter Sign, large (our design) | $69.95 | $48.97 | $34.98 | $27.98 | $24.48 | $20.99 |
-| Custom Sticky Counter Plate (120 mm) | $39.95 | $27.97 | $19.98 | $15.98 | $13.98 | $11.99 |
-| Original Sticky Tap Tag (30 mm) | $7.95 | $5.57 | $3.98 | $3.18 | $2.78 | $2.39 |
+| Product | Retail | 1–9 | 10–99 | 100–249 | 250–499 | 500–999 | 1,000+ |
+|---|---|---|---|---|---|---|---|
+| Standup Sign, small 4×2.75 in, white (Google design) | $29.95 | $20.97 | $14.98 | $11.98 | $10.48 | $9.88 | $8.99 |
+| Standup Sign, large 5.75×4 in, white | $39.95 | $27.97 | $19.98 | $15.98 | $13.98 | $13.18 | $11.99 |
+| Custom Standup Sign, small 2.75×3.9 in (our design) | $44.95 | $31.47 | $22.48 | $17.98 | $15.73 | $14.83 | $13.49 |
+| Custom Standup Sign, large 4.33×5.7 in | $69.95 | $48.97 | $34.98 | $27.98 | $24.48 | $23.08 | $20.99 |
+| Review Acrylic Plate | $24.95 | $17.47 | $12.48 | $9.98 | $8.73 | $8.23 | $7.49 |
+| Counter Plate (sticky, 120 mm) | $29.95 | $20.97 | $14.98 | $11.98 | $10.48 | $9.88 | $8.99 |
+| Custom Counter Plate | $39.95 | $27.97 | $19.98 | $15.98 | $13.98 | $13.18 | $11.99 |
+| Window Review Sticker | $29.95 | $20.97 | $14.98 | $11.98 | $10.48 | $9.88 | $8.99 |
+| Review Card | $19.95 | $13.97 | $9.98 | $7.98 | $6.98 | $6.58 | $5.99 |
+| Custom Review Card | $29.95 | $20.97 | $14.98 | $11.98 | $10.48 | $9.88 | $8.99 |
+| Review Card (Trustpilot, TripAdvisor, interchangeable) | $14.95 | $10.47 | $7.48 | $5.98 | $5.23 | $4.93 | $4.49 |
+| Review Sticky Tag | $16.95 | $11.87 | $8.48 | $6.78 | $5.93 | $5.59 | $5.09 |
+| Custom Sticky Tag | $14.95 | $10.47 | $7.48 | $5.98 | $5.23 | $4.93 | $4.49 |
+| Sticky Tap Tag (30 mm) | $7.95 | $5.57 | $3.98 | $3.18 | $2.78 | $2.62 | $2.39 |
+
+Open question for Tap Tag: does "products made just for you" (flat price) cover the Custom Standup Sign with LlegaPR's design on it, or only tailored products outside the catalog? The list shows volume prices for the Custom items, so probably only tailored ones, but ask before ordering.
 
 What that means for each use:
 
@@ -193,10 +201,11 @@ What that means for each use:
 | Kit Llega ($17), blind-shipped per buyer | 1 ready-made card per order | $13.97 + $8 = **$21.97** | Loses ~$5 per kit. Our postcard: ~$2.50 |
 | Kit Llega, batch to us, we re-mail | 100+ ready-made cards | $7.98 + ~$0.80 mail = **~$8.80** | Keeps ~$8 of $17 vs. ~$14.50 with our postcard |
 | Doble o Nada counter stand, branded | 10+ custom small standup signs | **$22.48** each (+$8 per batch) | About the same as the acrylic stand estimate ($20–30), but arrives programmed, no inventory of chips or encoding |
-| Same, ready-made Google design | 10+ small standup signs | **$14.98** | Cheapest good-looking stand; says Google, not LlegaPR |
+| Same, ready-made Google design | 10+ small standup signs | **$14.98** | Says Google, not LlegaPR |
+| Cheapest stand | 10+ Review Acrylic Plates | **$12.48** | Acrylic, already programmed; check the look |
 | Extra stand for a client ($35 on our price list) | 1 small standup, blind-shipped | $20.97 + $8 = $28.97 | Thin; buy 10 at a time instead and keep ~$20 |
 
-Decision: **make the kit postcard ourselves** (the margins only work at about $2). **Try Tap Tag for the service's counter stand** and as a stopgap to launch before our own postcards exist. Two rules if we use them: (1) program the chip with **our** link (`llegapr.com/negocio/resena?nfc`, their "their own website" option), never straight to Google and never their "set up on arrival" dashboard, or we lose the tap count and the customer sees their name; (2) confirm the numbers above on their settings page after signing up for the free test account, then order 10 small custom standup signs as the service's stand.
+Decision: **make the kit postcard ourselves** (the margins only work at about $2). **Try Tap Tag for the service's counter stand** and as a stopgap to launch before our own postcards exist. Two rules if we use them: (1) program the chip with **our** link (`llegapr.com/negocio/resena?nfc`, their "their own website" option), never straight to Google and never their "set up on arrival" dashboard, or we lose the tap count and the customer sees their name; (2) ask whether our-design standup signs get the volume price, then order 10 small custom standup signs as the service's stand (or 10 Review Acrylic Plates at $12.48 if a plainer stand is fine).
 
 ### Checkout: order bumps (aim for a 30–40% take rate)
 
