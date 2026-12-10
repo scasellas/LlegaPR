@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap");
+/* Postal Llega: 5×7 in con 0.125 in de sangrado (5.25×7.25). Doblez a la mitad: tienda de 5×3.5 in. */
+@page { size: 5.25in 7.25in; margin: 0; }
+:root { --flamboyan: #FF4A1C; --tinta: #14110F; --sal: #F4EFE6; --sol: #FFC400; --papel: #FFFFFF;
+  --texto: "Bricolage Grotesque", Helvetica, Arial, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "DM Mono", ui-monospace, monospace; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 5.25in; height: 7.25in; }
+body { position: relative; overflow: hidden; font-family: var(--texto); color: var(--tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* Cada mitad: 5.25 × 3.625 in con sangrado. La zona segura queda 0.375 in dentro del borde de la hoja (0.25 in dentro del corte). */
+.mitad { position: absolute; left: 0; width: 5.25in; height: 3.625in; }
+.arriba { top: 0; }
+.abajo { top: 3.625in; }
+.girada { transform: rotate(180deg); }
+.mono { font: 500 7.5pt/1.25 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+/* Guías: solo en la vista previa (?guias), nunca en el PDF de imprenta */
+.guias .corte { position: absolute; inset: .125in; border: .5pt dashed #0a84ff; pointer-events: none; z-index: 9; }
+.guias .seguro { position: absolute; inset: .375in .375in; border: .5pt dotted #34c759; z-index: 9; }
+.guias .doblez { position: absolute; left: 0; right: 0; top: 3.625in; border-top: .75pt dashed #af52de; z-index: 9; }
+.guias .doblez::after { content: "DOBLEZ"; position: absolute; right: .15in; top: -.16in; font: 600 6pt var(--mono); color: #af52de; letter-spacing: .1em; }

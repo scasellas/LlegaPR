@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Postal Llega · exterior</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Mitad de abajo: cara del cliente (derecha cuando la tienda está parada) */
+.cliente { background: var(--flamboyan); color: var(--papel); }
+.cliente .marca { position: absolute; left: .375in; top: .3in; display: flex; align-items: center; gap: .06in; }
+.cliente .marca svg { width: .13in; }
+.cliente .marca span { font: 800 9pt/1 var(--texto); font-stretch: 85%; letter-spacing: -.02em; }
+.cliente .marca em { font: italic 400 9.5pt/1 var(--serif); }
+.cliente h1 { position: absolute; left: .375in; top: .5in; width: 2.3in; font-weight: 800; font-stretch: 78%; font-size: 21pt; line-height: .92; letter-spacing: -.035em; }
+.cliente h1 em { display: block; font: italic 400 30pt/.9 var(--serif); letter-spacing: -.01em; color: var(--sol); margin-bottom: .03in; }
+.toca { position: absolute; left: .44in; top: 1.82in; width: 1.18in; height: 1.18in; border-radius: 50%; background: var(--papel); color: var(--flamboyan);
+  display: grid; place-items: center; align-content: center; gap: .03in;
+  box-shadow: 0 0 0 .07in rgba(255,255,255,.28), 0 0 0 .15in rgba(255,255,255,.14); }
+.toca svg { width: .46in; }
+.toca b { font: 500 6.6pt/1 var(--mono); letter-spacing: .12em; color: var(--tinta); }
+.pista { position: absolute; left: 1.82in; top: 2.12in; width: .92in; font-size: 8pt; line-height: 1.15; font-weight: 600; }
+.pista .flecha { display: block; font-size: 13pt; line-height: 1; margin-bottom: .02in; }
+/* Cuadro para la etiqueta de 2×2 in con el QR y el nombre del negocio */
+.cuadro { position: absolute; left: 2.78in; top: .5in; width: 2.05in; height: 2.05in; border-radius: .14in; background: var(--papel); }
+.cuadro i { position: absolute; width: .16in; height: .16in; border-color: var(--flamboyan); border-style: solid; }
+.cuadro i:nth-child(1) { left: .08in; top: .08in; border-width: 1.2pt 0 0 1.2pt; }
+.cuadro i:nth-child(2) { right: .08in; top: .08in; border-width: 1.2pt 1.2pt 0 0; }
+.cuadro i:nth-child(3) { left: .08in; bottom: .08in; border-width: 0 0 1.2pt 1.2pt; }
+.cuadro i:nth-child(4) { right: .08in; bottom: .08in; border-width: 0 1.2pt 1.2pt 0; }
+.cuadro .aqui { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 500 6.5pt/1.4 var(--mono); letter-spacing: .1em; color: #c9c3ba; text-transform: uppercase; }
+.cuadro .etiqueta { position: absolute; inset: .025in; }
+.escanea { position: absolute; left: 2.85in; top: 2.66in; width: 2.05in; text-align: center; }
+.escanea b { display: block; font-size: 9pt; font-weight: 700; }
+.escanea span { font: 500 6.3pt/1.3 var(--mono); letter-spacing: .1em; opacity: .85; }
+/* Mitad de arriba (girada): cara del equipo, hacia quien cobra */
+.equipo { background: var(--tinta); color: var(--papel); }
+.equipo .mono { position: absolute; left: .375in; top: .3in; color: var(--sol); }
+.equipo .di { position: absolute; left: .375in; top: .62in; font-size: 11pt; font-weight: 700; }
+.equipo blockquote { position: absolute; left: .375in; top: .86in; width: 4.5in; font: italic 400 30pt/.98 var(--serif); letter-spacing: -.01em; }
+.equipo blockquote .n { color: var(--sol); }
+.equipo .senala { position: absolute; left: .375in; top: 2.02in; font-size: 11pt; font-weight: 700; color: var(--sol); }
+.equipo .reglas { position: absolute; left: .375in; right: .375in; bottom: .34in; display: flex; justify-content: space-between; border-top: .6pt solid rgba(255,255,255,.25); padding-top: .09in; font: 500 6.4pt/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="mitad arriba girada equipo">
+  <span class="mono">Para tu equipo · Al cobrar</span>
+  <p class="di">Di estas 7 palabras:</p>
+  <blockquote>"Si te gustó, déjanos una reseña aquí."</blockquote>
+  <p class="senala">…y señala la postal. Nada más.</p>
+  <div class="reglas"><span>A todos por igual</span><span>Nunca regalos por reseñas</span><span>LlegaPR.com</span></div>
+</div>
+
+<div class="mitad abajo cliente">
+  <div class="marca"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#fff" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><path fill="#FFC400" d="M12 4.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg><span>Llega<em>PR</em></span></div>
+  <h1><em>¿Te gustó?</em>Déjanos tu reseña en Google.</h1>
+  <div class="toca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg><b>Toca aquí</b></div>
+  <p class="pista"><span class="flecha">←</span>Acerca tu teléfono. Se abre solo.</p>
+  <div class="cuadro"><i></i><i></i><i></i><i></i><div class="aqui">Etiqueta<br>2 × 2 in</div><div class="etiqueta" id="etiqueta"></div></div>
+  <div class="escanea"><b>o escanea el código</b><span>Sin app · 30 segundos</span></div>
+</div>
+
+<div class="corte"></div><div class="seguro"></div><div class="doblez"></div>
+<script>if (location.search.includes('guias')) document.body.classList.add('guias');
+const e = new URLSearchParams(location.search).get('etiqueta'); if (e) document.getElementById('etiqueta').innerHTML = '<img src="' + e + '" style="width:100%;height:100%">';</script>
+</body>
+</html>

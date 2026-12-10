@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Postal Llega · interior</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+/* El interior no se ve con la tienda parada: es para el dueño al abrir el sobre, y marca dónde va el chip.
+   Impresión a doble cara volteando por el lado largo: el interior queda en espejo izquierda-derecha.
+   "Toca aquí" está centrado a 1.03 in del borde izquierdo de la hoja por fuera, así que aquí el chip va a 5.25 − 1.03 = 4.22 in. */
+body { background: var(--sal); }
+.dueno .mono { position: absolute; left: .375in; top: .42in; color: var(--flamboyan); }
+.dueno h2 { position: absolute; left: .375in; top: .62in; font-weight: 800; font-stretch: 80%; font-size: 17pt; line-height: .95; letter-spacing: -.03em; }
+.dueno h2 em { font: italic 400 19pt var(--serif); color: var(--flamboyan); }
+.dueno ol { position: absolute; left: .375in; top: 1.22in; width: 4.4in; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .14in; }
+.dueno li { font-size: 8pt; line-height: 1.25; }
+.dueno li b { display: grid; place-items: center; width: .26in; height: .26in; border-radius: 50%; background: var(--flamboyan); color: var(--papel); font-size: 9pt; margin-bottom: .06in; }
+.dueno li strong { display: block; font-size: 9pt; margin-bottom: .02in; }
+.dueno .lunes { position: absolute; left: .375in; right: .375in; bottom: .34in; border-top: .6pt solid #d9d2c6; padding-top: .09in; display: flex; justify-content: space-between; font-size: 7.5pt; }
+.dueno .lunes span:last-child { font: 500 6.4pt/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8a8178; }
+.chip .spot { position: absolute; left: calc(4.22in - .62in); top: calc(2.45in - .62in); width: 1.24in; height: 1.24in; border-radius: 50%; border: 1pt dashed #c9c3ba; display: grid; place-items: center; text-align: center; font: 500 6pt/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #b0a89d; }
+.chip .nota { position: absolute; left: .375in; top: 1.95in; width: 2.6in; font-size: 7.5pt; line-height: 1.3; color: #8a8178; }
+.chip .nota b { color: var(--tinta); }
+</style>
+</head>
+<body>
+<div class="mitad arriba dueno">
+  <span class="mono">Tu Postal Llega</span>
+  <h2>Pónla hoy. <em>Pide desde mañana.</em></h2>
+  <ol>
+    <li><b>1</b><strong>Dóblala</strong>Por la línea del medio, con el lado naranja hacia afuera.</li>
+    <li><b>2</b><strong>Ponla donde se paga</strong>Al lado de la caja. El naranja mira al cliente; el negro, a quien cobra.</li>
+    <li><b>3</b><strong>Di las 7 palabras</strong>Están del lado negro. A todos por igual, sin regalar nada.</li>
+  </ol>
+  <div class="lunes"><span>Cada lunes te mandamos por texto cuántos la tocaron.</span><span>¿Dudas? LlegaPR.com</span></div>
+</div>
+<div class="mitad abajo chip">
+  <p class="nota"><b>Aquí adentro va el chip.</b> No le pongas cinta ni metal encima: el teléfono lo lee a través del papel.</p>
+  <div class="spot">Chip<br>NFC</div>
+</div>
+<div class="corte"></div><div class="seguro"></div><div class="doblez"></div>
+<script>if (location.search.includes('guias')) document.body.classList.add('guias');</script>
+</body>
+</html>

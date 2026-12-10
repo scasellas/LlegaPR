@@ -85,3 +85,15 @@ Still fine against $17. The earlier estimate of $0.40–0.60 a card was right at
 5. Take a sealed envelope with 2 cards to the post office and ask whether it's machinable at 1 oz.
 6. Mail one to yourself to check it arrives flat and still reads.
 7. Then order 1,000+ chips from Alibaba and buy the USB writer once orders pick up.
+
+## Imprimirla en casa (impresora + Cricut)
+
+Sí sirve, y para los primeros 50–100 kits es más simple que la imprenta: cada postal sale con el QR y el nombre del negocio impresos, sin etiqueta.
+
+1. `node scripts/postal.js cafe "Café del Pueblo"` → `docs/postal/salida/exterior-cafe.pdf` e `interior-cafe.pdf` (hoja de 5.25 × 7.25 in con sangrado).
+2. Imprime a doble cara, **volteando por el lado largo**, en cartulina de 100–110 lb (cover). Es más fina que la de 16 pt: se para igual, pesa menos para el correo y el chip se lee igual.
+3. Corta: la impresora de casa no imprime hasta el borde, así que el sangrado se corta. Con Cricut usa *Print Then Cut* (área máxima ≈ 6.75 × 9.25 in; la hoja de 5.25 × 7.25 cabe) o una guillotina de papel a 5 × 7.
+4. Marca el doblez: herramienta de *scoring* de la Cricut Maker, o regla y un bolígrafo sin tinta.
+5. Pega el chip en el círculo punteado de adentro, prográmalo y ciérralo con candado.
+
+Ojo con la tinta: el fondo naranja y el negro cubren casi toda la hoja. En inyección de tinta sale caro por postal; una láser a color cuesta bastante menos por hoja. Cuando pases de ~100 al mes, vuelve a la imprenta con el cuadro para etiqueta (`node scripts/postal.js`).
