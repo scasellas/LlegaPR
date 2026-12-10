@@ -164,16 +164,39 @@ Test before launch: mail one to yourself, check it arrives flat and the chip sti
 
 ### Make it ourselves or use Tap Tag's white label? (checked 2026-12-10)
 
-Tap Tag (taptag.shop/pages/white-label-program) prints and programs NFC products (NTAG213) in New York and blind-ships them with no Tap Tag branding. Free to join, $200 refundable deposit, partner price = retail − 30% (50% off at 10+ of one product in one order, 60% at 100+), flat $8 shipping per US order, USPS Ground 5–7 business days. Their own example: a Google review card at a **$17.47 partner price + $8 shipping**. Real per-product prices only show after signing up (free, starts in test mode).
+Tap Tag (taptag.shop/pages/white-label-program) prints and programs NFC products (NTAG213) in New York and blind-ships them with no Tap Tag branding. Free to join, $200 refundable deposit, partner price = retail − 30% (50% off at 10+ of one product in one order, 60% at 100+), flat $8 shipping per US order, USPS Ground 5–7 business days. Their page's example shows a $17.47 partner price + $8 shipping; the real per-product prices are in the table below.
 
 | | Our postcard | Tap Tag review card | Tap Tag L-sign (counter stand) |
 |---|---|---|---|
-| Cost per kit, delivered | ≈ $2–2.50 | ≈ $25 (example price + $8) | not shown until signup |
+| Cost per kit, delivered | ≈ $2–2.50 | $21.97 one at a time; ~$8.80 bought by the 100 | $14.98–22.48 at 10+ |
 | Fits the $17 kit? | Yes | **No: costs more than the kit sells for** | No |
 | Fits Doble o Nada (we eat the cost, $49/month)? | Yes, as table cards | Maybe, premium card | **Yes, likely: could replace the acrylic stand (~$20–30) with no inventory, no encoding, shipped programmed** |
 | Work for us | Print, encode, stuff, mail | None | None |
 
-Decision: **make the kit postcard ourselves** (the margins only work at about $2). **Try Tap Tag for the service's counter stand** and as a stopgap to launch before our own postcards exist. Two rules if we use them: (1) program the chip with **our** link (`llegapr.com/negocio/resena?nfc`, their "their own website" option), never straight to Google and never their "set up on arrival" dashboard, or we lose the tap count and the customer sees their name; (2) check the real partner price of the L-sign and of a 100-card order after signing up for the free test account.
+**Partner prices, worked out (2026-12-10).** Retail prices read from each product's Shopify listing today; partner price = retail minus their published discount, per order, counting all sizes and colors of one product together. Add **$8 shipping per US order** (one order can hold many units). Their settings page shows the official numbers after signup; these should match.
+
+| Product | Retail | 1–9 (−30%) | 10–99 (−50%) | 100–249 (−60%) | 250–499 (−65%) | 1,000+ (−70%) |
+|---|---|---|---|---|---|---|
+| Google Review Tap Card (ready-made, plastic card) | $19.95 | $13.97 | $9.98 | $7.98 | $6.98 | $5.99 |
+| Custom Tap Review Card (our logo) | $29.95 | $20.97 | $14.98 | $11.98 | $10.48 | $8.99 |
+| Google Tap QR Review Standup Sign, small 4×2.75 in | $29.95 | $20.97 | $14.98 | $11.98 | $10.48 | $8.99 |
+| Google Tap QR Review Standup Sign, large 5.75×4 in | $39.95 | $27.97 | $19.98 | $15.98 | $13.98 | $11.99 |
+| Custom Standup Counter Sign, small (our design) | $44.95 | $31.47 | $22.48 | $17.98 | $15.73 | $13.49 |
+| Custom Standup Counter Sign, large (our design) | $69.95 | $48.97 | $34.98 | $27.98 | $24.48 | $20.99 |
+| Custom Sticky Counter Plate (120 mm) | $39.95 | $27.97 | $19.98 | $15.98 | $13.98 | $11.99 |
+| Original Sticky Tap Tag (30 mm) | $7.95 | $5.57 | $3.98 | $3.18 | $2.78 | $2.39 |
+
+What that means for each use:
+
+| Use | How we'd order | Cost to us | vs. doing it ourselves |
+|---|---|---|---|
+| Kit Llega ($17), blind-shipped per buyer | 1 ready-made card per order | $13.97 + $8 = **$21.97** | Loses ~$5 per kit. Our postcard: ~$2.50 |
+| Kit Llega, batch to us, we re-mail | 100+ ready-made cards | $7.98 + ~$0.80 mail = **~$8.80** | Keeps ~$8 of $17 vs. ~$14.50 with our postcard |
+| Doble o Nada counter stand, branded | 10+ custom small standup signs | **$22.48** each (+$8 per batch) | About the same as the acrylic stand estimate ($20–30), but arrives programmed, no inventory of chips or encoding |
+| Same, ready-made Google design | 10+ small standup signs | **$14.98** | Cheapest good-looking stand; says Google, not LlegaPR |
+| Extra stand for a client ($35 on our price list) | 1 small standup, blind-shipped | $20.97 + $8 = $28.97 | Thin; buy 10 at a time instead and keep ~$20 |
+
+Decision: **make the kit postcard ourselves** (the margins only work at about $2). **Try Tap Tag for the service's counter stand** and as a stopgap to launch before our own postcards exist. Two rules if we use them: (1) program the chip with **our** link (`llegapr.com/negocio/resena?nfc`, their "their own website" option), never straight to Google and never their "set up on arrival" dashboard, or we lose the tap count and the customer sees their name; (2) confirm the numbers above on their settings page after signing up for the free test account, then order 10 small custom standup signs as the service's stand.
 
 ### Checkout: order bumps (aim for a 30–40% take rate)
 
