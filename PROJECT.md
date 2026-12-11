@@ -100,7 +100,7 @@ Not checked: whether the HighLevel plan includes the reputation tools, unlimited
 - **Separate business:** businesses sign up with and pay ReviewsPR.
 - **Ad tracking is Estable's.** Estable sells and bills it (e.g. to the ad seller Christian, Concepta Advertising Group); ReviewsPR provides the links (`reviewspr.com/<client>/bb1` and so on). No fee between them while both have the same owner. Write one down if either business takes on a partner or is sold.
 - **Free promotion:** every billboard, newspaper ad and radio spot with a tracking code shows or says "ReviewsPR.com/…". People who type just `reviewspr.com` land on the home page, which sells the review service.
-- **Referrals both ways:** Estable sends its clients to ReviewsPR; ReviewsPR sends businesses with weak websites to Estable. Fees not set.
+- **Referrals both ways:** Estable sends its clients to ReviewsPR; ReviewsPR sends businesses with weak websites to Estable. Fees not set. **How (2026-12-11):** a P.D. in the one email 15 days after delivery: «¿Tienes página web?», says Estable has the same owner, reply «web» to hear back. No price, no follow-up email. Not on the home page, the upsells or the thank-you page.
 - **Credit:** the home page footer says "Hecho por Estable Studio".
 
 ## Brand and copy
