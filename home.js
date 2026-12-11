@@ -54,34 +54,34 @@ const QR_ADORNO = (() => {
 const BENTO = (MARCA) => `
     <div class="bento">
       <article class="bt bt-stand sube">
-        <div class="bt-txt"><span class="mono">01 · El stand</span><h3>Se sostiene solo, donde cobras.</h3><p>Cabe al lado de la máquina de tarjetas sin estorbar, de frente a quien está pagando.</p></div>
+        <div class="bt-txt"><h3>Se sostiene solo, donde cobras.</h3><p>Cabe al lado de la máquina de tarjetas sin estorbar, de frente a quien está pagando.</p></div>
         <ul class="specs" aria-label="Medidas"><li>7 × 10 cm</li><li>PVC blanco · 4 mm</li><li>Chip + QR</li></ul>
         <div class="mini" aria-hidden="true"><div class="mini-cara"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><b class="g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></b><small>Reseñas <span>★★★★★</span></small><div class="mini-qr">${QR_ADORNO}</div><div class="franja"></div></div><div class="mini-base"></div></div>
       </article>
       <article class="bt bt-chip oscuro sube">
         <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><span>${MARCA('#FFC400', '#14110F')}</span></div>
-        <div class="bt-txt"><span class="mono">Chip</span><h3>Acercan el celular y se abre.</h3></div>
+        <div class="bt-txt"><h3>Acercan el celular y se abre.</h3></div>
       </article>
       <article class="bt bt-qr sube">
         <div class="qr-grande" aria-hidden="true">${QR_ADORNO}</div>
-        <div class="bt-txt"><span class="mono">QR</span><h3>¿Sin chip? La cámara.</h3></div>
+        <div class="bt-txt"><h3>¿Sin chip? La cámara.</h3></div>
       </article>
       <article class="bt bt-prog sube">
-        <div class="bt-txt"><span class="mono">02 · ${RECIBES[1][0]}</span><h3>Lo sacas de la caja y funciona.</h3><p>Antes de salir lo enlazamos con la página de reseñas de tu negocio en Google. No tienes que configurar nada. Solo necesitas tu perfil de negocio en Google.</p></div>
+        <div class="bt-txt"><h3>Lo sacas de la caja y funciona.</h3><p>Antes de salir lo enlazamos con la página de reseñas de tu negocio en Google. No tienes que configurar nada. Solo necesitas tu perfil de negocio en Google.</p></div>
         <div class="enlace" aria-hidden="true"><span class="pildora">${MARCA('#14110F', '#FFC400')} Stand</span><span class="raya"></span><span class="pildora blanca"><b class="g4"><i></i><i></i><i></i><i></i></b>Tu página de reseñas <em>✓</em></span></div>
       </article>
       <article class="bt bt-envio sube">
-        <span class="mono">03 · ${RECIBES[2][0]}</span>
+        
         <p class="grande">Cualquiera de los 78 pueblos.</p>
         <p>${RECIBES[2][1]}</p>
       </article>
       <article class="bt bt-app oscuro sube">
-        <span class="mono">Sin app</span>
+        
         <p class="grande">Ni la tuya, ni la de tu cliente.</p>
         <p>Abre la página de reseñas de Google en el navegador del celular.</p>
       </article>
       <a class="bt bt-gar sube" href="#garantia">
-        <span class="mono">Garantía</span>
+        
         <p class="grande"><b>14</b> días.</p>
         <p>Si no llega ni una reseña nueva, te devolvemos el dinero. <span class="ver">Cómo funciona →</span></p>
       </a>
@@ -137,6 +137,7 @@ export function paginaPrincipal(aviso = '') {
   --papel: #FFFFFF;
   --gris: #5E574F;
   --linea: #D9D0C2;
+  --superficie: #E9E2D6; --linea-osc: #3A342E; --texto-osc: #CFC8BC; --tenue-osc: #B9B1A6; --pie-osc: #8F877C;
   --titular: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --cursiva: "Instrument Serif", Georgia, serif;
   --mono: "DM Mono", ui-monospace, Menlo, monospace;
@@ -150,7 +151,7 @@ html { color-scheme: light; }
 body { margin: 0; background: var(--sal); color: var(--tinta); font: 400 1.0625rem/1.55 var(--titular); font-variation-settings: "wdth" 100; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url("${GRANO}"); opacity: .09; mix-blend-mode: multiply; }
 h1, h2, h3, p, ol, dl, dd { margin: 0; }
-h1, h2, h3 { font-weight: 800; font-stretch: 82%; letter-spacing: -.035em; line-height: .92; text-wrap: balance; }
+h1, h2, h3 { font-weight: 800; font-stretch: 82%; letter-spacing: -.035em; line-height: .92; text-wrap: pretty; }
 em { font-family: var(--cursiva); font-style: italic; font-weight: 400; letter-spacing: -.015em; }
 a { color: inherit; }
 ::selection { background: var(--sol); color: var(--tinta); }
@@ -178,17 +179,18 @@ a { color: inherit; }
 .barra nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.25rem); }
 .barra nav a { text-decoration: none; font-weight: 600; }
 .barra nav a:not(.pastilla) { position: relative; }
-.barra nav a:not(.pastilla)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.2rem; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--curva); }
+.barra nav a:not(.pastilla)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.2rem; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .16s var(--curva); }
 .barra nav a:not(.pastilla):hover::after { transform: scaleX(1); transform-origin: left; }
-.pastilla { background: var(--tinta); color: var(--sal); padding: .65rem 1.15rem; border-radius: 99px; transition: background .25s, color .25s; }
+.pastilla { background: var(--tinta); color: var(--sal); padding: .65rem 1.15rem; border-radius: 99px; transition: background .15s, color .15s, transform .15s var(--curva); }
+.boton:active, .pastilla:active { transform: scale(.96); }
 .pastilla:hover { background: var(--flamboyan); color: var(--tinta); }
 
 /* Botón: con imán (JS) y flecha que gira */
-.boton { position: relative; display: inline-flex; align-items: center; gap: .9rem; background: var(--flamboyan); color: var(--tinta); text-decoration: none; font-weight: 700; font-size: clamp(1.05rem, 1.4vw, 1.25rem); padding: .95rem 1rem .95rem 1.6rem; min-height: 3.5rem; border-radius: 99px; isolation: isolate; overflow: hidden; transition: transform .6s var(--curva), color .35s; }
-.boton::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tinta); border-radius: inherit; transform: translateY(101%); transition: transform .55s var(--curva); }
+.boton { position: relative; display: inline-flex; align-items: center; gap: .9rem; background: var(--flamboyan); color: var(--tinta); text-decoration: none; font-weight: 700; font-size: clamp(1.05rem, 1.4vw, 1.25rem); padding: .95rem 1rem .95rem 1.6rem; min-height: 3.5rem; border-radius: 99px; isolation: isolate; overflow: hidden; transition: transform .15s var(--curva), color .15s; }
+.boton::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tinta); border-radius: inherit; transform: translateY(101%); transition: transform .16s var(--curva); }
 .boton:hover { color: var(--sal); }
 .boton:hover::before { transform: none; }
-.boton i { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--tinta); color: var(--sal); font-style: normal; font-size: 1.15rem; transition: transform .55s var(--curva), background .35s, color .35s; }
+.boton i { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--tinta); color: var(--sal); font-style: normal; font-size: 1.15rem; transition: transform .16s var(--curva), background .15s, color .15s; }
 .boton:hover i { transform: rotate(-45deg); background: var(--sol); color: var(--tinta); }
 .oscuro .boton:hover::before { background: var(--sal); }
 .oscuro .boton:hover { color: var(--tinta); }
@@ -285,7 +287,7 @@ ${VITRINA_CSS}
 @keyframes correr { to { transform: translateX(-50%); } }
 /* Dos cintas cruzadas, como cinta adhesiva sobre la página */
 .cintas { position: relative; overflow: clip; padding: clamp(4rem, 8vw, 7.5rem) 0; }
-.cintas .cinta { position: relative; z-index: 1; width: 112%; margin-left: -6%; transform: rotate(-4.2deg); box-shadow: 0 18px 40px -18px rgba(20,17,15,.5); }
+.cintas .cinta { position: relative; z-index: 1; width: 112%; margin-left: -6%; transform: rotate(-4.2deg); }
 .cintas .cinta.atras { position: absolute; z-index: 0; top: 50%; left: -6%; margin: 0; translate: 0 -50%; transform: rotate(3.6deg); background: var(--sol); color: var(--tinta); box-shadow: none; }
 .cinta.atras span em { color: var(--flamboyan-osc); }
 .cinta.atras div { animation-direction: reverse; }
@@ -309,14 +311,14 @@ ${VITRINA_CSS}
 
 /* Bento: qué recibes */
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.75rem, 1.2vw, 1rem); margin-top: clamp(3rem, 6vw, 5rem); }
-.bt { position: relative; overflow: clip; border-radius: clamp(1.4rem, 2.2vw, 2rem); padding: clamp(1.4rem, 2.4vw, 2.2rem); background: #E9E2D6; color: var(--tinta); display: flex; flex-direction: column; gap: .9rem; text-decoration: none; transition: transform .7s var(--curva), box-shadow .7s var(--curva); }
+.bt { position: relative; overflow: clip; border-radius: clamp(1.4rem, 2.2vw, 2rem); padding: clamp(1.4rem, 2.4vw, 2.2rem); background: var(--superficie); color: var(--tinta); display: flex; flex-direction: column; gap: .9rem; text-decoration: none; transition: transform .16s var(--curva); }
 .bt .mono { font-size: .75rem; }
 .bt h3 { font-size: clamp(1.8rem, 2.9vw, 2.9rem); line-height: .95; letter-spacing: -.035em; }
 .bt h3 em, .bt .grande em { font-family: var(--cursiva); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 .bt p { font-size: 1.02rem; line-height: 1.45; font-weight: 500; max-width: 30rem; }
 .bt .grande { font-size: clamp(2rem, 3.2vw, 3.2rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.04em; line-height: .95; margin-top: auto; }
 .bt.oscuro { background: var(--tinta); color: var(--sal); }
-@media (hover: hover) { .bt:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 30px 60px -30px rgba(20,17,15,.45); } }
+@media (hover: hover) { a.bt:hover { transform: translateY(-3px); } }
 .bt-stand { grid-column: span 7; grid-row: span 2; min-height: 34rem; }
 .bt-stand h3 em { color: var(--flamboyan-tx); }
 .bt-chip, .bt-qr { grid-column: span 5; min-height: 16.5rem; }
@@ -329,7 +331,7 @@ ${VITRINA_CSS}
 .bt-envio { background: var(--papel); }
 .bt-envio .grande em { color: var(--flamboyan-tx); }
 .bt-app .grande em { color: var(--sol); }
-.bt-app p:last-child { color: #CFC8BC; }
+.bt-app p:last-child { color: var(--texto-osc); }
 .bt-gar { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta); }
 .bt-gar .grande b { font-size: 1.9em; letter-spacing: -.06em; line-height: .8; color: var(--flamboyan-tx); }
 .bt-gar .ver { display: block; margin-top: .6rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
@@ -365,7 +367,7 @@ ${VITRINA_CSS}
 @media (hover: hover) { .bt-qr:hover .qr-grande { transform: rotate(-4deg) scale(1.06); } }
 /* stand → página de reseñas */
 .enlace { display: flex; align-items: center; gap: .8rem; justify-self: end; }
-.pildora { display: inline-flex; align-items: center; gap: .55rem; padding: .8rem 1.1rem; border-radius: 99px; background: var(--tinta); color: var(--sal); font-weight: 700; white-space: nowrap; box-shadow: 0 14px 30px -14px rgba(20,17,15,.5); }
+.pildora { display: inline-flex; align-items: center; gap: .55rem; padding: .8rem 1.1rem; border-radius: 99px; background: var(--tinta); color: var(--sal); font-weight: 700; white-space: nowrap; }
 .pildora .pin { height: 1.3rem; }
 .pildora.blanca { background: var(--papel); color: var(--tinta); }
 .pildora em { font-style: normal; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: .8rem; }
@@ -444,15 +446,11 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .reglas .cabeza h2 em { color: var(--sol); }
 .reglas .etiqueta::before { background: var(--sol); }
 .reglas dl { margin-top: clamp(3rem, 7vw, 6rem); }
-.regla { display: grid; grid-template-columns: 4.5rem minmax(0, 1.25fr) minmax(0, 1fr); gap: .75rem 1.5rem; align-items: center; padding: clamp(1.5rem, 3.2vw, 2.75rem) 0; border-top: 1.5px solid #3A342E; transition: padding .5s var(--curva), background .3s, color .3s; }
-.regla:last-child { border-bottom: 1.5px solid #3A342E; }
+.regla { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .75rem 1.5rem; align-items: center; padding: clamp(1.5rem, 3.2vw, 2.75rem) 0; border-top: 1.5px solid var(--linea-osc); }
+.regla:last-child { border-bottom: 1.5px solid var(--linea-osc); }
 .regla .mono { color: var(--sol); font-size: .875rem; }
 .regla dt { font-size: clamp(1.9rem, 4.6vw, 4.2rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.035em; line-height: .95; }
-.regla dd { font-size: 1.125rem; line-height: 1.45; color: #CFC8BC; max-width: 30rem; }
-@media (hover: hover) {
-  .regla:hover { background: var(--flamboyan); color: var(--tinta); padding-inline: 1.5rem; border-color: transparent; }
-  .regla:hover dd, .regla:hover .mono { color: var(--tinta); }
-}
+.regla dd { font-size: 1.125rem; line-height: 1.45; color: var(--texto-osc); max-width: 30rem; }
 
 /* Para quién */
 .quien { overflow: clip; }
@@ -473,7 +471,7 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .cierre h2 { font-size: clamp(3.6rem, 13vw, 14rem); line-height: .86; }
 .cierre h2 em { color: var(--flamboyan-tx); display: block; font-size: 1.05em; }
 .cierre .acciones { justify-content: center; margin-top: clamp(2.5rem, 5vw, 4rem); }
-.pedido { max-width: 34rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; text-align: left; background: var(--sal); color: var(--tinta); border-radius: clamp(1.4rem, 2.2vw, 2rem); padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1rem; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+.pedido { max-width: 34rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; text-align: left; background: var(--sal); color: var(--tinta); border-radius: clamp(1.4rem, 2.2vw, 2rem); padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1rem; }
 .pedido-cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .pedido-cab b { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.035em; }
 .pedido .demo { font: 500 .68rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .5rem .7rem; border-radius: 99px; background: var(--sol); white-space: nowrap; }
@@ -485,10 +483,10 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .pedido .marca-req { display: flex; gap: .65rem; align-items: flex-start; font-weight: 600; font-size: .95rem; line-height: 1.35; }
 .pedido .marca-req input { width: 1.25rem; height: 1.25rem; margin-top: .05rem; accent-color: var(--flamboyan); flex: none; }
 .pedido .boton.ancho { justify-content: space-between; width: 100%; margin-top: .3rem; }
-.pedido .consent { font-size: .85rem; color: var(--gris); }
+.pedido .consent { font-size: .875rem; line-height: 1.45; color: var(--gris); }
 .pedido .falta { border-color: var(--flamboyan) !important; }
 .pedido-ok { background: var(--tinta); color: var(--sal); border-radius: 1rem; padding: 1rem 1.1rem; display: grid; gap: .3rem; }
-.pedido-ok p { color: #CFC8BC; font-size: .95rem; }
+.pedido-ok p { color: var(--texto-osc); font-size: .95rem; }
 .pedido-ok[hidden] { display: none; }
 .oscuro .pedido .boton:hover { color: var(--sal); }
 .oscuro .pedido .boton:hover::before { background: var(--tinta); }
@@ -517,14 +515,14 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .faq details { border-bottom: 1.5px solid var(--tinta); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: clamp(1.1rem, 2.2vw, 1.6rem) 0; font-size: clamp(1.25rem, 2.2vw, 1.9rem); font-weight: 800; font-stretch: 84%; letter-spacing: -.025em; line-height: 1.1; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tinta); color: var(--sal); font-weight: 500; font-size: 1.4rem; transition: transform .5s var(--curva), background .3s; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tinta); color: var(--sal); font-weight: 500; font-size: 1.4rem; transition: transform .16s var(--curva), background .15s; }
 .faq details[open] summary::after { transform: rotate(45deg); background: var(--flamboyan); }
 .faq details p { max-width: 44rem; padding: 0 0 1.5rem; font-size: 1.1rem; line-height: 1.5; font-weight: 500; color: var(--gris); }
 @media (hover: hover) { .faq summary:hover { color: var(--flamboyan); } }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
-.cierre .acciones p { color: #B9B1A6; }
+.cierre .acciones p { color: var(--tenue-osc); }
 footer { background: var(--tinta); color: var(--sal); padding: 2rem var(--borde) 0; overflow: clip; }
-footer .fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; color: #8F877C; border-top: 1px solid #3A342E; padding-top: 1.5rem; }
+footer .fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; color: var(--pie-osc); border-top: 1px solid var(--linea-osc); padding-top: 1.5rem; }
 footer .gigante { display: flex; align-items: center; gap: .08em; margin: 2.5rem 0 -.12em; font-size: clamp(3rem, 17.8vw, 20rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.055em; line-height: .8; color: var(--flamboyan); white-space: nowrap; }
 footer .gigante em { color: var(--sal); letter-spacing: -.03em; }
 footer .gigante .pin { height: .72em; }
@@ -561,29 +559,26 @@ footer .gigante .pin { height: .72em; }
 .razon h2 em { color: var(--flamboyan-tx); }
 .razon-txt { display: grid; gap: 1.2rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; font-weight: 500; }
 .razon-txt .cita { font-family: var(--cursiva); font-style: italic; font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1; color: var(--flamboyan-tx); letter-spacing: -.01em; }
-.pd-caja { max-width: 52rem; margin: 0 auto; border: 1.5px dashed var(--tinta); border-radius: 1.6rem; padding: clamp(1.6rem, 4vw, 3rem); display: grid; gap: 1.5rem; justify-items: start; }
+.pd-caja { max-width: 52rem; margin: 0 auto; display: grid; gap: 1.5rem; justify-items: start; }
 .pd-caja p { font-family: var(--cursiva); font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.25; }
 .pd-caja b { font-family: var(--titular); font-weight: 800; color: var(--flamboyan-tx); }
 
 .valor h2 em { color: var(--flamboyan-tx); }
-.valor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
-.vc { position: relative; background: #E9E2D6; border-radius: 1.6rem; padding: clamp(1.4rem, 2.2vw, 2rem); display: grid; gap: .8rem; align-content: start; min-height: 20rem; }
-.vc:nth-child(2) { background: var(--sol); } .vc:nth-child(3) { background: var(--papel); } .vc:nth-child(4) { background: var(--tinta); color: var(--sal); }
-.vc h3 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); line-height: .98; letter-spacing: -.035em; margin-top: auto; }
+.valor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.vc { display: grid; gap: .8rem; align-content: start; }
+.vc .q { font-size: 1rem; font-weight: 700; color: var(--flamboyan-osc); }
+.vc h3 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); line-height: .98; letter-spacing: -.035em; }
 .vc p { font-size: 1rem; line-height: 1.45; font-weight: 500; }
-.flecha { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; }
-.sube-f { background: var(--flamboyan); color: var(--tinta); } .baja-f { background: var(--tinta); color: var(--sal); }
-.vc:nth-child(4) .baja-f { background: var(--sol); color: var(--tinta); }
 .frenos { background: var(--tinta); color: var(--sal); }
 .frenos .cabeza h2 em { color: var(--sol); }
 .frenos .etiqueta::before { background: var(--sol); }
 .frenos-lista { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 0; }
-.frenos-lista li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem 2rem; align-items: baseline; padding: clamp(1.1rem, 2.2vw, 1.7rem) 0; border-top: 1.5px solid #3A342E; }
-.frenos-lista li:last-child { border-bottom: 1.5px solid #3A342E; }
-.frenos-lista s { font-size: clamp(1.3rem, 2.4vw, 2.2rem); font-weight: 800; font-stretch: 84%; letter-spacing: -.03em; line-height: 1.05; color: #B9B1A6; text-decoration-color: var(--flamboyan); text-decoration-thickness: 2px; }
+.frenos-lista li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem 2rem; align-items: baseline; padding: clamp(1.1rem, 2.2vw, 1.7rem) 0; border-top: 1.5px solid var(--linea-osc); }
+.frenos-lista li:last-child { border-bottom: 1.5px solid var(--linea-osc); }
+.frenos-lista s { font-size: clamp(1.3rem, 2.4vw, 2.2rem); font-weight: 800; font-stretch: 84%; letter-spacing: -.03em; line-height: 1.05; color: var(--tenue-osc); text-decoration-color: var(--flamboyan); text-decoration-thickness: 2px; }
 .frenos-lista span { display: flex; gap: .7rem; align-items: baseline; font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 600; line-height: 1.35; }
 .frenos-lista span::before { content: "✓"; flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--sol); color: var(--tinta); font-size: .85rem; font-weight: 800; translate: 0 .2rem; }
-.no-caja { border: 2px solid var(--tinta); border-radius: 1.8rem; padding: clamp(1.6rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem 3rem; align-items: start; }
+.no-caja { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem 3rem; align-items: start; }
 .no-caja .etiqueta { grid-column: 1 / -1; margin: 0; }
 .no-caja h2 { font-size: clamp(2.6rem, 6vw, 6rem); }
 .no-caja h2 em { color: var(--flamboyan-tx); }
@@ -622,7 +617,6 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   <section class="bloque razon" id="razon">
     <div class="razon-grid">
       <div class="sube">
-        <span class="mono etiqueta">La razón</span>
         <h2>No es tu servicio. Es que nadie lo pide.</h2>
       </div>
       <div class="razon-txt sube">
@@ -636,20 +630,20 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
   <section class="bloque valor" id="valor">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Antes de comprar</span>Las cuatro preguntas que te vas a hacer.</h2>
+      <h2>Las cuatro preguntas que te vas a hacer.</h2>
       <p>Son las mismas que nos haríamos nosotros si el negocio fuera nuestro.</p>
     </div>
     <div class="valor-grid">
-      <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Lo que quieres</span><h3>Más reseñas en Google.</h3><p>De tus clientes de verdad, para que la gente que te busca vea lo que piensan los que ya te visitaron.</p></article>
-      <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Qué tan seguro es</span><h3>Lo ve cada cliente.</h3><p>Está donde pagan, funciona con casi todos los celulares y, si en 14 días no llega ni una reseña nueva, te devolvemos el dinero.</p></article>
-      <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto tarda</span><h3>Funciona el día que llega.</h3><p>Llega en 1 a 2 semanas, ya programado con tu página de reseñas.</p></article>
-      <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto trabajo</span><h3>Ponerlo en el counter.</h3><p>Eso es todo. No hay app que bajar ni mensualidad que pagar.</p></article>
+      <article class="vc sube"><p class="q">¿Qué gano?</p><h3>Más reseñas en Google.</h3><p>De tus clientes de verdad, para que la gente que te busca vea lo que piensan los que ya te visitaron.</p></article>
+      <article class="vc sube"><p class="q">¿Y si no funciona?</p><h3>Lo ve cada cliente.</h3><p>Está donde pagan, funciona con casi todos los celulares y, si en 14 días no llega ni una reseña nueva, te devolvemos el dinero.</p></article>
+      <article class="vc sube"><p class="q">¿Cuánto tarda?</p><h3>Funciona el día que llega.</h3><p>Llega en 1 a 2 semanas, ya programado con tu página de reseñas.</p></article>
+      <article class="vc sube"><p class="q">¿Cuánto trabajo es?</p><h3>Ponerlo en el counter.</h3><p>Eso es todo. No hay app que bajar ni mensualidad que pagar.</p></article>
     </div>
   </section>
 
   <section class="bloque" id="recibes">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Qué recibes</span>Un stand, listo.</h2>
+      <h2>Un stand, listo.</h2>
       <p>Lo que llega en el paquete y lo que hace cada parte.</p>
     </div>
     ${BENTO(MARCA)}
@@ -657,7 +651,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
   <section class="bloque frenos oscuro" id="frenos">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Lo que te frena</span>Lo que piensas antes de comprar.</h2>
+      <h2>Lo que piensas antes de comprar.</h2>
       <p>Si alguna te suena, la respuesta está al lado.</p>
     </div>
     <ul class="frenos-lista">
@@ -677,7 +671,6 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
         <b>14<small>días</small></b>
       </div>
       <div class="sube">
-        <span class="mono etiqueta">Garantía</span>
         <h2>Si no funciona, es gratis.</h2>
         <p>Si en los 14 días después de que te llegue no tienes ni una reseña nueva en Google, te devolvemos tu dinero. Lo miramos nosotros en tu Google. Y te quedas el stand.</p>
       </div>
@@ -691,7 +684,6 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
   <section class="bloque no-es" id="no-es">
     <div class="no-caja sube">
-      <span class="mono etiqueta">Para quién NO es</span>
       <h2>No lo compres si…</h2>
       <ul>
         <li>Tu negocio no tiene perfil en Google. Sin perfil, el stand no tiene adónde llevar a tu cliente.</li>
@@ -703,23 +695,22 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
   <section class="bloque reglas tapa" id="reglas">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Nuestras reglas</span>Las reglas de Google, al pie de la letra.</h2>
+      <h2>Las reglas de Google, al pie de la letra.</h2>
       <p>Si las rompes, Google puede borrarte reseñas. Por eso el stand funciona así.</p>
     </div>
     <dl>
-      ${REGLAS.map(([t, d], i) => `<div class="regla sube"><span class="mono">0${i + 1}</span><dt>${t}</dt><dd>${d}</dd></div>`).join('\n      ')}
+      ${REGLAS.map(([t, d], i) => `<div class="regla sube"><dt>${t}</dt><dd>${d}</dd></div>`).join('\n      ')}
     </dl>
   </section>
 
   <section class="bloque quien">
-    <span class="mono etiqueta">Para quién</span>
     <p class="lista sube">Restaurantes, cafés, salones, barberías, talleres.</p>
     <p class="nota sube">Si tu cliente llega al counter, el stand es para tu negocio.</p>
   </section>
 
   <section class="bloque preguntas-b" id="preguntas">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Preguntas</span>Lo que todos preguntan.</h2>
+      <h2>Lo que todos preguntan.</h2>
       <p>Lo práctico: qué necesitas, cuándo llega y qué pasa si no funciona.</p>
     </div>
     <div class="faq sube">
@@ -737,7 +728,6 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   <section class="bloque cierre oscuro tapa" id="pedir">
     <div class="cierre-grid">
     <div class="cierre-txt">
-    <span class="mono etiqueta">Stand ReviewsPR</span>
     <h2 class="sube">Que Google <em>lo sepa.</em></h2>
     <ul class="incluye sube">
       <li>El stand, programado con tu página de reseñas</li>
