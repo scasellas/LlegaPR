@@ -4,42 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReviewsPR economics</title>
-<meta name="claude:search" content="An interactive calculator for a small business that sells a review stand once and an optional monthly review panel. Move sliders for ad cost per sale, monthly ad budget, how many buyers add the panel and how many cancel, and a line chart shows cumulative profit with and without the panel over 12 or 24 months. Dark navy page with key figures, break-even month, cash needed and a month-by-month table, like a unit-economics or break-even model.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="An interactive calculator for a small business that sells a review stand once and an optional monthly review panel. Move sliders for ad cost per sale, monthly ad budget, how many buyers add the panel and how many cancel, and a line chart shows cumulative profit with and without the panel over 12 or 24 months. Warm off-white page in the ReviewsPR brand colours with key figures, break-even month, cash needed and a month-by-month table, like a unit-economics or break-even model.">
+<link rel="stylesheet" href="estilo.css">
 <style>
-:root{color-scheme:dark;--bg:#0b1433;--band:#111c42;--line:#24305c;--ink:#eef1fb;--soft:#a9b3d6;--a:#e8703a;--b:#4a94d4;--hot:#f7e463}
+:root{--bg:var(--sal);--band:var(--papel);--line:var(--linea);--ink:var(--tinta);--soft:var(--gris);--a:#E8431A;--b:#3A6FB0;--c3:#C9A000;--c4:#1F8A4C;--neg:var(--flamboyan-osc)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(30px,4.6vw,50px);max-width:22ch}
+body{overflow-x:clip}
+h1{font-size:clamp(2.3rem,5vw,3.6rem);max-width:20ch}
 h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-header{padding:36px 0 28px}
+.w{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header{padding:48px 0 28px}
 header p{color:var(--soft);max-width:68ch;margin:12px 0 0}
 .top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:28px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
-.ctl{background:var(--band);border-radius:14px;padding:18px}
-.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}.pre button{padding:0 6px}
+.ctl{background:var(--band);border:1px solid var(--line);border-radius:1.25rem;padding:18px}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}.pre button{padding:0 4px;font-size:.9rem}
 button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-button:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--flamboyan);outline-offset:2px}
 .r{margin:12px 0}
 .r label{display:flex;justify-content:space-between;gap:10px;font-size:15px}
 .r label b{font-variant-numeric:tabular-nums}
 .r small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
 input[type=range]{width:100%;height:32px;accent-color:var(--a)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.figs{border:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
 .fig{background:var(--bg);padding:14px 16px}
 .fig span{display:block;color:var(--soft);font-size:13px}
-.fig b{font:800 clamp(24px,3vw,34px)/1.1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.fig b{font:800 clamp(24px,3vw,34px)/1.1 var(--texto);font-stretch:80%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fig.neg b{color:#ff9b8a}
+.fig.neg b{color:var(--neg)}
 .chart{position:relative}
 .per{margin:0 0 22px}
 .per p{margin:0 0 8px;color:var(--soft);font-size:14px}
-.per p b{color:var(--ink);font:800 20px "Red Hat Display",sans-serif}
+.per p b{color:var(--ink);font:800 20px var(--texto)}
 .bar{display:flex;gap:2px;height:14px}
 .bar i{border-radius:3px}
 .parts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;color:var(--soft)}
@@ -48,13 +46,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--a)}
 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:6px}
 .key i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 svg{display:block;width:100%;height:340px;touch-action:pan-y}
-svg text{fill:var(--soft);font:13px "Red Hat Text",sans-serif}
+svg text{fill:var(--soft);font:13px var(--texto)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;white-space:nowrap;opacity:0}
 .tip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-section{padding:34px 0;border-top:1px solid var(--line)}
+section.w{padding-top:34px;padding-bottom:34px;border-top:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
 .rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.rule b{font:800 18px "Red Hat Display",sans-serif;color:var(--hot)}
+.rule b{font:800 18px var(--texto);color:var(--flamboyan)}
 .rule p{margin:0}
 .rule small{grid-column:2;color:var(--soft);font-size:14px}
 ul{padding-left:20px;margin:0}li{margin:6px 0}
@@ -62,13 +60,14 @@ ul{padding-left:20px;margin:0}li{margin:6px 0}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
 th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--soft);font-weight:500}th:first-child,td:first-child{text-align:left}
-td.n{color:#ff9b8a}
+td.n{color:var(--neg)}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
-footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><b>Números</b></div>
 <header class="w">
   <h1 id="h">The stand pays for the ads. The panel is the profit.</h1>
   <p id="sub">Each stand buyer brings in about $17 after costs, counting the second-stand bump and the sticker upsell at their target rates, so the stand alone barely covers the ads. Every panel subscriber adds $27.66 a month, and they pile up. Move the sliders to see when the business turns positive and how much cash you need until then.</p>
@@ -132,7 +131,7 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
   </details>
 </section>
 
-<footer class="w">Internal planning model for ReviewsPR. Figures are estimates, not results.</footer>
+<div class="w"><footer class="pie"><span>Internal planning model for ReviewsPR. Figures are estimates, not results.</span><span>Hecho por Estable Studio</span></footer></div>
 
 <script>
 {
@@ -185,7 +184,7 @@ function draw(){
   const x=m=>pl+(m-1)/(n-1)*(W-pl-pr),y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
   const stepRaw=(hi-lo)/7,mag=10**Math.floor(Math.log10(stepRaw)),step=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=stepRaw);
   let g='';
-  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#a9b3d6':'#24305c'}" stroke-width="${v===0?1.5:1}"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${$(v)}</text>`}
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#6B635A':'#E4DCCF'}" stroke-width="${v===0?1.5:1}"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${$(v)}</text>`}
   const tk=n<=12?[1,3,6,9,12]:[1,6,12,18,24];
   g+=tk.map(m=>`<text x="${x(m)}" y="${H-8}" text-anchor="middle">${m===1&&W>600?'Month 1':m}</text>`).join('');
   const path=d=>d.rows.map((r,i)=>(i?'L':'M')+x(r.m).toFixed(1)+','+y(r.cum).toFixed(1)).join('');
@@ -196,7 +195,7 @@ function draw(){
   g+=`<text x="${W-pr+8}" y="${ya-2}">With panel</text><text x="${W-pr+8}" y="${ya+14}" style="fill:var(--ink);font-weight:700">${$(A.rows[n-1].cum)}</text>`;
   g+=`<text x="${W-pr+8}" y="${yb-2}">Stand only</text><text x="${W-pr+8}" y="${yb+14}" style="fill:var(--ink);font-weight:700">${$(B.rows[n-1].cum)}</text>`;
   if(A.be)g+=`<circle cx="${x(A.be)}" cy="${y(A.rows[A.be-1].cum)}" r="5" fill="var(--a)" stroke="var(--bg)" stroke-width="2"/>`;
-  g+=`<line id="cx" y1="${pt}" y2="${H-pb}" stroke="#a9b3d6" stroke-dasharray="3 3" opacity="0"/><circle id="da" r="5" fill="var(--a)" stroke="var(--bg)" stroke-width="2" opacity="0"/><circle id="db" r="5" fill="var(--b)" stroke="var(--bg)" stroke-width="2" opacity="0"/><rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" id="hit"/>`;
+  g+=`<line id="cx" y1="${pt}" y2="${H-pb}" stroke="#6B635A" stroke-dasharray="3 3" opacity="0"/><circle id="da" r="5" fill="var(--a)" stroke="var(--bg)" stroke-width="2" opacity="0"/><circle id="db" r="5" fill="var(--b)" stroke="var(--bg)" stroke-width="2" opacity="0"/><rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" id="hit"/>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
   const cx=svg.querySelector('#cx'),da=svg.querySelector('#da'),db=svg.querySelector('#db'),hit=svg.querySelector('#hit');
   const show=e=>{
@@ -223,8 +222,8 @@ function render(){
   const last=A.rows[A.rows.length-1];
   const c=st.churn/100,stand=12.73,addons=front(st)-stand;
   const panel=st.take/100*A.net*(1-(1-c)**st.hor)/c,base=stand+addons+panel,r=st.ref/100,refs=r/(1-r)*(base-15),worth=base+refs;
-  const P=[{t:'Stand',v:stand,c:'var(--b)'},{t:'Bump and stickers',v:addons,c:'#c04a8a'},{t:'Panel, '+st.take+'% of buyers × '+$(A.net*(1-(1-c)**st.hor)/c)+' each',v:panel,c:'var(--a)'},{t:'Sales their link brings, after $15 each',v:refs,c:'#3aa58a'}];
-  document.getElementById('per').innerHTML=`<p>One buyer is worth <b>$${worth.toFixed(2)}</b> over ${st.hor} months, so that is the most you can pay in ads per sale and still break even on them, before the HighLevel bill. The panel part comes in month by month, not at the sale.</p><div class="bar">${P.filter(p=>p.v>0).map(p=>`<i style="flex:${p.v};background:${p.c}"></i>`).join('')}</div><div class="parts">${P.filter(p=>p.v>0||p.c!=='#3aa58a').map(p=>`<span><i style="background:${p.c}"></i>${p.t} <em>$${p.v.toFixed(2)}</em></span>`).join('')}</div>`;
+  const P=[{t:'Stand',v:stand,c:'var(--b)'},{t:'Bump and stickers',v:addons,c:'var(--c3)'},{t:'Panel, '+st.take+'% of buyers × '+$(A.net*(1-(1-c)**st.hor)/c)+' each',v:panel,c:'var(--a)'},{t:'Sales their link brings, after $15 each',v:refs,c:'var(--c4)'}];
+  document.getElementById('per').innerHTML=`<p>One buyer is worth <b>$${worth.toFixed(2)}</b> over ${st.hor} months, so that is the most you can pay in ads per sale and still break even on them, before the HighLevel bill. The panel part comes in month by month, not at the sale.</p><div class="bar">${P.filter(p=>p.v>0).map(p=>`<i style="flex:${p.v};background:${p.c}"></i>`).join('')}</div><div class="parts">${P.filter(p=>p.v>0||p.c!=='var(--c4)').map(p=>`<span><i style="background:${p.c}"></i>${p.t} <em>$${p.v.toFixed(2)}</em></span>`).join('')}</div>`;
   const F=[
     {t:'Break-even',v:A.be?'Month '+A.be:'Not in '+st.hor+' mo',neg:!A.be},
     {t:'Cash needed (lowest point)',v:$(A.low),neg:A.low<0},
