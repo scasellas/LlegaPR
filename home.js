@@ -25,8 +25,8 @@ const RECIBES = [
 
 const REGLAS = [
   ['A todos por igual', 'El stand está a la vista de cada cliente. No escogemos a quién se le pide y no escondemos las reseñas malas.'],
-  ['Directo a Google', 'El toque abre tu página de reseñas, sin preguntas antes. No filtramos a nadie.'],
-  ['Sin premios por reseñas', 'Nada de descuentos ni regalos a cambio. Una reseña vale porque es honesta.'],
+  ['Directo a Google', 'No hay una pantalla antes que pregunte si te fue bien o mal. Eso se llama filtrar reseñas, y Google no lo permite.'],
+  ['Sin premios por reseñas', 'Nada de descuentos ni regalos a cambio. Google tampoco lo permite, y puede borrar las reseñas que lleguen así.'],
 ];
 
 // Lo que se ve detrás del stand en cada paso de la vitrina.
@@ -54,35 +54,35 @@ const QR_ADORNO = (() => {
 const BENTO = (MARCA) => `
     <div class="bento">
       <article class="bt bt-stand sube">
-        <div class="bt-txt"><span class="mono">01 · El stand</span><h3>Se sostiene solo, <em>donde cobras.</em></h3><p>Una sola pieza en forma de L, sin pegamento ni tornillos. Lo pones donde tu cliente paga.</p></div>
+        <div class="bt-txt"><span class="mono">01 · El stand</span><h3>Se sostiene solo, donde cobras.</h3><p>Cabe al lado de la máquina de tarjetas sin estorbar, de frente a quien está pagando.</p></div>
         <ul class="specs" aria-label="Medidas"><li>7 × 10 cm</li><li>PVC blanco · 4 mm</li><li>Chip + QR</li></ul>
         <div class="mini" aria-hidden="true"><div class="mini-cara"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><b class="g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></b><small>Reseñas <span>★★★★★</span></small><div class="mini-qr">${QR_ADORNO}</div><div class="franja"></div></div><div class="mini-base"></div></div>
       </article>
       <article class="bt bt-chip oscuro sube">
         <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><span>${MARCA('#FFC400', '#14110F')}</span></div>
-        <div class="bt-txt"><span class="mono">Chip</span><h3>Acercan el celular <em>y se abre.</em></h3></div>
+        <div class="bt-txt"><span class="mono">Chip</span><h3>Acercan el celular y se abre.</h3></div>
       </article>
       <article class="bt bt-qr sube">
         <div class="qr-grande" aria-hidden="true">${QR_ADORNO}</div>
-        <div class="bt-txt"><span class="mono">QR</span><h3>¿Sin chip? <em>La cámara.</em></h3></div>
+        <div class="bt-txt"><span class="mono">QR</span><h3>¿Sin chip? La cámara.</h3></div>
       </article>
       <article class="bt bt-prog sube">
-        <div class="bt-txt"><span class="mono">02 · ${RECIBES[1][0]}</span><h3>Lo sacas de la caja <em>y funciona.</em></h3><p>Antes de salir lo enlazamos con la página de reseñas de tu negocio en Google. No tienes que configurar nada. Solo necesitas tu perfil de negocio en Google.</p></div>
+        <div class="bt-txt"><span class="mono">02 · ${RECIBES[1][0]}</span><h3>Lo sacas de la caja y funciona.</h3><p>Antes de salir lo enlazamos con la página de reseñas de tu negocio en Google. No tienes que configurar nada. Solo necesitas tu perfil de negocio en Google.</p></div>
         <div class="enlace" aria-hidden="true"><span class="pildora">${MARCA('#14110F', '#FFC400')} Stand</span><span class="raya"></span><span class="pildora blanca"><b class="g4"><i></i><i></i><i></i><i></i></b>Tu página de reseñas <em>✓</em></span></div>
       </article>
       <article class="bt bt-envio sube">
         <span class="mono">03 · ${RECIBES[2][0]}</span>
-        <p class="grande">Cualquiera de los <em>78 pueblos.</em></p>
+        <p class="grande">Cualquiera de los 78 pueblos.</p>
         <p>${RECIBES[2][1]}</p>
       </article>
       <article class="bt bt-app oscuro sube">
         <span class="mono">Sin app</span>
-        <p class="grande">Ni la tuya, <em>ni la de tu cliente.</em></p>
+        <p class="grande">Ni la tuya, ni la de tu cliente.</p>
         <p>Abre la página de reseñas de Google en el navegador del celular.</p>
       </article>
       <a class="bt bt-gar sube" href="#garantia">
         <span class="mono">Garantía</span>
-        <p class="grande"><b>14</b> <em>días.</em></p>
+        <p class="grande"><b>14</b> días.</p>
         <p>Si no llega ni una reseña nueva, te devolvemos el dinero. <span class="ver">Cómo funciona →</span></p>
       </a>
     </div>`;
@@ -623,12 +623,12 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
     <div class="razon-grid">
       <div class="sube">
         <span class="mono etiqueta">La razón</span>
-        <h2>No es tu servicio. <em>Es que nadie lo pide.</em></h2>
+        <h2>No es tu servicio. Es que nadie lo pide.</h2>
       </div>
       <div class="razon-txt sube">
         <p class="cita">«Todo bien, gracias.»</p>
         <p>Conoces la escena. El cliente paga, sonríe, te dice eso y se va. Le encantó. Pero en Google no queda nada.</p>
-        <p>No es que no quiera ayudarte. Es que nadie se lo pidió en el momento, y después se le olvida. Las reseñas no se pierden por un mal servicio: se pierden justo después de pagar.</p>
+        <p>Quería ayudarte. Pero nadie se lo pidió en el momento, y cuando llega al carro ya se le olvidó. La reseña se pierde en los diez pasos que hay entre el counter y la puerta.</p>
         <p><b>Por eso el stand va donde pagan.</b> Le pide la reseña a cada cliente ahí mismo, sin que tú tengas que decir nada.</p>
       </div>
     </div>
@@ -636,29 +636,29 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
   <section class="bloque valor" id="valor">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Por qué es buena oferta</span>Más de lo que quieres. <em>Menos de lo que te cuesta.</em></h2>
-      <p>Cuatro preguntas que se hace cualquier dueño antes de comprar algo para su negocio.</p>
+      <h2><span class="mono etiqueta">Antes de comprar</span>Las cuatro preguntas que te vas a hacer.</h2>
+      <p>Son las mismas que nos haríamos nosotros si el negocio fuera nuestro.</p>
     </div>
     <div class="valor-grid">
       <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Lo que quieres</span><h3>Más reseñas en Google.</h3><p>De tus clientes de verdad, para que la gente que te busca vea lo que piensan los que ya te visitaron.</p></article>
       <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Qué tan seguro es</span><h3>Lo ve cada cliente.</h3><p>Está donde pagan, funciona con casi todos los celulares y, si en 14 días no llega ni una reseña nueva, te devolvemos el dinero.</p></article>
       <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto tarda</span><h3>Funciona el día que llega.</h3><p>Llega en 1 a 2 semanas, ya programado con tu página de reseñas.</p></article>
-      <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto trabajo</span><h3>Ninguno.</h3><p>Lo pones donde cobras. No hay app, ni cuenta, ni mensualidad.</p></article>
+      <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto trabajo</span><h3>Ponerlo en el counter.</h3><p>Eso es todo. No hay app que bajar ni mensualidad que pagar.</p></article>
     </div>
   </section>
 
   <section class="bloque" id="recibes">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Qué recibes</span>Un stand, <em>listo.</em></h2>
-      <p>Lo pones donde cobras. Cada cliente que paga lo tiene de frente.</p>
+      <h2><span class="mono etiqueta">Qué recibes</span>Un stand, listo.</h2>
+      <p>Lo que llega en el paquete y lo que hace cada parte.</p>
     </div>
     ${BENTO(MARCA)}
   </section>
 
   <section class="bloque frenos oscuro" id="frenos">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Lo que te frena</span>Cada excusa, <em>resuelta.</em></h2>
-      <p>Las razones de siempre para no tener más reseñas, y lo que hace el stand con cada una.</p>
+      <h2><span class="mono etiqueta">Lo que te frena</span>Lo que piensas antes de comprar.</h2>
+      <p>Si alguna te suena, la respuesta está al lado.</p>
     </div>
     <ul class="frenos-lista">
       <li class="sube"><s>Me da vergüenza pedir reseñas.</s><span>El stand pide por ti. Tú no dices nada.</span></li>
@@ -678,12 +678,12 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       </div>
       <div class="sube">
         <span class="mono etiqueta">Garantía</span>
-        <h2>Si no funciona, <em>es gratis.</em></h2>
+        <h2>Si no funciona, es gratis.</h2>
         <p>Si en los 14 días después de que te llegue no tienes ni una reseña nueva en Google, te devolvemos tu dinero. Lo miramos nosotros en tu Google. Y te quedas el stand.</p>
       </div>
     </div>
     <ol class="plazo sube" aria-label="Cómo funciona la garantía">
-      <li><span class="mono">Día 1</span><b>Te llega el stand.</b><p>Lo pones donde cobras, de frente al cliente.</p></li>
+      <li><span class="mono">Día 1</span><b>Te llega el stand.</b><p>Lo pones en el counter, de frente al cliente.</p></li>
       <li><span class="mono">Días 1 a 14</span><b>Lo usan tus clientes.</b><p>Nosotros miramos las reseñas nuevas en tu perfil de Google.</p></li>
       <li><span class="mono">Día 14</span><b>¿Ni una reseña nueva?</b><p>Te devolvemos tu dinero. El stand se queda contigo.</p></li>
     </ol>
@@ -692,7 +692,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   <section class="bloque no-es" id="no-es">
     <div class="no-caja sube">
       <span class="mono etiqueta">Para quién NO es</span>
-      <h2>No lo compres <em>si…</em></h2>
+      <h2>No lo compres si…</h2>
       <ul>
         <li>Tu negocio no tiene perfil en Google. Sin perfil, el stand no tiene adónde llevar a tu cliente.</li>
         <li>Tus clientes nunca pasan por un counter o una registradora: todo lo vendes por internet.</li>
@@ -703,8 +703,8 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
   <section class="bloque reglas tapa" id="reglas">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Nuestras reglas</span>Reseñas reales, <em>hechas bien.</em></h2>
-      <p>Seguimos las reglas de Google. Así tus reseñas se quedan publicadas.</p>
+      <h2><span class="mono etiqueta">Nuestras reglas</span>Las reglas de Google, al pie de la letra.</h2>
+      <p>Si las rompes, Google puede borrarte reseñas. Por eso el stand funciona así.</p>
     </div>
     <dl>
       ${REGLAS.map(([t, d], i) => `<div class="regla sube"><span class="mono">0${i + 1}</span><dt>${t}</dt><dd>${d}</dd></div>`).join('\n      ')}
@@ -713,14 +713,14 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
   <section class="bloque quien">
     <span class="mono etiqueta">Para quién</span>
-    <p class="lista sube">Restaurantes, <em>cafés,</em> salones, <em>barberías,</em> talleres.</p>
+    <p class="lista sube">Restaurantes, cafés, salones, barberías, talleres.</p>
     <p class="nota sube">Si tu cliente llega al counter, el stand es para tu negocio.</p>
   </section>
 
   <section class="bloque preguntas-b" id="preguntas">
     <div class="cabeza sube">
-      <h2><span class="mono etiqueta">Preguntas</span>Lo que todos <em>preguntan.</em></h2>
-      <p>Lo que más nos preguntan dueños de negocio antes de pedir.</p>
+      <h2><span class="mono etiqueta">Preguntas</span>Lo que todos preguntan.</h2>
+      <p>Lo práctico: qué necesitas, cuándo llega y qué pasa si no funciona.</p>
     </div>
     <div class="faq sube">
       <details><summary>¿Qué necesito para que funcione?</summary><p>Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el stand no tiene adónde llevar a tu cliente.</p></details>

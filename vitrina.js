@@ -109,7 +109,7 @@ export const VITRINA_CSS = String.raw`/* ---------- VITRINA 3D: el stand de cerc
 html:not(.js) .vit-escena { display: none; }`;
 
 // El primer paso es lo primero que se ve; en la portada lleva el titular de la página.
-export const PASO_STAND = `<div class="vit-paso activo"><span class="mono">El stand · de cerca</span><h2>Así es <em>el stand.</em></h2><p>7 × 10 cm de PVC blanco. Cabe al lado de la máquina de tarjetas sin estorbar.</p></div>`;
+export const PASO_STAND = `<div class="vit-paso activo"><span class="mono">El stand · de cerca</span><h2>Así es el stand.</h2><p>7 × 10 cm de PVC blanco. Cabe al lado de la máquina de tarjetas sin estorbar.</p></div>`;
 
 export const vitrinaHTML = (primerPaso = PASO_STAND, extra = '', portada = '') => `<!-- VITRINA 3D: el stand de cerca -->
 <section class="vitrina" id="vitrina" aria-label="El Stand ReviewsPR, de cerca"${portada ? ` data-portada="${portada}"` : ''}>
@@ -117,11 +117,11 @@ export const vitrinaHTML = (primerPaso = PASO_STAND, extra = '', portada = '') =
     <div class="vit-fijo">${extra}
       <div class="vit-textos">
         ${primerPaso}
-        <div class="vit-paso"><span class="mono">01 · Forma</span><h2>Se sostiene <em>solo.</em></h2><p>Es una sola pieza en forma de L, de 4 mm de grueso. No hay que pegarlo, ni atornillarlo, ni armarlo.</p></div>
-        <div class="vit-paso"><span class="mono">02 · Chip</span><h2>Con un chip <em>adentro.</em></h2><p>Antes de salir lo programamos con tu página de reseñas de Google. Nadie tiene que configurar nada.</p></div>
-        <div class="vit-paso"><span class="mono">03 · Toque</span><h2>Un toque <em>abre tu página.</em></h2><p>Se abre tu página de reseñas, lista para escribir. Sin bajar apps, sin buscarte en Google.</p></div>
-        <div class="vit-paso"><span class="mono">04 · Reseña</span><h2>Estrellas, dos líneas <em>y Publicar.</em></h2><p>Sus estrellas y sus palabras: dos líneas y tocan Publicar. En menos de un minuto queda en tu perfil de Google.</p></div>
-        <div class="vit-paso"><span class="mono">05 · QR</span><h2>¿Sin chip? <em>Escanean.</em></h2><p>El código QR lleva al mismo sitio. Lo lee la cámara del celular.</p></div>
+        <div class="vit-paso"><span class="mono">01 · Forma</span><h2>Se sostiene solo.</h2><p>Una sola pieza de PVC en forma de L, de 4 mm de grueso. Lo sacas de la caja, lo pones en el counter y ya está montado.</p></div>
+        <div class="vit-paso"><span class="mono">02 · Chip</span><h2>Con un chip adentro.</h2><p>Antes de salir lo programamos con tu página de reseñas de Google. Nadie tiene que configurar nada.</p></div>
+        <div class="vit-paso"><span class="mono">03 · Toque</span><h2>Un toque abre tu página.</h2><p>Al celular le sale un aviso, lo tocan y caen en tu página de reseñas de Google. No tienen que buscarte.</p></div>
+        <div class="vit-paso"><span class="mono">04 · Reseña</span><h2>Estrellas, dos líneas y Publicar.</h2><p>Marcan las estrellas y, si quieren, escriben algo corto. En menos de un minuto la reseña está en tu perfil.</p></div>
+        <div class="vit-paso"><span class="mono">05 · QR</span><h2>¿Sin chip? Escanean.</h2><p>El código QR lleva al mismo sitio. Lo lee la cámara del celular.</p></div>
         <div class="vit-puntos" aria-hidden="true"><i class="activo"></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="vit-escena" aria-hidden="true">
