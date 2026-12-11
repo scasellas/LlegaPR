@@ -7,12 +7,12 @@ export const CONTACTO = '';
 const escapar = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-// La marca: un pin de mapa con una estrella. La gente llega por las reseñas.
-const MARCA = (color = 'currentColor', estrella = '#FFC400') =>
-  `<svg class="pin" viewBox="0 0 24 30" aria-hidden="true"><path fill="${color}" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><path fill="${estrella}" d="M12 4.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg>`;
+// La marca: un pin de mapa con el toque (las ondas del chip) adentro. Ver docs/marca/logo/.
+const MARCA = (color = 'currentColor', ondas = '#FFC400') =>
+  `<svg class="pin" viewBox="0 0 24 30" aria-hidden="true"><path fill="${color}" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><circle cx="8" cy="12" r="1.8" fill="${ondas}"/><path d="M11 8.5a4.5 4.5 0 0 1 0 7M14 6a7.25 7.25 0 0 1 0 12" fill="none" stroke="${ondas}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 
 const ICONO = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -1 32 32"><path fill="#FF4A1C" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><path fill="#FFC400" d="M12 4.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -1 32 32"><path fill="#FF4A1C" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><circle cx="8" cy="12" r="1.8" fill="#FFC400"/><path d="M11 8.5a4.5 4.5 0 0 1 0 7M14 6a7.25 7.25 0 0 1 0 12" fill="none" stroke="#FFC400" stroke-width="1.8" stroke-linecap="round"/></svg>`
 )}`;
 
 const ESTRELLAS = '<span class="est" aria-label="5 estrellas">★★★★★</span>';
