@@ -40,20 +40,17 @@
 .mensaje { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.3; color: var(--sal); border-left: 3px solid var(--sol); padding-left: .8rem; }
 .contador .num { font-size: 5rem; font-weight: 800; font-stretch: 74%; letter-spacing: -.05em; line-height: 1; color: var(--sol); font-variant-numeric: tabular-nums; }
 .bono { background: #FFF8E1; border: 2px solid var(--tinta); border-radius: 1.5rem; padding: 1.5rem; display: grid; gap: .5rem; align-content: start; }
-.proximo { margin-top: 2.5rem; border: 1px dashed var(--gris); border-radius: 1.5rem; padding: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
-.proximo p { color: var(--gris); margin-top: .35rem; }
 @media (max-width: 780px) {
   .paso { grid-template-columns: auto 1fr; }
   .paso .acc { grid-column: 1 / -1; justify-content: flex-start; }
-  .palabras .cuando, .dos, .proximo { grid-template-columns: 1fr; }
-}
+  .palabras .cuando, .dos, }
 </style>
 </head>
 <body>
-<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="kit.html">2 Página de venta</a><a href="perfil.html">3 Perfil Llega</a><a href="oto.html">4 Stickers</a><b>5 Gracias</b><a href="correos.html">6 Correos</a></div>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="kit.html">2 Página de venta</a><a href="oto.html">3 Stickers</a><b>4 Gracias</b><a href="correos.html">5 Correos</a></div>
 
 <div class="envoltura">
-  <div class="pasos" aria-label="Progreso"><span>✓ Pago</span><span>✓ Tu perfil</span><span>✓ Tus mesas</span><span class="ahora">4 · Tu stand</span></div>
+  <div class="pasos" aria-label="Progreso"><span>✓ Pago</span><span>✓ Tus mesas</span><span class="ahora">3 · Tu stand</span></div>
 
   <div class="cabeza">
     <h1>Tu stand va en camino. <em class="s">Empieza hoy.</em></h1>
@@ -107,16 +104,6 @@
       <h3>14 días desde que llegue</h3>
       <p>Si en 14 días no recibes ni una reseña nueva en Google, contesta el correo de tu orden y te devolvemos tu dinero. El stand te lo quedas.</p>
     </div>
-  </div>
-
-  <div class="proximo">
-    <div>
-      <span class="mono" style="color:var(--flamboyan)">Cuando empiecen a llegar</span>
-      <h3 style="margin-top:.4rem;font-size:1.5rem">¿Quién las va a contestar?</h3>
-      <p>Con <b style="color:var(--tinta)">Doble o Nada</b> las contestamos nosotros, en tu voz, el mismo día. Las de 4 y 5 estrellas salen solas; las de 1 a 3 esperan tu «SÍ» por texto. Una vez al mes te mandamos cómo vas.</p>
-      <p>No pagas nada por 60 días. Después, solo si tus reseñas nuevas se duplicaron: $49 al mes, o $39 si eres de los primeros 20 negocios. Cancelas con un texto. Contamos el doble contra los 60 días antes de que compraras el stand, así que el stand no te pone la meta más difícil.</p>
-    </div>
-    <a class="chico" href="../oferta.html">Ver Doble o Nada →</a>
   </div>
 
   <footer class="pie" style="margin-top:3rem"><span>LlegaPR.com · Escanea y llega.</span><span>Hecho por Estable Studio</span></footer>

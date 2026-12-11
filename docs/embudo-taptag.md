@@ -24,7 +24,7 @@ Stand alone, no extras, no refunds: $37 leaves $6.66 an order; $47 leaves $16.37
 | $55 | $21.42 | +$1.42 |
 | **$57 (chosen)** | **$23.23** | +$3.23 |
 
-At $57 (the price since the market research below) the ads must find a buyer for **$23 or less**. At $47 it would be $14.
+At $57 (the price since the market research below) the ads must find a buyer for **$18 or less** with the current stack (see below). At $47 it would be $14.
 
 What this means:
 - **The ads must find a buyer for $22 or less** at $47 without the custom box, **$14 or less with it** (see below); at $57 with the box, **$23 or less**. That is the break-even line. Run 100 sales; if cost per buyer is above $22, stop and fix the offer or the price.
@@ -82,15 +82,14 @@ Sources: [Blur Studio](https://www.blurstudio.ai/knowledge/nicejob-vs-birdeye), 
 | Step | Offer | Price | Tap Tag cost | Profit each |
 |---|---|---|---|---|
 | Checkout | Stand Llega (Standup Sign, small) | $57 | $20.97 + $8 shipping + $8 custom box | $18.08 |
-| Bump 1 | Sticker Llega for the door or the second register (Review Sticky Tag), same box | +$19 | $11.87 | $6.58 |
-| Bump 2 | Las 50 Respuestas Salvavidas (digital, sent by email) | +$9 | — | $8.74 |
-| Upsell 1 (one click) | **Perfil Llega**: we fix their Google Business Profile (hours, categories, description, services or menu, up to 10 photos, first post), done for them in 5 business days after they add us as a manager | $47 (82% of the stand) | — (about 1 hour of our time) | $45.34 |
-| Upsell 2 (one click) | Paquete Local: 10 stickers for the tables, same box | $127 | $84.80 (10+ in one order is 50% off) | $38.52 |
-| Downsell | Paquete Mesas: 3 stickers | $49 | $35.61 | $11.97 |
+| Bump (only one) | **Segundo Stand Llega**: a second stand for the other register or the bar, same link, same box, no extra shipping | +$37 | $20.97 | $16.06 (before Stripe) |
+| Upsell (one click) | Paquete Mesas: 3 stickers for the tables, same box | $49 (86% of the stand) | $35.61 | $13.39 |
+| Downsell (if no) | 1 sticker | $19 | $11.87 | $7.13 |
+| Included bonus | Las 50 Respuestas Salvavidas (digital, with the receipt), plus Las 7 Palabras | $0 | — | — |
 
-Per 100 buyers at the target take rates (bump 1 25%, bump 2 30%, upsell 10%, downsell 10% of the rest, 5% refunds): **about $23 per buyer before ads** at $57 with the $8 custom box (7% refunds); it was about $14 at $47. So the ads must find a buyer for $23 or less. With Perfil Llega at a 15% take rate it is about $30 per buyer, but that $7 is paid in our own hours, so the ad stop rule stays at $23 until the take rate is real. These are targets, not results.
+Per 100 buyers at the target take rates (second stand 15%, Paquete Mesas 10%, 1 sticker 10% of the rest, 7 refunds): stands +$2,803, second stand +$240, Paquete Mesas +$134, 1 sticker +$64, custom box −$800, Stripe −$236, refunds −$399 = **about $1,806, or $18 per buyer before ads**. So the ads must find a buyer for **$18 or less**. These are targets, not results.
 
-**Backend (added 2026-12-11):** the thank-you page offers **Doble o Nada** (Plan Llega: we answer their reviews and send a monthly summary; $0 for 60 days, then $49/month only if their new reviews doubled, $39 for the first 20 businesses). Baseline for stand buyers: the 60 days before they bought the stand. Above that, Estable Studio. Nothing is sent by follow-up email: the offer lives on the thank-you page and as one line in the receipt.
+**Stack simplified (2026-12-11, second pass):** the owner found the earlier stack confusing (two bumps, Perfil Llega $47, the $127 10-sticker pack, Doble o Nada on the thank-you page). Now: one bump, one upsell with one downsell, nothing to sell on the thank-you page. Perfil Llega and the 10-sticker pack are dropped from this funnel. Doble o Nada stays on its own page (`docs/oferta.html`) and is not offered to stand buyers for now. Las 50 Respuestas moves from a $9 bump to an included bonus (as a $9 bump it would add about $2.60 per buyer).
 
 How it runs:
 1. **HighLevel order form** (included in the Starter account): two bump checkboxes, then the one-click upsell page charged to the same card, then the downsell.
