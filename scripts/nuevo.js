@@ -17,7 +17,7 @@ import QRCode from 'qrcode';
 
 const NOMBRE = /^[a-z0-9][a-z0-9-]*$/;
 // Rutas del propio sitio: no pueden ser nombre de negocio.
-const RESERVADOS = new Set(['api', 'panel', 'sticker', 'robots.txt']);
+const RESERVADOS = new Set(['api', 'panel', 'sticker', 'stand', 'robots.txt']);
 
 export function crearEnlace({ business, use = '', destination, opciones = {} }) {
   if (opciones.resena) { use = 'resena'; destination = `https://search.google.com/local/writereview?placeid=${encodeURIComponent(opciones.resena)}`; }

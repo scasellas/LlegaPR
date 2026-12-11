@@ -25,7 +25,7 @@ const escapar = (s) =>
 const PIN = (color = 'currentColor', ondas = '#FFC400') =>
   `<svg class="pin" viewBox="0 0 24 30" aria-hidden="true"><path fill="${color}" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="${ondas}"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="${ondas}" stroke-width="2.1" stroke-linecap="round"/></svg>`;
 
-export function paginaSticker({ pedido = PEDIDO_STICKER } = {}) {
+export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false } = {}) {
   const demo = !pedido;
   const destino = demo ? '#pedir' : escapar(pedido);
   return `<!DOCTYPE html>
@@ -35,8 +35,7 @@ export function paginaSticker({ pedido = PEDIDO_STICKER } = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sticker de Reseñas ReviewsPR: $${PRECIO_STICKER}, envío incluido</title>
 <meta name="description" content="Un sticker con chip para el lado de donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. $${PRECIO_STICKER} con envío incluido a cualquier pueblo de Puerto Rico.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#F4EFE6">
+${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta name="theme-color" content="#F4EFE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">

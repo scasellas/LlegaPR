@@ -46,7 +46,9 @@ export default {
     }
 
     const partes = url.pathname.toLowerCase().split('/').filter(Boolean);
-    if (partes.length === 0) return html(paginaPrincipal());
+    // Portada = embudo B (sticker $27). La página del stand queda en /stand.
+    if (partes.length === 0) return html(paginaSticker({ indexar: true }));
+    if (partes.length === 1 && partes[0] === 'stand') return html(paginaPrincipal());
     if (url.pathname === '/robots.txt') {
       // Los buscadores indexan solo la página principal.
       return new Response('User-agent: *\nAllow: /$\nDisallow: /\n', {

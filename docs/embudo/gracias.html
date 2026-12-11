@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu Stand ReviewsPR va en camino</title>
+<title>Tu sticker ReviewsPR va en camino</title>
 <link rel="stylesheet" href="estilo.css">
 <style>
 .pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
@@ -44,26 +44,26 @@
 </style>
 </head>
 <body>
-<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Página de venta (portada)</a><a href="oto.html">3 Stickers</a><a href="oto-panel.html">4 Panel</a><b>5 Gracias</b><a href="correos.html">6 Correos</a></div>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Portada</a><a href="pago.html">Pago</a><a href="oto.html">3 Stickers</a><a href="oto-panel.html">4 Panel</a><b>5 Gracias</b><a href="correos.html">6 Correos</a></div>
 
 <div class="envoltura">
-  <div class="pasos" aria-label="Progreso"><span>✓ Pago</span><span>✓ Tus mesas</span><span>✓ Tus reseñas</span><span class="ahora">4 · Tu stand</span></div>
+  <div class="pasos" aria-label="Progreso"><span>✓ Pago</span><span>✓ Tus mesas</span><span class="ahora">3 · Tu sticker</span></div>
 
   <div class="cabeza">
-    <h1>Tu stand va en camino. <em class="s">Empieza hoy.</em></h1>
+    <h1>Tu pedido va en camino. <em class="s">Empieza hoy.</em></h1>
     <p>Sale el próximo día laborable y llega por correo en 1 a 2 semanas. Mientras llega, tu enlace de reseñas ya funciona: está aquí abajo y en tu email. Sigue estos 2 pasos y empieza a pedir reseñas antes de cerrar.</p>
-    <span class="reloj">⏱ Hoy: 10 minutos · Cuando llegue el stand: 2 minutos</span>
+    <span class="reloj">⏱ Hoy: 10 minutos · Cuando llegue: 2 minutos</span>
   </div>
 
   <div class="pasos-kit">
     <div class="paso">
       <span class="n">1</span>
-      <div><h3>Hoy: comparte tu enlace</h3><p>Con 10 clientes de esta semana, desde tu WhatsApp o tu Instagram. Es tu misma página de reseña de Google, la que abre el stand.</p></div>
+      <div><h3>Hoy: comparte tu enlace</h3><p>Con todos los clientes de esta semana, desde tu WhatsApp o tu Instagram. Es tu misma página de reseña de Google, la que abre el sticker.</p></div>
       <div class="acc"><a class="chico" href="#">Copiar mi enlace</a><a class="chico claro" href="#">Mensaje listo</a></div>
     </div>
     <div class="paso">
       <span class="n">2</span>
-      <div><h3>Cuando llegue: pon el stand donde se paga</h3><p>Al lado de la registradora o la máquina de tarjetas, de frente al cliente. Si pediste stickers, uno en la puerta y los demás en las mesas o donde la gente espera. Pídela a todos por igual y nunca a cambio de descuentos o regalos: así lo pide Google.</p></div>
+      <div><h3>Cuando llegue: pega el sticker donde se paga</h3><p>Al lado de la registradora o la máquina de tarjetas, de frente al cliente, y no sobre metal. Si pediste el stand, va ahí mismo y el sticker a la puerta. Los stickers de más, en las mesas o donde la gente espera. Al cobrar, señálalo: «Si te gustó, acerca el celular aquí». Pídela a todos por igual y nunca a cambio de descuentos o regalos: así lo pide Google.</p></div>
       <div class="acc"><a class="chico claro" href="#">Ver ejemplos</a></div>
     </div>
   </div>
@@ -77,7 +77,7 @@
     <div class="contador">
       <span class="mono gris">Tu enlace de reseñas · ya funciona</span>
       <b id="enlace" style="display:block;margin:.4rem 0;font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.02em;word-break:break-all">Tu página de reseñas en Google</b>
-      <p class="gris">No esperes al stand. Mándaselo hoy a los clientes de esta semana: ya viene escrito, solo escoges a quién.</p>
+      <p class="gris">No esperes a que llegue. Mándaselo hoy a todos los clientes de esta semana: ya viene escrito.</p>
       <div class="compartir">
         <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Mandarlo por WhatsApp</a>
         <button class="copiar" id="copiar" type="button">Copiar mensaje</button>
@@ -88,7 +88,7 @@
     <div class="bono">
       <span class="mono" style="color:var(--flamboyan)">Tu garantía</span>
       <h3>14 días desde que llegue</h3>
-      <p>Si en 14 días no recibes ni una reseña nueva en Google, contesta el correo de tu orden y te devolvemos tu dinero. El stand te lo quedas.</p>
+      <p>Si en los 14 días después de que te llegue no llega ni una reseña nueva a tu perfil de Google, contesta el correo de tu orden y te devolvemos todo lo que pagaste. Lo que te llegó, te lo quedas.</p>
     </div>
   </div>
 
@@ -100,7 +100,7 @@
   const q = new URLSearchParams(location.search);
   const placeId = (q.get('placeid') || '').replace(/[^A-Za-z0-9_-]/g, '');
   const nombre = q.get('nombre') || 'nuestro negocio';
-  // El enlace directo de Google, el mismo que lleva el stand.
+  // El enlace directo de Google, el mismo que lleva el sticker.
   const enlace = 'https://search.google.com/local/writereview?placeid=' + (placeId || 'TU-PLACE-ID');
   const texto = `¡Gracias por visitarnos en ${nombre}! ¿Nos dejas tu reseña en Google? Nos ayuda muchísimo. Es un toque: ${enlace}`;
   document.getElementById('enlace').textContent = enlace.replace('https://', '');

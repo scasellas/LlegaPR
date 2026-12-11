@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es-PR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu pedido: Sticker de Reseñas ReviewsPR</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
+.pasos span { padding: .35rem .8rem; border-radius: 999px; background: var(--papel); border: 1px solid var(--linea); color: var(--gris); }
+.pasos .ahora { background: var(--tinta); border-color: var(--tinta); color: var(--sol); font-weight: 700; }
+.demo { display: inline-block; margin-top: 1rem; background: var(--sol); font: 500 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: .4rem .75rem; border-radius: 99px; }
+.cabeza { text-align: center; padding: 1.5rem 0 0; }
+.cabeza h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+
+.pago { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.25rem, 3vw, 2rem); margin: 2rem 0 4rem; align-items: start; }
+form { display: grid; gap: 1.25rem; }
+fieldset { margin: 0; border: 1px solid var(--linea); background: var(--papel); border-radius: 1.25rem; padding: 1.25rem; display: grid; gap: .85rem; }
+legend { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; padding: 0 .35rem; }
+label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
+label small { font-weight: 400; color: var(--gris); }
+input[type=text], input[type=email] { font: 400 1rem/1.3 var(--texto); padding: .8rem .9rem; border: 1px solid #CFC6B8; border-radius: .7rem; background: var(--papel); color: var(--tinta); width: 100%; min-height: 2.9rem; }
+input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border-color: var(--tinta); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; align-items: start; }
+.tarjeta-falsa { border: 1px dashed #CFC6B8; border-radius: .7rem; padding: 1rem; color: var(--gris); font-size: .9rem; background: #FBF8F3; }
+
+.bump { border: 2px dashed var(--flamboyan); background: #FFF6F2; border-radius: 1.25rem; padding: 1.1rem 1.2rem; display: grid; grid-template-columns: auto 1fr; gap: .9rem; cursor: pointer; }
+.bump input { width: 1.5rem; height: 1.5rem; margin: .15rem 0 0; accent-color: var(--flamboyan); cursor: pointer; }
+.bump .t { display: block; font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; }
+.bump .t b { color: var(--flamboyan); }
+.bump p { margin-top: .35rem; font-size: .92rem; font-weight: 400; color: #3B342F; }
+.bump .flecha { display: inline-block; background: var(--sol); font: 500 .68rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .35rem .55rem; border-radius: .4rem; margin-bottom: .45rem; }
+
+.resumen { position: sticky; top: 1rem; display: grid; gap: 1rem; }
+.linea { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--linea); font-size: .98rem; }
+.linea span:last-child { font-weight: 700; white-space: nowrap; }
+.linea.oculta { display: none; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding-top: .5rem; }
+.total b { font-size: 2.6rem; font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; }
+.prod { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: center; }
+.mini { width: 4.5rem; height: 4.5rem; border-radius: 1rem; background: var(--sol); display: grid; place-items: center; }
+.mini i { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--papel); box-shadow: 0 2px 6px rgba(20,17,15,.2); display: grid; place-items: center; font: normal 800 1.1rem/1 var(--texto); color: #4285F4; }
+.prod p { font-size: .9rem; color: var(--gris); }
+.prod b { display: block; font-size: 1.05rem; color: var(--tinta); }
+.chico-gris { font-size: .85rem; color: var(--gris); }
+@media (max-width: 820px) {
+  .pago { grid-template-columns: 1fr; }
+  .resumen { position: static; order: -1; }
+  .dos { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Portada</a><b>Pago</b><a href="oto.html">3 Stickers</a><a href="oto-panel.html">4 Panel</a><a href="gracias.html">5 Gracias</a><a href="correos.html">6 Correos</a></div>
+
+<div class="envoltura">
+  <div class="pasos" aria-label="Progreso"><span class="ahora">1 · Tu pedido</span><span>2 · Tus mesas</span><span>3 · Tu sticker</span></div>
+
+  <div class="cabeza">
+    <h1>Tu sticker de reseñas</h1>
+    <span class="demo">Demo · este formulario no cobra ni envía nada</span>
+  </div>
+
+  <div class="pago">
+    <form id="pedido" onsubmit="event.preventDefault(); location.href = 'oto.html';">
+      <fieldset>
+        <legend>1. Tu negocio</legend>
+        <label>Búscalo como sale en Google Maps
+          <input type="text" name="negocio" autocomplete="off" placeholder="Ej.: Panadería La Esquina, Ponce">
+          <small>Con esto programamos el sticker para que abra tu página de reseña.</small>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. ¿A quién se lo enviamos?</legend>
+        <div class="dos">
+          <label>Nombre<input type="text" name="nombre" autocomplete="name"></label>
+          <label>Email<input type="email" name="email" autocomplete="email"><small>Aquí te llega tu enlace hoy mismo.</small></label>
+        </div>
+        <label>Dirección<input type="text" name="direccion1" autocomplete="address-line1" placeholder="Calle y número"></label>
+        <label>Urbanización, edificio o apartado <small>(si aplica)</small><input type="text" name="direccion2" autocomplete="address-line2"></label>
+        <div class="dos">
+          <label>Pueblo<input type="text" name="pueblo" autocomplete="address-level2"></label>
+          <label>Código postal<input type="text" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="00xxx"></label>
+        </div>
+      </fieldset>
+
+      <label class="bump" for="stand">
+        <input type="checkbox" id="stand" name="stand">
+        <span>
+          <span class="flecha">Opcional</span>
+          <span class="t">Sí, añade el stand de counter por <b>+$37</b></span>
+          <p>Un stand para el counter, con el mismo chip y además un código QR para los teléfonos que no leen con solo acercarlos. Llega en el mismo paquete y con el mismo enlace. Entra en la garantía de 14 días.</p>
+        </span>
+      </label>
+
+      <fieldset>
+        <legend>3. Pago</legend>
+        <div class="tarjeta-falsa">Aquí va el formulario de tarjeta de HighLevel (Stripe). En este borrador no hay campos de tarjeta.</div>
+      </fieldset>
+
+      <button class="boton ancho" type="submit" id="boton">Completar mi pedido · $27<small>Un solo pago. Envío incluido.</small></button>
+      <p class="chico-gris" style="text-align:center">Si en 14 días desde que llega no te entra ni una reseña nueva, te devolvemos todo lo que pagaste en esta orden.</p>
+    </form>
+
+    <aside class="resumen" aria-label="Resumen del pedido">
+      <div class="tarjeta">
+        <div class="prod">
+          <div class="mini" aria-hidden="true"><i>G</i></div>
+          <p><b>Sticker de Reseñas ReviewsPR</b>Redondo, 3 cm, con chip. Programado con tu enlace de Google.</p>
+        </div>
+        <div style="margin-top:1rem">
+          <div class="linea"><span>Sticker de reseñas</span><span>$27</span></div>
+          <div class="linea oculta" id="linea-stand"><span>Stand de counter</span><span>$37</span></div>
+          <div class="linea"><span>Envío a Puerto Rico</span><span>Incluido</span></div>
+          <div class="total"><span>Total <span class="chico-gris">(más IVU)</span></span><b id="total">$27</b></div>
+        </div>
+      </div>
+      <div class="sello">
+        <div class="disco">14<br>días</div>
+        <div><b>Garantía de 14 días</b><span>Si no te llega ni una reseña nueva en Google, te devolvemos todo. Lo que te llegó, te lo quedas.</span></div>
+      </div>
+      <p class="chico-gris">Sale el próximo día laborable y llega por correo en 1 a 2 semanas. Tu enlace de reseñas te llega por email hoy.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+const casilla = document.getElementById('stand');
+casilla.addEventListener('change', () => {
+  const total = casilla.checked ? 64 : 27;
+  document.getElementById('linea-stand').classList.toggle('oculta', !casilla.checked);
+  document.getElementById('total').textContent = '$' + total;
+  document.getElementById('boton').firstChild.textContent = 'Completar mi pedido · $' + total;
+});
+</script>
+</body>
+</html>

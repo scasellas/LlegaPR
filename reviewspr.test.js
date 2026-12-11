@@ -109,7 +109,14 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   const { db, DB } = nuevaBase();
   const inicio = await visitar(DB, '/');
   assert.equal(inicio.status, 200);
-  const html = await inicio.text();
+  const portada = await inicio.text();
+  // La portada es el embudo B (sticker $27) y se puede indexar; /sticker no.
+  assert.match(portada, /Quiero el sticker por \$27/);
+  assert.doesNotMatch(portada, /noindex/);
+  assert.match(await (await visitar(DB, '/sticker')).text(), /noindex/);
+  const stand = await visitar(DB, '/stand');
+  assert.equal(stand.status, 200);
+  const html = await stand.text();
   assert.match(html, /más reseñas en Google/i);
   assert.match(html, /Quiero mi stand/);
   assert.match(html, /id="vitrina"/);
