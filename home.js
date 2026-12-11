@@ -9,10 +9,10 @@ const escapar = (s) =>
 
 // La marca: un pin de mapa con el toque (las ondas del chip) adentro. Ver docs/marca/logo/.
 const MARCA = (color = 'currentColor', ondas = '#FFC400') =>
-  `<svg class="pin" viewBox="0 0 24 30" aria-hidden="true"><path fill="${color}" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><circle cx="8" cy="12" r="1.8" fill="${ondas}"/><path d="M11 8.5a4.5 4.5 0 0 1 0 7M14 6a7.25 7.25 0 0 1 0 12" fill="none" stroke="${ondas}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  `<svg class="pin" viewBox="0 0 24 30" aria-hidden="true"><path fill="${color}" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="${ondas}"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="${ondas}" stroke-width="2.1" stroke-linecap="round"/></svg>`;
 
 const ICONO = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -1 32 32"><path fill="#FF4A1C" d="M12 0C5.4 0 0 5.3 0 11.8 0 20.2 12 30 12 30s12-9.8 12-18.2C24 5.3 18.6 0 12 0z"/><circle cx="8" cy="12" r="1.8" fill="#FFC400"/><path d="M11 8.5a4.5 4.5 0 0 1 0 7M14 6a7.25 7.25 0 0 1 0 12" fill="none" stroke="#FFC400" stroke-width="1.8" stroke-linecap="round"/></svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -1 32 32"><path fill="#FF4A1C" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg>`
 )}`;
 
 const ESTRELLAS = '<span class="est" aria-label="5 estrellas">★★★★★</span>';

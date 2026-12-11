@@ -14,6 +14,8 @@ Direction **A · Pin de toque**, chosen 2026-12-11: a map pin with the chip's ta
 | `icono.svg` / `icono-512.png` / `apple-touch-icon.png` | App or home-screen icon (pin on near-black tile) |
 | `perfil.svg` / `perfil-1080.png` | Profile photo for Facebook, Instagram and Google (pin on cream) |
 
+**Geometry (refined 2026-12-11):** the pin is drawn on a 48 × 60 grid. The head is a true circle (center 24,24, radius 24). The sides leave the circle smoothly and meet at a slightly rounded tip at 24,60. The waves share one center with the dot (15.5,24): dot radius 4.2, arcs of radius 10 and 18.1 that open ±48°, stroke 4.2 with round ends. Dot, arcs and gaps are the same weight, so it still reads at 16 px.
+
 **Colors:** flamboyán `#FF4A1C` (pin), sol `#FFC400` (waves), tinta `#14110F` (letters), sal `#F4EFE6` (background).
 
 **Rules**
