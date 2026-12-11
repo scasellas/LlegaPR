@@ -973,7 +973,8 @@ if ('IntersectionObserver' in window && fijo) {
     { p: 0.71, ry: -26, rx: -6, z: 0.92, tx: 70, ty: 0, chip: 0, tel: 1, pan: 1, q: 0, mano: 1, esc: 0 },
     { p: 0.86, ry: -26, rx: -6, z: 0.92, tx: 70, ty: 0, chip: 0, tel: 1, pan: 1, q: 0, mano: 1, esc: 1 },
     { p: 0.89, ry: -26, rx: -6, z: 0.92, tx: 70, ty: 0, chip: 0, tel: 1, pan: 1, q: 0, mano: 1, esc: 1 },
-    { p: 0.96, ry: -9, rx: -6, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 1, q: 1, mano: 1, esc: 1 },
+    { p: 0.925, ry: -24, rx: -6, z: 0.94, tx: 60, ty: 0, chip: 0, tel: 0, pan: 1, q: 0.15, mano: 1, esc: 1 },
+    { p: 0.97, ry: -9, rx: -6, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 1, q: 1, mano: 1, esc: 1 },
     { p: 1.00, ry: -9, rx: -6, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 1, q: 1, mano: 1, esc: 1 },
   ];
   const suave = (t) => t * t * (3 - 2 * t);
@@ -982,14 +983,16 @@ if ('IntersectionObserver' in window && fijo) {
     const a = K[i], b = K[i + 1], t = suave(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p || 1))));
     const o = {}; for (const k in a) o[k] = a[k] + (b[k] - a[k]) * t; return o;
   };
-  const rangos = [0, 0.17, 0.37, 0.52, 0.67, 0.9];
+  const rangos = [0, 0.17, 0.37, 0.52, 0.67, 0.91];
 
   const portada = sec.dataset.portada ? sec.dataset.portada.split(' ').map(Number) : null;
   let escala = 1, ancho = 0, alto = 0, pz = 1, px = 0, py = 0;
   const medir = () => {
     const e = sec.querySelector('.vit-escena').getBoundingClientRect();
     ancho = e.width; alto = e.height;
-    escala = Math.max(0.45, Math.min(1.25, (alto * 0.66) / H, (ancho * 0.62) / (W + 60)));
+    // en celular el stand puede ocupar más del ancho: no hay columna de texto al lado
+    const angosta = innerWidth <= 820;
+    escala = Math.max(0.45, Math.min(1.25, (alto * (angosta ? 0.74 : 0.66)) / H, (ancho * (angosta ? 0.8 : 0.62)) / (W + 60)));
     if (portada) {
       const ancha = innerWidth > 820;
       // que el stand quepa a lo alto, con aire arriba para la barra
@@ -1039,7 +1042,7 @@ if ('IntersectionObserver' in window && fijo) {
     // teléfono: entra por la derecha y se acerca al chip (arriba a la derecha del frente)
     // luego se pone de frente, más grande, para escribir la reseña
     const t = v.tel, m = v.mano, mx = (a, b) => a + (b - a) * m;
-    const x = mx(330 - 255 * t, -150), y = mx(-250 - 70 * t, -205), z = mx(140 - 60 * t, 230);
+    const x = mx(330 - 255 * t, -150), y = mx(-250 - 70 * t, -205 + 190 * (1 - t)), z = mx(140 - 60 * t, 230);
     tel.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${mx(-24 + 10 * t, -v.ry)}deg) rotateX(${mx(0, -v.rx)}deg) rotateZ(${mx(18 - 30 * t, 0)}deg) scale(${mx(1, 1.42)})`;
     escribe(v.esc);
     st.setProperty('--tel-op', Math.min(1, t * 2.5).toFixed(2));

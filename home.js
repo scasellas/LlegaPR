@@ -283,6 +283,12 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .quien p.lista { font-size: clamp(2.8rem, 9vw, 9rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.045em; line-height: .95; }
 .quien p.lista em { color: var(--flamboyan); font-size: 1.06em; }
 .quien .nota { margin-top: clamp(2rem, 4vw, 3.5rem); max-width: 34rem; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
+@media (min-width: 1100px) {
+  /* la nota se acomoda al lado de «talleres.», que es la línea corta */
+  .quien { display: grid; grid-template-columns: 1fr; }
+  .quien p.lista { grid-area: 2 / 1; }
+  .quien .nota { grid-area: 2 / 1; justify-self: end; align-self: end; margin: 0 0 .6em; max-width: 22rem; padding-left: 1.1rem; border-left: 2px solid var(--flamboyan); }
+}
 
 /* Cierre y pie: todo oscuro */
 .cierre { background: var(--tinta); color: var(--sal); text-align: center; padding-bottom: clamp(4rem, 8vw, 7rem) !important; }
