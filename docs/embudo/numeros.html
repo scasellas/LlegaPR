@@ -70,7 +70,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><b>Números</b></div>
 <header class="w">
   <h1 id="h">The stand pays for the ads. The panel is the profit.</h1>
-  <p id="sub">Each stand buyer brings in about $17 after costs, counting the second-stand bump and the sticker upsell at their target rates, so the stand alone barely covers the ads. Every panel subscriber adds $27.66 a month, and they pile up. Move the sliders to see when the business turns positive and how much cash you need until then.</p>
+  <p id="sub">Each stand buyer brings in about $25 after costs, counting the second-stand bump and the sticker upsell at their target rates, so the stand covers its own ads up to about $22 a sale. Every panel subscriber adds $27.66 a month, and they pile up. Move the sliders to see when the business turns positive and how much cash you need until then.</p>
 </header>
 
 <div class="w top">
@@ -103,15 +103,15 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     <div>
       <h2>Decide after the first 30 to 50 sales</h2>
       <div class="rule"><b>1</b><p>Stop or fix the ads if a stand costs more than about $30 in ads.</p><small>Above $30 the panel can't catch up inside 24 months unless take rate is high.</small></div>
-      <div class="rule"><b>2</b><p>Rework the panel page if fewer than 5 in 100 buyers say yes.</p><small>At 5% the panel adds about $9 per buyer, not enough to carry the ads.</small></div>
+      <div class="rule"><b>2</b><p>Rework the panel page if fewer than 5 in 100 buyers say yes.</p><small>At 5% the panel adds about $9 per buyer, and the business leans on the stand alone.</small></div>
       <div class="rule"><b>3</b><p>Move HighLevel to Unlimited at the third subscriber, not before.</p><small>Starter covers two sub-accounts. The $200 jump is the deepest dip in every scenario.</small></div>
-      <div class="rule"><b>4</b><p>Run $20 a day, not $10.</p><small>At $10 a day the fixed HighLevel bill eats the panel margin. Double the spend and the same costs are spread over twice the buyers.</small></div>
-      <div class="rule"><b>5</b><p>Keep about $2,500 aside before you start.</p><small>That covers the lowest point of the base case at $20 a day with room to spare.</small></div>
+      <div class="rule"><b>4</b><p>Run $20 a day, not $10.</p><small>At $10 a day the fixed HighLevel bill takes most of the margin and break-even slips to about month 24. At $20 the same costs are spread over twice the buyers.</small></div>
+      <div class="rule"><b>5</b><p>Keep about $1,500 aside before you start.</p><small>The base case dips about $200. $1,500 covers a bad start at $30 a sale while you fix the ads.</small></div>
     </div>
     <div>
       <h2>What the model assumes</h2>
       <ul>
-        <li>$12.73 per stand buyer before ads: the $57 sale minus Tap Tag, the box, shipping, Stripe and 7% refunds. On top: $16.00 for each second stand, $13.40 for each 3-sticker pack and $7.11 for each single sticker (docs/embudo-taptag.md). At the target rates (15%, 10%, 10% of the rest) that is $17.11.</li>
+        <li>$20.73 per stand buyer before ads: the $57 sale minus Tap Tag, shipping, Stripe and 7% refunds. No custom box (dropped 2026-12-11). On top: $16.00 for each second stand, $13.40 for each 3-sticker pack and $7.11 for each single sticker (docs/embudo-taptag.md). At the target rates (15%, 10%, 10% of the rest) that is $25.11.</li>
         <li>Panel net $27.66 a month at $29: Stripe 2.9% + $0.30 and about $0.20 of AI per subscriber. In the per-buyer math, a subscriber is worth that times the months they're expected to stay inside the horizon, before the HighLevel bill.</li>
         <li>HighLevel $97 a month (Starter) for up to two sub-accounts, $297 (Unlimited) from the third.</li>
         <li>Subscribers cancel at a flat monthly rate. New ones only come from stand buyers.</li>
@@ -135,9 +135,9 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 
 <script>
 {
-// Margen por comprador antes de anuncios (docs/embudo-taptag.md): stand $12.73 neto de caja, Stripe y 7% reembolsos;
+// Margen por comprador antes de anuncios (docs/embudo-taptag.md): stand $20.73 neto de Tap Tag, envío, Stripe y 7% reembolsos (sin caja personalizada desde 2026-12-11);
 // segundo stand +$16.00 por quien lo toma, 3 stickers +$13.40, 1 sticker +$7.11 (10% de quienes dicen no a los 3).
-const front=o=>12.73+o.bump/100*16+o.up/100*13.40+(1-o.up/100)*.10*7.11;
+const front=o=>20.73+o.bump/100*16+o.up/100*13.40+(1-o.up/100)*.10*7.11;
 const S={
   pes:{cpa:35,ad:300,take:5,churn:15,bump:8,up:5,ref:0},
   base:{cpa:22,ad:600,take:10,churn:10,bump:15,up:10,ref:0},
@@ -220,7 +220,7 @@ function render(){
   document.querySelectorAll('#hor button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.hor));
   A=run(st,st.take);B=run(st,0);
   const last=A.rows[A.rows.length-1];
-  const c=st.churn/100,stand=12.73,addons=front(st)-stand;
+  const c=st.churn/100,stand=20.73,addons=front(st)-stand;
   const panel=st.take/100*A.net*(1-(1-c)**st.hor)/c,base=stand+addons+panel,r=st.ref/100,refs=r/(1-r)*(base-15),worth=base+refs;
   const P=[{t:'Stand',v:stand,c:'var(--b)'},{t:'Bump and stickers',v:addons,c:'var(--c3)'},{t:'Panel, '+st.take+'% of buyers × '+$(A.net*(1-(1-c)**st.hor)/c)+' each',v:panel,c:'var(--a)'},{t:'Sales their link brings, after $15 each',v:refs,c:'var(--c4)'}];
   document.getElementById('per').innerHTML=`<p>One buyer is worth <b>$${worth.toFixed(2)}</b> over ${st.hor} months, so that is the most you can pay in ads per sale and still break even on them, before the HighLevel bill. The panel part comes in month by month, not at the sale.</p><div class="bar">${P.filter(p=>p.v>0).map(p=>`<i style="flex:${p.v};background:${p.c}"></i>`).join('')}</div><div class="parts">${P.filter(p=>p.v>0||p.c!=='var(--c4)').map(p=>`<span><i style="background:${p.c}"></i>${p.t} <em>$${p.v.toFixed(2)}</em></span>`).join('')}</div>`;

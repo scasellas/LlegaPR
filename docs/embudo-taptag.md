@@ -2,7 +2,7 @@
 
 ## Profit check (2026-12-10): $37 loses money; $47 is the floor; price set at $57
 
-This check used the stack of 2026-12-10, since replaced (see "Order bumps and upsell" below for the current stack and its $17.11 per buyer at $57). Per buyer, at that stack's target take rates (sticker bump 25%, 50 Respuestas 30%, upsell 10%, downsell 10% of the rest) and 7% guarantee refunds. Tap Tag partner prices from the pasted table (1–9 tier for single units, 10–99 for the 10-sticker upsell), $8 shipping per order, Stripe 2.9% + 30¢. Script: the numbers below come from a small Python model.
+This check used the stack of 2026-12-10, since replaced (see "Order bumps and upsell" below for the current stack and its per-buyer figure, now $25.11 at $57 without the custom box). Per buyer, at that stack's target take rates (sticker bump 25%, 50 Respuestas 30%, upsell 10%, downsell 10% of the rest) and 7% guarantee refunds. Tap Tag partner prices from the pasted table (1–9 tier for single units, 10–99 for the 10-sticker upsell), $8 shipping per order, Stripe 2.9% + 30¢. Script: the numbers below come from a small Python model.
 
 | Offer | Margin per buyer before ads | After ads at $20 / $35 / $50 per buyer |
 |---|---|---|
@@ -15,7 +15,7 @@ This check used the stack of 2026-12-10, since replaced (see "Order bumps and up
 
 Stand alone, no extras, no refunds: $37 leaves $6.66 an order; $47 leaves $16.37.
 
-**Custom box added (2026-12-10): +$8 per order** (Tap Tag's custom packaging, price as given by the owner; not yet seen on Tap Tag's pages). It comes off every order:
+~~**Custom box added (2026-12-10): +$8 per order**~~ **Dropped 2026-12-11: stands ship in Tap Tag's standard packaging.** The original note: (Tap Tag's custom packaging, price as given by the owner; not yet seen on Tap Tag's pages). It comes off every order:
 
 | Price | Margin per buyer, with the box | After ads at $20 |
 |---|---|---|
@@ -81,12 +81,12 @@ Sources: [Blur Studio](https://www.blurstudio.ai/knowledge/nicejob-vs-birdeye), 
 
 | Step | Offer | Price | Tap Tag cost | Profit each |
 |---|---|---|---|---|
-| Checkout | Stand ReviewsPR (Standup Sign, small) | $57 | $20.97 + $8.95 shipping + $8 custom box | $17.13 |
+| Checkout | Stand ReviewsPR (Standup Sign, small) | $57 | $20.97 + $8.95 shipping | $25.13 |
 | Bump (only one) | **Segundo Stand ReviewsPR**: a second stand for the other register or the bar, same link, same box, no extra shipping | +$37 | $20.97 | $16.06 (before Stripe) |
 | Upsell (one click) | Paquete Mesas: 3 stickers for the tables, same box | $49 (86% of the stand) | $35.61 | $13.39 |
 | Downsell (if no) | 1 sticker | $19 | $11.87 | $7.13 |
 
-Per 100 buyers at the target take rates (second stand 15%, Paquete Mesas 10%, 1 sticker 10% of the rest, 7 refunds): stands +$2,708 ($57 − $20.97 − $8.95 shipping), second stand +$240, Paquete Mesas +$134, 1 sticker +$64, custom box −$800, Stripe −$236, refunds −$399 = **about $1,711, or $17 per buyer before ads**. So the ads must find a buyer for **$17 or less**. These are targets, not results.
+Per 100 buyers at the target take rates (second stand 15%, Paquete Mesas 10%, 1 sticker 10% of the rest, 7 refunds): stands +$2,708 ($57 − $20.97 − $8.95 shipping), second stand +$240, Paquete Mesas +$134, 1 sticker +$64, Stripe −$236, refunds −$399 = **about $2,511, or $25 per buyer before ads** (was $1,711 with the $8 custom box, dropped 2026-12-11). The stand covers its own ads up to about $25 a sale; with the panel, up to about $50 over 24 months. These are targets, not results.
 
 **Stack simplified (2026-12-11, second pass):** the owner found the earlier stack confusing (two bumps, Perfil ReviewsPR $47, the $127 10-sticker pack, Doble o Nada on the thank-you page). Now: one bump, one upsell with one downsell, nothing to sell on the thank-you page. Perfil ReviewsPR and the 10-sticker pack are dropped from this funnel. Doble o Nada stays on its own page (`docs/oferta.html`) and is not offered to stand buyers for now. Digital bonuses were then dropped altogether (same day): every add-on is a physical product.
 
