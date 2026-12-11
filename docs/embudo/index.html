@@ -6,7 +6,7 @@
 <title>El embudo de LlegaPR</title>
 <link rel="stylesheet" href="estilo.css">
 <style>
-.flujo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; margin-top: 2.5rem; position: relative; }
+.flujo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; margin-top: 2.5rem; position: relative; }
 .flujo a { text-decoration: none; color: inherit; }
 .etapa { background: var(--papel); border: 1px solid var(--linea); border-radius: 1.25rem; padding: 1.1rem; display: grid; gap: .5rem; align-content: start; height: 100%; position: relative; transition: transform .15s; }
 .etapa:hover { transform: translateY(-3px); border-color: var(--tinta); }
@@ -41,7 +41,7 @@
 </style>
 </head>
 <body>
-<div class="borrador"><span>Borrador del embudo ·</span><b>Mapa</b><a href="anuncios.html">1 Anuncios</a><a href="kit.html">2 Página de venta</a><a href="oto.html">3 Oferta única</a><a href="gracias.html">4 Gracias</a><a href="correos.html">5 Correos</a></div>
+<div class="borrador"><span>Borrador del embudo ·</span><b>Mapa</b><a href="anuncios.html">1 Anuncios</a><a href="kit.html">2 Página de venta</a><a href="perfil.html">3 Perfil Llega</a><a href="oto.html">4 Stickers</a><a href="gracias.html">5 Gracias</a><a href="correos.html">6 Correos</a></div>
 
 <section style="padding-top:2.5rem">
   <div class="envoltura">
@@ -52,13 +52,14 @@
     <div class="flujo">
       <a href="anuncios.html"><div class="etapa"><span class="n">01</span><h3>Anuncios</h3><p>7 anuncios, $10/día, solo PR. Gancho: "Si no funciona, es gratis".</p><span class="meta">Tope: $23 por comprador</span><span class="flecha">→</span></div></a>
       <a href="kit.html"><div class="etapa"><span class="n">02</span><h3>Stand Llega</h3><p>Gancho, calculadora, historia, oferta, garantía y orden con 2 extras.</p><span class="precio">$57</span><span class="meta">+$19 (25%) · +$9 (30%)</span><span class="flecha">→</span></div></a>
-      <a href="oto.html"><div class="etapa"><span class="n">03</span><h3>Oferta única</h3><p>Paquete Local: 10 stickers para las mesas. Si dice que no: 3.</p><span class="precio">$127 · $49</span><span class="meta">Meta: 10% · 10%</span><span class="flecha">→</span></div></a>
-      <a href="gracias.html"><div class="etapa"><span class="n">04</span><h3>Gracias</h3><p>Enlace en pantalla hoy, las 7 palabras, la garantía.</p><span class="meta">Meta: primera visita el día 0</span><span class="flecha">→</span></div></a>
-      <a href="correos.html"><div class="etapa pico"><span class="n">05</span><h3>Correos</h3><p>Solo dos: el recibo con su enlace y el rastreo. Nada de seguimiento.</p><span class="meta">Meta: menos de 5% de reembolsos</span></div></a>
+      <a href="perfil.html"><div class="etapa"><span class="n">03</span><h3>Perfil Llega</h3><p>Le arreglamos su perfil de Google, hecho por nosotros.</p><span class="precio">$47</span><span class="meta">Meta: 15% · 82% del stand</span><span class="flecha">→</span></div></a>
+      <a href="oto.html"><div class="etapa"><span class="n">04</span><h3>Stickers</h3><p>Paquete Local: 10 stickers para las mesas. Si dice que no: 3.</p><span class="precio">$127 · $49</span><span class="meta">Meta: 10% · 10%</span><span class="flecha">→</span></div></a>
+      <a href="gracias.html"><div class="etapa"><span class="n">05</span><h3>Gracias</h3><p>Enlace hoy, las 7 palabras, la garantía y Doble o Nada.</p><span class="meta">Meta: primera visita el día 0</span><span class="flecha">→</span></div></a>
+      <a href="correos.html"><div class="etapa pico"><span class="n">06</span><h3>Correos</h3><p>Solo dos: el recibo con su enlace y el rastreo. Nada de seguimiento.</p><span class="meta">Meta: menos de 5% de reembolsos</span></div></a>
     </div>
 
     <div class="atajo">
-      <p><b>Cómo funcionan los extras.</b> El pago y los extras van en el formulario de HighLevel (ya incluido en la cuenta Starter): dos casillas en el formulario y la oferta única con un clic, cobrada a la misma tarjeta. Cuando el comprador termina (o a los 30 minutos), HighLevel avisa a nuestro servidor. El servidor arma su enlace directo de Google (<code style="word-break:break-all">search.google.com/local/writereview?placeid=…</code>, con el Place ID que escogió en el buscador) y manda <b>una sola orden</b> a Tap Tag con el stand y todos los stickers, programados con ese enlace. El stand no pasa por nuestro sitio: si llegapr.com se cae, los stands siguen funcionando. Una orden = un solo envío de $8. Y si en la orden van 10 stickers o más, Tap Tag los cobra a mitad de precio.</p>
+      <p><b>Cómo funcionan los extras.</b> El pago y los extras van en el formulario de HighLevel (ya incluido en la cuenta Starter): dos casillas en el formulario y dos ofertas únicas con un clic (Perfil Llega y los stickers), cobradas a la misma tarjeta. Cuando el comprador termina (o a los 30 minutos), HighLevel avisa a nuestro servidor. El servidor arma su enlace directo de Google (<code style="word-break:break-all">search.google.com/local/writereview?placeid=…</code>, con el Place ID que escogió en el buscador) y manda <b>una sola orden</b> a Tap Tag con el stand y todos los stickers, programados con ese enlace. El stand no pasa por nuestro sitio: si llegapr.com se cae, los stands siguen funcionando. Una orden = un solo envío de $8. Y si en la orden van 10 stickers o más, Tap Tag los cobra a mitad de precio.</p>
     </div>
 
     <div class="dos">
@@ -67,19 +68,23 @@
         <div class="fila" style="margin-top:.75rem"><span>100 stands × $57, menos $28.97 de Tap Tag con envío</span><b>+$2,803</b></div>
         <div class="fila"><span>25 × Sticker Llega ($19, menos $11.87)</span><b>+$178</b></div>
         <div class="fila"><span>30 × Las 50 Respuestas ($9, digital)</span><b>+$270</b></div>
+        <div class="fila"><span>15 × Perfil Llega ($47, hecho por nosotros: cerca de 1 hora de trabajo cada uno, no contada aquí)</span><b>+$705</b></div>
         <div class="fila"><span>10 × Paquete Local ($127, menos $84.80: 10 stickers a mitad de precio)</span><b>+$422</b></div>
         <div class="fila"><span>9 × Paquete Mesas ($49, menos $35.61)</span><b>+$121</b></div>
         <div class="fila"><span>Caja personalizada de Tap Tag ($8 por orden)</span><b>−$800</b></div>
-        <div class="fila"><span>Tarifas de Stripe (2.9% + 30¢)</span><b>−$272</b></div>
+        <div class="fila"><span>Tarifas de Stripe (2.9% + 30¢)</span><b>−$297</b></div>
         <div class="fila"><span>7 reembolsos de la garantía (el stand se pierde)</span><b>−$399</b></div>
-        <div class="fila total"><span>Antes de anuncios: unos $23 por comprador</span><b>≈ +$2,323</b></div>
+        <div class="fila total"><span>Antes de anuncios: unos $30 por comprador ($23 sin Perfil Llega)</span><b>≈ +$3,003</b></div>
       </div>
       <div class="escalera">
         <span class="mono" style="color:var(--sol)">La escalera de producto</span>
         <div class="peldano"><b>$57</b><span>Stand Llega: pide en el counter.</span></div>
         <div class="peldano"><b>+$19 · +$9</b><span>Sticker para la puerta. Las 50 Respuestas para contestar.</span></div>
+        <div class="peldano"><b>$47</b><span>Perfil Llega: que el perfil reciba bien a la gente que llega.</span></div>
         <div class="peldano"><b>$127 · $49</b><span>Stickers para cada mesa: pide donde la gente espera.</span></div>
-        <p style="font-size:.925rem;opacity:.92">Cada paso pone la reseña a un toque en un lugar más. El correo del día 14 vuelve a ofrecer stickers a quien ya recibió reseñas.</p>
+        <div class="peldano"><b>$0 → $49/mes</b><span>Doble o Nada: contestamos sus reseñas. 60 días gratis, después solo si se duplicaron ($39 los primeros 20).</span></div>
+        <div class="peldano"><b>$1,500+</b><span>Estable Studio: página y anuncios medidos, para el que quiere más.</span></div>
+        <p style="font-size:.925rem;opacity:.92">Cada paso resuelve el problema que deja el anterior: llegan reseñas, ¿qué ven en el perfil?, ¿y en las mesas?, ¿quién las contesta? Sin correos de seguimiento: Doble o Nada se ofrece en la página de gracias.</p>
       </div>
     </div>
 
@@ -92,7 +97,7 @@
           <tr><td>Cuenta de socio de Tap Tag en modo de prueba, y una orden real de un stand a tu dirección</td><td class="pend">Ver cómo se ve, cómo lee el chip y cuánto tarda en llegar a PR. Sacar fotos reales para la página (hoy es una ilustración)</td></tr>
           <tr><td>Enlace de Google de cada comprador (directo, sin pasar por llegapr.com; no se cuentan toques)</td><td class="ok">Sale del Place ID del buscador</td></tr>
           <tr><td>Páginas del embudo (este borrador)</td><td class="ok">Borrador listo</td></tr>
-          <tr><td>Formulario de pago con los 2 extras y la oferta única en HighLevel</td><td class="pend">Por hacer</td></tr>
+          <tr><td>Formulario de pago con los 2 extras y las 2 ofertas únicas (Perfil Llega, stickers) en HighLevel</td><td class="pend">Por hacer</td></tr>
           <tr><td>Buscador de negocio en el formulario (escoge su negocio de Google, nos llega el Place ID)</td><td class="ok">Hecho en el servidor y en el borrador (/api/negocios). En HighLevel va como código propio en el formulario; falta la clave de Google</td></tr>
           <tr><td>Gancho de cada anuncio en la página (?a=empleado, garantia, pasos, frase, contrario, cuenta)</td><td class="ok">Hecho</td></tr>
           <tr><td>Botón fijo en el celular y botón de WhatsApp en la página de gracias</td><td class="ok">Hecho. HighLevel tiene que pasar ?placeid= y &amp;nombre= a la página de gracias</td></tr>

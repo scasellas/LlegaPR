@@ -42,16 +42,24 @@ TOTAL:                   60/100
 
 **5. Affiliate readiness: 20/20.** Not being built for affiliates.
 
-## Fix list
+## Update 2026-12-11: offer stack rebuilt
+
+- **Upsell 1: Perfil Llega, $47** (82% of the $57 stand): we fix the buyer's Google profile. Page: `docs/embudo/perfil.html`.
+- **Upsell 2: the sticker packs** ($127, downsell $49), unchanged, now after Perfil Llega.
+- **Continuity and backend: Doble o Nada** on the thank-you page (Plan Llega, $0 for 60 days, then $49/month only if reviews doubled; $39 for the first 20). Estable Studio above it on the ladder.
+
+Offer stack now 20/20 under the skill's table, so the total is **75/100** ("launch with caution"). The P1 proof fixes below are still open; with them it reaches 95.
+
+
 
 | Fix | Why it matters | Effort | Priority |
 |---|---|---|---|
 | **Get one real result before ads.** Put stands in 5–10 Puerto Rico businesses. Count their Google reviews on day 0 and day 14 with the review counter already built (`resenasGoogle.js`). With permission, put one line near the top of the page: type of business + town + number + days (e.g. "Una cafetería en Caguas: de X a Y reseñas en 14 días"). Replace the highlighted story beat with it. | Proof scores 0. Cold traffic is being asked to trust a product nobody has seen work. | Med | P1 |
 | **If pilot stands are free in exchange for a testimonial, disclose it** next to the quote (FTC endorsement rule). | A testimonial from a free stand without disclosure is deceptive. | Low | P1 |
 | **Confirm or rewrite the three highlighted story beats** in Nº 03. | Unconfirmed beats can't go live. | Low | P1 |
-| **Test a digital OTO1 at $37–47** (65–82% of $57), for example the planned "Perfil Llega" guide to fixing a Google Business Profile, and move the sticker packs down a step. | $127 is 223% of the front end, a jump the skill flags as too large. Physical packs can't hit the ratio: 5 stickers cost Tap Tag about $59. A digital product is almost all margin. | Med | P2 |
-| **Offer the LlegaPR review service as the backend**, on the thank-you page or in the receipt email, at its real price. | Buyers who got results from the stand are the warmest leads for the monthly service; right now none of them are offered it. | Med | P2 |
-| **Then decide on continuity**: the review service is the natural one. | Without anything recurring, every month starts from zero ad spend. | Med | P2 |
+| ~~**Test a digital OTO1 at $37–47**~~ Done as Perfil Llega at $47 (done for them, not digital). (65–82% of $57), for example the planned "Perfil Llega" guide to fixing a Google Business Profile, and move the sticker packs down a step. | $127 is 223% of the front end, a jump the skill flags as too large. Physical packs can't hit the ratio: 5 stickers cost Tap Tag about $59. A digital product is almost all margin. | Med | P2 |
+| ~~**Offer the LlegaPR review service as the backend**~~ Done: Doble o Nada on the thank-you page., on the thank-you page or in the receipt email, at its real price. | Buyers who got results from the stand are the warmest leads for the monthly service; right now none of them are offered it. | Med | P2 |
+| ~~**Then decide on continuity**~~ Done: Plan Llega via Doble o Nada.: the review service is the natural one. | Without anything recurring, every month starts from zero ad spend. | Med | P2 |
 | **Guarantee placement: keep, but watch it.** The skill says a guarantee before the stack looks defensive. Here it is the hook on purpose (risk reversal for owners who doubt it works), and it already has its own ad to test against the others. Compare the `?a=garantia` ad's cost per buyer with the rest; move it to the close only if it loses. | Follows the rule only if the data agrees. | Low | P3 |
 
 ## Outside the scorecard, still blocking launch

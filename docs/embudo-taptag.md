@@ -84,10 +84,13 @@ Sources: [Blur Studio](https://www.blurstudio.ai/knowledge/nicejob-vs-birdeye), 
 | Checkout | Stand Llega (Standup Sign, small) | $57 | $20.97 + $8 shipping + $8 custom box | $18.08 |
 | Bump 1 | Sticker Llega for the door or the second register (Review Sticky Tag), same box | +$19 | $11.87 | $6.58 |
 | Bump 2 | Las 50 Respuestas Salvavidas (digital, sent by email) | +$9 | — | $8.74 |
-| Upsell (one click) | Paquete Local: 10 stickers for the tables, same box | $127 | $84.80 (10+ in one order is 50% off) | $38.52 |
+| Upsell 1 (one click) | **Perfil Llega**: we fix their Google Business Profile (hours, categories, description, services or menu, up to 10 photos, first post), done for them in 5 business days after they add us as a manager | $47 (82% of the stand) | — (about 1 hour of our time) | $45.34 |
+| Upsell 2 (one click) | Paquete Local: 10 stickers for the tables, same box | $127 | $84.80 (10+ in one order is 50% off) | $38.52 |
 | Downsell | Paquete Mesas: 3 stickers | $49 | $35.61 | $11.97 |
 
-Per 100 buyers at the target take rates (bump 1 25%, bump 2 30%, upsell 10%, downsell 10% of the rest, 5% refunds): **about $23 per buyer before ads** at $57 with the $8 custom box (7% refunds); it was about $14 at $47. So the ads must find a buyer for $23 or less. These are targets, not results.
+Per 100 buyers at the target take rates (bump 1 25%, bump 2 30%, upsell 10%, downsell 10% of the rest, 5% refunds): **about $23 per buyer before ads** at $57 with the $8 custom box (7% refunds); it was about $14 at $47. So the ads must find a buyer for $23 or less. With Perfil Llega at a 15% take rate it is about $30 per buyer, but that $7 is paid in our own hours, so the ad stop rule stays at $23 until the take rate is real. These are targets, not results.
+
+**Backend (added 2026-12-11):** the thank-you page offers **Doble o Nada** (Plan Llega: we answer their reviews and send a monthly summary; $0 for 60 days, then $49/month only if their new reviews doubled, $39 for the first 20 businesses). Baseline for stand buyers: the 60 days before they bought the stand. Above that, Estable Studio. Nothing is sent by follow-up email: the offer lives on the thank-you page and as one line in the receipt.
 
 How it runs:
 1. **HighLevel order form** (included in the Starter account): two bump checkboxes, then the one-click upsell page charged to the same card, then the downsell.
