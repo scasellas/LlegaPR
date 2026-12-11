@@ -1,5 +1,10 @@
-// ReviewsPR: panel de reseñas de un negocio. Por ahora solo con datos de ejemplo:
-// las reseñas reales vienen de HighLevel o, más adelante, de la API de Google Business Profile.
+// ReviewsPR: panel de reseñas de un negocio, con las reseñas de todos sus sitios en un lugar.
+// Por ahora solo con datos de ejemplo. De dónde saldrían las reales (siempre por la vía oficial, nunca copiando páginas):
+//   Google:      API de Google Business Profile, con la cuenta del dueño. Trae todas y deja contestar. Google tiene que aprobar el acceso.
+//   Facebook:    API de Meta (Graph), con la página del dueño. Trae todas y deja contestar. Meta revisa la app.
+//   Yelp:        Yelp Fusion API. Solo da el promedio, el total y 3 reseñas cortadas; las demás se ven en Yelp. No se pueden contestar desde aquí.
+//   TripAdvisor: Content API. Solo el promedio, el total y 5 reseñas; tampoco se contestan desde aquí.
+// Yelp y TripAdvisor piden mostrar su nombre con enlace y no guardar las reseñas más de lo que dicen sus términos (revisar antes de lanzar).
 import { ESTILOS, GLOBO_JS, pestanas } from './panel.js';
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -14,8 +19,14 @@ export function resenasDeEjemplo() {
     enlacesPanel: { resenas: '/panel/demo/resenas', escaneos: '/panel/demo' },
     inicio: 8, // índice del mes en que empezó ReviewsPR (septiembre)
     meses: MESES.map((m, i) => ({ mes: `${m} 2026`, corto: m, nuevas: nuevas[i], estrellas: estrellas[i], enCurso: i === 11 })),
-    distribucion: { 5: 252, 4: 39, 3: 10, 2: 4, 1: 7 },
-    fuentes: { Google: 268, Facebook: 44 },
+    distribucion: { 5: 279, 4: 46, 3: 13, 2: 6, 1: 8 },
+    // completo: el sitio deja ver todas las reseñas y contestarlas desde aquí.
+    sitios: [
+      { nombre: 'Google', total: 268, estrellas: 4.7, completo: true },
+      { nombre: 'Facebook', total: 44, estrellas: 4.6, completo: true },
+      { nombre: 'Yelp', total: 23, estrellas: 4.0, completo: false, url: 'https://www.yelp.com/', visibles: 3 },
+      { nombre: 'TripAdvisor', total: 17, estrellas: 4.5, completo: false, url: 'https://www.tripadvisor.com/', visibles: 5 },
+    ],
     horasRespuesta: 2,
     pendientes: [
       {
@@ -33,6 +44,8 @@ export function resenasDeEjemplo() {
       { autor: 'Marisol R.', estrellas: 5, fuente: 'Google', cuando: 'hoy', texto: 'El mejor café de Ponce. Vuelvo mañana.', respuesta: '¡Gracias, Marisol! Aquí te esperamos mañana con tu cortadito.', estado: 'auto' },
       { autor: 'Luis A.', estrellas: 5, fuente: 'Google', cuando: 'ayer', texto: 'Rápidos y bien amables. El quesito, brutal.', respuesta: '¡Gracias, Luis! Se lo diremos a la cocina: el quesito es la estrella de la casa.', estado: 'auto' },
       { autor: 'Carmen D.', estrellas: 4, fuente: 'Facebook', cuando: 'hace 2 días', texto: 'Me atendieron como en casa. Le falta un poco de estacionamiento.', respuesta: 'Gracias, Carmen. Nos alegra que te sintieras en casa. El estacionamiento es pequeño, pero detrás de la plaza casi siempre hay espacio.', estado: 'auto' },
+      { autor: 'Gabriel T.', estrellas: 4, fuente: 'Yelp', cuando: 'hace 3 días', texto: 'Buen café y buen precio. El sitio es pequeño y a la hora del almuerzo cuesta encontrar mesa, pero vale la pena esperar…' },
+      { autor: 'Rebecca W.', estrellas: 5, fuente: 'TripAdvisor', cuando: 'hace 4 días', texto: 'Paramos de camino a la playa y fue lo mejor del día. Pedimos el quesito y dos cortaditos…' },
       { autor: 'Pedro S.', estrellas: 1, fuente: 'Google', cuando: 'hace 5 días', texto: 'Me cobraron dos veces el desayuno.', respuesta: 'Pedro, lo sentimos mucho. Ya devolvimos el cargo doble; debe verse en tu tarjeta en 3 a 5 días. Gracias por avisarnos.', estado: 'editada' },
       { autor: 'José R.', estrellas: 5, fuente: 'Google', cuando: 'hace 6 días', texto: 'Café colao perfecto y el pan sobao recién hecho.', respuesta: '¡Gracias, José! El pan sale del horno a las 6:30. Te esperamos.', estado: 'auto' },
     ],
@@ -80,6 +93,14 @@ button.principal { background: var(--tinta); color: var(--sal); }
 button:hover { transform: translateY(-1px); }
 .ia { font: 500 .625rem/1 var(--mono); letter-spacing: .08em; padding: .3rem .45rem; border-radius: .35rem; background: var(--tinta); color: var(--sal); }
 .vacio { color: var(--gris); font-size: .9375rem; padding: .5rem 0; }
+.sitios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+.sitio { display: grid; gap: .3rem; align-content: start; }
+.sitio .grande { font-size: 1.75rem; font-weight: 800; font-stretch: 85%; letter-spacing: -.02em; line-height: 1.1; }
+.sitio .grande .estrellas { font-size: .55em; vertical-align: .25em; }
+.estado-sitio { font-size: .8125rem; line-height: 1.4; color: var(--gris); margin-top: .2rem; }
+.estado-sitio.bien { color: var(--bien); }
+.estado-sitio a, .afuera a { color: var(--tinta); font-weight: 700; text-underline-offset: 3px; }
+.afuera { font-size: .8125rem; color: var(--gris); }
 
 .chips { display: flex; gap: .4rem; flex-wrap: wrap; }
 .chips button { font-weight: 600; font-size: .8125rem; padding: .35rem .8rem; border-color: var(--linea); }
@@ -103,6 +124,7 @@ button:hover { transform: translateY(-1px); }
 
 @media (max-width: 56rem) {
   .pendiente { grid-template-columns: 1fr; }
+  .sitios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -112,13 +134,18 @@ button:hover { transform: translateY(-1px); }
   <header class="cabeza">
     <div>
       ${pestanas('resenas', datos.enlacesPanel)}
-      <span class="mono">Reseñas en Google y Facebook</span>
+      <span class="mono">Todas tus reseñas: Google, Facebook, Yelp y TripAdvisor</span>
       <h1>${escapar(datos.negocio)}</h1>
     </div>
     ${datos.ejemplo ? '<span class="pastilla ejemplo">Datos de ejemplo</span>' : ''}
   </header>
 
   <div class="cifras" id="cifras"></div>
+
+  <div class="tarjeta">
+    <div class="titulo"><div><h2>Tus sitios</h2><p class="sub">Dónde te reseñan y qué podemos traer de cada uno</p></div></div>
+    <div class="sitios" id="sitios"></div>
+  </div>
 
   <div class="tarjeta" id="bloque-pendientes">
     <div class="titulo"><div><h2>Esperan tu OK</h2><p class="sub">Reseñas de 1 a 3 estrellas. La IA escribió la respuesta; revísala, cámbiala si quieres y publícala.</p></div></div>
@@ -127,7 +154,7 @@ button:hover { transform: translateY(-1px); }
 
   <div class="fila">
     <div class="tarjeta">
-      <div class="titulo"><div><h2>Reseñas nuevas por mes</h2><p class="sub">Google y Facebook, 2026</p></div></div>
+      <div class="titulo"><div><h2>Reseñas nuevas por mes</h2><p class="sub">Todos tus sitios, 2026</p></div></div>
       <div class="grafica" id="meses"></div>
     </div>
     <div class="tarjeta">
@@ -139,11 +166,10 @@ button:hover { transform: translateY(-1px); }
   <div class="fila">
     <div class="tarjeta">
       <div class="titulo">
-        <div><h2>Últimas reseñas</h2><p class="sub">Con la respuesta que se publicó</p></div>
+        <div><h2>Últimas reseñas</h2><p class="sub">De todos tus sitios, con la respuesta que se publicó</p></div>
         <div class="chips" id="chips" role="group" aria-label="Filtrar por sitio">
           <button type="button" aria-pressed="true" data-f="">Todas</button>
-          <button type="button" aria-pressed="false" data-f="Google">Google</button>
-          <button type="button" aria-pressed="false" data-f="Facebook">Facebook</button>
+          ${datos.sitios.map((x) => `<button type="button" aria-pressed="false" data-f="${escapar(x.nombre)}">${escapar(x.nombre)}</button>`).join('\n          ')}
         </div>
       </div>
       <div class="feed" id="feed"></div>
@@ -177,7 +203,8 @@ ${GLOBO_JS}
 
   var dist = D.distribucion, total = 0, suma = 0;
   for (var k = 1; k <= 5; k++) { total += dist[k]; suma += k * dist[k]; }
-  var promedio = suma / total;
+  // La cifra grande es la de Google, que es la que ve la gente al buscarte.
+  var promedio = D.meses[D.meses.length - 1].estrellas;
   var antes = D.meses.slice(0, D.inicio), despues = D.meses.slice(D.inicio).filter(function (m) { return !m.enCurso; });
   var ritmoAntes = Math.round(antes.reduce(function (a, m) { return a + m.nuevas; }, 0) / antes.length);
   var ultimoMes = despues[despues.length - 1];
@@ -188,7 +215,7 @@ ${GLOBO_JS}
     document.getElementById('cifras').innerHTML = [
       '<div class="tarjeta cifra"><span class="mono">Estrellas en Google</span><div class="valor num">' + fmt1.format(promedio) + estrellas(Math.round(promedio)) + '</div><p class="nota"><span class="delta sube">▲ ' + fmt1.format(subida) + '</span> desde que empezaste con ReviewsPR</p></div>',
       '<div class="tarjeta cifra"><span class="mono">Reseñas nuevas en ' + ultimoMes.mes.split(' ')[0] + '</span><div class="valor num">' + ultimoMes.nuevas + '</div><p class="nota">Antes de ReviewsPR llegaban unas ' + ritmoAntes + ' al mes</p></div>',
-      '<div class="tarjeta cifra"><span class="mono">Reseñas en total</span><div class="valor num">' + fmt.format(total) + '</div><p class="nota">Contestadas en ' + D.horasRespuesta + ' horas en promedio</p></div>',
+      '<div class="tarjeta cifra"><span class="mono">Reseñas en total</span><div class="valor num">' + fmt.format(total) + '</div><p class="nota">Las de Google y Facebook, contestadas en ' + D.horasRespuesta + ' horas en promedio</p></div>',
       '<div class="tarjeta cifra' + (pend ? ' atencion' : '') + '"><span class="mono">Esperan tu OK</span><div class="valor num">' + pend + '</div><p class="nota">' + (pend ? '<a href="#bloque-pendientes">Revisar respuestas</a>' : 'Estás al día') + '</p></div>',
     ].join('');
   }
@@ -228,6 +255,7 @@ ${GLOBO_JS}
 
   // Últimas reseñas.
   var filtro = '';
+  function sitio(n) { return D.sitios.filter(function (x) { return x.nombre === n; })[0] || {}; }
   var ESTADO = { auto: ['auto', 'Se publicó sola'], aprobada: ['tuya', 'Aprobada por ti'], editada: ['tuya', 'Editada por ti'] };
   function feed() {
     var filas = D.recientes.filter(function (r) { return !filtro || r.fuente === filtro; });
@@ -235,7 +263,10 @@ ${GLOBO_JS}
       var st = ESTADO[r.estado];
       var html = '<article class="resena' + (r.nueva ? ' nueva' : '') + '"><div class="quien"><b>' + esc(r.autor) + '</b>' + estrellas(r.estrellas) + '<span class="fuente">' + r.fuente + '</span><span>' + esc(r.cuando) + '</span></div>' +
         '<p class="cita">' + esc(r.texto) + '</p>' +
-        '<div class="respuesta"><span class="mono">Tu respuesta <span class="estado ' + st[0] + '">' + st[1] + '</span></span>' + esc(r.respuesta) + '</div></article>';
+        (r.respuesta
+          ? '<div class="respuesta"><span class="mono">Tu respuesta <span class="estado ' + st[0] + '">' + st[1] + '</span></span>' + esc(r.respuesta) + '</div>'
+          : '<p class="afuera">' + esc(r.fuente) + ' no deja contestar desde aquí. <a href="' + esc(sitio(r.fuente).url || '#') + '" target="_blank" rel="noopener">Contestar en ' + esc(r.fuente) + '</a></p>') +
+        '</article>';
       r.nueva = false;
       return html;
     }).join('') || '<p class="vacio">No hay reseñas de ' + esc(filtro) + ' todavía.</p>';
@@ -255,7 +286,15 @@ ${GLOBO_JS}
     }).join('');
   }
   lista('distribucion', [5, 4, 3, 2, 1].map(function (n) { return [n + ' <span class="e">★</span>', dist[n], n + (n === 1 ? ' estrella' : ' estrellas')]; }));
-  lista('fuentes', Object.keys(D.fuentes).map(function (f) { return [f, D.fuentes[f], f]; }));
+  lista('fuentes', D.sitios.map(function (x) { return [x.nombre, x.total, x.nombre]; }));
+
+  // Tus sitios: promedio, total y qué se puede ver desde aquí.
+  document.getElementById('sitios').innerHTML = D.sitios.map(function (x) {
+    var estado = x.completo
+      ? '<p class="estado-sitio bien">Conectado: ves todas y las contestas aquí</p>'
+      : '<p class="estado-sitio">' + esc(x.nombre) + ' solo deja traer las ' + x.visibles + ' más recientes. <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Ver todas en ' + esc(x.nombre) + '</a></p>';
+    return '<div class="sitio"><b>' + esc(x.nombre) + '</b><div class="num grande">' + fmt1.format(x.estrellas) + ' ' + estrellas(Math.round(x.estrellas)) + '</div><p class="sub">' + fmt.format(x.total) + ' reseñas</p>' + estado + '</div>';
+  }).join('');
 
   // Columnas: reseñas nuevas por mes, con la marca de cuándo empezó ReviewsPR.
   (function () {

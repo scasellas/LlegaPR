@@ -178,4 +178,4 @@ Proof to collect *(después del piloto)*, never invented:
 
 - `docs/marca/voz.md`: how to write these messages.
 - `docs/marca/competencia.md`: the gaps these messages claim.
-- `docs/embudo/kit.html`: the sales page that uses the hierarchy above.
+- `home.js`: the home page, which is the sales page, uses the hierarchy above. (The separate `docs/embudo/kit.html` was retired 2026-12-11.)

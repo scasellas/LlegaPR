@@ -1,5 +1,5 @@
 // La vitrina 3D: el Stand ReviewsPR dibujado con CSS, que gira según el scroll.
-// La usa home.js. docs/embudo/kit.html lleva una copia igual, pegada a mano.
+// La usa home.js (la portada, que es la página de venta).
 
 export const VITRINA_CSS = String.raw`/* ---------- VITRINA 3D: el stand de cerca, girando al bajar ---------- */
 .vitrina { padding: 0; background: var(--sal); }

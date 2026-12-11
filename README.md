@@ -15,7 +15,7 @@ This repo is the link service behind it: `reviewspr.com/<business>/<use>` looks 
 |---|---|
 | `worker.js` | Cloudflare Worker: looks up the link, records the visit, forwards with campaign tags. |
 | `home.js` | The home page, built around the 3D stand. `PEDIDO` at the top sets where the "Quiero mi stand" button goes. |
-| `vitrina.js` | The 3D stand used by the home page (a copy also lives in `docs/embudo/kit.html`). |
+| `vitrina.js` | The 3D stand used by the home page. |
 | `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `reviewspr.com/panel/demo`. |
 | `resenas.js` | The owner's reviews page: star rating, new reviews per month, AI replies waiting for the owner's OK, recent reviews with their replies. Demo with sample data at `reviewspr.com/panel/demo/resenas`. |
 | `schema.sql` | Cloudflare D1 tables: `links`, `visits`, `places` and `review_counts`. |

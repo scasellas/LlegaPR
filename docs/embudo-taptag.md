@@ -38,7 +38,7 @@ What this means:
 
 **The price shows only at checkout** (decided 2026-12-10): ads and the sales page say "un solo pago, envío incluido"; $57 first appears in the order form.
 
-The pages are in `docs/embudo/`: map (`index.html`), ads, sales page (`kit.html`), upsell (`oto.html`), thank-you page, emails.
+The pages are in `docs/embudo/`: map (`index.html`), ads, sales page (the home page at reviewspr.com, `home.js`; the old `kit.html` was retired 2026-12-11), upsell (`oto.html`), thank-you page, emails.
 
 ## What people pay (market research, 2026-12-10)
 

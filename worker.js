@@ -3,6 +3,7 @@ import { paginaPrincipal } from './home.js';
 import { datosDeEjemplo, paginaPanel } from './panel.js';
 import { paginaResenas, resenasDeEjemplo } from './resenas.js';
 import { contarResenas } from './resenasGoogle.js';
+import { paginaRegistro } from './registro.js';
 import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
@@ -47,6 +48,8 @@ export default {
       // un enlace firmado para que nadie vea los números de otro.
       if (partes.length === 2 && partes[1] === 'demo') return html(paginaPanel(datosDeEjemplo()));
       if (partes.length === 3 && partes[1] === 'demo' && partes[2] === 'resenas') return html(paginaResenas(resenasDeEjemplo()));
+      // Crear el panel (incluido con el stand). Demostración: todavía no crea cuentas.
+      if (partes.length === 2 && partes[1] === 'registro') return html(paginaRegistro());
       return html(paginaPrincipal(NO_EXISTE), 404);
     }
     if (partes.length > 2) return html(paginaPrincipal(NO_EXISTE), 404);

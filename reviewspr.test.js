@@ -154,7 +154,12 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   assert.match(await res.text(), /Datos de ejemplo/);
   const resenas = await visitar(DB, '/panel/demo/resenas');
   assert.equal(resenas.status, 200);
-  assert.match(await resenas.text(), /Esperan tu OK/);
+  const textoResenas = await resenas.text();
+  assert.match(textoResenas, /Esperan tu OK/);
+  for (const sitio of ['Google', 'Facebook', 'Yelp', 'TripAdvisor']) assert.match(textoResenas, new RegExp(`data-f="${sitio}"`));
+  const registro = await visitar(DB, '/panel/registro');
+  assert.equal(registro.status, 200);
+  assert.match(await registro.text(), /Todas tus reseñas en un solo lugar/);
   assert.equal((await visitar(DB, '/panel/cafe')).status, 404);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
