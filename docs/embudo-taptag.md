@@ -24,12 +24,12 @@ Stand alone, no extras, no refunds: $37 leaves $6.66 an order; $47 leaves $16.37
 | $55 | $21.42 | +$1.42 |
 | **$57 (chosen)** | **$23.23** | +$3.23 |
 
-At $57 (the price since the market research below) the ads must find a buyer for **$18 or less** with the current stack (see below). At $47 it would be $14.
+At $57 (the price since the market research below) the ads must find a buyer for **$17 or less** with the current stack (see below). At $47 it would be $14.
 
 What this means:
 - **The ads must find a buyer for $22 or less** at $47 without the custom box, **$14 or less with it** (see below); at $57 with the box, **$23 or less**. That is the break-even line. Run 100 sales; if cost per buyer is above $22, stop and fix the offer or the price.
 - **Fixed cost:** HighLevel $97/month (about $3.23 a buyer at 30 buyers a month, $0.97 at 100).
-- **The single biggest risk is Puerto Rico shipping.** If Tap Tag charges $38 instead of $8, every order loses money. Confirm before anything else.
+- **Puerto Rico shipping: confirmed $8.95 per order (2026-12-11),** not the $38 international rate. The biggest risk is gone; it costs about $1 a buyer more than the $8 we assumed.
 - **IVU (11.5%)** goes on top of the price at checkout ("$57 + IVU"), so it doesn't eat the margin. Confirm with the accountant how it applies.
 - **The real lever is cost, not price.** Tap Tag one-at-a-time costs $28.97 delivered. Shipping our own Alibaba stands from PR (estimate: ~$4 stand + chip, ~$6 USPS) would add roughly $19 per order, but means doing the fulfillment ourselves. Worth it once the funnel is proven.
 - **No follow-up emails** (decided 2026-12-10): the stand ships pre-programmed and the buyer gets only the receipt and the tracking email. The review count stays on our server, used only to check a guarantee claim.
@@ -81,13 +81,13 @@ Sources: [Blur Studio](https://www.blurstudio.ai/knowledge/nicejob-vs-birdeye), 
 
 | Step | Offer | Price | Tap Tag cost | Profit each |
 |---|---|---|---|---|
-| Checkout | Stand Llega (Standup Sign, small) | $57 | $20.97 + $8 shipping + $8 custom box | $18.08 |
+| Checkout | Stand Llega (Standup Sign, small) | $57 | $20.97 + $8.95 shipping + $8 custom box | $17.13 |
 | Bump (only one) | **Segundo Stand Llega**: a second stand for the other register or the bar, same link, same box, no extra shipping | +$37 | $20.97 | $16.06 (before Stripe) |
 | Upsell (one click) | Paquete Mesas: 3 stickers for the tables, same box | $49 (86% of the stand) | $35.61 | $13.39 |
 | Downsell (if no) | 1 sticker | $19 | $11.87 | $7.13 |
 | Included bonus | Las 50 Respuestas Salvavidas (digital, with the receipt), plus Las 7 Palabras | $0 | — | — |
 
-Per 100 buyers at the target take rates (second stand 15%, Paquete Mesas 10%, 1 sticker 10% of the rest, 7 refunds): stands +$2,803, second stand +$240, Paquete Mesas +$134, 1 sticker +$64, custom box −$800, Stripe −$236, refunds −$399 = **about $1,806, or $18 per buyer before ads**. So the ads must find a buyer for **$18 or less**. These are targets, not results.
+Per 100 buyers at the target take rates (second stand 15%, Paquete Mesas 10%, 1 sticker 10% of the rest, 7 refunds): stands +$2,708 ($57 − $20.97 − $8.95 shipping), second stand +$240, Paquete Mesas +$134, 1 sticker +$64, custom box −$800, Stripe −$236, refunds −$399 = **about $1,711, or $17 per buyer before ads**. So the ads must find a buyer for **$17 or less**. These are targets, not results.
 
 **Stack simplified (2026-12-11, second pass):** the owner found the earlier stack confusing (two bumps, Perfil Llega $47, the $127 10-sticker pack, Doble o Nada on the thank-you page). Now: one bump, one upsell with one downsell, nothing to sell on the thank-you page. Perfil Llega and the 10-sticker pack are dropped from this funnel. Doble o Nada stays on its own page (`docs/oferta.html`) and is not offered to stand buyers for now. Las 50 Respuestas moves from a $9 bump to an included bonus (as a $9 bump it would add about $2.60 per buyer).
 
@@ -114,12 +114,12 @@ Sources: Tap Tag's white label page and its Partner FAQ (November 2026), both re
 | One unit per customer, shipped to them | Yes. Blind-shipped the next business day in plain packaging, with no Tap Tag name anywhere. |
 | Programmed with each business's link | Yes. We send the link with each order, by API or Shopify webhook. **Decided 2026-12-10: send the direct Google review link** (`search.google.com/local/writereview?placeid=…`), not a llegapr.com redirect, so the stands keep working whatever happens to our site. Links must be under about 130 characters, which it is. |
 | Our own checkout and funnel | Yes. Stripe payments go straight to us, then the API creates the Tap Tag order. Their order form is optional. |
-| Bumps and the upsell in the same box | Yes, if we send the Tap Tag order **after** the upsell page. One order means one $8 shipping charge. |
+| Bumps and the upsell in the same box | Yes, if we send the Tap Tag order **after** the upsell page. One order means one shipping charge ($8.95 to Puerto Rico, confirmed). |
 | Our own emails | Yes. Webhooks report each step (received, in production, shipped with tracking). Tap Tag never emails our customers. |
 | Testing before money | Test mode is free. Going live needs a $200 deposit, which is refundable. |
 
 **Two things to confirm with Tap Tag before anything else:**
-1. **Shipping to Puerto Rico.** Their price is $8 "in the US" and $38 "to any other country". Puerto Rico uses domestic USPS, but if their form treats it as another country, every order costs $30 more and the idea is dead.
+1. **Shipping to Puerto Rico.** Their price is $8 "in the US" and $38 "to any other country". Puerto Rico uses domestic USPS, but if their form treats it as another country, every order costs $30 more and the idea is dead. **Confirmed 2026-12-11: $8.95 to Puerto Rico.**
 2. **Review Card price.** The partner list you pasted says $13.97. Their November 2026 FAQ says $17.47 (retail $24.95). The numbers below use $13.97; with $17.47, each card order loses $3.50 more.
 
 ## 2. The math: free + shipping loses money with Tap Tag
@@ -178,6 +178,6 @@ The real competition is Amazon, where review stands and cards sell for $15–30.
 Rules still apply: no review gating, no incentives for reviews, the same ask for every customer, no invented totals or fake scarcity, and no texts (email only).
 
 ## 5. Before building anything
-1. Ask Tap Tag: is Puerto Rico $8 or $38? Which Review Card price is current? Can one API order mix products (stand + sticky tags)?
+1. ~~Ask Tap Tag: is Puerto Rico $8 or $38?~~ $8.95, confirmed. Which Review Card price is current? Can one API order mix products (stand + sticky tags)?
 2. Order one Standup Sign to yourself through test mode, then live: check how it looks, the print, the tap, and the delivery time to Puerto Rico.
 3. Choose A, B or C. Then rewrite the funnel pages (`docs/embudo/`) around it.

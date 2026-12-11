@@ -66,7 +66,7 @@ Offer stack **10/20**, so the total is **65/100** ("do not launch at scale"; fin
 
 ## Outside the scorecard, still blocking launch
 
-- Confirm Tap Tag's shipping to Puerto Rico ($8 or $38). At $38 every order loses money.
+- ~~Confirm Tap Tag's shipping to Puerto Rico ($8 or $38).~~ Confirmed $8.95 per order (2026-12-11).
 - Build the HighLevel order form with the second-stand bump, the sticker upsell and downsell, the business search, IVU, and `?placeid=&nombre=` passed to the thank-you page.
 - Attach the two bonus PDFs (`docs/bonos/`) to the receipt email.
 - The price is hidden until checkout. With cold traffic, watch the drop-off between the sales page and payment; if it is high, test showing the price on the page again.
