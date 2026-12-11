@@ -116,7 +116,9 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
         <li>Panel net $27.66 a month at $29: Stripe 2.9% + $0.30 and about $0.20 of AI per subscriber. In the per-buyer math, a subscriber is worth that times the months they're expected to stay inside the horizon, before the HighLevel bill.</li>
         <li>HighLevel $97 a month (Starter) for up to two sub-accounts, $297 (Unlimited) from the third.</li>
         <li>Subscribers cancel at a flat monthly rate. New ones only come from stand buyers.</li>
-        <li>Not counted: your time setting up each sub-account (about 15 minutes), IVU, panel refunds, the domain and email.</li>
+        <li>Affiliate sales: each buyer who sells one stand through their link costs $15 and no ads, and that new buyer can refer too. Paid only on orders past the 14-day guarantee, so refunds don't cost a commission.</li>
+        <li>Not counted: the 2 free panel months for video testimonials (about $55 of panel margin each, a handful a year).</li>
+        <li>Also not counted: your time setting up each sub-account (about 15 minutes), IVU, panel refunds, the domain and email.</li>
       </ul>
       <p style="color:var(--soft);font-size:14px;margin-top:14px">Ad cost per sale, panel take rate and cancellations are guesses until you have real sales. Those three move the result more than anything else.</p>
     </div>
@@ -138,9 +140,9 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
 // segundo stand +$16.00 por quien lo toma, 3 stickers +$13.40, 1 sticker +$7.11 (10% de quienes dicen no a los 3).
 const front=o=>12.73+o.bump/100*16+o.up/100*13.40+(1-o.up/100)*.10*7.11;
 const S={
-  pes:{cpa:35,ad:300,take:5,churn:15,bump:8,up:5},
-  base:{cpa:22,ad:600,take:10,churn:10,bump:15,up:10},
-  opt:{cpa:15,ad:600,take:15,churn:6,bump:20,up:15}
+  pes:{cpa:35,ad:300,take:5,churn:15,bump:8,up:5,ref:0},
+  base:{cpa:22,ad:600,take:10,churn:10,bump:15,up:10,ref:0},
+  opt:{cpa:15,ad:600,take:15,churn:6,bump:20,up:15,ref:5}
 };
 const SL=[
   {k:'cpa',t:'Ad cost per stand sold',min:10,max:50,step:1,f:v=>'$'+v,n:'What Meta charges you for each $57 sale.'},
@@ -148,9 +150,10 @@ const SL=[
   {k:'bump',t:'Buyers who add the second stand ($37)',min:0,max:40,step:1,f:v=>v+'%',n:'Order bump at checkout.'},
   {k:'up',t:'Buyers who take 3 stickers ($49)',min:0,max:30,step:1,f:v=>v+'%',n:'Upsell. 10% of the rest take 1 sticker ($19).'},
   {k:'take',t:'Buyers who add the panel',min:0,max:30,step:1,f:v=>v+'%'},
-  {k:'churn',t:'Subscribers who cancel each month',min:2,max:25,step:1,f:v=>v+'%'}
+  {k:'churn',t:'Subscribers who cancel each month',min:2,max:25,step:1,f:v=>v+'%'},
+  {k:'ref',t:'Buyers whose link sells one more stand',min:0,max:20,step:1,f:v=>v+'%',n:'Affiliate link from the email 15 days after delivery. $15 per sale, no ad cost. Starts at 0%: you have no data yet.'}
 ];
-let st={...S.base,price:29,hor:24,p:'base'};const D={bump:15,up:10};
+let st={...S.base,price:29,hor:24,p:'base'};const D={bump:15,up:10,ref:0};
 try{const s=JSON.parse(localStorage.getItem('rpr-num')||'null');if(s)st={...st,...D,...s}}catch(e){}
 
 document.getElementById('sl').innerHTML=SL.map(s=>`<div class="r"><label for="s-${s.k}">${s.t}<b id="v-${s.k}"></b></label><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.step}">${s.n?`<small>${s.n}</small>`:''}</div>`).join('');
@@ -159,13 +162,13 @@ function run(o,take){
   const net=o.price-(o.price*.029+.3)-.2;
   let subs=0,cum=0,low=0,be=null;const rows=[];
   for(let m=1;m<=o.hor;m++){
-    const buyers=o.ad/o.cpa;
+    const paid=o.ad/o.cpa,buyers=paid/(1-o.ref/100);
     subs=subs*(1-o.churn/100)+buyers*take/100;
     const plan=take>0?(subs<=2?97:297):0;
-    const p=buyers*front(o)-o.ad+subs*net-plan;
+    const p=buyers*front(o)-o.ad-(buyers-paid)*15+subs*net-plan;
     cum+=p;low=Math.min(low,cum);
     if(be===null&&cum>0)be=m;
-    rows.push({m,buyers,subs,plan,p,cum});
+    rows.push({m,buyers,ref:buyers-paid,subs,plan,p,cum});
   }
   return {rows,be,low,net};
 }
@@ -219,9 +222,9 @@ function render(){
   A=run(st,st.take);B=run(st,0);
   const last=A.rows[A.rows.length-1];
   const c=st.churn/100,stand=12.73,addons=front(st)-stand;
-  const panel=st.take/100*A.net*(1-(1-c)**st.hor)/c,worth=stand+addons+panel;
-  const P=[{t:'Stand',v:stand,c:'var(--b)'},{t:'Bump and stickers',v:addons,c:'#c04a8a'},{t:'Panel, '+st.take+'% of buyers × '+$(A.net*(1-(1-c)**st.hor)/c)+' each',v:panel,c:'var(--a)'}];
-  document.getElementById('per').innerHTML=`<p>One buyer is worth <b>$${worth.toFixed(2)}</b> over ${st.hor} months, so that is the most you can pay in ads per sale and still break even on them, before the HighLevel bill. The panel part comes in month by month, not at the sale.</p><div class="bar">${P.filter(p=>p.v>0).map(p=>`<i style="flex:${p.v};background:${p.c}"></i>`).join('')}</div><div class="parts">${P.map(p=>`<span><i style="background:${p.c}"></i>${p.t} <em>$${p.v.toFixed(2)}</em></span>`).join('')}</div>`;
+  const panel=st.take/100*A.net*(1-(1-c)**st.hor)/c,base=stand+addons+panel,r=st.ref/100,refs=r/(1-r)*(base-15),worth=base+refs;
+  const P=[{t:'Stand',v:stand,c:'var(--b)'},{t:'Bump and stickers',v:addons,c:'#c04a8a'},{t:'Panel, '+st.take+'% of buyers × '+$(A.net*(1-(1-c)**st.hor)/c)+' each',v:panel,c:'var(--a)'},{t:'Sales their link brings, after $15 each',v:refs,c:'#3aa58a'}];
+  document.getElementById('per').innerHTML=`<p>One buyer is worth <b>$${worth.toFixed(2)}</b> over ${st.hor} months, so that is the most you can pay in ads per sale and still break even on them, before the HighLevel bill. The panel part comes in month by month, not at the sale.</p><div class="bar">${P.filter(p=>p.v>0).map(p=>`<i style="flex:${p.v};background:${p.c}"></i>`).join('')}</div><div class="parts">${P.filter(p=>p.v>0||p.c!=='#3aa58a').map(p=>`<span><i style="background:${p.c}"></i>${p.t} <em>$${p.v.toFixed(2)}</em></span>`).join('')}</div>`;
   const F=[
     {t:'Break-even',v:A.be?'Month '+A.be:'Not in '+st.hor+' mo',neg:!A.be},
     {t:'Cash needed (lowest point)',v:$(A.low),neg:A.low<0},
@@ -233,7 +236,7 @@ function render(){
   if(A.be)h.textContent=`Positive by month ${A.be}, ${$(last.cum)} ahead after ${st.hor} months.`;
   else if(last.p>0)h.textContent=`Profitable each month by the end, but still ${$(-last.cum)} in the hole after ${st.hor} months.`;
   else h.textContent=`At these numbers you are still losing ${$(-last.p)} a month after ${st.hor} months.`;
-  document.getElementById('tb').innerHTML='<tr><th>Month</th><th>Stands sold</th><th>Panel subs</th><th>HighLevel</th><th>Profit</th><th>Running total</th></tr>'+A.rows.map(r=>`<tr><td>${r.m}</td><td>${r.buyers.toFixed(1)}</td><td>${r.subs.toFixed(1)}</td><td>$${r.plan}</td><td class="${r.p<0?'n':''}">${$(r.p)}</td><td class="${r.cum<0?'n':''}">${$(r.cum)}</td></tr>`).join('');
+  document.getElementById('tb').innerHTML='<tr><th>Month</th><th>Stands sold</th><th>Via links</th><th>Panel subs</th><th>HighLevel</th><th>Profit</th><th>Running total</th></tr>'+A.rows.map(r=>`<tr><td>${r.m}</td><td>${r.buyers.toFixed(1)}</td><td>${r.ref.toFixed(1)}</td><td>${r.subs.toFixed(1)}</td><td>$${r.plan}</td><td class="${r.p<0?'n':''}">${$(r.p)}</td><td class="${r.cum<0?'n':''}">${$(r.cum)}</td></tr>`).join('');
   draw();
   try{localStorage.setItem('rpr-num',JSON.stringify(st))}catch(e){}
 }
