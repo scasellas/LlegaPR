@@ -119,8 +119,8 @@ export const vitrinaHTML = (primerPaso = PASO_STAND, extra = '', portada = '') =
         ${primerPaso}
         <div class="vit-paso"><span class="mono">01 · Forma</span><h2>Se sostiene <em>solo.</em></h2><p>Es una sola pieza en forma de L, de 4 mm de grueso. No hay que pegarlo, ni atornillarlo, ni armarlo.</p></div>
         <div class="vit-paso"><span class="mono">02 · Chip</span><h2>Con un chip <em>adentro.</em></h2><p>Antes de salir lo programamos con tu página de reseñas de Google. Nadie tiene que configurar nada.</p></div>
-        <div class="vit-paso"><span class="mono">03 · Toque</span><h2>Acercan el celular. <em>Y ya.</em></h2><p>Se abre tu página de reseñas, lista para escribir. Sin bajar apps, sin buscarte en Google.</p></div>
-        <div class="vit-paso"><span class="mono">04 · Reseña</span><h2>Ponen sus estrellas. <em>Publican.</em></h2><p>Sus estrellas y sus palabras: dos líneas y tocan Publicar. En menos de un minuto queda en tu perfil de Google.</p></div>
+        <div class="vit-paso"><span class="mono">03 · Toque</span><h2>Un toque <em>abre tu página.</em></h2><p>Se abre tu página de reseñas, lista para escribir. Sin bajar apps, sin buscarte en Google.</p></div>
+        <div class="vit-paso"><span class="mono">04 · Reseña</span><h2>Estrellas, dos líneas <em>y Publicar.</em></h2><p>Sus estrellas y sus palabras: dos líneas y tocan Publicar. En menos de un minuto queda en tu perfil de Google.</p></div>
         <div class="vit-paso"><span class="mono">05 · QR</span><h2>¿Sin chip? <em>Escanean.</em></h2><p>El código QR lleva al mismo sitio. Lo lee la cámara del celular.</p></div>
         <div class="vit-puntos" aria-hidden="true"><i class="activo"></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
