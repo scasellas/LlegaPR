@@ -18,14 +18,14 @@ The anchor is *asking*: good businesses don't lack happy customers, they lack th
 
 ## 02 · Value proposition
 
-> ReviewsPR's stand sits next to your register and asks every customer for a Google review: they tap it or scan it and your review page opens, with no searching. It arrives programmed with your business and in Spanish, for one payment with shipping included and no monthly fee. If not a single new review comes in 14 days, we give your money back and you keep the stand.
+> ReviewsPR's stand sits next to your register and asks every customer for a Google review: they tap it or scan it and your review page opens, with no searching. It arrives programmed with your business, for one payment with shipping included and no monthly fee. If not a single new review comes in 14 days, we give your money back and you keep the stand.
 
 In Spanish, for the page and ads:
 
-> *El Stand ReviewsPR va al lado de tu caja y le pide la reseña a cada cliente: lo tocan o lo escanean y se abre tu página de reseñas de Google, sin buscarte. Llega programado con tu negocio, en español, por un solo pago con envío incluido y sin mensualidad. Si en 14 días no llega ni una reseña nueva, te devolvemos tu dinero y te quedas el stand.*
+> *El Stand ReviewsPR va en tu counter, donde pagan, y le pide la reseña a cada cliente: lo tocan o lo escanean y se abre tu página de reseñas de Google, sin buscarte. Llega programado con tu negocio, por un solo pago con envío incluido y sin mensualidad. Si en 14 días no llega ni una reseña nueva, te devolvemos tu dinero y te quedas el stand.*
 
 What makes it different, in one line each:
-- **vs. a $20–35 stand from Amazon or a US brand:** ours arrives programmed, in Spanish, with a guarantee. Theirs you set up yourself.
+- **vs. a $20–35 stand from Amazon or a US brand:** ours arrives programmed with your business, with a guarantee, from a business that speaks your language. Theirs you set up yourself.
 - **vs. review software at $75+ a month:** one payment, nothing to log into.
 - **vs. asking from memory:** the stand never forgets and never feels awkward.
 
@@ -64,11 +64,11 @@ The current line, "Escanea y reseña.", is a print instruction more than a tagli
 **Level 3 · Key messages**
 
 **1. «Pide la reseña a cada cliente, solo.»**
-The stand asks every customer, every day, without anyone remembering or feeling awkward. Staff say seven words and point at it; the stand does the rest.
+The stand asks every customer, every day, without anyone remembering or feeling awkward. Staff point at it; the stand does the rest.
 - *Proof:* one tap or one scan opens the business's Google review page directly. Today a customer has to do six things to leave a review.
 
-**2. «Llega listo, en español.»**
-It arrives programmed with your business, in its own box. No apps, no setup, no calls. Made in Spanish, for Puerto Rico.
+**2. «Llega listo.»**
+It arrives programmed with your business. No apps, no setup, no calls. Sold and supported in Spanish, for Puerto Rico. (The stand is the standard Google design; don't promise Spanish text printed on it unless Tap Tag confirms it.)
 - *Proof:* at checkout you pick your business from Google's own list, and we program the stand with that exact review page. Your review link works the same day you order.
 
 **3. «Reseñas reales, como lo pide Google.»**
@@ -85,11 +85,11 @@ Facts we can say today:
 1. Un solo pago, envío incluido. Sin mensualidad, sin contrato.
 2. Se toca con el celular (chip) o se escanea (QR). El QR se lee con la cámara del celular, sin bajar nada.
 3. Abre directo tu página de reseñas de Google, sin páginas en el medio.
-4. Llega programado con tu negocio, en su propia caja.
+4. Llega programado con tu negocio. Lo sacas del paquete y lo pones en el counter.
 5. Tu enlace de reseñas funciona desde el día que pides: mándalo por WhatsApp mientras llega el stand.
 6. Garantía: si en 14 días no llega ni una reseña nueva, te devolvemos tu dinero y te quedas el stand.
 7. A todos se les pide igual; nunca regalos por reseñas (reglas de Google y de la FTC).
-8. Hecho en español, para negocios de Puerto Rico.
+8. Te atendemos en español, y es para negocios de Puerto Rico.
 
 Proof to collect *(después del piloto)*, never invented:
 - Named businesses and towns with before/after review counts ("Una cafetería en Caguas: de X a Y reseñas en 14 días").
@@ -128,14 +128,15 @@ Proof to collect *(después del piloto)*, never invented:
 | Instagram / Facebook bio | What it is + the guarantee | Plain | Very short (see below) |
 | Paid ads | One hook per ad (the six steps, the guarantee, the employee who never forgets) | Punchy; the witty side of the voice | Very short |
 | Checkout | What's included and the guarantee, next to the price | Calm, reassuring | Short |
-| Receipt and tracking emails | What happens next, nothing to sell | Warm, practical | Short |
+| Order emails (receipt, tracking, «sigue en camino», «llegó») | What happens next, nothing to sell | Warm, practical | Short |
+| Marketing emails after delivery (+3, +7, +15) | Help first (use it, reply to reviews), then one offer; unsubscribe link | Warm, practical | Short |
 | The stand and the box | What to do (customer); how to place it (owner) | Instructional | One line |
 | Pilot outreach to businesses | Free stand in exchange for an honest testimonial, disclosed | Neighborly, direct | Medium |
 
 **Bio, ready to paste** (under 150 characters):
 > *Más reseñas en Google para tu negocio en PR. Un stand que se toca con el celular. Un solo pago. Si no funciona, es gratis.*
 
-**Email subject lines** (receipt and tracking only):
+**Email subject lines** (the full 8 are in `docs/embudo/correos.html`):
 - *Tu enlace de reseñas ya funciona*
 - *Tu stand salió. Aquí lo sigues.*
 

@@ -14,7 +14,7 @@
 - **Their Language**: "chavos", "los clientes se van contentos y nadie se lo pide", "no tengo tiempo", "otra mensualidad no", "¿eso lo permite Google?", "¿y si me dejan una mala?"
 
 ## Positioning
-- **Differentiation**: One payment ($57, shipping included), no monthly fee, programmed and shipped ready to use, made for Puerto Rico in Spanish, a direct Google link (no middle site), and a guarantee: no new review in 14 days means a refund and they keep the stand.
+- **Differentiation**: One payment ($57, shipping included), no monthly fee, programmed and shipped ready to use, sold and supported in Puerto Rican Spanish (the stand itself is Tap Tag's standard Google design, so don't promise Spanish text printed on it), a direct Google link (no middle site), and a guarantee: no new review in 14 days means a refund and they keep the stand.
 - **Competitors**: Generic NFC/QR review stands ($17–50, Amazon and Tap Tag retail); review software subscriptions (Birdeye, Podium and similar, $75+/month); doing nothing and asking by memory.
 - **Market Position**: Value: more than a plain stand, far less than software.
 
@@ -29,7 +29,7 @@
 
 ## Goals
 - **Primary Goal**: Prove the stand works with a pilot of 5–10 Puerto Rico businesses, then sell stands profitably with ads (example target: 1,000 stands in 12 months).
-- **Key Metrics**: Cost per buyer (≤ $17), profit per buyer before ads (~$17), refund rate (< 5–7%), new Google reviews per business in 14 days, bump and upsell take rates.
+- **Key Metrics**: Cost per buyer (stop line $30; the stand alone pays for about $25), profit per buyer before ads (~$25 at target take rates), refund rate (< 5–7%), new Google reviews per business in 14 days, bump and upsell take rates, panel subscribers ($29/month, separate from the stand).
 
 ## Rules every skill must follow
 - No review gating: never ask only happy customers; same ask for everyone (Google policy).
@@ -37,5 +37,7 @@
 - No fake scarcity, fake testimonials, invented stats or "valued at" totals.
 - Price appears only at checkout. Shipping is never disguised.
 - Email only at the top of the funnel; no texts or WhatsApp broadcasts to leads.
-- No follow-up emails to stand buyers: receipt and tracking only.
+- Stand buyers get 8 emails (`docs/embudo/correos.html`): 4 about the order and delivery, 4 marketing emails after delivery, each with an unsubscribe link. Nothing beyond that sequence.
 - Disclose free stands given for testimonials (FTC).
+- Say counter or registradora, never caja, for the register.
+- No custom box and no Las 7 palabras (both dropped 2026-12-11).

@@ -126,6 +126,7 @@ export function paginaPrincipal(aviso = '') {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&text=GoogleRese%C3%B1asD%C3%A9jnoutrcTOE" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&text=PR&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root {
@@ -174,6 +175,8 @@ a { color: inherit; }
 .barra.clara.vidrio, .barra.flam.vidrio { box-shadow: none; }
 .logo { display: inline-flex; align-items: center; gap: .45rem; font-weight: 800; font-stretch: 85%; font-size: 1.55rem; letter-spacing: -.04em; text-decoration: none; line-height: 1; }
 .logo em { color: var(--flamboyan-tx); }
+/* "PR" como en docs/marca/logo: Instrument Serif Italic */
+.logo em, footer .gigante em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-stretch: normal; letter-spacing: -.01em; }
 .barra nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.25rem); }
 .barra nav a { text-decoration: none; font-weight: 600; }
 .barra nav a:not(.pastilla) { position: relative; }
@@ -751,7 +754,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       <label class="campo">Dirección para el correo<input name="direccion" type="text" placeholder="Calle, número, pueblo, código postal" autocomplete="street-address" required></label>
       <label class="marca-req"><input name="perfil" type="checkbox" required> Mi negocio tiene perfil en Google (sale en Maps con reseñas).</label>
       <button class="boton ancho" type="submit">Pedir mi stand <i aria-hidden="true">→</i></button>
-      <p class="consent">Solo te escribimos sobre tu orden y tu envío. Nada de textos, nada de cadenas de emails.</p>
+      <p class="consent">Te escribimos sobre tu orden y tu envío, y después unos pocos correos para sacarle provecho al stand. Te das de baja cuando quieras. Nada de textos.</p>
       <div class="pedido-ok" role="status" hidden><b>Así se ve cuando alguien pide.</b><p>Esto es una demostración: no se envió nada. Cuando conectemos el formulario de HighLevel, aquí sigue el pago.</p></div>
     </form>
     </div>

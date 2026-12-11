@@ -79,6 +79,8 @@ Ranked by priority.
 ## Priority recommendations
 
 **Immediate (do now)**
+
+*Done 2026-12-11: all four, below.*
 1. **Fix the line under the order form** so it matches the email plan. For example: «Te escribimos sobre tu orden, tu envío y cómo sacarle provecho al stand. Te puedes dar de baja cuando quieras. Nada de textos.» Also check that the +3, +7 and +15 emails carry the unsubscribe link (they're marked as marketing, so they should).
 2. **Update `brand-context.md` and `mensajes.md`** for today's four decisions: no custom box, default Google design, no seven words, and the 8 emails. Also update the economics and replace *caja* with *counter*.
 3. **Change «tu caja de reseñas» to «tu página de reseñas»** in the ad.
