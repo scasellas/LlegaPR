@@ -416,6 +416,26 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .garantia h2 em { color: var(--papel); }
 .garantia .etiqueta::before { background: var(--tinta); }
 .garantia p { margin-top: 1.4rem; max-width: 38rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; font-weight: 500; }
+.plazo { list-style: none; padding: 0; margin: clamp(3.5rem, 7vw, 6rem) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 3vw, 3rem); position: relative; }
+.plazo::before, .plazo::after { content: ""; position: absolute; left: .6rem; right: 0; top: .6rem; height: 2px; background: rgba(20,17,15,.25); }
+.plazo::after { background: var(--tinta); transform: scaleX(0); transform-origin: 0 50%; transition: transform 2.2s var(--curva) .3s; }
+.plazo.visto::after { transform: scaleX(1); }
+.plazo li { position: relative; padding-top: 2.4rem; display: grid; gap: .5rem; align-content: start; }
+.plazo li::before { content: ""; position: absolute; left: 0; top: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--flamboyan); box-shadow: inset 0 0 0 2px var(--tinta); transition: background .4s; }
+.plazo.visto li::before { background: var(--tinta); }
+.plazo.visto li:nth-child(1)::before { transition-delay: .3s; } .plazo.visto li:nth-child(2)::before { transition-delay: 1.2s; }
+.plazo.visto li:nth-child(3)::before { background: var(--sol); width: 1.6rem; height: 1.6rem; top: -.2rem; left: -.2rem; transition-delay: 2.1s; }
+.plazo .mono { font-size: .75rem; }
+.plazo b { font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.03em; line-height: 1; }
+.garantia .plazo p { margin: 0; font-size: 1rem; max-width: 22rem; }
+@media (max-width: 56rem) {
+  .plazo { grid-template-columns: minmax(0, 1fr); padding-left: 2.4rem; gap: 2rem; }
+  .plazo::before, .plazo::after { left: .55rem; right: auto; top: .6rem; bottom: 0; width: 2px; height: auto; transform-origin: 50% 0; }
+  .plazo::after { transform: scaleY(0); } .plazo.visto::after { transform: scaleY(1); }
+  .plazo li { padding-top: 0; }
+  .plazo li::before { left: -2.4rem; }
+  .plazo.visto li:nth-child(3)::before { left: -2.6rem; }
+}
 .garantia .letra { margin-top: 1rem; display: inline-flex; gap: .5rem; align-items: center; }
 
 /* Reglas */
@@ -484,6 +504,7 @@ footer .gigante .pin { height: .72em; }
   .cinta div, .sello .giro, .sk, .ondas i, .raya { animation: none; }
   .ondas i:first-child { opacity: .6; transform: scale(.9); }
   .js .sube { opacity: 1; transform: none; }
+  .plazo::after { transform: none !important; transition: none; }
 }
 </style>
 </head>
@@ -525,6 +546,11 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
         <p>Si en los 14 días después de que te llegue no tienes ni una reseña nueva en Google, te devolvemos tu dinero. Lo miramos nosotros en tu Google. Y te quedas el stand.</p>
       </div>
     </div>
+    <ol class="plazo sube" aria-label="Cómo funciona la garantía">
+      <li><span class="mono">Día 1</span><b>Te llega el stand.</b><p>Lo pones al lado de la caja, donde pagan.</p></li>
+      <li><span class="mono">Días 1 a 14</span><b>Lo usan tus clientes.</b><p>Nosotros miramos las reseñas nuevas en tu perfil de Google.</p></li>
+      <li><span class="mono">Día 14</span><b>¿Ni una reseña nueva?</b><p>Te devolvemos tu dinero. El stand se queda contigo.</p></li>
+    </ol>
   </section>
 
   <section class="bloque reglas tapa" id="reglas">
