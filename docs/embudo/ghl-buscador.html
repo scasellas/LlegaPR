@@ -1,0 +1,78 @@
+<!-- ReviewsPR · Buscador de negocio para el formulario de pago de HighLevel.
+     Pégalo en un elemento «Custom JS/HTML» (Código) encima del formulario de pago.
+     Busca en /api/negocios (nuestro Worker; la clave de Google no sale del servidor),
+     y cuando el dueño escoge su negocio llena el campo oculto «ReviewsPR · Google Place ID»
+     y el nombre del negocio. Requisito: el dominio de esta página de HighLevel tiene que
+     estar en ORIGENES_PERMITIDOS del Worker, o el navegador bloquea la búsqueda. -->
+<div id="rpr-buscador" style="font-family:inherit;max-width:520px;margin:0 auto">
+  <label for="rpr-q" style="display:block;font-weight:700;margin-bottom:6px">Busca tu negocio en Google</label>
+  <input id="rpr-q" type="search" autocomplete="off" placeholder="Ej.: Panadería La Esquina, Caguas"
+    style="width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid #14110F;border-radius:10px;font-size:16px">
+  <ul id="rpr-lista" role="listbox" style="list-style:none;margin:6px 0 0;padding:0"></ul>
+  <p id="rpr-escogido" aria-live="polite" style="margin:10px 0 0;font-size:15px"></p>
+</div>
+<script>
+(function () {
+  var API = 'https://reviewspr.com/api/negocios';
+  var q = document.getElementById('rpr-q');
+  var lista = document.getElementById('rpr-lista');
+  var escogido = document.getElementById('rpr-escogido');
+  var sesion = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+  var espera, ultima = '';
+
+  // Llena un campo del formulario de HighLevel por su clave (name, id o data-q).
+  function llenar(clave, valor) {
+    var sel = '[name="' + clave + '"],[name="contact.' + clave + '"],#' + clave + ',[data-q="' + clave + '"]';
+    document.querySelectorAll(sel).forEach(function (el) {
+      el.value = valor;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+
+  function escoger(n) {
+    llenar('reviewspr__google_place_id', n.placeId);
+    llenar('business_name', n.nombre);
+    llenar('company_name', n.nombre);
+    try { sessionStorage.setItem('reviewspr_negocio', JSON.stringify({ placeid: n.placeId, nombre: n.nombre })); } catch (e) {}
+    lista.innerHTML = '';
+    q.value = n.nombre;
+    escogido.textContent = '✓ ' + n.nombre + (n.lugar ? ' · ' + n.lugar : '') + '. Tu stand llega programado con este negocio.';
+  }
+
+  function mostrar(negocios) {
+    lista.innerHTML = '';
+    if (!negocios.length) {
+      lista.innerHTML = '<li style="padding:8px 4px;font-size:14px">No lo encontramos. Prueba con el nombre y el pueblo.</li>';
+      return;
+    }
+    negocios.forEach(function (n) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'option');
+      b.style.cssText = 'display:block;width:100%;text-align:left;padding:10px 12px;margin-top:4px;border:1px solid #14110F33;border-radius:8px;background:#fff;cursor:pointer;font-size:15px';
+      b.innerHTML = '<strong></strong><br><span style="font-size:13px;opacity:.75"></span>';
+      b.querySelector('strong').textContent = n.nombre;
+      b.querySelector('span').textContent = n.lugar;
+      b.addEventListener('click', function () { escoger(n); });
+      li.appendChild(b);
+      lista.appendChild(li);
+    });
+  }
+
+  q.addEventListener('input', function () {
+    clearTimeout(espera);
+    var texto = q.value.trim();
+    escogido.textContent = '';
+    if (texto.length < 3) { lista.innerHTML = ''; return; }
+    espera = setTimeout(function () {
+      ultima = texto;
+      fetch(API + '?q=' + encodeURIComponent(texto) + '&sesion=' + encodeURIComponent(sesion))
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (texto === ultima) mostrar(d.negocios || []); })
+        .catch(function () { lista.innerHTML = '<li style="padding:8px 4px;font-size:14px">No pudimos buscar ahora. Intenta en un momento.</li>'; });
+    }, 250);
+  });
+})();
+</script>

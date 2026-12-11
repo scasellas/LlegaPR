@@ -36,7 +36,7 @@ export function enlaceResena(placeId) {
 // Convierte el aviso de HighLevel en el pedido de Tap Tag. Devuelve { pedido } o { problemas }.
 // Lo que manda HighLevel (cuerpo personalizado del webhook del flujo):
 //   pedido, nombre, apellido, negocio, place_id, direccion1, direccion2, ciudad, zip,
-//   telefono, segundo_stand (true/false), stickers (0, 1 o 3)
+//   telefono, segundo_stand (true/false o «si»/«sí» del campo de HighLevel), stickers (0, 1 o 3)
 export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
   const problemas = [];
   const txt = (v) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
@@ -57,7 +57,7 @@ export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
 
   const stickers = Number(d?.stickers ?? 0);
   if (!Number.isInteger(stickers) || stickers < 0 || stickers > MAX_STICKERS) problemas.push('stickers: número entero de 0 a 10');
-  const segundo = d?.segundo_stand === true || d?.segundo_stand === 'true' || d?.segundo_stand === 'si';
+  const segundo = d?.segundo_stand === true || ['true', 'si', 'sí', 'yes', '1'].includes(String(d?.segundo_stand ?? '').trim().toLowerCase());
 
   if (!skuStand) problemas.push('SKU_STAND: falta el SKU del stand');
   if (stickers > 0 && !skuSticker) problemas.push('SKU_STICKER: falta el SKU del sticker');

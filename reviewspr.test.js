@@ -274,6 +274,14 @@ test('el pedido sin extras lleva solo un stand, y en modo prueba va marcado', ()
   assert.equal(pedido.test, true);
 });
 
+test('el campo «Segundo stand» de HighLevel (si / sí / no, texto) se lee bien', () => {
+  const cuantos = (v) => armarPedido({ ...COMPRA, segundo_stand: v, stickers: '0' }, SKUS).pedido.items[0].quantity;
+  assert.equal(cuantos('si'), 2);
+  assert.equal(cuantos('Sí'), 2);
+  assert.equal(cuantos('no'), 1);
+  assert.equal(cuantos(''), 1);
+});
+
 test('rechaza un pedido incompleto sin llamar a Tap Tag', () => {
   const { problemas } = armarPedido({ ...COMPRA, place_id: '', zip: '10001', stickers: 99 }, {});
   assert.equal(problemas.length, 5);

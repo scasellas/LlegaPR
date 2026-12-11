@@ -1,0 +1,114 @@
+# Order form in HighLevel (GHL)
+
+Location: `6AC7cDNcKv6DGWU4LV14`. Built 2026-12-11.
+
+## What is already created (through the API)
+
+The GHL API has no endpoint for funnels, pages or order forms; those are read-only there. So the products, prices and contact fields were created by API, and the page itself is assembled in the funnel builder (steps below).
+
+### Products and prices (all one-time, USD, physical)
+
+| Role | Product | Product ID | Price | Price ID |
+|---|---|---|---|---|
+| Main | Stand ReviewsPR | `6b1c6f1039887f98c78dd2d7` | $57 "Stand ReviewsPR, envío incluido" | `6b1c6f1895ebbcdc7b24a5d9` |
+| Order bump | Segundo Stand ReviewsPR | `6b1c6f1139887f98c78dd2e3` | $37 | `6b1c6f191be8c39b4e9e7cd0` |
+| One-click upsell | Paquete Mesas ReviewsPR (3 stickers) | `6b1c6f11d551d196f36efbbb` | $49 | `6b1c6f191657e50fa6c3cfec` |
+| Downsell | Sticker ReviewsPR (1) | `6b1c6f12d551d196f36efbd1` | $19 | `6b1c6f1af2b2572192957805` |
+
+Statement descriptor on all four: `REVIEWSPR`. Not in the online store. No tax attached yet (see IVU below).
+
+### Contact fields
+
+| Field | Key | Type | Notes |
+|---|---|---|---|
+| ReviewsPR · Google Place ID | `contact.reviewspr__google_place_id` | Text | Filled by the business search on the order page |
+| ReviewsPR · Segundo stand | `contact.reviewspr__segundo_stand` | Radio `si` / `no` | Set by the workflow when the bump is bought |
+| ReviewsPR · Stickers | `contact.reviewspr__stickers` | Number | 0, 3 (upsell) or 1 (downsell) |
+| Business Name (already existed) | `contact.business_name` | Text | Reused for the business name |
+
+Address, city, zip and phone use GHL's standard contact fields.
+
+## Build the funnel (in the GHL app)
+
+Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
+
+1. **Pago** (order form page)
+   - Add a **2-step order form**. Step 1 collects first and last name, email, phone, and the shipping address (turn on "Shipping address"). Step 2 is the card.
+   - Products tab of this step: add **Stand ReviewsPR · $57**.
+   - Order bump: **Segundo Stand ReviewsPR · $37**. Bump text, unchecked by default: «Añade un segundo stand para el otro counter o la barra: $37. Mismo enlace, llega en el mismo paquete.»
+   - In step 1 of the form, add the hidden custom field **ReviewsPR · Google Place ID** if your form version allows custom fields. Then, above the form, add a **Code (Custom JS/HTML)** element and paste all of `docs/embudo/ghl-buscador.html`. When the buyer picks a business, it fills that field and Business Name.
+   - Near the button: «$57, envío incluido» and the guarantee line. Don't add a countdown or "quedan X".
+2. **Mesas** (one-click upsell): **Paquete Mesas (3 stickers) · $49**. Yes → Gracias. No → Sticker.
+3. **Sticker** (downsell): **Sticker ReviewsPR (1) · $19**. Yes or no → Gracias.
+4. **Gracias**: paste the content of `docs/embudo/gracias.html`. That page reads `?placeid=&nombre=`. GHL won't add those itself, so add this code element at the top of the page:
+
+```html
+<script>
+(function () {
+  var u = new URL(location.href);
+  if (u.searchParams.get('placeid')) return;
+  try {
+    var n = JSON.parse(sessionStorage.getItem('reviewspr_negocio') || 'null');
+    if (n && n.placeid) {
+      u.searchParams.set('placeid', n.placeid);
+      u.searchParams.set('nombre', n.nombre || '');
+      location.replace(u.toString());
+    }
+  } catch (e) {}
+})();
+</script>
+```
+
+Then give the funnel its domain (for example `pedir.reviewspr.com`) and add that exact origin to the Worker:
+
+```bash
+npx wrangler secret put ORIGENES_PERMITIDOS
+```
+
+Value: `https://pedir.reviewspr.com`, comma-separated if there is more than one. Without it, the browser blocks the business search.
+
+## Workflow: order → Tap Tag
+
+Automation → Workflows → New "ReviewsPR · Pedido".
+
+1. **Trigger**: Order Submitted (or Payment Received), filtered to the "ReviewsPR · Stand" funnel.
+2. **If/else** on the purchased products:
+   - Segundo Stand bought → Update contact field **Segundo stand = si**, else **no**.
+   - Paquete Mesas bought → **Stickers = 3**; else Sticker (1) bought → **Stickers = 1**; else **0**.
+
+   The upsell and downsell are separate charges after the main order. Wait about 15 minutes (or until the buyer reaches Gracias) before sending, so one order goes to Tap Tag with everything in it.
+3. **If Place ID is empty** → internal notification to you: "Pedido sin negocio: escoger el Place ID a mano". Stop here. The Worker refuses an order without it, so nothing ships wrong.
+4. **Webhook (custom)**:
+   - POST `https://reviewspr.com/api/pedidos`
+   - Header `X-ReviewsPR-Clave`: the same value as the `PEDIDOS_SECRETO` secret.
+   - Body (JSON):
+
+```json
+{
+  "pedido": "{{order.id}}",
+  "nombre": "{{contact.first_name}}",
+  "apellido": "{{contact.last_name}}",
+  "negocio": "{{contact.business_name}}",
+  "email": "{{contact.email}}",
+  "telefono": "{{contact.phone}}",
+  "place_id": "{{contact.reviewspr__google_place_id}}",
+  "direccion1": "{{contact.address1}}",
+  "direccion2": "",
+  "ciudad": "{{contact.city}}",
+  "zip": "{{contact.postal_code}}",
+  "segundo_stand": "{{contact.reviewspr__segundo_stand}}",
+  "stickers": "{{contact.reviewspr__stickers}}"
+}
+```
+
+   Pick the order-ID merge field from the trigger's list in the editor; the names above are the usual ones, so check them against the picker. `pedido` must be unique per order, because Tap Tag uses it so a repeated call doesn't place a second order.
+5. Add tag **pedido-enviado-a-taptag**.
+
+The shipping and delivery notices come back on their own: the Worker posts to `HIGHLEVEL_ENVIO_URL` on shipping and to `HIGHLEVEL_ENTREGA_URL` on delivery. Create two "Inbound Webhook" workflows, put their URLs in those secrets, and have the delivery one add the **entregado** tag that starts the post-delivery emails.
+
+## Before the first real sale
+
+- **IVU 11.5%**: create the tax in Payments → Settings → Taxes, attach it to the four products, and confirm with the accountant how it applies. It wasn't created by API because it's a money decision.
+- Payments: connect Stripe to this location, and use test mode for the first order.
+- Test order with `TAPTAG_PRUEBA = "1"` in `wrangler.toml`. It must reach Tap Tag marked as a test with the right Place ID, one stand or two, and the right number of stickers.
+- `SKU_STAND` and `SKU_STICKER` filled in (`node scripts/taptag.js catalogo`).
