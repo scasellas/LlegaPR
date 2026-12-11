@@ -491,7 +491,22 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .pedido-ok[hidden] { display: none; }
 .oscuro .pedido .boton:hover { color: var(--sal); }
 .oscuro .pedido .boton:hover::before { background: var(--tinta); }
-.pie-cierre { margin-top: 1.4rem; color: #B9B1A6; }
+.incluye { list-style: none; padding: 0; margin: clamp(2rem, 4vw, 3rem) auto 0; display: grid; gap: .8rem; width: fit-content; text-align: left; }
+.incluye li { display: flex; gap: .75rem; align-items: center; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; }
+.incluye li::before { content: "✓"; flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--sol); color: var(--tinta); font-size: .85rem; font-weight: 800; }
+.pedido-cab { flex-wrap: wrap; }
+@media (min-width: 1000px) {
+  .cierre { text-align: left; }
+  .cierre-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 31rem); gap: clamp(3rem, 6vw, 7rem); align-items: center; max-width: 84rem; margin: 0 auto; }
+  .cierre .etiqueta { justify-content: flex-start; }
+  .cierre h2 { font-size: clamp(4rem, 9.5vw, 10rem); }
+  .incluye { margin-left: 0; }
+  .cierre .pedido { margin: 0; max-width: none; }
+  .preguntas-b { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+  .preguntas-b .cabeza { grid-template-columns: 1fr; position: sticky; top: 7rem; }
+  .preguntas-b .cabeza h2 { font-size: clamp(3rem, 6vw, 6.4rem); }
+  .preguntas-b .faq { margin-top: 0; }
+}
 .vm-q { display: none; }
 .portada-paso .boton { white-space: nowrap; }
 @media (max-width: 380px) { .vm-ver { display: none; } .vm-q { display: inline; } }
@@ -606,7 +621,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   <section class="bloque preguntas-b" id="preguntas">
     <div class="cabeza sube">
       <h2><span class="mono etiqueta">Preguntas</span>Lo que todos <em>preguntan.</em></h2>
-      <p>Si tienes otra, nos escribes al ordenar y te contestamos por email.</p>
+      <p>Lo que más nos preguntan dueños de negocio antes de pedir.</p>
     </div>
     <div class="faq sube">
       <details><summary>¿Qué necesito para que funcione?</summary><p>Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el stand no tiene adónde llevar a tu cliente.</p></details>
@@ -621,8 +636,17 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   </section>
 
   <section class="bloque cierre oscuro tapa" id="pedir">
+    <div class="cierre-grid">
+    <div class="cierre-txt">
     <span class="mono etiqueta">Stand ReviewsPR</span>
     <h2 class="sube">Que Google <em>lo sepa.</em></h2>
+    <ul class="incluye sube">
+      <li>El stand, programado con tu página de reseñas</li>
+      <li>Envío incluido a cualquier pueblo</li>
+      <li>Garantía de 14 días</li>
+      <li>Pago único: sin mensualidad</li>
+    </ul>
+    </div>
     <!-- DEMO: aquí va el formulario de HighLevel (GHL). Este no envía nada. -->
     <form class="pedido sube" id="form-pedido" aria-label="Pedir el Stand ReviewsPR (demostración)" novalidate>
       <div class="pedido-cab"><b>Pide tu stand</b><span class="demo">Demo · no envía nada</span></div>
@@ -634,7 +658,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       <p class="consent">Solo te escribimos sobre tu orden y tu envío. Nada de textos, nada de cadenas de correos.</p>
       <div class="pedido-ok" role="status" hidden><b>Así se ve cuando alguien pide.</b><p>Esto es una demostración: no se envió nada. Cuando conectemos el formulario de HighLevel, aquí sigue el pago.</p></div>
     </form>
-    <p class="pie-cierre">Pago único · Envío incluido · Garantía de 14 días</p>
+    </div>
   </section>
 </main>
 
