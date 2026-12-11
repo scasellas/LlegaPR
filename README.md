@@ -1,13 +1,13 @@
-# LlegaPR
+# ReviewsPR
 
-**LlegaPR gets a business more Google reviews, and makes sure each one gets a reply.**
+**ReviewsPR gets a business more Google reviews, and makes sure each one gets a reply.**
 
-This repo is the link service behind it: `llegapr.com/<business>/<use>` looks up a link, records the visit and forwards the visitor. The full brief, decisions and rules are in [PROJECT.md](PROJECT.md).
+This repo is the link service behind it: `reviewspr.com/<business>/<use>` looks up a link, records the visit and forwards the visitor. The full brief, decisions and rules are in [PROJECT.md](PROJECT.md).
 
-    llegapr.com/cafe/resena   Google review box
-    llegapr.com/cafe/mapa     Google Maps directions
-    llegapr.com/cafe/wa       the business's own WhatsApp chat
-    llegapr.com/cafe/bb1      business website, counted as billboard 1
+    reviewspr.com/cafe/resena   Google review box
+    reviewspr.com/cafe/mapa     Google Maps directions
+    reviewspr.com/cafe/wa       the business's own WhatsApp chat
+    reviewspr.com/cafe/bb1      business website, counted as billboard 1
 
 ## Files
 
@@ -15,21 +15,21 @@ This repo is the link service behind it: `llegapr.com/<business>/<use>` looks up
 |---|---|
 | `worker.js` | Cloudflare Worker: looks up the link, records the visit, forwards with campaign tags. |
 | `home.js` | The home page. `CONTACTO` at the top sets where the button goes. |
-| `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `llegapr.com/panel/demo`. |
-| `resenas.js` | The owner's reviews page: star rating, new reviews per month, AI replies waiting for the owner's OK, recent reviews with their replies. Demo with sample data at `llegapr.com/panel/demo/resenas`. |
+| `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `reviewspr.com/panel/demo`. |
+| `resenas.js` | The owner's reviews page: star rating, new reviews per month, AI replies waiting for the owner's OK, recent reviews with their replies. Demo with sample data at `reviewspr.com/panel/demo/resenas`. |
 | `schema.sql` | Cloudflare D1 tables: `links`, `visits`, `places` and `review_counts`. |
 | `buscarNegocios.js` | `/api/negocios?q=`: business search for the order form (Google Places Autocomplete, Puerto Rico only). The buyer picks their business and we get its exact Place ID. The Google key stays on the server. |
 | `resenasGoogle.js` | Daily job that records each business's Google review total (Places API), and `resenasNuevas()`: new reviews since the stand arrived. |
 | `scripts/nuevo.js` | Makes a link and its print-ready QR (SVG). |
 | `reporte.sql` | Monthly report queries. |
-| `llegapr.test.js` | `npm test`: runs the worker against the real schema in local SQLite. |
+| `reviewspr.test.js` | `npm test`: runs the worker against the real schema in local SQLite. |
 | `capturas/` | Screenshots of the home page. |
 
 ## Setup (once)
 
 Needs Node 22.5 or newer.
 
-1. Free Cloudflare account; add llegapr.com; change the nameservers at the registrar.
+1. Free Cloudflare account; add reviewspr.com; change the nameservers at the registrar.
 2. Set `CONTACTO` at the top of `home.js` (calendar link, `tel:` or `mailto:`). Until then the button only scrolls to the bottom of the page.
 3. Install and create the database:
 
@@ -40,12 +40,12 @@ Needs Node 22.5 or newer.
    npx wrangler login
    ```
    ```bash
-   npx wrangler d1 create llegapr
+   npx wrangler d1 create reviewspr
    ```
 4. Paste the database id into `wrangler.toml`, then:
 
    ```bash
-   npx wrangler d1 execute llegapr --remote --file schema.sql
+   npx wrangler d1 execute reviewspr --remote --file schema.sql
    ```
    ```bash
    npx wrangler deploy
@@ -53,7 +53,7 @@ Needs Node 22.5 or newer.
 5. Make a test link, scan it with a phone, and check the visit was recorded:
 
    ```bash
-   npx wrangler d1 execute llegapr --remote --command "SELECT * FROM visits ORDER BY id DESC LIMIT 5"
+   npx wrangler d1 execute reviewspr --remote --command "SELECT * FROM visits ORDER BY id DESC LIMIT 5"
    ```
 
 ## Add a link
@@ -73,7 +73,7 @@ node scripts/nuevo.js cafe --wa 7875551234
 node scripts/nuevo.js cafe bb1 https://cafe.com --fuente billboard --campana verano --vence 2027-03-31
 ```
 
-Each command saves the link in the live database and writes the QR to `qr/cafe-resena.svg`, captioned "LlegaPR.com/cafe/resena · Escanea y llega."
+Each command saves the link in the live database and writes the QR to `qr/cafe-resena.svg`, captioned "ReviewsPR.com/cafe/resena · Escanea y reseña."
 
 | Option | Meaning |
 |---|---|
@@ -85,7 +85,7 @@ Each command saves the link in the live database and writes the QR to `qr/cafe-r
 
 Find a Place ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
 
-To change or remove a link, edit the `links` table with `npx wrangler d1 execute llegapr --remote --command "..."`.
+To change or remove a link, edit the `links` table with `npx wrangler d1 execute reviewspr --remote --command "..."`.
 
 ## How visits are counted
 
@@ -96,10 +96,10 @@ To change or remove a link, edit the `links` table with `npx wrangler d1 execute
 
 ## Business search on the order form
 
-The order form asks the buyer to pick their business from Google's list instead of typing it, so the stand is programmed with the right review page. The form calls `llegapr.com/api/negocios?q=<text>`, and the Worker asks Google (Places API (New) Autocomplete, Puerto Rico only, Spanish).
+The order form asks the buyer to pick their business from Google's list instead of typing it, so the stand is programmed with the right review page. The form calls `reviewspr.com/api/negocios?q=<text>`, and the Worker asks Google (Places API (New) Autocomplete, Puerto Rico only, Spanish).
 
 - Uses the same `GOOGLE_PLACES_KEY` secret as the review count. Autocomplete has 10,000 free requests a month, then $2.83 per 1,000.
-- Only llegapr.com may call it. If the checkout runs on another domain (HighLevel), add it:
+- Only reviewspr.com may call it. If the checkout runs on another domain (HighLevel), add it:
   ```bash
   npx wrangler secret put ORIGENES_PERMITIDOS
   ```
@@ -116,10 +116,10 @@ Internal only: nothing is sent to the buyer. We record each buyer's **total** Go
    ```
 2. Add each buyer once (the Place ID is the same one used for `--resena`). Set `desde` the day the stand is delivered:
    ```bash
-   npx wrangler d1 execute llegapr --remote --command "INSERT INTO places (business, place_id) VALUES ('cafe', 'ChIJ...')"
+   npx wrangler d1 execute reviewspr --remote --command "INSERT INTO places (business, place_id) VALUES ('cafe', 'ChIJ...')"
    ```
    ```bash
-   npx wrangler d1 execute llegapr --remote --command "UPDATE places SET desde = '2026-12-15T00:00:00Z' WHERE business = 'cafe'"
+   npx wrangler d1 execute reviewspr --remote --command "UPDATE places SET desde = '2026-12-15T00:00:00Z' WHERE business = 'cafe'"
    ```
 3. The daily cron (6:13 a.m. PR) checks a business only when needed: Mondays, every day during its first 15 days with the stand, or if it has no count yet.
 

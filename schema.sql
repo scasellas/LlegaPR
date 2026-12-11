@@ -1,5 +1,5 @@
--- LlegaPR: tablas de Cloudflare D1.
--- Un enlace es llegapr.com/<business>[/<use>]. El uso vacío ('') es llegapr.com/<business>.
+-- ReviewsPR: tablas de Cloudflare D1.
+-- Un enlace es reviewspr.com/<business>[/<use>]. El uso vacío ('') es reviewspr.com/<business>.
 
 CREATE TABLE IF NOT EXISTS links (
   business     TEXT NOT NULL,              -- nombre corto del negocio: 'cafe'

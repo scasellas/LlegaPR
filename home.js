@@ -1,4 +1,4 @@
-// LlegaPR: la página principal. Vende el servicio de reseñas.
+// ReviewsPR: la página principal. Vende el servicio de reseñas.
 
 // Adónde va el botón "Quiero más reseñas": un calendario, un número (tel:+1787...)
 // o un correo (mailto:...). PENDIENTE: poner aquí el contacto antes de publicar.
@@ -27,13 +27,13 @@ const PANTALLAS = [
     <span class="publicar">Publicar</span>
   </div>`,
   `<div class="p-sms">
-    <span class="mono">Mensajes · LlegaPR</span>
+    <span class="mono">Mensajes · ReviewsPR</span>
     <p class="globo">Nueva reseña de 5 estrellas para Café del Pueblo:</p>
     <p class="globo">«El mejor café de Ponce. Vuelvo mañana.»<br>Marisol R.</p>
     <span class="hora mono">2:14 p. m.</span>
   </div>`,
   `<div class="p-sms">
-    <span class="mono">Mensajes · LlegaPR</span>
+    <span class="mono">Mensajes · ReviewsPR</span>
     <p class="globo">Respuesta sugerida para Marisol:</p>
     <p class="globo">«¡Gracias, Marisol! Aquí te esperamos mañana con tu cortadito.»</p>
     <span class="aprobada">✓ Aprobada y publicada</span>
@@ -67,7 +67,7 @@ const telefono = (contenido, extra = '') => `<div class="telefono ${extra}" aria
 
 export function paginaPrincipal(aviso = '') {
   const contacto = escapar(CONTACTO || '#contacto');
-  const cinta = ['Escanea y llega', 'Reseñas reales', 'Hecho en Puerto Rico', 'Más estrellas', 'Sin pedirlas tú']
+  const cinta = ['Escanea y reseña', 'Reseñas reales', 'Hecho en Puerto Rico', 'Más estrellas', 'Sin pedirlas tú']
     .map((t, i) => `<span>${i % 2 ? `<em>${t}</em>` : t}</span><span class="sep">★</span>`).join('');
 
   return `<!DOCTYPE html>
@@ -75,10 +75,10 @@ export function paginaPrincipal(aviso = '') {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LlegaPR: más reseñas en Google para tu negocio</title>
-<meta name="description" content="Más reseñas en Google, sin tener que pedirlas tú. LlegaPR le pide una reseña a cada cliente de tu negocio en Puerto Rico y te ayuda a contestar cada una.">
+<title>ReviewsPR: más reseñas en Google para tu negocio</title>
+<meta name="description" content="Más reseñas en Google, sin tener que pedirlas tú. ReviewsPR le pide una reseña a cada cliente de tu negocio en Puerto Rico y te ayuda a contestar cada una.">
 <meta name="theme-color" content="#FF4A1C">
-<link rel="canonical" href="https://llegapr.com/">
+<link rel="canonical" href="https://reviewspr.com/">
 <link rel="icon" href="${ICONO}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,7 +245,7 @@ section { padding: clamp(4.5rem, 10vw, 9.5rem) var(--borde); }
 .cierre .acciones p { font-weight: 500; font-size: 1.1875rem; max-width: 22rem; line-height: 1.35; }
 footer { background: var(--tinta); color: var(--sal); padding: 2.5rem var(--borde) 0; overflow: clip; }
 footer .fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; color: #B9B1A6; }
-footer .gigante { display: flex; align-items: center; gap: .08em; margin: 1.5rem 0 -.12em; font-size: clamp(4rem, 25.5vw, 28rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.055em; line-height: .8; color: var(--flamboyan); white-space: nowrap; }
+footer .gigante { display: flex; align-items: center; gap: .08em; margin: 1.5rem 0 -.12em; font-size: clamp(3rem, 17.8vw, 20rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.055em; line-height: .8; color: var(--flamboyan); white-space: nowrap; }
 footer .gigante em { color: var(--sal); letter-spacing: -.03em; }
 footer .gigante .pin { height: .72em; }
 
@@ -281,7 +281,7 @@ footer .gigante .pin { height: .72em; }
 <body>
 ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
 <header class="barra">
-  <a class="logo" href="/" aria-label="LlegaPR, inicio">${MARCA('#14110F')}<span>Llega<em>PR</em></span></a>
+  <a class="logo" href="/" aria-label="ReviewsPR, inicio">${MARCA('#14110F')}<span>Reviews<em>PR</em></span></a>
   <nav>
     <a href="#como-funciona">Cómo funciona</a>
     <a href="#reglas">Nuestras reglas</a>
@@ -297,7 +297,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
       <div class="est">★★★★★</div>
       <strong>Escanea y déjanos tu reseña</strong>
       ${QR_DE_MUESTRA}
-      <small><b>LlegaPR.com</b>/cafe/resena</small>
+      <small><b>ReviewsPR.com</b>/cafe/resena</small>
     </div></div>
     <div class="opinion o1"><div class="tarjeta"><div class="est">★★★★★</div><p>El mejor café de Ponce. Vuelvo mañana.</p><span>Marisol R. · hoy</span></div></div>
     <div class="opinion o2"><div class="tarjeta"><div class="est">★★★★★</div><p>Rápidos y bien amables. El quesito, brutal.</p><span>Luis A. · ayer</span></div></div>
@@ -305,7 +305,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
     <div class="ejemplo"><span class="mono">Ejemplo de reseñas</span></div>
   </div>
   <div class="bajo">
-    <p>LlegaPR le pide una reseña a cada cliente de tu negocio y te ayuda a contestar cada una. Tú sigues atendiendo.</p>
+    <p>ReviewsPR le pide una reseña a cada cliente de tu negocio y te ayuda a contestar cada una. Tú sigues atendiendo.</p>
     <div class="acciones">
       <span class="mono">Para negocios en Puerto Rico</span>
       <a class="boton" href="${contacto}">Quiero más reseñas <i aria-hidden="true">→</i></a>
@@ -349,7 +349,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
   <section class="quien">
     <span class="mono etiqueta">Para quién</span>
     <p class="lista sube">Restaurantes, <em>cafés,</em> salones, <em>barberías,</em> talleres.</p>
-    <p class="nota">Si tu cliente llega al mostrador, LlegaPR es para tu negocio.</p>
+    <p class="nota">Si tu cliente llega al mostrador, ReviewsPR es para tu negocio.</p>
   </section>
 
   <section class="cierre" id="contacto">
@@ -363,10 +363,10 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
 
 <footer class="oscuro">
   <div class="fila">
-    <span>LlegaPR.com · Servicio de reseñas en Puerto Rico</span>
+    <span>ReviewsPR.com · Servicio de reseñas en Puerto Rico</span>
     <span>Hecho por Estable Studio</span>
   </div>
-  <div class="gigante" aria-hidden="true">${MARCA('#FF4A1C')}<span>Llega<em>PR</em></span></div>
+  <div class="gigante" aria-hidden="true">${MARCA('#FF4A1C')}<span>Reviews<em>PR</em></span></div>
 </footer>
 
 <script>

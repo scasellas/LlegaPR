@@ -1,4 +1,4 @@
-# The product funnel: Stand Llega, fulfilled by Tap Tag (decided 2026-12-10)
+# The product funnel: Stand ReviewsPR, fulfilled by Tap Tag (decided 2026-12-10)
 
 ## Profit check (2026-12-10): $37 loses money; $47 is the floor; price set at $57
 
@@ -34,7 +34,7 @@ What this means:
 - **The real lever is cost, not price.** Tap Tag one-at-a-time costs $28.97 delivered. Shipping our own Alibaba stands from PR (estimate: ~$4 stand + chip, ~$6 USPS) would add roughly $19 per order, but means doing the fulfillment ourselves. Worth it once the funnel is proven.
 - **No follow-up emails** (decided 2026-12-10): the stand ships pre-programmed and the buyer gets only the receipt and the tracking email. The review count stays on our server, used only to check a guarantee claim.
 
-**Decision:** option B below. The funnel sells only the product: the **Stand Llega, $57 with shipping included** (was $37, then $47; see the profit check and the market research), with the guarantee as the hook ("Si no funciona, es gratis": no new review in 14 days → refund, keep the stand). Not "free + $40 shipping": calling a price "shipping" is a disguised price under the FTC's rule on "free" (16 CFR 251).
+**Decision:** option B below. The funnel sells only the product: the **Stand ReviewsPR, $57 with shipping included** (was $37, then $47; see the profit check and the market research), with the guarantee as the hook ("Si no funciona, es gratis": no new review in 14 days → refund, keep the stand). Not "free + $40 shipping": calling a price "shipping" is a disguised price under the FTC's rule on "free" (16 CFR 251).
 
 **The price shows only at checkout** (decided 2026-12-10): ads and the sales page say "un solo pago, envío incluido"; $57 first appears in the order form.
 
@@ -81,15 +81,15 @@ Sources: [Blur Studio](https://www.blurstudio.ai/knowledge/nicejob-vs-birdeye), 
 
 | Step | Offer | Price | Tap Tag cost | Profit each |
 |---|---|---|---|---|
-| Checkout | Stand Llega (Standup Sign, small) | $57 | $20.97 + $8.95 shipping + $8 custom box | $17.13 |
-| Bump (only one) | **Segundo Stand Llega**: a second stand for the other register or the bar, same link, same box, no extra shipping | +$37 | $20.97 | $16.06 (before Stripe) |
+| Checkout | Stand ReviewsPR (Standup Sign, small) | $57 | $20.97 + $8.95 shipping + $8 custom box | $17.13 |
+| Bump (only one) | **Segundo Stand ReviewsPR**: a second stand for the other register or the bar, same link, same box, no extra shipping | +$37 | $20.97 | $16.06 (before Stripe) |
 | Upsell (one click) | Paquete Mesas: 3 stickers for the tables, same box | $49 (86% of the stand) | $35.61 | $13.39 |
 | Downsell (if no) | 1 sticker | $19 | $11.87 | $7.13 |
 | Included bonus | Las 50 Respuestas Salvavidas (digital, with the receipt), plus Las 7 Palabras | $0 | — | — |
 
 Per 100 buyers at the target take rates (second stand 15%, Paquete Mesas 10%, 1 sticker 10% of the rest, 7 refunds): stands +$2,708 ($57 − $20.97 − $8.95 shipping), second stand +$240, Paquete Mesas +$134, 1 sticker +$64, custom box −$800, Stripe −$236, refunds −$399 = **about $1,711, or $17 per buyer before ads**. So the ads must find a buyer for **$17 or less**. These are targets, not results.
 
-**Stack simplified (2026-12-11, second pass):** the owner found the earlier stack confusing (two bumps, Perfil Llega $47, the $127 10-sticker pack, Doble o Nada on the thank-you page). Now: one bump, one upsell with one downsell, nothing to sell on the thank-you page. Perfil Llega and the 10-sticker pack are dropped from this funnel. Doble o Nada stays on its own page (`docs/oferta.html`) and is not offered to stand buyers for now. Las 50 Respuestas moves from a $9 bump to an included bonus (as a $9 bump it would add about $2.60 per buyer).
+**Stack simplified (2026-12-11, second pass):** the owner found the earlier stack confusing (two bumps, Perfil ReviewsPR $47, the $127 10-sticker pack, Doble o Nada on the thank-you page). Now: one bump, one upsell with one downsell, nothing to sell on the thank-you page. Perfil ReviewsPR and the 10-sticker pack are dropped from this funnel. Doble o Nada stays on its own page (`docs/oferta.html`) and is not offered to stand buyers for now. Las 50 Respuestas moves from a $9 bump to an included bonus (as a $9 bump it would add about $2.60 per buyer).
 
 How it runs:
 1. **HighLevel order form** (included in the Starter account): two bump checkboxes, then the one-click upsell page charged to the same card, then the downsell.
@@ -112,7 +112,7 @@ Sources: Tap Tag's white label page and its Partner FAQ (November 2026), both re
 | Need | Tap Tag |
 |---|---|
 | One unit per customer, shipped to them | Yes. Blind-shipped the next business day in plain packaging, with no Tap Tag name anywhere. |
-| Programmed with each business's link | Yes. We send the link with each order, by API or Shopify webhook. **Decided 2026-12-10: send the direct Google review link** (`search.google.com/local/writereview?placeid=…`), not a llegapr.com redirect, so the stands keep working whatever happens to our site. Links must be under about 130 characters, which it is. |
+| Programmed with each business's link | Yes. We send the link with each order, by API or Shopify webhook. **Decided 2026-12-10: send the direct Google review link** (`search.google.com/local/writereview?placeid=…`), not a reviewspr.com redirect, so the stands keep working whatever happens to our site. Links must be under about 130 characters, which it is. |
 | Our own checkout and funnel | Yes. Stripe payments go straight to us, then the API creates the Tap Tag order. Their order form is optional. |
 | Bumps and the upsell in the same box | Yes, if we send the Tap Tag order **after** the upsell page. One order means one shipping charge ($8.95 to Puerto Rico, confirmed). |
 | Our own emails | Yes. Webhooks report each step (received, in production, shipped with tracking). Tap Tag never emails our customers. |
@@ -167,7 +167,7 @@ The real competition is Amazon, where review stands and cards sell for $15–30.
 ### Offer (the stack)
 | Piece | Price |
 |---|---|
-| **Stand Llega**: counter stand with a chip and QR, already programmed with your Google review page | $37, free shipping |
+| **Stand ReviewsPR**: counter stand with a chip and QR, already programmed with your Google review page | $37, free shipping |
 | Las 7 palabras (card for staff) + how to place it (one page) | included |
 | Weekly email: how many people tapped or scanned it | included (the ascension hook, if we ever want one) |
 | **Bump 1: Las 50 Respuestas Salvavidas** (digital) | +$9 |

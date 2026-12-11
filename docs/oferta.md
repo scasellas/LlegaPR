@@ -1,8 +1,8 @@
-# The LlegaPR offer (proposal, 2026-12-10, v2 with the RAS front door)
+# The ReviewsPR offer (proposal, 2026-12-10, v2 with the RAS front door)
 
 Rebuilt with the frameworks in the "Info Product Folder Template" (Drive): Hormozi's value equation and guarantees, Jake Setterlun's Bridge and Purple Ocean, Miles Stutz's "sell the fix" and next-problem ladder, the Ugly Offer template, and the honesty rules learned on Tranqui. Nothing from those courses is copied into the product; they are thinking tools.
 
-**Update 2026-12-10: the funnel is now product-only.** It sells the $57 Stand Llega, fulfilled by Tap Tag, with order bumps (see `docs/embudo-taptag.md`). The $17 Kit Llega, postcard and Doble o Nada sections below are kept for reference; the service page is `docs/oferta.html`. The funnel pages: `docs/embudo/index.html` (map), `anuncios.html`, `kit.html`, `oto.html`, `gracias.html`, `correos.html`.
+**Update 2026-12-10: the funnel is now product-only.** It sells the $57 Stand ReviewsPR, fulfilled by Tap Tag, with order bumps (see `docs/embudo-taptag.md`). The $17 Kit ReviewsPR, postcard and Doble o Nada sections below are kept for reference; the service page is `docs/oferta.html`. The funnel pages: `docs/embudo/index.html` (map), `anuncios.html`, `kit.html`, `oto.html`, `gracias.html`, `correos.html`.
 
 ---
 
@@ -28,11 +28,11 @@ English: we put a stand on your counter, ask every customer for a review and ans
 
 ## 3. The Bridge (Jake)
 
-| Part | LlegaPR |
+| Part | ReviewsPR |
 |---|---|
 | **This side (pain)** | "The place next door has 200 reviews and I have 23, and mine is better." Happy customers never leave reviews; one angry one does. Reviews sit unanswered for months. |
 | **Other side (outcome)** | More new Google reviews every week, every one answered, and the owner never had to ask anyone. |
-| **The bridge (named method)** | **Sistema Llega: Pide · Contesta · Sube** (see 4) |
+| **The bridge (named method)** | **Sistema ReviewsPR: Pide · Contesta · Sube** (see 4) |
 | **The troll (objections)** | Answered in section 6, mostly by the guarantee. |
 | **Toll booth (price)** | $0 for 60 days, then $49/month, month to month. |
 | **Other bridges** | Section 5. |
@@ -43,7 +43,7 @@ Same mechanism every review tool uses, but named and packaged as a system, in Sp
 
 | Part | What it is | What the owner does |
 |---|---|---|
-| **1. Pide** | The counter stand and table cards ("Escanea y llega"), the keyword text ("Texto LLEGA al …"), and the text after the visit. Every customer gets asked, the same way. | Leaves the stand on the counter. |
+| **1. Pide** | The counter stand and table cards ("Escanea y reseña"), the keyword text ("Texto LLEGA al …"), and the text after the visit. Every customer gets asked, the same way. | Leaves the stand on the counter. |
 | **2. Contesta** | Every Google and Facebook review gets a reply in the owner's voice, the same day. 4–5 stars publish on their own; 1–3 stars wait for the owner to reply "SÍ" by text. | Replies "SÍ" a few times a month. |
 | **3. Sube** | A monthly text with a link: new reviews, star rating, scans per stand. Later: "you vs. the place next door" (needs Google's Places data, not built). | Reads one text a month. |
 
@@ -53,7 +53,7 @@ Same mechanism every review tool uses, but named and packaged as a system, in Sp
 
 Jake: every market has an over-promiser nobody trusts and an expensive, slow incumbent. The gap is in between.
 
-| | Fake-review sellers | Amazon/Etsy QR stand | Birdeye / Podium | **LlegaPR** |
+| | Fake-review sellers | Amazon/Etsy QR stand | Birdeye / Podium | **ReviewsPR** |
 |---|---|---|---|---|
 | Price | Cheap | ~$20 once | $299–399/month, 12-month contract (third-party 2026 reports) | **$0 until it works, then $49/month, cancel anytime** |
 | Real reviews | No. Google removes them and can penalize the profile; FTC fines | Yes | Yes | **Yes** |
@@ -75,9 +75,9 @@ How it works:
 - **Owner's part** (Jake: the client keeps skin in the game): the stand stays visible on the counter, and the Google profile stays connected. That's all.
 
 Why it is safe to offer:
-- Most small businesses get a handful of reviews a month without asking. Asking every customer usually multiplies that. **But we have no LlegaPR numbers yet**, so the "minimum 10" is provisional. Set it from the 2 pilot businesses (section 10).
-- A failed business costs LlegaPR about $25 (stand) plus a few dollars of texts.
-- Being free and legal: the guarantee is between LlegaPR and the business. Customers get nothing for reviewing, so rule 2 (no rewards) holds.
+- Most small businesses get a handful of reviews a month without asking. Asking every customer usually multiplies that. **But we have no ReviewsPR numbers yet**, so the "minimum 10" is provisional. Set it from the 2 pilot businesses (section 10).
+- A failed business costs ReviewsPR about $25 (stand) plus a few dollars of texts.
+- Being free and legal: the guarantee is between ReviewsPR and the business. Customers get nothing for reviewing, so rule 2 (no rewards) holds.
 
 Objections it removes:
 
@@ -107,7 +107,7 @@ Honesty rule: **no invented "value" totals.** The anchor is what the real altern
 |---|---|
 | Setup, visit, counter stand, Google connection | **$0** (was $99) |
 | First 60 days | **$0**, then only if your reviews doubled |
-| Plan Llega (Pide + Contesta + Sube) | **$49/month**, month to month |
+| Plan ReviewsPR (Pide + Contesta + Sube) | **$49/month**, month to month |
 | **Founding price, first 20 businesses** | **$39/month, locked for 12 months** (a real limit: stop offering it at 20) |
 | Paid once a year | $490 (2 months free) |
 | Extra counter stand | $35 |
@@ -124,7 +124,7 @@ Version 1 had a hole: the only way in was a walk-in visit or a free trial. Free 
 
 The service is three fragments: Pide, Contesta, Sube. The front-end product is **Pide alone, done by the owner**. Solving it creates exactly the problem the service solves: once reviews start arriving, someone has to answer every one, keep asking every customer and track what works.
 
-### The product: "Kit Llega": a mailed NFC review postcard
+### The product: "Kit ReviewsPR": a mailed NFC review postcard
 
 6-year-old test: *"Pon esta postal en tu caja. Tus clientes la tocan con el teléfono y te dejan la reseña."*
 
@@ -132,8 +132,8 @@ The service is three fragments: Pide, Contesta, Sube. The front-end product is *
 
 | Inside | Why |
 |---|---|
-| **Your own QR and link** (`llegapr.com/tu-negocio/resena`) that opens your Google review box directly | Built already (`scripts/nuevo.js --resena`). Also puts the buyer on LlegaPR's system (see "the hook" below). |
-| **2 Postales Llega, mailed**: 5×7 card on thick stock, scored to fold into a counter tent. An NFC sticker (NTAG213) under "Toca aquí", encoded with `llegapr.com/tu-negocio/resena?nfc`, and the QR (`?qr`) beside it | One for the register, one for the door or a table. The `?nfc` / `?qr` markers let the weekly count say taps vs. scans (built: `via = 'nfc'`). iPhone XS and newer read tags without an app; most Android phones with NFC on do too. |
+| **Your own QR and link** (`reviewspr.com/tu-negocio/resena`) that opens your Google review box directly | Built already (`scripts/nuevo.js --resena`). Also puts the buyer on ReviewsPR's system (see "the hook" below). |
+| **2 Postales ReviewsPR, mailed**: 5×7 card on thick stock, scored to fold into a counter tent. An NFC sticker (NTAG213) under "Toca aquí", encoded with `reviewspr.com/tu-negocio/resena?nfc`, and the QR (`?qr`) beside it | One for the register, one for the door or a table. The `?nfc` / `?qr` markers let the weekly count say taps vs. scans (built: `via = 'nfc'`). iPhone XS and newer read tags without an app; most Android phones with NFC on do too. |
 | **The link, today** | Shown on the thank-you page and sent by email. The postcards take a few days; the link works now. Day-0 action: the owner shares it with 10 customers from this week. Keeps "úsalo hoy" true. |
 | **"Las 7 palabras"**: the exact sentence staff say at the register, in Spanish | The real reason customers don't review: nobody asks. |
 | **Reto 7 días**: a one-page plan, one action a day | The "Duolingo checkmark": a new review the first day. |
@@ -154,7 +154,7 @@ Better than free: Google's own profile has a free review link. The kit is better
 | Piece | Cost each | Source / note |
 |---|---|---|
 | NTAG213 NFC sticker | $0.08–0.22 | Bulk rolls of 1,000 (Alibaba listings). Ultra-thin inlays are 0.15 mm. |
-| 5×7 card, 16 pt, scored, 2 sides | $0.52 at 250 (FullColorPR, PR); ~$0.08 at 5,000 | Full research in `docs/postal-llega.md` |
+| 5×7 card, 16 pt, scored, 2 sides | $0.52 at 250 (FullColorPR, PR); ~$0.08 at 5,000 | Full research in `docs/postal-reviewspr.md` |
 | Encoding | ~10 seconds by phone app | NFC Tools or similar; can be batch-written and locked |
 | Envelope | ~$0.07 | |
 | Postage | $0.78 metered / $0.82 stamp (1 oz letter, July 2026) | With a chip, a card is likely over the 0.016" postcard thickness limit, so mail it as a letter in an envelope. Two cards may pass 1 oz: weigh a sample, an extra ounce adds a little. |
@@ -194,20 +194,20 @@ Tap Tag (taptag.shop/pages/white-label-program) prints and programs NFC products
 | Custom Sticky Tag | $14.95 | $10.47 | $7.48 | $5.98 | $5.23 | $4.93 | $4.49 |
 | Sticky Tap Tag (30 mm) | $7.95 | $5.57 | $3.98 | $3.18 | $2.78 | $2.62 | $2.39 |
 
-Open question for Tap Tag: does "products made just for you" (flat price) cover the Custom Standup Sign with LlegaPR's design on it, or only tailored products outside the catalog? The list shows volume prices for the Custom items, so probably only tailored ones, but ask before ordering.
+Open question for Tap Tag: does "products made just for you" (flat price) cover the Custom Standup Sign with ReviewsPR's design on it, or only tailored products outside the catalog? The list shows volume prices for the Custom items, so probably only tailored ones, but ask before ordering.
 
 What that means for each use:
 
 | Use | How we'd order | Cost to us | vs. doing it ourselves |
 |---|---|---|---|
-| Kit Llega ($17), blind-shipped per buyer | 1 ready-made card per order | $13.97 + $8 = **$21.97** | Loses ~$5 per kit. Our postcard: ~$2.50 |
-| Kit Llega, batch to us, we re-mail | 100+ ready-made cards | $7.98 + ~$0.80 mail = **~$8.80** | Keeps ~$8 of $17 vs. ~$14.50 with our postcard |
+| Kit ReviewsPR ($17), blind-shipped per buyer | 1 ready-made card per order | $13.97 + $8 = **$21.97** | Loses ~$5 per kit. Our postcard: ~$2.50 |
+| Kit ReviewsPR, batch to us, we re-mail | 100+ ready-made cards | $7.98 + ~$0.80 mail = **~$8.80** | Keeps ~$8 of $17 vs. ~$14.50 with our postcard |
 | Doble o Nada counter stand, branded | 10+ custom small standup signs | **$22.48** each (+$8 per batch) | About the same as the acrylic stand estimate ($20–30), but arrives programmed, no inventory of chips or encoding |
-| Same, ready-made Google design | 10+ small standup signs | **$14.98** | Says Google, not LlegaPR |
+| Same, ready-made Google design | 10+ small standup signs | **$14.98** | Says Google, not ReviewsPR |
 | Cheapest stand | 10+ Review Acrylic Plates | **$12.48** | Acrylic, already programmed; check the look |
 | Extra stand for a client ($35 on our price list) | 1 small standup, blind-shipped | $20.97 + $8 = $28.97 | Thin; buy 10 at a time instead and keep ~$20 |
 
-Decision: **make the kit postcard ourselves** (the margins only work at about $2). **Try Tap Tag for the service's counter stand** and as a stopgap to launch before our own postcards exist. Two rules if we use them: (1) program the chip with **our** link (`llegapr.com/negocio/resena?nfc`, their "their own website" option), never straight to Google and never their "set up on arrival" dashboard, or we lose the tap count and the customer sees their name; (2) ask whether our-design standup signs get the volume price, then order 10 small custom standup signs as the service's stand (or 10 Review Acrylic Plates at $12.48 if a plainer stand is fine).
+Decision: **make the kit postcard ourselves** (the margins only work at about $2). **Try Tap Tag for the service's counter stand** and as a stopgap to launch before our own postcards exist. Two rules if we use them: (1) program the chip with **our** link (`reviewspr.com/negocio/resena?nfc`, their "their own website" option), never straight to Google and never their "set up on arrival" dashboard, or we lose the tap count and the customer sees their name; (2) ask whether our-design standup signs get the volume price, then order 10 small custom standup signs as the service's stand (or 10 Review Acrylic Plates at $12.48 if a plainer stand is fine).
 
 ### Checkout: order bumps (aim for a 30–40% take rate)
 
@@ -224,12 +224,12 @@ Cost about $3–4 (cards plus maybe one more ounce of postage), so most of the $
 
 | OTO | Price | What it is |
 |---|---|---|
-| **Perfil Llega**: we fix your Google profile (hours, categories, photos, products, first post) | $97 | Done for you. More people will see your reviews now; make sure what they see sells. |
-| Downsell if no: **Perfil Llega guide** | $27 | The same steps as a checklist. |
+| **Perfil ReviewsPR**: we fix your Google profile (hours, categories, photos, products, first post) | $97 | Done for you. More people will see your reviews now; make sure what they see sells. |
+| Downsell if no: **Perfil ReviewsPR guide** | $27 | The same steps as a checklist. |
 
 ### The hook: honeymoon engineering
 
-Miles: ascend buyers in the honeymoon phase, when the first results appear and confidence is highest. The kit's chip and QR go through llegapr.com, so **LlegaPR knows when a buyer's postcard is being tapped**: that is the warmest lead there is. Mail time shifts the clock: the honeymoon starts when the postcard arrives (about day 3–5), so the day-7 offer lands after a few days of taps.
+Miles: ascend buyers in the honeymoon phase, when the first results appear and confidence is highest. The kit's chip and QR go through reviewspr.com, so **ReviewsPR knows when a buyer's postcard is being tapped**: that is the warmest lead there is. Mail time shifts the clock: the honeymoon starts when the postcard arrives (about day 3–5), so the day-7 offer lands after a few days of taps.
 
 **No texts at the top of the funnel (decided 2026-12-10).** The kit buyer asked for a $17 kit, not messages on their phone. Everything goes by email; texts start only when someone joins Doble o Nada and agrees to them. Simpler, too: no consent box at checkout, no STOP handling, no A2P cost for buyers who never ascend. Five emails (`docs/embudo/correos.html`):
 
@@ -247,9 +247,9 @@ Miles: ascend buyers in the honeymoon phase, when the first results appear and c
 
 | Tier | Offer | Price | The next problem it reveals |
 |---|---|---|---|
-| **1. Rapid Ascension** | Kit Llega + 2 bumps + Perfil Llega OTO | $17 (+$9, +$19, +$97) | "Reviews are coming in. Who answers them? My staff forget to ask." |
-| **2. On-ramp** | **Doble o Nada**: 60 days free, then Plan Llega | $0 → $49/month | "More people find me, but my website / WhatsApp loses them." |
-| **3. High ticket** | **Estable Studio**: website + ads measured with LlegaPR codes | $1,500+ (Estable's prices) | — |
+| **1. Rapid Ascension** | Kit ReviewsPR + 2 bumps + Perfil ReviewsPR OTO | $17 (+$9, +$19, +$97) | "Reviews are coming in. Who answers them? My staff forget to ask." |
+| **2. On-ramp** | **Doble o Nada**: 60 days free, then Plan ReviewsPR | $0 → $49/month | "More people find me, but my website / WhatsApp loses them." |
+| **3. High ticket** | **Estable Studio**: website + ads measured with ReviewsPR codes | $1,500+ (Estable's prices) | — |
 
 Two roads into tier 2:
 - **Ads → kit → texts → Doble o Nada** (scales; island-wide at $10/day).
@@ -274,15 +274,15 @@ Bold result, the mechanism and the price, one action. Start at $10/day, Puerto R
 |---|---|
 | Funnel pages (`docs/embudo/`: ads, sales page with the lost-reviews calculator, checkout, OTO + downsell, thank-you, text sequence) | Drafts done; build the order form and pages in GHL |
 | Link + QR per buyer | Built (`scripts/nuevo.js`); needs the buyer's Google profile link from the order form. Manual at first (same day), automatic later |
-| Postal Llega: design (5×7, fold, "Toca aquí" over the chip, QR beside), print + NTAG213 quotes, one test mailing | To do. NFC tap counting is built (`?nfc` → `via = 'nfc'`, `urlNFC` in `scripts/nuevo.js`) |
-| "Las 7 palabras" (written: "¿Nos dejas tu reseña? Es aquí mismo."; was "Si te gustó…", changed because it reads as asking only happy customers), Reto 7 días (written), Las 50 Respuestas, Perfil Llega guide | Last two to write |
+| Postal ReviewsPR: design (5×7, fold, "Toca aquí" over the chip, QR beside), print + NTAG213 quotes, one test mailing | To do. NFC tap counting is built (`?nfc` → `via = 'nfc'`, `urlNFC` in `scripts/nuevo.js`) |
+| "Las 7 palabras" (written: "¿Nos dejas tu reseña? Es aquí mismo."; was "Si te gustó…", changed because it reads as asking only happy customers), Reto 7 días (written), Las 50 Respuestas, Perfil ReviewsPR guide | Last two to write |
 | Weekly tap and scan email | To build: a weekly D1 query (`reporte.sql` already splits escaneadas / tocadas) → HighLevel email |
 | Ascension texts (day 0, 2, 7, 14, 30) | To write, as a HighLevel workflow |
 
 ## 11. Rollout
 
 1. **Pilot, Starter plan ($97/month), 2 businesses, free.** Run Doble o Nada for real. Collect: reviews before and after, the owner's own words (a short video if they agree), and how much they replied "SÍ". Confirm the "minimum 10".
-2. **Kit Llega live** (once the kit files exist): sell it to the pilot owners' friends first, then $10/day ads after the pilot proof.
+2. **Kit ReviewsPR live** (once the kit files exist): sell it to the pilot owners' friends first, then $10/day ads after the pilot proof.
 3. **Founding 20.** Upgrade to Unlimited ($297) at the 3rd signup. Sell in person with the stand in hand (script below), starting with Estable's clients and Christian's ad clients.
 4. **Scale ads** only after real before/after proof exists (Tranqui rule: proof before ads). Offer straight on the image: "Restaurantes en Ponce: el doble de reseñas en Google en 60 días o no pagas."
 

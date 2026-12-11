@@ -1,4 +1,4 @@
-// Genera la Postal Llega en PDF (y PNG de vista previa) desde docs/postal/.
+// Genera la Postal ReviewsPR en PDF (y PNG de vista previa) desde docs/postal/.
 //   node scripts/postal.js                         → postal en blanco, para la imprenta (cuadro vacío para la etiqueta)
 //   node scripts/postal.js cafe "Café del Pueblo"  → postal lista de un negocio, con su QR y nombre impresos (impresora de casa / Cricut)
 //                                                    y su etiqueta de 2×2 in suelta, por si la postal vino de la imprenta.
@@ -15,7 +15,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>'
 
 // Etiqueta de 2×2 in: QR del enlace ?qr y el nombre del negocio.
 export function etiquetaSVG(negocio, nombre) {
-  const url = `https://llegapr.com/${negocio}/resena?qr`;
+  const url = `https://reviewspr.com/${negocio}/resena?qr`;
   const qr = QRCode.create(url, { errorCorrectionLevel: 'M' });
   const n = qr.modules.size;
   const lado = 200, qrLado = 150, x0 = (lado - qrLado) / 2, y0 = 12, m = qrLado / n;
@@ -26,7 +26,7 @@ export function etiquetaSVG(negocio, nombre) {
 <rect width="${lado}" height="${lado}" rx="12" fill="#fff"/>
 <path d="${d}" fill="#14110F" shape-rendering="crispEdges"/>
 <text x="100" y="180" text-anchor="middle" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-weight="800" font-size="${letra.toFixed(1)}" fill="#14110F">${esc(nombre)}</text>
-<text x="100" y="193" text-anchor="middle" font-family="DM Mono, monospace" font-size="7" letter-spacing="1" fill="#8a8178">LLEGAPR.COM/${esc(negocio.toUpperCase())}</text>
+<text x="100" y="193" text-anchor="middle" font-family="DM Mono, monospace" font-size="7" letter-spacing="1" fill="#8a8178">REVIEWSPR.COM/${esc(negocio.toUpperCase())}</text>
 </svg>`;
 }
 

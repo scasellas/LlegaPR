@@ -1,4 +1,4 @@
-/* LlegaPR funnel: shared styles. Brand: flamboyán, tinta, sal, sol. */
+/* ReviewsPR funnel: shared styles. Brand: flamboyán, tinta, sal, sol. */
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@1&family=DM+Mono:wght@400;500&display=swap");
 :root {
   --flamboyan: #FF4A1C; --flamboyan-osc: #B8300F; --tinta: #14110F; --sal: #F4EFE6; --sol: #FFC400;

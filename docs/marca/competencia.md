@@ -1,6 +1,6 @@
 # Competitor branding: Google review stands (2026-12-11)
 
-How the alternatives to the Stand Llega present themselves, and where LlegaPR can stand apart. Built with the `competitor-branding` skill on top of `.agents/brand-context.md`. All pages were read on 2026-12-11 (sources at the end). Colors and fonts come from each site's extracted branding, not from screenshots. Their stats are quoted as they claim them, not checked.
+How the alternatives to the Stand ReviewsPR present themselves, and where ReviewsPR can stand apart. Built with the `competitor-branding` skill on top of `.agents/brand-context.md`. All pages were read on 2026-12-11 (sources at the end). Colors and fonts come from each site's extracted branding, not from screenshots. Their stats are quoted as they claim them, not checked.
 
 ---
 
@@ -123,6 +123,7 @@ Visually they are interchangeable: white page, one accent color, a plain sans-se
 - "Más reseñas. Más confianza. Más clientes." "Entregas en Puerto Rico." "nos encargamos de configurar tu placa o stand."
 - No website, no price, phone contact only, very small audience.
 - **The only local, Spanish-language competitor found.** Worth watching. It confirms local setup is a selling point, but nobody owns it with a real brand yet.
+- **Name clash (2026-12-11):** we renamed to ReviewsPR, so our handle @reviewspr sits one prefix away from theirs. Ways to stay distinct: always show the pin logo, claim @reviewspr everywhere before they do, and lean on what they lack (a website, a price at checkout, the guarantee). Never mention them in our copy.
 
 ---
 
@@ -134,7 +135,7 @@ Visually they are interchangeable: white page, one accent color, a plain sans-se
 | | Generic, US-English | Local, Spanish |
 |---|---|---|
 | **Hype** | TAPro (3X!, 75%+), Tap Tag (500%), Amazon listings (CAPS, SEO claims), Podium and Birdeye (AI ROI) | @nfc_reviewspr ("Más reseñas. Más clientes.", slogan only) |
-| **Honest** | Review Highway (closest), Google (neutral, free) | **Open: LlegaPR** |
+| **Honest** | Review Highway (closest), Google (neutral, free) | **Open: ReviewsPR** |
 
 **Open territory:** the honest + local quadrant is empty. That means Spanish, Puerto Rican, plain claims, compliance as a value, the guarantee instead of inflated stats, and proof from named local businesses. Nobody with a real brand is there.
 
@@ -168,7 +169,7 @@ Visually they are interchangeable: white page, one accent color, a plain sans-se
 - **Colors:** white backgrounds with one cool or corporate accent: Google blue, gold, gray-black, periwinkle. Warm, saturated color is absent.
 - **Type:** plain geometric sans everywhere (Barlow, Helvetica, Poppins, Geist). No serif, no personality type.
 - **Imagery:** product-on-counter renders, phone-tap close-ups, 5-star badges, stock lifestyle scenes. No real local people or places.
-- **Where we already differ:** LlegaPR's flamboyán red (#FF4A1C), sol yellow (#FFC400) and warm sal cream (#F4EFE6) are warm and Caribbean. Bricolage Grotesque with an Instrument Serif italic accent has character. Both stand out in a sea of white and blue. Keep them.
+- **Where we already differ:** ReviewsPR's flamboyán red (#FF4A1C), sol yellow (#FFC400) and warm sal cream (#F4EFE6) are warm and Caribbean. Bricolage Grotesque with an Instrument Serif italic accent has character. Both stand out in a sea of white and blue. Keep them.
 - **Opportunity:**
   - Real photos of real Puerto Rico counters (from the pilot), not renders.
   - The stand shown in a recognizable local setting (a panadería counter, a barbería mirror).

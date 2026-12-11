@@ -1,12 +1,12 @@
 # Brand Context
 
 ## Brand
-- **Name**: LlegaPR
+- **Name**: ReviewsPR
 - **Category**: Google review tools for local businesses (Puerto Rico)
-- **Description**: LlegaPR gets a business more Google reviews, and makes sure each one gets a reply. Front product: the Stand Llega, a counter stand with a chip and QR that opens the business's Google review page.
+- **Description**: ReviewsPR gets a business more Google reviews, and makes sure each one gets a reply. Front product: the Stand ReviewsPR, a counter stand with a chip and QR that opens the business's Google review page.
 - **Stage**: Pre-launch (funnel drafted, pilot not yet run)
-- **Website**: llegapr.com
-- **Tagline in use**: "Escanea y llega." Ad hook: "Si no funciona, es gratis."
+- **Website**: reviewspr.com
+- **Tagline in use**: "Escanea y reseña." Ad hook: "Si no funciona, es gratis."
 
 ## Audience
 - **Primary Audience**: Owners of small, walk-in businesses in Puerto Rico (cafés, restaurants, barbershops, salons, shops) with a Google Business profile. Spanish-speaking, busy, wary of software and monthly fees.

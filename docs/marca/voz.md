@@ -1,14 +1,14 @@
-# LlegaPR brand voice
+# ReviewsPR brand voice
 
-How LlegaPR speaks, for anyone writing ads, pages, emails or replies. Built from `.agents/brand-context.md` and the copy already in `docs/embudo/`. The guide is in English; LlegaPR always writes in Puerto Rican Spanish, so every example is in Spanish.
+How ReviewsPR speaks, for anyone writing ads, pages, emails or replies. Built from `.agents/brand-context.md` and the copy already in `docs/embudo/`. The guide is in English; ReviewsPR always writes in Puerto Rican Spanish, so every example is in Spanish.
 
 ---
 
 ## 01 · Voice overview
 
-LlegaPR talks like the neighbor who also owns a business on the same street: someone who has stood behind a counter, knows the owner is busy, and gets to the point. It is warm without being sweet and direct without being pushy. It says the uncomfortable thing plainly ("Tú eres mejor. Google no lo sabe."), then makes the fix sound as small as it is. It never inflates: no invented numbers, no countdown timers, no "valued at". When it makes a promise, it puts its own money behind it ("Si no funciona, es gratis.").
+ReviewsPR talks like the neighbor who also owns a business on the same street: someone who has stood behind a counter, knows the owner is busy, and gets to the point. It is warm without being sweet and direct without being pushy. It says the uncomfortable thing plainly ("Tú eres mejor. Google no lo sabe."), then makes the fix sound as small as it is. It never inflates: no invented numbers, no countdown timers, no "valued at". When it makes a promise, it puts its own money behind it ("Si no funciona, es gratis.").
 
-**Voice essence:** *LlegaPR sounds like a vecino who runs a business too: direct, warm and honest, with a quick line when it helps.*
+**Voice essence:** *ReviewsPR sounds like a vecino who runs a business too: direct, warm and honest, with a quick line when it helps.*
 
 ---
 
@@ -90,7 +90,7 @@ One sharp turn of phrase per piece, usually the headline. The rest stays plain s
 - a todos igual
 - te devolvemos, te quedas el stand
 - negocio (never "empresa" for a corner café)
-- llega / llegan (the brand name's verb: reviews and customers arrive)
+- reseña / reseñas (the word in the brand name: say it plainly, in Spanish)
 
 **Words we avoid**
 - solución, plataforma, herramienta digital
@@ -107,7 +107,7 @@ One sharp turn of phrase per piece, usually the headline. The rest stays plain s
 - "si te gustó" (reads as review gating)
 
 **Brand-specific language**
-- **Stand Llega**: the counter stand. Always capitalized, always "el Stand Llega".
+- **Stand ReviewsPR**: the counter stand. Always capitalized, always "el Stand ReviewsPR".
 - **Las 7 Palabras**: «¿Nos dejas tu reseña? Es aquí mismo.» Never change the line.
 - **Las 50 Respuestas Salvavidas**: the reply bonus.
 - **Garantía Primera Reseña**: the 14-day guarantee.
@@ -127,7 +127,7 @@ One sharp turn of phrase per piece, usually the headline. The rest stays plain s
 - Long dashes: avoid; use a period or a colon.
 - Quotes: «comillas latinas» for words people say out loud (Las 7 Palabras).
 
-**Capitalization:** Sentence case for everything, headlines included (Spanish norm). Capitals only for names: Stand Llega, Google, LlegaPR, Garantía Primera Reseña. Never all caps for emphasis.
+**Capitalization:** Sentence case for everything, headlines included (Spanish norm). Capitals only for names: Stand ReviewsPR, Google, ReviewsPR, Garantía Primera Reseña. Never all caps for emphasis.
 
 **Numbers:** Numerals for amounts, days and counts (*14 días, 2 minutos, 3 stickers, $57*). Spell out only when it reads better in a phrase (*"seis cosas"*, *"siete palabras"*). Prices only at checkout and in internal notes; ads and the sales page never name the price.
 

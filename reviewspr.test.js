@@ -29,7 +29,7 @@ function nuevaBase() {
 
 async function visitar(DB, ruta, { ua = IPHONE, city = 'Ponce' } = {}) {
   const pendientes = [];
-  const request = new Request(`https://llegapr.com${ruta}`, { headers: ua ? { 'User-Agent': ua } : {} });
+  const request = new Request(`https://reviewspr.com${ruta}`, { headers: ua ? { 'User-Agent': ua } : {} });
   Object.defineProperty(request, 'cf', { value: { city } });
   const res = await worker.fetch(request, { DB }, { waitUntil: (p) => pendientes.push(p) });
   await Promise.all(pendientes);
@@ -67,16 +67,16 @@ test('los atajos --resena, --mapa y --wa apuntan a Google y WhatsApp', async () 
   assert.equal((await visitar(DB, '/cafe/wa')).headers.get('Location'), 'https://wa.me/17875551234');
 
   const enlace = crearEnlace({ business: 'cafe', opciones: { resena: 'ChIJabc123' } });
-  assert.equal(enlace.urlQR, 'https://llegapr.com/cafe/resena?qr');
-  assert.equal(enlace.urlNFC, 'https://llegapr.com/cafe/resena?nfc');
+  assert.equal(enlace.urlQR, 'https://reviewspr.com/cafe/resena?qr');
+  assert.equal(enlace.urlNFC, 'https://reviewspr.com/cafe/resena?nfc');
   // El chip de la postal se cuenta como tocado, y la marca no llega a Google.
   const tocado = await visitar(DB, '/cafe/resena?nfc');
   assert.equal(tocado.headers.get('Location'), 'https://search.google.com/local/writereview?placeid=ChIJabc123');
   const vias = db.prepare("SELECT via FROM visits WHERE use = 'resena' ORDER BY id").all().map((v) => v.via);
   assert.deepEqual(vias, ['qr', 'nfc']);
   const svg = await qrSVG(enlace);
-  assert.match(svg, /LlegaPR\.com\/cafe\/resena/);
-  assert.match(svg, /Escanea y llega\./);
+  assert.match(svg, /ReviewsPR\.com\/cafe\/resena/);
+  assert.match(svg, /Escanea y reseña\./);
   assert.throws(() => crearEnlace({ business: "ca'fe", destination: 'https://x.example' }));
 });
 
@@ -203,12 +203,12 @@ test('el buscador de negocios llama a Google desde el servidor y devuelve nombre
       { queryPrediction: { text: { text: 'cafe' } } },
     ] }));
   };
-  const env = { GOOGLE_PLACES_KEY: 'k', ORIGENES_PERMITIDOS: 'https://pago.llegapr.com' };
-  const pedir = (q, origen) => new Request(`https://llegapr.com/api/negocios?q=${encodeURIComponent(q)}&sesion=abc-123`, { headers: origen ? { Origin: origen } : {} });
+  const env = { GOOGLE_PLACES_KEY: 'k', ORIGENES_PERMITIDOS: 'https://pago.reviewspr.com' };
+  const pedir = (q, origen) => new Request(`https://reviewspr.com/api/negocios?q=${encodeURIComponent(q)}&sesion=abc-123`, { headers: origen ? { Origin: origen } : {} });
 
-  const res = await buscarNegocios(pedir('cafe del pue', 'https://pago.llegapr.com'), env, { fetcher });
+  const res = await buscarNegocios(pedir('cafe del pue', 'https://pago.reviewspr.com'), env, { fetcher });
   assert.equal(res.status, 200);
-  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://pago.llegapr.com');
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://pago.reviewspr.com');
   assert.deepEqual(await res.json(), { negocios: [{ placeId: 'ChIJcafe', nombre: 'Café del Pueblo', lugar: 'Calle Isabel, Ponce' }] });
   const cuerpo = JSON.parse(llamadas[0].init.body);
   assert.deepEqual(cuerpo, { input: 'cafe del pue', includedRegionCodes: ['pr'], languageCode: 'es', sessionToken: 'abc-123' });

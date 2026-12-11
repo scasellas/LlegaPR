@@ -7,11 +7,11 @@
 const MIN = 3;
 const MAX = 80;
 
-// Orígenes que pueden usar el buscador: llegapr.com y los que se añadan en
+// Orígenes que pueden usar el buscador: reviewspr.com y los que se añadan en
 // ORIGENES_PERMITIDOS (separados por coma), p. ej. el dominio del formulario de HighLevel.
 export function origenPermitido(origen, env = {}) {
-  if (!origen) return true; // misma página (llegapr.com) o servidor a servidor
-  const lista = ['https://llegapr.com', ...(env.ORIGENES_PERMITIDOS || '').split(',').map((o) => o.trim()).filter(Boolean)];
+  if (!origen) return true; // misma página (reviewspr.com) o servidor a servidor
+  const lista = ['https://reviewspr.com', ...(env.ORIGENES_PERMITIDOS || '').split(',').map((o) => o.trim()).filter(Boolean)];
   return lista.includes(origen);
 }
 

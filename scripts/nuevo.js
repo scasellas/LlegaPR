@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// LlegaPR: crea un enlace y su código QR listo para imprimir.
+// ReviewsPR: crea un enlace y su código QR listo para imprimir.
 //
-//   node scripts/nuevo.js cafe --resena <Place ID>      llegapr.com/cafe/resena
-//   node scripts/nuevo.js cafe --mapa <Place ID>        llegapr.com/cafe/mapa
-//   node scripts/nuevo.js cafe --wa 7875551234          llegapr.com/cafe/wa
+//   node scripts/nuevo.js cafe --resena <Place ID>      reviewspr.com/cafe/resena
+//   node scripts/nuevo.js cafe --mapa <Place ID>        reviewspr.com/cafe/mapa
+//   node scripts/nuevo.js cafe --wa 7875551234          reviewspr.com/cafe/wa
 //   node scripts/nuevo.js cafe bb1 https://cafe.com --fuente billboard --campana verano --vence 2027-03-31
 //
 // Opciones: --fuente, --medio, --campana (etiquetas de campaña), --vence <fecha>,
@@ -50,10 +50,10 @@ export function crearEnlace({ business, use = '', destination, opciones = {} }) 
   return {
     ruta,
     // El QR lleva ?qr para distinguir escaneado de escrito. El texto impreso no.
-    urlQR: `https://llegapr.com/${ruta}?qr`,
-    // El chip NFC de la Postal Llega lleva ?nfc: así se cuenta tocado aparte de escaneado.
-    urlNFC: `https://llegapr.com/${ruta}?nfc`,
-    texto: `LlegaPR.com/${ruta}`,
+    urlQR: `https://reviewspr.com/${ruta}?qr`,
+    // El chip NFC de la Postal ReviewsPR lleva ?nfc: así se cuenta tocado aparte de escaneado.
+    urlNFC: `https://reviewspr.com/${ruta}?nfc`,
+    texto: `ReviewsPR.com/${ruta}`,
     sql: `INSERT INTO links (business, use, destination, utm_source, utm_medium, utm_campaign, expires_at, fallback) VALUES (${valores.map(sql).join(', ')});`,
   };
 }
@@ -70,7 +70,7 @@ export async function qrSVG(enlace) {
 <rect width="100%" height="100%" fill="#fff"/>
 <path d="${d}" fill="#000" shape-rendering="crispEdges"/>
 <text x="${ancho / 2}" y="${ancho + 1}" text-anchor="middle" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-size="${letra.toFixed(2)}" font-weight="700" fill="#14110F">${enlace.texto}</text>
-<text x="${ancho / 2}" y="${ancho + 4.6}" text-anchor="middle" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-size="2" fill="#14110F">Escanea y llega.</text>
+<text x="${ancho / 2}" y="${ancho + 4.6}" text-anchor="middle" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-size="2" fill="#14110F">Escanea y reseña.</text>
 </svg>
 `;
 }
@@ -90,12 +90,12 @@ async function main() {
   const enlace = crearEnlace({ business, use, destination, opciones });
 
   if (opciones.seco) console.log(enlace.sql);
-  else execFileSync('npx', ['wrangler', 'd1', 'execute', 'llegapr', opciones.local ? '--local' : '--remote', '--command', enlace.sql], { stdio: 'inherit' });
+  else execFileSync('npx', ['wrangler', 'd1', 'execute', 'reviewspr', opciones.local ? '--local' : '--remote', '--command', enlace.sql], { stdio: 'inherit' });
 
   mkdirSync('qr', { recursive: true });
   const archivo = `qr/${enlace.ruta.replace('/', '-')}.svg`;
   writeFileSync(archivo, await qrSVG(enlace));
-  console.log(`Enlace: https://llegapr.com/${enlace.ruta}\nQR:     ${archivo}\nChip NFC (escribir en la etiqueta): ${enlace.urlNFC}`);
+  console.log(`Enlace: https://reviewspr.com/${enlace.ruta}\nQR:     ${archivo}\nChip NFC (escribir en la etiqueta): ${enlace.urlNFC}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

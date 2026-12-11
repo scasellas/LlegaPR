@@ -1,4 +1,4 @@
-// LlegaPR: llegapr.com/<negocio>[/<uso>] busca el enlace, anota la visita y reenvía.
+// ReviewsPR: reviewspr.com/<negocio>[/<uso>] busca el enlace, anota la visita y reenvía.
 import { paginaPrincipal } from './home.js';
 import { datosDeEjemplo, paginaPanel } from './panel.js';
 import { paginaResenas, resenasDeEjemplo } from './resenas.js';

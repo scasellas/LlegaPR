@@ -1,6 +1,6 @@
-# LlegaPR logo
+# ReviewsPR logo
 
-Direction **A · Pin de toque**, chosen 2026-12-11: a map pin with the chip's tap waves inside, next to "Llega" in Bricolage Grotesque ExtraBold and "PR" in Instrument Serif Italic. The lettering is converted to outlines, so the SVGs don't need the fonts installed.
+Direction **A · Pin de toque**, chosen 2026-12-11 (wordmark changed to ReviewsPR the same day): a map pin with the chip's tap waves inside, next to "Reviews" in Bricolage Grotesque ExtraBold and "PR" in Instrument Serif Italic. The lettering is converted to outlines, so the SVGs don't need the fonts installed.
 
 | File | Use |
 |---|---|

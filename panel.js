@@ -1,5 +1,5 @@
-// LlegaPR: panel de escaneos de un negocio. Se abre dentro de HighLevel como
-// enlace del menú, o en llegapr.com/panel/demo con datos de ejemplo.
+// ReviewsPR: panel de escaneos de un negocio. Se abre dentro de HighLevel como
+// enlace del menú, o en reviewspr.com/panel/demo con datos de ejemplo.
 
 const DIAS = 30;
 const PR = '-4 hours'; // Puerto Rico es UTC-4 todo el año.
@@ -275,7 +275,7 @@ ${ESTILOS}
       <div class="lista" id="dispositivos"></div>
     </div>
   </div>
-  <p class="pie">Las reseñas, las estrellas y las respuestas están en <b>Reseñas</b>, en el menú. · LlegaPR no guarda nombres ni direcciones IP de quien escanea.</p>
+  <p class="pie">Las reseñas, las estrellas y las respuestas están en <b>Reseñas</b>, en el menú. · ReviewsPR no guarda nombres ni direcciones IP de quien escanea.</p>
 </div>
 <div class="globo" id="globo" role="status"></div>
 
@@ -369,7 +369,7 @@ ${GLOBO_JS}
     filas.map(function (f) {
       var s = f.e.serie, mx = Math.max.apply(null, s.concat([1]));
       var pts = s.map(function (v, i) { return (i / (s.length - 1) * 100).toFixed(1) + ',' + (24 - v / mx * 21).toFixed(1); }).join(' ');
-      var ruta = 'LlegaPR.com/' + D.business + (f.e.use ? '/' + f.e.use : '');
+      var ruta = 'ReviewsPR.com/' + D.business + (f.e.use ? '/' + f.e.use : '');
       return '<tr><td class="enlace"><b>' + esc(f.e.nombre) + '</b><span>' + esc(ruta) + '</span></td>' +
         '<td><div class="cuota"><div class="barra"><i style="width:' + pct(f.t, total) + '%"></i></div><span class="num">' + pct(f.t, total) + '%</span></div></td>' +
         '<td class="chispa-td"><svg class="chispa" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#FF4A1C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></td>' +

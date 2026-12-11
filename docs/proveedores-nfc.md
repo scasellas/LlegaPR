@@ -10,7 +10,7 @@ Checked 2026-12-10. Prices are what each seller lists, before shipping to Puerto
 | **Service stand** | Counter stand for Doble o Nada | We pay, the client keeps it: under ~$25, ideally much less |
 | **Extra table cards** | Paquete Mesas, extra cards for clients | Cheap |
 
-Every piece needs **its own link** (`llegapr.com/<negocio>/resena?nfc` on the chip, `?qr` on the QR), so the dashboard counts taps per business. That matters for choosing a supplier: a factory prints the same design on every unit unless it offers variable data.
+Every piece needs **its own link** (`reviewspr.com/<negocio>/resena?nfc` on the chip, `?qr` on the QR), so the dashboard counts taps per business. That matters for choosing a supplier: a factory prints the same design on every unit unless it offers variable data.
 
 ## The options
 
@@ -34,7 +34,7 @@ Sources: seller pages; the Zappy, Review Zaps, TapFive, ABC RFID, Review Cards a
 A factory prints one design 100 times. Three ways to still give every business its own link:
 
 1. **Blank chip, we encode.** The factory prints our design and leaves the chip empty. We write each chip with a phone (NFC Tools, about 10 seconds) and stick a small QR label printed locally. Cheap; a few minutes per stand.
-2. **Serial numbers (best at volume).** The factory prints a different serial QR and encodes a matching chip on each unit (variable data: ask for it, one listing offers "variable QR code"). Each unit opens `llegapr.com/s/0001`, `0002`, and so on. When we give stand 0001 to Café del Pueblo, we link it in our database. No encoding, no stickers, and a stand can be moved to another business later. Needs a small change to the link server: a `/s/<serial>` route and a table that maps serials to businesses.
+2. **Serial numbers (best at volume).** The factory prints a different serial QR and encodes a matching chip on each unit (variable data: ask for it, one listing offers "variable QR code"). Each unit opens `reviewspr.com/s/0001`, `0002`, and so on. When we give stand 0001 to Café del Pueblo, we link it in our database. No encoding, no stickers, and a stand can be moved to another business later. Needs a small change to the link server: a `/s/<serial>` route and a table that maps serials to businesses.
 3. **Tap Tag.** They program a unique link per order. Costs 5–10× more.
 
 ## Recommendation

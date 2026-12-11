@@ -1,4 +1,4 @@
-# Funnel review: Stand Llega (2026-12-11)
+# Funnel review: Stand ReviewsPR (2026-12-11)
 
 Run with the `funnel-review` skill on the draft funnel in `docs/embudo/`. Not live, so there are no conversion numbers yet; this grades the pages and the offer.
 
@@ -25,10 +25,10 @@ TOTAL:                   60/100
 **1. Traffic-funnel match: 20/20.** Cold Facebook and Instagram traffic in Puerto Rico goes to a long sales letter, then a self-serve order form. Cold traffic to a sales letter: pass. A $57 offer, fully automated: pass.
 
 **2. Offer stack: 5/20.**
-- Order bump exists: pass (5). Two bumps: Sticker Llega +$19, Las 50 Respuestas +$9.
+- Order bump exists: pass (5). Two bumps: Sticker ReviewsPR +$19, Las 50 Respuestas +$9.
 - OTO1 at 51–100% of the front end: fail (0). Paquete Local is $127, 223% of $57. The $49 Paquete Mesas (86%) is the downsell, not OTO1.
 - Continuity offer: fail (0). Nothing recurring in the funnel.
-- Backend or ascension: fail (0). LlegaPR's own review service exists, but this funnel never offers it.
+- Backend or ascension: fail (0). ReviewsPR's own review service exists, but this funnel never offers it.
 
 **3. Proof quality: 0/20.**
 - No proof point with a real number. The "23 vs 212" counter is illustrative, the story beats that would hold the first result are still highlighted as unconfirmed, and the review mockups say "No son reseñas reales".
@@ -44,9 +44,9 @@ TOTAL:                   60/100
 
 ## Update 2026-12-11: offer stack simplified
 
-A first rebuild (Perfil Llega $47, the $127 sticker pack, Doble o Nada on the thank-you page) was replaced the same day because the owner found it confusing. The stack now:
+A first rebuild (Perfil ReviewsPR $47, the $127 sticker pack, Doble o Nada on the thank-you page) was replaced the same day because the owner found it confusing. The stack now:
 
-- **Order bump: second Stand Llega, $37** (same box, no extra shipping). Pass (5).
+- **Order bump: second Stand ReviewsPR, $37** (same box, no extra shipping). Pass (5).
 - **OTO1: Paquete Mesas, 3 stickers, $49** (86% of $57). Pass (5). Downsell: 1 sticker, $19.
 - **Continuity:** none, on purpose for now. Fail (0).
 - **Backend:** Estable Studio and Doble o Nada exist but this funnel doesn't offer them. Fail (0).
@@ -59,8 +59,8 @@ Offer stack **10/20**, so the total is **65/100** ("do not launch at scale"; fin
 | **Get one real result before ads.** Put stands in 5–10 Puerto Rico businesses. Count their Google reviews on day 0 and day 14 with the review counter already built (`resenasGoogle.js`). With permission, put one line near the top of the page: type of business + town + number + days (e.g. "Una cafetería en Caguas: de X a Y reseñas en 14 días"). Replace the highlighted story beat with it. | Proof scores 0. Cold traffic is being asked to trust a product nobody has seen work. | Med | P1 |
 | **If pilot stands are free in exchange for a testimonial, disclose it** next to the quote (FTC endorsement rule). | A testimonial from a free stand without disclosure is deceptive. | Low | P1 |
 | **Confirm or rewrite the three highlighted story beats** in Nº 03. | Unconfirmed beats can't go live. | Low | P1 |
-| ~~**Fix the OTO1 ratio**~~ Done: OTO1 is now the $49 3-sticker pack (86% of $57); the $127 pack is gone. Original advice: test a digital OTO1 at $37–47 (65–82% of $57), for example the planned "Perfil Llega" guide to fixing a Google Business Profile, and move the sticker packs down a step. | $127 is 223% of the front end, a jump the skill flags as too large. Physical packs can't hit the ratio: 5 stickers cost Tap Tag about $59. A digital product is almost all margin. | Med | P2 |
-| **Offer the LlegaPR review service as the backend** (tried on the thank-you page, removed for simplicity; revisit after the first 100 buyers), on the thank-you page or in the receipt email, at its real price. | Buyers who got results from the stand are the warmest leads for the monthly service; right now none of them are offered it. | Med | P2 |
+| ~~**Fix the OTO1 ratio**~~ Done: OTO1 is now the $49 3-sticker pack (86% of $57); the $127 pack is gone. Original advice: test a digital OTO1 at $37–47 (65–82% of $57), for example the planned "Perfil ReviewsPR" guide to fixing a Google Business Profile, and move the sticker packs down a step. | $127 is 223% of the front end, a jump the skill flags as too large. Physical packs can't hit the ratio: 5 stickers cost Tap Tag about $59. A digital product is almost all margin. | Med | P2 |
+| **Offer the ReviewsPR review service as the backend** (tried on the thank-you page, removed for simplicity; revisit after the first 100 buyers), on the thank-you page or in the receipt email, at its real price. | Buyers who got results from the stand are the warmest leads for the monthly service; right now none of them are offered it. | Med | P2 |
 | **Then decide on continuity** (owner chose "not now", 2026-12-11): the review service is the natural one. | Without anything recurring, every month starts from zero ad spend. | Med | P2 |
 | **Guarantee placement: keep, but watch it.** The skill says a guarantee before the stack looks defensive. Here it is the hook on purpose (risk reversal for owners who doubt it works), and it already has its own ad to test against the others. Compare the `?a=garantia` ad's cost per buyer with the rest; move it to the close only if it loses. | Follows the rule only if the data agrees. | Low | P3 |
 

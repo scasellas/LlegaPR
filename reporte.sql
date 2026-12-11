@@ -1,4 +1,4 @@
--- LlegaPR: reporte mensual. Cubre el mes calendario anterior, en hora de Puerto Rico (UTC-4).
+-- ReviewsPR: reporte mensual. Cubre el mes calendario anterior, en hora de Puerto Rico (UTC-4).
 --   npm run reporte
 -- Para un solo negocio, añade  AND business = 'cafe'  a cada consulta.
 

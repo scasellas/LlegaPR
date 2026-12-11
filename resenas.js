@@ -1,10 +1,10 @@
-// LlegaPR: panel de reseñas de un negocio. Por ahora solo con datos de ejemplo:
+// ReviewsPR: panel de reseñas de un negocio. Por ahora solo con datos de ejemplo:
 // las reseñas reales vienen de HighLevel o, más adelante, de la API de Google Business Profile.
 import { ESTILOS, GLOBO_JS, pestanas } from './panel.js';
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
-// Un café de Ponce que empezó con LlegaPR en septiembre. Todo es inventado.
+// Un café de Ponce que empezó con ReviewsPR en septiembre. Todo es inventado.
 export function resenasDeEjemplo() {
   const nuevas = [3, 4, 2, 5, 3, 4, 3, 4, 21, 33, 38, 14];
   const estrellas = [4.48, 4.49, 4.49, 4.5, 4.5, 4.51, 4.51, 4.52, 4.58, 4.63, 4.67, 4.68];
@@ -12,7 +12,7 @@ export function resenasDeEjemplo() {
     negocio: 'Café del Pueblo',
     ejemplo: true,
     enlacesPanel: { resenas: '/panel/demo/resenas', escaneos: '/panel/demo' },
-    inicio: 8, // índice del mes en que empezó LlegaPR (septiembre)
+    inicio: 8, // índice del mes en que empezó ReviewsPR (septiembre)
     meses: MESES.map((m, i) => ({ mes: `${m} 2026`, corto: m, nuevas: nuevas[i], estrellas: estrellas[i], enCurso: i === 11 })),
     distribucion: { 5: 252, 4: 39, 3: 10, 2: 4, 1: 7 },
     fuentes: { Google: 268, Facebook: 44 },
@@ -186,8 +186,8 @@ ${GLOBO_JS}
   function cifras() {
     var pend = D.pendientes.length;
     document.getElementById('cifras').innerHTML = [
-      '<div class="tarjeta cifra"><span class="mono">Estrellas en Google</span><div class="valor num">' + fmt1.format(promedio) + estrellas(Math.round(promedio)) + '</div><p class="nota"><span class="delta sube">▲ ' + fmt1.format(subida) + '</span> desde que empezaste con LlegaPR</p></div>',
-      '<div class="tarjeta cifra"><span class="mono">Reseñas nuevas en ' + ultimoMes.mes.split(' ')[0] + '</span><div class="valor num">' + ultimoMes.nuevas + '</div><p class="nota">Antes de LlegaPR llegaban unas ' + ritmoAntes + ' al mes</p></div>',
+      '<div class="tarjeta cifra"><span class="mono">Estrellas en Google</span><div class="valor num">' + fmt1.format(promedio) + estrellas(Math.round(promedio)) + '</div><p class="nota"><span class="delta sube">▲ ' + fmt1.format(subida) + '</span> desde que empezaste con ReviewsPR</p></div>',
+      '<div class="tarjeta cifra"><span class="mono">Reseñas nuevas en ' + ultimoMes.mes.split(' ')[0] + '</span><div class="valor num">' + ultimoMes.nuevas + '</div><p class="nota">Antes de ReviewsPR llegaban unas ' + ritmoAntes + ' al mes</p></div>',
       '<div class="tarjeta cifra"><span class="mono">Reseñas en total</span><div class="valor num">' + fmt.format(total) + '</div><p class="nota">Contestadas en ' + D.horasRespuesta + ' horas en promedio</p></div>',
       '<div class="tarjeta cifra' + (pend ? ' atencion' : '') + '"><span class="mono">Esperan tu OK</span><div class="valor num">' + pend + '</div><p class="nota">' + (pend ? '<a href="#bloque-pendientes">Revisar respuestas</a>' : 'Estás al día') + '</p></div>',
     ].join('');
@@ -257,7 +257,7 @@ ${GLOBO_JS}
   lista('distribucion', [5, 4, 3, 2, 1].map(function (n) { return [n + ' <span class="e">★</span>', dist[n], n + (n === 1 ? ' estrella' : ' estrellas')]; }));
   lista('fuentes', Object.keys(D.fuentes).map(function (f) { return [f, D.fuentes[f], f]; }));
 
-  // Columnas: reseñas nuevas por mes, con la marca de cuándo empezó LlegaPR.
+  // Columnas: reseñas nuevas por mes, con la marca de cuándo empezó ReviewsPR.
   (function () {
     var caja = document.getElementById('meses');
     var W = Math.max(280, caja.clientWidth), H = W < 520 ? 210 : 250, m = { t: 30, r: 8, b: 26, l: 30 };
@@ -275,7 +275,7 @@ ${GLOBO_JS}
     }
     var xi = m.l + D.inicio * banda;
     el('line', { x1: xi, x2: xi, y1: 14, y2: H - m.b, stroke: '#14110F', 'stroke-width': 1, 'stroke-dasharray': '0' , opacity: .35 }, svg);
-    el('text', { x: xi + 6, y: 18, class: 'eje', style: 'fill:#14110F' }, svg).textContent = 'Empezó LlegaPR';
+    el('text', { x: xi + 6, y: 18, class: 'eje', style: 'fill:#14110F' }, svg).textContent = 'Empezó ReviewsPR';
     D.meses.forEach(function (x, i) {
       var cx = m.l + i * banda + banda / 2, h = H - m.b - y(x.nuevas), top = y(x.nuevas), r = Math.min(4, h);
       var d = 'M' + (cx - ancho / 2) + ' ' + (H - m.b) + 'V' + (top + r) + 'Q' + (cx - ancho / 2) + ' ' + top + ' ' + (cx - ancho / 2 + r) + ' ' + top + 'H' + (cx + ancho / 2 - r) + 'Q' + (cx + ancho / 2) + ' ' + top + ' ' + (cx + ancho / 2) + ' ' + (top + r) + 'V' + (H - m.b) + 'Z';

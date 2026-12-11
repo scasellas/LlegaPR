@@ -1,16 +1,16 @@
-name = "llegapr"
+name = "reviewspr"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
 routes = [
-  { pattern = "llegapr.com", custom_domain = true },
-  { pattern = "www.llegapr.com", custom_domain = true },
+  { pattern = "reviewspr.com", custom_domain = true },
+  { pattern = "www.reviewspr.com", custom_domain = true },
 ]
 
 [[d1_databases]]
 binding = "DB"
-database_name = "llegapr"
-# Pega aquí el id que devuelve `npx wrangler d1 create llegapr`.
+database_name = "reviewspr"
+# Pega aquí el id que devuelve `npx wrangler d1 create reviewspr`.
 database_id = "PEGAR-ID-AQUI"
 
 # Cuenta las reseñas de Google cada día a las 6:13 a. m. de PR (10:13 UTC).

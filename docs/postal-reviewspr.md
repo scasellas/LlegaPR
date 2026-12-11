@@ -1,4 +1,4 @@
-# Postal Llega: how to make it ourselves
+# Postal ReviewsPR: how to make it ourselves
 
 Researched 2026-12-10. Prices are what each seller lists today, before tax. Factory (Alibaba) prices are listing ranges: ask for a quote.
 
@@ -22,7 +22,7 @@ Links: https://www.fullcolorpr.com/postcards-5x7-full-color-entrega-gratis-puert
 
 **Important:** the QR differs for each business, and a print run is the same design 250 times. Two ways to handle it:
 1. **Print a generic design with an empty white square** and stick a small QR label printed in-house (a sheet of labels from a laser printer). The chip is programmed per business anyway.
-2. **Serial numbers** (`llegapr.com/s/0001` …): ask the printer for "variable data" or numbered printing (FullColorPR sells numbered business cards, so they can number). Every card is different, and each serial is linked to a business when it ships. Needs the `/s/<serial>` route in the link server.
+2. **Serial numbers** (`reviewspr.com/s/0001` …): ask the printer for "variable data" or numbered printing (FullColorPR sells numbered business cards, so they can number). Every card is different, and each serial is linked to a business when it ships. Needs the `/s/<serial>` route in the link server.
 
 Start with option 1. Move to option 2 when we print 1,000+.
 
@@ -45,11 +45,11 @@ Links: https://www.amazon.com/dp/B09NXW93D9 (1,000) · https://www.amazon.com/dp
 
 | Way | Cost | Speed | Use |
 |---|---|---|---|
-| **Phone + NFC Tools app** (free, iPhone and Android): Write → URL → `llegapr.com/negocio/resena?nfc` → tap | $0 | about 10–15 s a chip | The first 100 kits |
+| **Phone + NFC Tools app** (free, iPhone and Android): Write → URL → `reviewspr.com/negocio/resena?nfc` → tap | $0 | about 10–15 s a chip | The first 100 kits |
 | **USB writer (ACR122U, about $40) + a small script** that reads a list of businesses and writes each link | ~$40 | a few seconds a chip, no typing | From about 100 kits a month. We can write the script (it can also lock each chip so nobody can rewrite it) |
 | Factory programs them (serial links) | quote | none for us | Only with serial numbers, at volume |
 
-**Lock the chip after writing**, so a prankster can't point it somewhere else. The link always goes through llegapr.com, so we can still change where it leads without touching the chip.
+**Lock the chip after writing**, so a prankster can't point it somewhere else. The link always goes through reviewspr.com, so we can still change where it leads without touching the chip.
 
 ## Mailing
 

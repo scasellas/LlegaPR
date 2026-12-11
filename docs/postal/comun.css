@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap");
-/* Postal Llega: 5×7 in con 0.125 in de sangrado (5.25×7.25). Doblez a la mitad: tienda de 5×3.5 in. */
+/* Postal ReviewsPR: 5×7 in con 0.125 in de sangrado (5.25×7.25). Doblez a la mitad: tienda de 5×3.5 in. */
 @page { size: 5.25in 7.25in; margin: 0; }
 :root { --flamboyan: #FF4A1C; --tinta: #14110F; --sal: #F4EFE6; --sol: #FFC400; --papel: #FFFFFF;
   --texto: "Bricolage Grotesque", Helvetica, Arial, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "DM Mono", ui-monospace, monospace; }
@@ -17,7 +17,7 @@ body { position: relative; overflow: hidden; font-family: var(--texto); color: v
 .guias .seguro { position: absolute; inset: .375in .375in; border: .5pt dotted #34c759; z-index: 9; }
 .guias .doblez { position: absolute; left: 0; right: 0; top: 3.625in; border-top: .75pt dashed #af52de; z-index: 9; }
 .guias .doblez::after { content: "DOBLEZ"; position: absolute; right: .15in; top: -.16in; font: 600 6pt var(--mono); color: #af52de; letter-spacing: .1em; }
-/* Piezas de la marca, iguales a llegapr.com */
+/* Piezas de la marca, iguales a reviewspr.com */
 .logo { display: inline-flex; align-items: center; gap: .055in; font-weight: 800; font-stretch: 85%; font-size: 12pt; letter-spacing: -.04em; line-height: 1; }
 .logo svg { width: .15in; }
 .logo em { font: italic 400 13.4pt/1 var(--serif); letter-spacing: -.02em; margin-left: .01em; }
