@@ -149,8 +149,15 @@ ${VITRINA_CSS}
 .vitrina .vit-puntos { display: none; }
 .vitrina .vit-nota { color: inherit; opacity: .55; }
 .vitrina[data-paso="2"] .vit-sombra { opacity: .25; }
-.vit-paso h1 { font-size: clamp(3rem, 6.6vw, 6.4rem); line-height: .9; letter-spacing: -.05em; margin: .9rem 0 1.3rem; }
-.vit-paso h1 em { display: block; font-size: 1.04em; letter-spacing: -.02em; }
+.vit-paso h1 { font-size: clamp(3rem, min(8.4vw, 13vh), 10.5rem); line-height: .86; letter-spacing: -.055em; margin: 1rem 0 1.6rem; }
+.vit-paso h1 .linea { display: block; white-space: nowrap; }
+.vit-paso h1 em .linea { display: block; }
+.vit-paso h1 em { display: block; font-size: 1.06em; letter-spacing: -.025em; line-height: .92; }
+@media (min-width: 821px) {
+  .portada-paso { width: min(78vw, 66rem); translate: 0 calc(-50% + 7.5rem + 2rem); }
+  .portada-paso p { font-size: clamp(1.1rem, 1.35vw, 1.3rem); }
+  .vitrina:not([data-paso]) .vit-escena, .vitrina[data-paso="0"] .vit-escena { z-index: 2; }
+}
 .linea { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
 .linea > span { display: inline-block; }
 .portada-paso .acciones { margin-top: 2rem; }
@@ -174,6 +181,8 @@ ${VITRINA_CSS}
 .riel-l { background: none; }
 .riel-baja { opacity: .6; transition: opacity .5s; }
 .vitrina[data-paso]:not([data-paso="0"]) .riel-baja { opacity: 0; }
+.vit-riel { transition: opacity .6s var(--curva); }
+.vitrina:not([data-paso]) .vit-riel, .vitrina[data-paso="0"] .vit-riel { opacity: 0; }
 
 /* Entrada al cargar */
 @media (prefers-reduced-motion: no-preference) {
@@ -190,10 +199,11 @@ ${VITRINA_CSS}
 @keyframes entraStand { from { opacity: 0; transform: translateY(14vh) scale(.9); } }
 
 @media (max-width: 820px) {
-  .vit-paso h1 { font-size: clamp(2.3rem, 10.4vw, 3.2rem); margin: .5rem 0 .7rem; }
+  .vit-paso h1 { font-size: clamp(2.6rem, 13.4vw, 4rem); margin: .55rem 0 .8rem; }
   .vitrina .vit-paso h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
   .vitrina .vit-paso p { font-size: 1rem; }
-  .vitrina .vit-textos { min-height: 17rem; }
+  .vitrina .vit-textos { min-height: 21rem; }
+  .portada-paso p { font-size: .95rem; }
   .vitrina .vit-fijo { padding-top: 5.2rem; padding-bottom: 3rem; }
   .portada-paso .acciones { margin-top: 1.1rem; }
   .portada-paso .boton { font-size: 1rem; min-height: 3rem; padding: .7rem .75rem .7rem 1.25rem; }
@@ -316,7 +326,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
 </header>
 
 <main>
-${vitrinaHTML(portada, extra)}
+${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
 <div class="cinta" aria-hidden="true"><div>${cinta}${cinta}</div></div>
 

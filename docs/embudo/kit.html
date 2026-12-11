@@ -963,6 +963,160 @@ if ('IntersectionObserver' in window && fijo) {
   };
   const rangos = [0, 0.2, 0.44, 0.64, 0.86];
 
+  const portada = sec.dataset.portada ? sec.dataset.portada.split(' ').map(Number) : null;
+  let escala = 1, ancho = 0, alto = 0, pz = 1, px = 0, py = 0;
+  const medir = () => {
+    const e = sec.querySelector('.vit-escena').getBoundingClientRect();
+    ancho = e.width; alto = e.height;
+    escala = Math.max(0.45, Math.min(1.25, (alto * 0.66) / H, (ancho * 0.62) / (W + 60)));
+    if (portada) {
+      const ancha = innerWidth > 820;
+      // que el stand quepa a lo alto, con aire arriba para la barra
+      pz = Math.min(ancha ? portada[0] : (portada[2] || 1), (alto * 0.8) / (H * escala * 1.08));
+      px = ancha ? portada[1] * ancho : 0;
+      py = ancha ? alto * 0.06 : 0;
+    }
+  };
+
+  const pinta = (p, mira = { x: 0, y: 0, vaiven: 0 }) => {
+    const v = quieto ? { ry: -20, rx: -10, z: 1, tx: 0, ty: 0, chip: 0, tel: 0, pan: 0 } : en(p);
+    // al principio el stand se mece y sigue un poco al puntero; luego manda el scroll
+    const libre = Math.max(0, 1 - p * 6);
+    v.ry += (mira.x * 10 + mira.vaiven * 4) * libre; v.rx -= mira.y * 6 * libre;
+    // portada: el stand empieza más grande y corrido (data-portada="zoom desplazamiento [zoom-celular]")
+    const w0 = 1 - suave(Math.min(1, p / 0.16));
+    if (portada && w0 > 0) { v.z *= 1 + (pz - 1) * w0; v.tx += px * w0 / escala; v.ty += py * w0 / escala; }
+    const st = sec.style, zq = 1 + (v.q || 0) * (Math.min(1.45, (alto * (ancho > 820 ? 0.86 : 0.7)) / (H * escala)) - 1), e = escala * v.z * zq;
+    st.setProperty('--ry', v.ry.toFixed(2)); st.setProperty('--rx', v.rx.toFixed(2));
+    st.setProperty('--e', e.toFixed(3));
+    // acercamiento al QR: centro del QR en el frente ≈ (74, −104) px desde el piso
+    const q = v.q || 0, txQ = ancho > 820 ? -40 * e : 0, tyQ = (ancho > 820 ? 0.18 : 0.1) * H * e;
+    st.setProperty('--tx', ((1 - q) * v.tx * escala + q * txQ).toFixed(1)); st.setProperty('--ty', ((1 - q) * v.ty * escala + q * tyQ).toFixed(1));
+    st.setProperty('--chip', v.chip.toFixed(2));
+    st.setProperty('--pantalla', v.pan.toFixed(2));
+    st.setProperty('--sx', (0.55 + 0.45 * Math.abs(Math.cos(v.ry * Math.PI / 180))).toFixed(3));
+    st.setProperty('--brillo', (-120 + (v.ry + 90) * 2.6).toFixed(1));
+    st.setProperty('--sombra-cara', (0.22 * (1 - Math.abs(Math.cos(v.ry * Math.PI / 180)))).toFixed(3));
+    // teléfono: entra por la derecha y se acerca al chip (arriba a la derecha del frente)
+    const t = v.tel, x = 330 - 255 * t, y = -250 - 70 * t, z = 140 - 60 * t;
+    tel.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${-24 + 10 * t}deg) rotateZ(${18 - 30 * t}deg)`;
+    st.setProperty('--tel-op', Math.min(1, t * 2.5).toFixed(2));
+    if (!quieto) {
+      let n = 0; rangos.forEach((r, i) => { if (p >= r) n = i; });
+      if (sec.dataset.paso !== String(n)) sec.dataset.paso = n;
+      st.setProperty('--p', p.toFixed(4));
+      pasos.forEach((el, i) => el.classList.toggle('activo', i === n));
+      puntos.forEach((el, i) => el.classList.toggle('activo', i === n));
+    }
+  };
+
+  // El scroll marca la meta; el stand llega con un poco de inercia.
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let meta = 0, ahora = 0, visible = true, corriendo = false;
+  const mira = { x: 0, y: 0, vaiven: 0 }, miraMeta = { x: 0, y: 0 };
+  const leer = () => {
+    const r = sec.getBoundingClientRect(), recorrido = r.height - innerHeight;
+    meta = Math.min(1, Math.max(0, -r.top / (recorrido || 1)));
+  };
+  const paso = (t) => {
+    ahora += (meta - ahora) * 0.14;
+    if (Math.abs(meta - ahora) < 0.0004) ahora = meta;
+    mira.x += (miraMeta.x - mira.x) * 0.08; mira.y += (miraMeta.y - mira.y) * 0.08;
+    mira.vaiven = Math.sin(t / 1400);
+    pinta(ahora, mira);
+    if (visible) requestAnimationFrame(paso); else corriendo = false;
+  };
+  const arrancar = () => { if (!corriendo && visible) { corriendo = true; requestAnimationFrame(paso); } };
+  medir(); pinta(0);
+  if (!quieto) {
+    addEventListener('scroll', leer, { passive: true });
+    if (fino) addEventListener('pointermove', (e) => { miraMeta.x = e.clientX / innerWidth - 0.5; miraMeta.y = e.clientY / innerHeight - 0.5; }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; arrancar(); }).observe(sec);
+    leer(); ahora = meta; arrancar();
+  }
+  addEventListener('resize', () => { medir(); leer(); if (quieto) pinta(0); });
+})();
+  const sec = document.getElementById('vitrina');
+  const obj = document.getElementById('vit-obj');
+  if (!sec || !obj) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Medidas reales (Tap Tag, tamaño pequeño): 7 × 10 cm, PVC de 4 mm. 1 mm ≈ 3.94 px.
+  const W = 275, H = 400, T = 16, D = 112, INCL = 9;
+
+  const caja = (w, h, d, clases = {}) => {
+    const g = document.createElement('div'); g.className = 'g';
+    const caras = [
+      ['front', w, h, `translateZ(${d / 2}px)`],
+      ['back', w, h, `rotateY(180deg) translateZ(${d / 2}px)`],
+      ['right', d, h, `rotateY(90deg) translateZ(${w / 2}px)`],
+      ['left', d, h, `rotateY(-90deg) translateZ(${w / 2}px)`],
+      ['top', w, d, `rotateX(90deg) translateZ(${h / 2}px)`],
+      ['bottom', w, d, `rotateX(-90deg) translateZ(${h / 2}px)`],
+    ];
+    for (const [n, fw, fh, tr] of caras) {
+      const c = document.createElement('div');
+      c.className = 'c ' + (clases[n] || 'borde');
+      c.style.cssText = `width:${fw}px;height:${fh}px;left:${-fw / 2}px;top:${-fh / 2}px;transform:${tr}`;
+      g.appendChild(c); g[n] = c;
+    }
+    return g;
+  };
+
+  // El panel, inclinado hacia atrás sobre el borde de abajo
+  const panel = caja(W, H, T, { front: 'cara', back: 'dorso', top: 'borde luz', left: 'borde sombra', right: 'borde' });
+  panel.style.transform = `translate3d(0, ${-T}px, 0) rotateX(${INCL}deg) translate3d(0, ${-H / 2}px, 0)`;
+  panel.front.appendChild(document.getElementById('vit-arte').content.cloneNode(true));
+  // El pie de la L, hacia el frente
+  const pie = caja(W, T, D, { top: 'pie-top', front: 'borde luz', left: 'borde sombra' });
+  pie.style.transform = `translate3d(0, ${-T / 2}px, ${D / 2 - T / 2}px)`;
+  obj.append(pie, panel);
+
+  // Teléfono: plano en el mismo espacio 3D
+  const tel = document.createElement('div'); tel.className = 'vit-tel';
+  tel.appendChild(document.getElementById('vit-tel').content.cloneNode(true));
+  obj.appendChild(tel);
+
+  // QR decorativo (no lleva a ningún sitio): patrones de esquina + módulos fijos
+  const qr = sec.querySelector('.qrsvg');
+  if (qr) {
+    let s = 7, r = '';
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const esq = (x, y) => `<path d="M${x} ${y}h7v7h-7z M${x + 1} ${y + 1}v5h5v-5z M${x + 2} ${y + 2}h3v3h-3z" fill-rule="evenodd"/>`;
+    for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
+      const enEsq = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
+      if (!enEsq && rnd() > 0.52) r += `M${x} ${y}h1v1h-1z`;
+    }
+    qr.innerHTML = `<g fill="#14110F">${esq(0, 0)}${esq(22, 0)}${esq(0, 22)}<path d="${r}"/></g>`;
+  }
+
+  const pasos = [...sec.querySelectorAll('.vit-paso')];
+  const puntos = [...sec.querySelectorAll('.vit-puntos i')];
+
+  if (quieto) { sec.classList.add('vit-estatico'); }
+
+  // Cuadros clave: p = avance 0–1 dentro de la sección
+  const K = [
+    { p: 0.00, ry: -38, rx: -12, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 0, q: 0 },
+    { p: 0.14, ry: -20, rx: -10, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 0, q: 0 },
+    { p: 0.30, ry: -84, rx: -6, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 0, q: 0 },
+    { p: 0.40, ry: -84, rx: -6, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 0, q: 0 },
+    { p: 0.52, ry: -10, rx: -8, z: 1.08, tx: 0, ty: 20, chip: 1, tel: 0, pan: 0, q: 0 },
+    { p: 0.58, ry: -10, rx: -8, z: 1.08, tx: 0, ty: 20, chip: 1, tel: 0, pan: 0, q: 0 },
+    { p: 0.70, ry: -16, rx: -8, z: 1.0, tx: -30, ty: 10, chip: 1, tel: 1, pan: 0, q: 0 },
+    { p: 0.76, ry: -16, rx: -8, z: 1.0, tx: -30, ty: 10, chip: 1, tel: 1, pan: 1, q: 0 },
+    { p: 0.82, ry: -16, rx: -8, z: 1.0, tx: -30, ty: 10, chip: 0, tel: 1, pan: 1, q: 0 },
+    { p: 0.92, ry: -9, rx: -6, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 1, q: 1 },
+    { p: 1.00, ry: -9, rx: -6, z: 1.0, tx: 0, ty: 0, chip: 0, tel: 0, pan: 1, q: 1 },
+  ];
+  const suave = (t) => t * t * (3 - 2 * t);
+  const en = (p) => {
+    let i = 0; while (i < K.length - 2 && p > K[i + 1].p) i++;
+    const a = K[i], b = K[i + 1], t = suave(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p || 1))));
+    const o = {}; for (const k in a) o[k] = a[k] + (b[k] - a[k]) * t; return o;
+  };
+  const rangos = [0, 0.2, 0.44, 0.64, 0.86];
+
   let escala = 1, ancho = 0, alto = 0;
   const medir = () => {
     const e = sec.querySelector('.vit-escena').getBoundingClientRect();

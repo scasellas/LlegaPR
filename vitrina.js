@@ -96,8 +96,8 @@ html:not(.js) .vit-escena { display: none; }`;
 // El primer paso es lo primero que se ve; en la portada lleva el titular de la página.
 export const PASO_STAND = `<div class="vit-paso activo"><span class="mono">El stand · de cerca</span><h2>Así es <em>el stand.</em></h2><p>7 × 10 cm de PVC blanco. Cabe al lado de la máquina de tarjetas sin estorbar.</p></div>`;
 
-export const vitrinaHTML = (primerPaso = PASO_STAND, extra = '') => `<!-- VITRINA 3D: el stand de cerca -->
-<section class="vitrina" id="vitrina" aria-label="El Stand ReviewsPR, de cerca">
+export const vitrinaHTML = (primerPaso = PASO_STAND, extra = '', portada = '') => `<!-- VITRINA 3D: el stand de cerca -->
+<section class="vitrina" id="vitrina" aria-label="El Stand ReviewsPR, de cerca"${portada ? ` data-portada="${portada}"` : ''}>
   <div class="vit-pista">
     <div class="vit-fijo">${extra}
       <div class="vit-textos">
@@ -225,11 +225,19 @@ const montar = () => {
   };
   const rangos = [0, 0.2, 0.44, 0.64, 0.86];
 
-  let escala = 1, ancho = 0, alto = 0;
+  const portada = sec.dataset.portada ? sec.dataset.portada.split(' ').map(Number) : null;
+  let escala = 1, ancho = 0, alto = 0, pz = 1, px = 0, py = 0;
   const medir = () => {
     const e = sec.querySelector('.vit-escena').getBoundingClientRect();
     ancho = e.width; alto = e.height;
     escala = Math.max(0.45, Math.min(1.25, (alto * 0.66) / H, (ancho * 0.62) / (W + 60)));
+    if (portada) {
+      const ancha = innerWidth > 820;
+      // que el stand quepa a lo alto, con aire arriba para la barra
+      pz = Math.min(ancha ? portada[0] : (portada[2] || 1), (alto * 0.8) / (H * escala * 1.08));
+      px = ancha ? portada[1] * ancho : 0;
+      py = ancha ? alto * 0.06 : 0;
+    }
   };
 
   const pinta = (p, mira = { x: 0, y: 0, vaiven: 0 }) => {
@@ -237,6 +245,9 @@ const montar = () => {
     // al principio el stand se mece y sigue un poco al puntero; luego manda el scroll
     const libre = Math.max(0, 1 - p * 6);
     v.ry += (mira.x * 10 + mira.vaiven * 4) * libre; v.rx -= mira.y * 6 * libre;
+    // portada: el stand empieza más grande y corrido (data-portada="zoom desplazamiento [zoom-celular]")
+    const w0 = 1 - suave(Math.min(1, p / 0.16));
+    if (portada && w0 > 0) { v.z *= 1 + (pz - 1) * w0; v.tx += px * w0 / escala; v.ty += py * w0 / escala; }
     const st = sec.style, zq = 1 + (v.q || 0) * (Math.min(1.45, (alto * (ancho > 820 ? 0.86 : 0.7)) / (H * escala)) - 1), e = escala * v.z * zq;
     st.setProperty('--ry', v.ry.toFixed(2)); st.setProperty('--rx', v.rx.toFixed(2));
     st.setProperty('--e', e.toFixed(3));
