@@ -1,5 +1,5 @@
-// ReviewsPR: página para crear el panel de reseñas. Va incluido con el Stand ReviewsPR:
-// el enlace sale en la página de gracias (no mandamos correos de seguimiento).
+// ReviewsPR: página para crear el Panel ReviewsPR ($29 al mes, se vende después de los stickers).
+// Para empezar, el panel real es una subcuenta de HighLevel por cliente; esta página es la versión propia, para más adelante.
 // Por ahora es una demostración: no crea cuentas ni conecta nada. Las conexiones reales
 // están descritas en resenas.js (Google Business Profile y Meta con la cuenta del dueño;
 // Yelp y TripAdvisor solo con lo poco que dejan traer).
@@ -73,9 +73,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--tinta); outline
 <body>
 <main class="envoltura">
   <header class="cabeza">
-    <span class="mono">Panel de reseñas · incluido con tu stand</span>
+    <span class="mono">Panel ReviewsPR</span>
     <h1>Todas tus reseñas en un solo lugar.</h1>
-    <p>Google, Facebook, Yelp y TripAdvisor en una sola página. Si compraste el Stand ReviewsPR, es gratis.</p>
+    <p>Google, Facebook, Yelp y TripAdvisor en una sola página.</p>
     <span class="pastilla ejemplo">Demo · no crea cuentas ni conecta nada</span>
   </header>
 
@@ -84,7 +84,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--tinta); outline
     <form class="datos" id="datos" novalidate>
       <label>Nombre del negocio, como sale en Google<input name="negocio" autocomplete="organization" required placeholder="Café del Pueblo"></label>
       <label>Tu email<small>Para entrar a tu panel. No te mandamos nada más.</small><input name="email" type="email" autocomplete="email" required placeholder="tu@negocio.com"></label>
-      <label>Número de orden<small>Está en el recibo de tu stand.</small><input name="orden" inputmode="numeric" required placeholder="10482"></label>
+      <label>Número de orden<small>Está en tu recibo.</small><input name="orden" inputmode="numeric" required placeholder="10482"></label>
       <p class="error" id="error" role="alert" hidden></p>
       <button type="submit" class="principal">Crear mi panel</button>
     </form>

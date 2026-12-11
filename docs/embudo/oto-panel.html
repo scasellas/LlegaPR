@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una cosa más: tus reseñas</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
+.pasos span { padding: .35rem .8rem; border-radius: 999px; background: var(--papel); border: 1px solid var(--linea); color: var(--gris); }
+.pasos .hecho { background: var(--bien); border-color: var(--bien); color: var(--papel); }
+.pasos .ahora { background: var(--tinta); border-color: var(--tinta); color: var(--sol); font-weight: 700; }
+.cabeza { text-align: center; padding: 2rem 0 1rem; }
+.cabeza .alerta { display: inline-block; background: var(--sol); font-weight: 800; padding: .45rem 1rem; border-radius: .7rem; transform: rotate(-2deg); }
+.cabeza h1 { margin: 1.25rem auto 0; max-width: 17ch; font-size: clamp(2.3rem, 6vw, 4.2rem); }
+.cabeza h1 em.s { color: var(--flamboyan); }
+.cabeza p { margin: 1.25rem auto 0; max-width: 38rem; font-size: 1.15rem; color: #3B342F; }
+
+.antes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.perfil { background: var(--papel); border-radius: 1.25rem; padding: 1.25rem; border: 1px solid var(--linea); display: grid; gap: .7rem; align-content: start; }
+.perfil .cab { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.perfil .tag { font: 500 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .35rem .6rem; border-radius: 99px; }
+.perfil.mal .tag { background: #F6E2DD; color: #A3321A; }
+.perfil.bien .tag { background: #DCF0E3; color: var(--bien); }
+.perfil .nombre { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+.dato { display: flex; gap: .6rem; font-size: .925rem; align-items: baseline; }
+.dato .ic { width: 1.1rem; text-align: center; font-weight: 800; flex: none; }
+.perfil.mal .dato .ic { color: #C0392B; }
+.perfil.mal .dato span:last-child { color: var(--gris); }
+.perfil.bien .dato .ic { color: var(--bien); }
+
+/* Cómo se ve: una reseña con su respuesta lista para aprobar. Ejemplo. */
+.vista { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; }
+.vista h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+.vista p { margin-top: .9rem; color: #3B342F; font-size: 1.0625rem; }
+.mock { background: var(--papel); border: 1px solid var(--linea); border-radius: 1.25rem; padding: 1.25rem; display: grid; gap: .8rem; }
+.mock .quien { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .875rem; color: var(--gris); }
+.mock .quien b { color: var(--tinta); font-size: 1rem; }
+.mock .e { color: #FFB400; letter-spacing: .05em; }
+.mock .sitio { font: 500 .65rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .3rem .45rem; border-radius: .35rem; background: var(--sal); color: var(--tinta); }
+.mock .cita { font-size: 1.0625rem; line-height: 1.4; }
+.mock .resp { border-left: 3px solid var(--flamboyan); background: var(--sal); border-radius: 0 .7rem .7rem 0; padding: .8rem .9rem; font-size: .975rem; line-height: 1.45; }
+.mock .resp .mono { display: block; margin-bottom: .35rem; color: var(--gris); }
+.mock .acciones { display: flex; gap: .5rem; flex-wrap: wrap; }
+.mock .acciones span { font-weight: 700; font-size: .875rem; border-radius: 99px; padding: .5rem 1rem; border: 1.5px solid var(--tinta); }
+.mock .acciones span:first-child { background: var(--tinta); color: var(--sal); }
+.mock .ejemplo { justify-self: start; font-size: .75rem; font-weight: 700; background: #FFF1C2; border: 1px solid #F2D77A; border-radius: 99px; padding: .25rem .65rem; }
+
+.oferta { margin-top: 2.5rem; background: var(--tinta); color: var(--sal); border-radius: 1.75rem; padding: clamp(1.5rem, 5vw, 3rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
+.oferta h2 em.s { color: var(--sol); }
+.lista { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: .65rem; }
+.lista li { padding-left: 1.75rem; position: relative; }
+.lista li::before { content: "★"; position: absolute; left: 0; color: var(--sol); }
+.caja-precio { background: var(--papel); color: var(--tinta); border-radius: 1.25rem; padding: 1.5rem; display: grid; gap: .9rem; align-content: start; }
+.caja-precio .precio { display: flex; align-items: baseline; gap: .5rem; }
+.caja-precio .precio b { font-size: 4.5rem; font-weight: 800; font-stretch: 76%; letter-spacing: -.05em; line-height: 1; }
+.caja-precio .precio span { font-weight: 700; }
+.caja-precio .nota { font-size: .875rem; color: var(--gris); }
+.caja-precio .nota b { color: var(--tinta); }
+
+.preguntas { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.preguntas h3 { font-size: 1.1rem; }
+.preguntas p { margin-top: .4rem; color: var(--gris); font-size: .95rem; }
+@media (max-width: 780px) { .antes, .vista, .oferta, .preguntas { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Página de venta (portada)</a><a href="oto.html">3 Stickers</a><b>4 Panel</b><a href="gracias.html">5 Gracias</a><a href="correos.html">6 Correos</a></div>
+
+<div class="envoltura">
+  <div class="pasos" aria-label="Progreso"><span class="hecho">✓ Pago</span><span class="hecho">✓ Tus mesas</span><span class="ahora">3 · Tus reseñas</span><span>4 · Tu stand</span></div>
+
+  <div class="cabeza">
+    <span class="alerta">Tu orden está lista. Una cosa más.</span>
+    <h1>Las reseñas van a llegar. <em class="s">¿Quién las contesta?</em></h1>
+    <p>Con el stand en el counter, las reseñas empiezan a entrar. Cada una merece una respuesta: Google recomienda contestarlas, y el que lee tus reseñas se fija en si contestas. Lo difícil es enterarte a tiempo y saber qué escribir.</p>
+  </div>
+
+  <div class="antes">
+    <div class="perfil mal">
+      <div class="cab"><span class="nombre">Solo con el stand</span><span class="tag">Te enteras tarde</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Buscas tus reseñas en Google y en Facebook, cada una por su lado</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Te enteras de la mala días después</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Escribes cada respuesta tú, desde cero</span></div>
+      <div class="dato"><span class="ic">✕</span><span>No sabes cuántas te llegaron este mes</span></div>
+    </div>
+    <div class="perfil bien">
+      <div class="cab"><span class="nombre">Con el Panel ReviewsPR</span><span class="tag">Todo en un lugar</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Google y Facebook en una sola página, en español</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Te avisamos cuando llega una nueva</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Cada reseña trae su respuesta escrita: la apruebas o la cambias</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Ves cuántas llegan cada mes y cómo va tu promedio</span></div>
+    </div>
+  </div>
+
+  <div class="vista">
+    <div>
+      <h2>Llega una reseña. La respuesta ya está escrita.</h2>
+      <p>La escribe una IA con el nombre del cliente y lo que dijo. Tú la lees, la cambias si quieres y la publicas. Las de 1 a 3 estrellas nunca salen sin tu OK.</p>
+    </div>
+    <div class="mock" aria-label="Ejemplo de una reseña con su respuesta">
+      <span class="ejemplo">Ejemplo</span>
+      <div class="quien"><b>Marisol R.</b><span class="e" aria-label="5 de 5 estrellas">★★★★★</span><span class="sitio">Google</span><span>hace 10 minutos</span></div>
+      <p class="cita">El mejor café de Ponce. Vuelvo mañana.</p>
+      <div class="resp"><span class="mono">Respuesta sugerida</span>¡Gracias, Marisol! Aquí te esperamos mañana con tu cortadito.</div>
+      <div class="acciones" aria-hidden="true"><span>Aprobar y publicar</span><span>Editar</span></div>
+    </div>
+  </div>
+
+  <div class="oferta">
+    <div>
+      <span class="mono" style="color:var(--sol)">Opcional · se puede cancelar cuando quieras</span>
+      <h2 style="margin-top:.75rem">Panel ReviewsPR: tus reseñas, <em class="s">contestadas a tiempo.</em></h2>
+      <ul class="lista">
+        <li>Tus reseñas de Google y de Facebook en una sola página</li>
+        <li>Un aviso cada vez que llega una nueva</li>
+        <li>Una respuesta lista para cada reseña, que apruebas con un toque</li>
+        <li>Cuántas llegan cada mes y cómo sube tu promedio</li>
+        <li>Lo conectas en 5 minutos con tu cuenta de Google y tu página de Facebook</li>
+      </ul>
+    </div>
+    <div class="caja-precio">
+      <span class="mono gris">Se cobra a la misma tarjeta</span>
+      <div class="precio"><b>$29</b><span>al mes</span></div>
+      <p class="nota"><b>Se cobra hoy y luego cada mes</b>, hasta que lo canceles. Cancelas con el enlace que viene en tu recibo, en dos clics, y no se cobra más.</p>
+      <a class="boton ancho" href="gracias.html?panel=1">Sí, quiero el panel por $29 al mes<small>Cancelas cuando quieras</small></a>
+      <a class="enlace-no" href="gracias.html">No gracias, ir a mi orden</a>
+      <p class="nota">El panel va aparte de tu stand. La garantía de 14 días del stand sigue igual, lo tengas o no.</p>
+    </div>
+  </div>
+
+  <div class="preguntas">
+    <div><h3>¿Necesito saber de computadoras?</h3><p>No. Entras con tu email, tocas «Conectar con Google» y «Conectar con Facebook», y ya. Funciona en el celular.</p></div>
+    <div><h3>¿Y si lo cancelo?</h3><p>Dejas de pagar ese mismo mes. Tus reseñas y tus respuestas se quedan en Google y en Facebook: son tuyas.</p></div>
+    <div><h3>¿Publican sin preguntarme?</h3><p>Las de 1 a 3 estrellas, nunca. Las de 4 y 5 pueden salir solas si tú lo activas. Viene apagado.</p></div>
+  </div>
+
+  <footer class="pie" style="margin-top:3rem"><span>ReviewsPR.com · Que Google lo sepa.</span><span>Hecho por Estable Studio</span></footer>
+</div>
+</body>
+</html>
