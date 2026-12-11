@@ -10,7 +10,7 @@ export const VITRINA_CSS = String.raw`/* ---------- VITRINA 3D: el stand de cerc
 .vit-paso.activo { opacity: 1; transform: none; }
 .vit-paso .mono { color: var(--flamboyan); }
 .vit-paso h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: .95; letter-spacing: -.045em; margin: .6rem 0 .9rem; }
-.vit-paso h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--flamboyan); }
+.vit-paso h2 em { font-style: normal; color: var(--flamboyan); }
 .vit-paso p { font-size: clamp(1rem, 1.6vw, 1.15rem); color: #3B342F; max-width: 26rem; }
 .vit-puntos { display: flex; gap: .45rem; margin-top: 1.5rem; position: absolute; top: calc(100% + .5rem); left: 0; }
 .vit-puntos i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--linea); transition: background .3s, transform .3s; }

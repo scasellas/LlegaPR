@@ -105,7 +105,7 @@ Not checked: whether the HighLevel plan includes the reputation tools, unlimited
 - Home page headline: **"Más reseñas en Google, *sin tener que pedirlas tú.*"** Button: **"Quiero más reseñas"**.
 - **Its own brand** (decided 2026-12-10), no longer Estable Studio's look:
   - Colours: flamboyán `#FF4A1C` (main), tinta `#14110F`, sal `#F4EFE6` (background), sol `#FFC400` (stars), white.
-  - Type: Bricolage Grotesque (headlines and text), Instrument Serif italic for emphasis, DM Mono for small labels.
+  - Type: Bricolage Grotesque for everything (headlines and text; emphasis is colour, never a second typeface), DM Mono for small labels.
   - Logo: a map pin with tap waves inside, next to "Reviews" in bold and "PR" in italic. It is drawn in `home.js` (`MARCA`); full files in `docs/marca/logo/`.
 
 Link naming: business short name, then the use.

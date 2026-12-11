@@ -124,7 +124,7 @@ export function paginaPrincipal(aviso = '') {
 <link rel="icon" href="${ICONO}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&text=GoogleRese%C3%B1asD%C3%A9jnoutrcTOE" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -139,10 +139,8 @@ export function paginaPrincipal(aviso = '') {
   --linea: #D9D0C2;
   --superficie: #E9E2D6; --linea-osc: #3A342E; --texto-osc: #CFC8BC; --tenue-osc: #B9B1A6; --pie-osc: #8F877C;
   --titular: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
-  --cursiva: "Instrument Serif", Georgia, serif;
   --mono: "DM Mono", ui-monospace, Menlo, monospace;
   --texto: var(--titular);
-  --serif: var(--cursiva);
   --borde: clamp(1.25rem, 4vw, 3.5rem);
   --curva: cubic-bezier(.16, 1, .3, 1);
 }
@@ -152,7 +150,7 @@ body { margin: 0; background: var(--sal); color: var(--tinta); font: 400 1.0625r
 body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url("${GRANO}"); opacity: .09; mix-blend-mode: multiply; }
 h1, h2, h3, p, ol, dl, dd { margin: 0; }
 h1, h2, h3 { font-weight: 800; font-stretch: 82%; letter-spacing: -.035em; line-height: .92; text-wrap: pretty; }
-em { font-family: var(--cursiva); font-style: italic; font-weight: 400; letter-spacing: -.015em; }
+em { font-style: normal; }
 a { color: inherit; }
 ::selection { background: var(--sol); color: var(--tinta); }
 :focus-visible { outline: 3px solid var(--flamboyan-osc); outline-offset: 4px; border-radius: 4px; }
@@ -175,7 +173,7 @@ a { color: inherit; }
 .barra.flam .logo em { color: var(--papel); }
 .barra.clara.vidrio, .barra.flam.vidrio { box-shadow: none; }
 .logo { display: inline-flex; align-items: center; gap: .45rem; font-weight: 800; font-stretch: 85%; font-size: 1.55rem; letter-spacing: -.04em; text-decoration: none; line-height: 1; }
-.logo em { font-size: 1.12em; letter-spacing: -.02em; margin-left: .02em; color: var(--flamboyan-tx); }
+.logo em { color: var(--flamboyan-tx); }
 .barra nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.25rem); }
 .barra nav a { text-decoration: none; font-weight: 600; }
 .barra nav a:not(.pastilla) { position: relative; }
@@ -213,7 +211,7 @@ ${VITRINA_CSS}
 .vit-paso h1 { font-size: clamp(3rem, min(8.4vw, 13vh), 10.5rem); line-height: .86; letter-spacing: -.055em; margin: 1rem 0 1.6rem; }
 .vit-paso h1 .linea { display: block; white-space: nowrap; }
 .vit-paso h1 em .linea { display: block; }
-.vit-paso h1 em { display: block; font-size: 1.06em; letter-spacing: -.025em; line-height: .92; }
+.vit-paso h1 em { display: block; }
 @media (min-width: 821px) {
   .portada-paso { width: min(78vw, 66rem); translate: 0 calc(-50% + 7.5rem + 2rem); }
   .portada-paso p { font-size: clamp(1.1rem, 1.35vw, 1.3rem); }
@@ -226,7 +224,7 @@ ${VITRINA_CSS}
 
 /* La palabra gigante detrás del stand */
 .vit-fondo { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; padding-left: 44%; pointer-events: none; }
-.vit-fondo span { grid-area: 1 / 1; font-family: var(--cursiva); font-style: italic; font-size: clamp(7rem, 19vw, 20rem); line-height: 1; letter-spacing: -.03em; white-space: nowrap; color: currentColor; opacity: 0; transform: translateY(8%) scale(.96); transition: opacity .9s var(--curva), transform 1.2s var(--curva); }
+.vit-fondo span { grid-area: 1 / 1; font-weight: 800; font-stretch: 82%; font-size: clamp(7rem, 19vw, 20rem); line-height: 1; letter-spacing: -.05em; white-space: nowrap; color: currentColor; opacity: 0; transform: translateY(8%) scale(.96); transition: opacity .9s var(--curva), transform 1.2s var(--curva); }
 .vitrina:not([data-paso]) .vit-fondo span:nth-child(1), .vitrina[data-paso="0"] .vit-fondo span:nth-child(1), .vitrina[data-paso="1"] .vit-fondo span:nth-child(2), .vitrina[data-paso="2"] .vit-fondo span:nth-child(3), .vitrina[data-paso="3"] .vit-fondo span:nth-child(4), .vitrina[data-paso="4"] .vit-fondo span:nth-child(5), .vitrina[data-paso="5"] .vit-fondo span:nth-child(6) { opacity: .075; transform: none; }
 .vitrina[data-paso="2"] .vit-fondo span:nth-child(3) { opacity: .11; }
 
@@ -281,7 +279,7 @@ ${VITRINA_CSS}
 .cinta div { display: flex; align-items: center; width: max-content; animation: correr 42s linear infinite; }
 .cinta:hover div { animation-play-state: paused; }
 .cinta span { font-size: clamp(1.9rem, 4.6vw, 4.4rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.035em; line-height: 1; white-space: nowrap; padding-right: .5em; }
-.cinta span em { color: var(--sol); font-size: 1.05em; }
+.cinta span em { color: var(--sol); }
 .cinta .sep { display: inline-flex; padding-right: .5em; }
 .cinta .sep .pin { height: .8em; }
 @keyframes correr { to { transform: translateX(-50%); } }
@@ -296,7 +294,7 @@ ${VITRINA_CSS}
 .stickers { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity .5s var(--curva), transform .7s var(--curva); }
 .vitrina[data-paso]:not([data-paso="0"]) .stickers { opacity: 0; transform: scale(.9); }
 .sk { position: absolute; display: inline-flex; align-items: center; gap: .3em; font-weight: 800; font-stretch: 82%; letter-spacing: -.02em; font-size: clamp(1rem, 1.5vw, 1.35rem); line-height: 1; padding: .7em 1.05em; border-radius: 99px; box-shadow: 0 14px 30px -12px rgba(20,17,15,.45), inset 0 0 0 1.5px rgba(20,17,15,.08); animation: flota 5s ease-in-out infinite; }
-.sk i { font-style: normal; font-family: var(--cursiva); font-weight: 400; font-size: 1.3em; }
+.sk i { font-style: normal; }
 .sk-1 { background: var(--sol); color: var(--tinta); left: 54%; top: 27%; rotate: -9deg; }
 .sk-2 { background: var(--tinta); color: var(--sal); left: 86%; top: 15%; rotate: 8deg; animation-delay: -1.7s; }
 .sk-3 { background: var(--flamboyan); color: var(--tinta); left: 60%; top: 70%; rotate: -4deg; width: 7.2em; height: 7.2em; border-radius: 50%; flex-direction: column; justify-content: center; text-align: center; font-size: clamp(.8rem, 1vw, .95rem); line-height: 1.05; padding: 0; animation-delay: -3.1s; }
@@ -314,7 +312,6 @@ ${VITRINA_CSS}
 .bt { position: relative; overflow: clip; border-radius: clamp(1.4rem, 2.2vw, 2rem); padding: clamp(1.4rem, 2.4vw, 2.2rem); background: var(--superficie); color: var(--tinta); display: flex; flex-direction: column; gap: .9rem; text-decoration: none; transition: transform .16s var(--curva); }
 .bt .mono { font-size: .75rem; }
 .bt h3 { font-size: clamp(1.8rem, 2.9vw, 2.9rem); line-height: .95; letter-spacing: -.035em; }
-.bt h3 em, .bt .grande em { font-family: var(--cursiva); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 .bt p { font-size: 1.02rem; line-height: 1.45; font-weight: 500; max-width: 30rem; }
 .bt .grande { font-size: clamp(2rem, 3.2vw, 3.2rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.04em; line-height: .95; margin-top: auto; }
 .bt.oscuro { background: var(--tinta); color: var(--sal); }
@@ -455,7 +452,7 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 /* Para quién */
 .quien { overflow: clip; }
 .quien p.lista { font-size: clamp(2.8rem, 9vw, 9rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.045em; line-height: .95; }
-.quien p.lista em { color: var(--flamboyan-tx); font-size: 1.06em; }
+.quien p.lista em { color: var(--flamboyan-tx); }
 .quien .nota { margin-top: clamp(2rem, 4vw, 3.5rem); max-width: 34rem; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
 @media (min-width: 1100px) {
   /* la nota se acomoda al lado de «talleres.», que es la línea corta */
@@ -469,7 +466,7 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .cierre .etiqueta { justify-content: center; }
 .cierre .etiqueta::before { background: var(--sol); }
 .cierre h2 { font-size: clamp(3.6rem, 13vw, 14rem); line-height: .86; }
-.cierre h2 em { color: var(--flamboyan-tx); display: block; font-size: 1.05em; }
+.cierre h2 em { color: var(--flamboyan-tx); display: block; margin-top: .06em; }
 .cierre .acciones { justify-content: center; margin-top: clamp(2.5rem, 5vw, 4rem); }
 .pedido { max-width: 34rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; text-align: left; background: var(--sal); color: var(--tinta); border-radius: clamp(1.4rem, 2.2vw, 2rem); padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1rem; }
 .pedido-cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
@@ -558,10 +555,10 @@ footer .gigante .pin { height: .72em; }
 .razon h2 { font-size: clamp(3rem, 7vw, 7rem); }
 .razon h2 em { color: var(--flamboyan-tx); }
 .razon-txt { display: grid; gap: 1.2rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; font-weight: 500; }
-.razon-txt .cita { font-family: var(--cursiva); font-style: italic; font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1; color: var(--flamboyan-tx); letter-spacing: -.01em; }
+.razon-txt .cita { font-weight: 800; font-stretch: 82%; font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: .95; color: var(--flamboyan-tx); letter-spacing: -.01em; }
 .pd-caja { max-width: 52rem; margin: 0 auto; display: grid; gap: 1.5rem; justify-items: start; }
-.pd-caja p { font-family: var(--cursiva); font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.25; }
-.pd-caja b { font-family: var(--titular); font-weight: 800; color: var(--flamboyan-tx); }
+.pd-caja p { font-weight: 500; font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.3; letter-spacing: -.015em; }
+.pd-caja b { font-weight: 800; color: var(--flamboyan-tx); }
 
 .valor h2 em { color: var(--flamboyan-tx); }
 .valor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); }

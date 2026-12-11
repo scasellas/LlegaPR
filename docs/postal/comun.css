@@ -1,8 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap");
 /* Postal ReviewsPR: 5×7 in con 0.125 in de sangrado (5.25×7.25). Doblez a la mitad: tienda de 5×3.5 in. */
 @page { size: 5.25in 7.25in; margin: 0; }
 :root { --flamboyan: #FF4A1C; --tinta: #14110F; --sal: #F4EFE6; --sol: #FFC400; --papel: #FFFFFF;
-  --texto: "Bricolage Grotesque", Helvetica, Arial, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "DM Mono", ui-monospace, monospace; }
+  --texto: "Bricolage Grotesque", Helvetica, Arial, sans-serif; --mono: "DM Mono", ui-monospace, monospace; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 5.25in; height: 7.25in; }
 body { position: relative; overflow: hidden; font-family: var(--texto); color: var(--tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -20,6 +20,6 @@ body { position: relative; overflow: hidden; font-family: var(--texto); color: v
 /* Piezas de la marca, iguales a reviewspr.com */
 .logo { display: inline-flex; align-items: center; gap: .055in; font-weight: 800; font-stretch: 85%; font-size: 12pt; letter-spacing: -.04em; line-height: 1; }
 .logo svg { width: .15in; }
-.logo em { font: italic 400 13.4pt/1 var(--serif); letter-spacing: -.02em; margin-left: .01em; }
+.logo em { font-style: normal; }
 .sello { position: absolute; background: var(--sol); clip-path: polygon(50% 0%, 61% 15%, 79% 9%, 79% 28%, 98% 32%, 88% 49%, 100% 65%, 81% 71%, 80% 91%, 62% 85%, 50% 100%, 38% 85%, 20% 91%, 19% 71%, 0% 65%, 12% 49%, 2% 32%, 21% 28%, 21% 9%, 39% 15%); }
 .est { color: var(--sol); letter-spacing: .12em; }

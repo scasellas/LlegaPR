@@ -67,7 +67,7 @@ body { overflow-x: hidden; }
 /* Cinta */
 .cinta { background: var(--tinta); color: var(--sol); overflow: hidden; white-space: nowrap; padding: .9rem 0; margin-top: clamp(3rem, 6vw, 4.5rem); }
 .cinta div { display: inline-flex; gap: 2rem; animation: corre 28s linear infinite; font-weight: 800; font-stretch: 78%; font-size: clamp(1.25rem, 3vw, 2rem); letter-spacing: -.02em; text-transform: uppercase; }
-.cinta em { font-family: var(--serif); font-weight: 400; text-transform: none; color: var(--sal); letter-spacing: 0; }
+.cinta em { font-style: normal; color: var(--sal); }
 @keyframes corre { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .cinta div { animation: none; } }
 
@@ -84,7 +84,7 @@ body { overflow-x: hidden; }
 .uno .grande { font-weight: 800; font-stretch: 72%; font-size: clamp(5rem, 14vw, 9rem); line-height: .8; letter-spacing: -.06em; }
 .uno b { display: block; font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.03em; line-height: 1.05; }
 .uno p { margin-top: .4rem; color: #3B342F; }
-.remate { margin-top: 2rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.08; max-width: 28ch; }
+.remate { margin-top: 2rem; font-weight: 700; font-stretch: 85%; letter-spacing: -.025em; font-size: clamp(1.5rem, 3.4vw, 2.2rem); line-height: 1.1; max-width: 28ch; }
 
 /* Calculadora */
 .calc { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
@@ -103,14 +103,14 @@ input[type=range] { width: 100%; margin-top: .6rem; accent-color: var(--flamboya
 .historia h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
 .historia p { font-size: 1.125rem; }
 .historia p + p { margin-top: 1.1rem; }
-.historia .cita { font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1; color: var(--flamboyan); margin: clamp(1.75rem, 4vw, 2.5rem) 0; letter-spacing: -.01em; }
+.historia .cita { font-weight: 800; font-stretch: 80%; font-size: clamp(2rem, 5.4vw, 3.8rem); line-height: .95; color: var(--flamboyan); margin: clamp(1.75rem, 4vw, 2.5rem) 0; letter-spacing: -.01em; }
 .historia .golpe { font-weight: 800; font-stretch: 82%; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.03em; line-height: 1.1; }
 
 /* ---------- 4. CREENCIAS ---------- */
 .creencia { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(1rem, 4vw, 3rem); padding: clamp(1.75rem, 4vw, 2.75rem) 0; border-top: 1.5px solid rgba(255,255,255,.25); }
 .creencia:last-child { border-bottom: 1.5px solid rgba(255,255,255,.25); }
 .creencia .idx { font-weight: 800; font-stretch: 72%; font-size: clamp(4rem, 10vw, 7.5rem); line-height: .8; letter-spacing: -.06em; color: var(--flamboyan); }
-.creencia h3 { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.05; letter-spacing: -.01em; color: var(--sal); }
+.creencia h3 { margin-top: 1rem; font-weight: 800; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.02; letter-spacing: -.03em; color: var(--sal); }
 .creencia p { color: #D9D0C4; font-size: 1.0625rem; }
 .creencia p + p { margin-top: .9rem; }
 .creencia p b { color: var(--sol); }
@@ -121,7 +121,7 @@ input[type=range] { width: 100%; margin-top: .6rem; accent-color: var(--flamboya
 .tres .mono { color: var(--flamboyan); }
 .tres h3 { margin-top: .6rem; }
 .tres p { margin-top: .4rem; color: var(--gris); }
-.frase7 { margin-top: 1rem; background: var(--tinta); color: var(--sol); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 2.5rem); font-family: var(--serif); font-style: italic; font-size: clamp(1.9rem, 5vw, 3.4rem); line-height: 1.02; }
+.frase7 { margin-top: 1rem; background: var(--tinta); color: var(--sol); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 2.5rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.035em; font-size: clamp(1.7rem, 4.4vw, 3rem); line-height: .98; }
 .frase7 small { display: block; margin-top: .9rem; font: 500 .75rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: #A69C90; }
 
 /* ---------- 5. EL LUNES ---------- */
@@ -216,7 +216,7 @@ details p { margin-top: .6rem; color: var(--gris); }
 .cierre h2 em.s { color: var(--tinta); }
 .cierre .boton { margin-top: 2rem; }
 .pd { margin-top: clamp(2.5rem, 6vw, 4rem); border-top: 1.5px solid rgba(255,255,255,.4); padding-top: 1.5rem; display: grid; gap: 1rem; max-width: 42rem; font-size: 1.0625rem; }
-.pd b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.4rem; }
+.pd b { font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; }
 
 
 /* ---------- Océano morado: no es un stand ---------- */
@@ -292,7 +292,7 @@ details p { margin-top: .6rem; color: var(--gris); }
 .vit-paso.activo { opacity: 1; transform: none; }
 .vit-paso .mono { color: var(--flamboyan); }
 .vit-paso h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: .95; letter-spacing: -.045em; margin: .6rem 0 .9rem; }
-.vit-paso h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--flamboyan); }
+.vit-paso h2 em { font-style: normal; color: var(--flamboyan); }
 .vit-paso p { font-size: clamp(1rem, 1.6vw, 1.15rem); color: #3B342F; max-width: 26rem; }
 .vit-puntos { display: flex; gap: .45rem; margin-top: 1.5rem; position: absolute; top: calc(100% + .5rem); left: 0; }
 .vit-puntos i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--linea); transition: background .3s, transform .3s; }
