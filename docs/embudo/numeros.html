@@ -30,13 +30,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-of
 .r small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
 input[type=range]{width:100%;height:32px;accent-color:var(--a)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
 .fig{background:var(--bg);padding:14px 16px}
 .fig span{display:block;color:var(--soft);font-size:13px}
 .fig b{font:800 clamp(24px,3vw,34px)/1.1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fig.neg b{color:#ff9b8a}
 .chart{position:relative}
+.per{margin:0 0 22px}
+.per p{margin:0 0 8px;color:var(--soft);font-size:14px}
+.per p b{color:var(--ink);font:800 20px "Red Hat Display",sans-serif}
+.bar{display:flex;gap:2px;height:14px}
+.bar i{border-radius:3px}
+.parts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;color:var(--soft)}
+.parts span{white-space:nowrap}.parts em{font-style:normal;color:var(--ink);font-weight:700}
+.parts i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:6px}
 .key i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 svg{display:block;width:100%;height:340px;touch-action:pan-y}
@@ -82,6 +90,7 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
 
   <div>
     <div class="figs" id="figs"></div>
+    <div class="per" id="per"></div>
     <div class="key"><span><i style="background:var(--a)"></i>With the panel</span><span><i style="background:var(--b)"></i>Stand only</span></div>
     <div class="chart" id="ch">
       <svg id="svg" role="img" aria-label="Cumulative profit by month, with and without the panel"></svg>
@@ -104,7 +113,7 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
       <h2>What the model assumes</h2>
       <ul>
         <li>$12.73 per stand buyer before ads: the $57 sale minus Tap Tag, the box, shipping, Stripe and 7% refunds. On top: $16.00 for each second stand, $13.40 for each 3-sticker pack and $7.11 for each single sticker (docs/embudo-taptag.md). At the target rates (15%, 10%, 10% of the rest) that is $17.11.</li>
-        <li>Panel net $27.66 a month at $29: Stripe 2.9% + $0.30 and about $0.20 of AI per subscriber.</li>
+        <li>Panel net $27.66 a month at $29: Stripe 2.9% + $0.30 and about $0.20 of AI per subscriber. In the per-buyer math, a subscriber is worth that times the months they're expected to stay inside the horizon, before the HighLevel bill.</li>
         <li>HighLevel $97 a month (Starter) for up to two sub-accounts, $297 (Unlimited) from the third.</li>
         <li>Subscribers cancel at a flat monthly rate. New ones only come from stand buyers.</li>
         <li>Not counted: your time setting up each sub-account (about 15 minutes), IVU, panel refunds, the domain and email.</li>
@@ -209,14 +218,15 @@ function render(){
   document.querySelectorAll('#hor button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.hor));
   A=run(st,st.take);B=run(st,0);
   const last=A.rows[A.rows.length-1];
-  const ltv=A.net/(st.churn/100),maxCpa=front(st)+st.take/100*ltv;
+  const c=st.churn/100,stand=12.73,addons=front(st)-stand;
+  const panel=st.take/100*A.net*(1-(1-c)**st.hor)/c,worth=stand+addons+panel;
+  const P=[{t:'Stand',v:stand,c:'var(--b)'},{t:'Bump and stickers',v:addons,c:'#c04a8a'},{t:'Panel, '+st.take+'% of buyers × '+$(A.net*(1-(1-c)**st.hor)/c)+' each',v:panel,c:'var(--a)'}];
+  document.getElementById('per').innerHTML=`<p>One buyer is worth <b>$${worth.toFixed(2)}</b> over ${st.hor} months, so that is the most you can pay in ads per sale and still break even on them, before the HighLevel bill. The panel part comes in month by month, not at the sale.</p><div class="bar">${P.filter(p=>p.v>0).map(p=>`<i style="flex:${p.v};background:${p.c}"></i>`).join('')}</div><div class="parts">${P.map(p=>`<span><i style="background:${p.c}"></i>${p.t} <em>$${p.v.toFixed(2)}</em></span>`).join('')}</div>`;
   const F=[
-    {t:'Each buyer before ads',v:'$'+front(st).toFixed(2)},
     {t:'Break-even',v:A.be?'Month '+A.be:'Not in '+st.hor+' mo',neg:!A.be},
     {t:'Cash needed (lowest point)',v:$(A.low),neg:A.low<0},
     {t:'Profit in month '+st.hor,v:$(last.p),neg:last.p<0},
-    {t:'Panel subscribers then',v:last.subs.toFixed(0)},
-    {t:'Most you can pay per sale',v:'$'+Math.round(maxCpa)}
+    {t:'Panel subscribers then',v:last.subs.toFixed(0)}
   ];
   document.getElementById('figs').innerHTML=F.map(f=>`<div class="fig${f.neg?' neg':''}"><span>${f.t}</span><b>${f.v}</b></div>`).join('');
   const h=document.getElementById('h');
