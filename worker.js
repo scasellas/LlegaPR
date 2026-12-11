@@ -4,6 +4,7 @@ import { datosDeEjemplo, paginaPanel } from './panel.js';
 import { paginaResenas, resenasDeEjemplo } from './resenas.js';
 import { contarResenas } from './resenasGoogle.js';
 import { paginaRegistro } from './registro.js';
+import { paginaSuscribir } from './suscribir.js';
 import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
@@ -44,6 +45,8 @@ export default {
       });
     }
     if (partes[0] === 'panel') {
+      // Suscribirse al panel ($29 al mes), fuera del embudo. La enlaza el correo de la primera semana.
+      if (partes.length === 1) return html(paginaSuscribir());
       // Por ahora solo la demostración. El panel real de cada negocio necesita
       // un enlace firmado para que nadie vea los números de otro.
       if (partes.length === 2 && partes[1] === 'demo') return html(paginaPanel(datosDeEjemplo()));

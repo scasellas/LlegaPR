@@ -160,6 +160,12 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   const registro = await visitar(DB, '/panel/registro');
   assert.equal(registro.status, 200);
   assert.match(await registro.text(), /Todas tus reseñas en un solo lugar/);
+  const suscribir = await visitar(DB, '/panel');
+  assert.equal(suscribir.status, 200);
+  const textoSuscribir = await suscribir.text();
+  assert.match(textoSuscribir, /cada mes<\/b>, hasta que lo canceles/);
+  assert.match(textoSuscribir, /el botón todavía no cobra/);
+  assert.doesNotMatch(textoSuscribir, /checked|gratis por \d+ días|prueba gratis de/i);
   assert.equal((await visitar(DB, '/panel/cafe')).status, 404);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
