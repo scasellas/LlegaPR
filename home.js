@@ -480,6 +480,16 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .pedido .marca-req { display: flex; gap: .65rem; align-items: flex-start; font-weight: 600; font-size: .95rem; line-height: 1.35; }
 .pedido .marca-req input { width: 1.25rem; height: 1.25rem; margin-top: .05rem; accent-color: var(--flamboyan); flex: none; }
 .pedido .boton.ancho { justify-content: space-between; width: 100%; margin-top: .3rem; }
+/* Botón pegado abajo en el celular: aparece cuando el botón del hero sale de pantalla y se va al llegar al formulario. */
+.pegado { display: none; }
+@media (max-width: 820px) {
+  .pegado { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: .65rem var(--borde) calc(.65rem + env(safe-area-inset-bottom, 0px)); background: rgba(20,17,15,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: transform .22s var(--curva), visibility 0s; }
+  .pegado .boton { justify-content: space-between; width: 100%; }
+  .pegado .boton::before { background: var(--sol); }
+  .pegado.fuera { transform: translateY(110%); visibility: hidden; transition: transform .22s var(--curva), visibility 0s .22s; }
+  .con-pegado .vit-riel { bottom: calc(1.4rem + 4.6rem); }
+}
+@media (prefers-reduced-motion: reduce) { .pegado, .pegado.fuera { transition: none; } }
 .pedido .consent { font-size: .875rem; line-height: 1.45; color: var(--gris); }
 .pedido .falta { border-color: var(--flamboyan) !important; }
 .pedido-ok { background: var(--tinta); color: var(--sal); border-radius: 1rem; padding: 1rem 1.1rem; display: grid; gap: .3rem; }
@@ -754,6 +764,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   </section>
 </main>
 
+<div class="pegado fuera" id="pegado"><a class="boton ancho" href="${pedido}">Quiero mi stand <i aria-hidden="true">→</i></a></div>
 <footer class="oscuro revela">
   <div class="fila">
     <span>ReviewsPR.com · Que Google lo sepa.</span>
@@ -790,6 +801,21 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   };
   var pide = function () { if (!pend) { pend = true; requestAnimationFrame(tono); } };
   addEventListener('scroll', pide, { passive: true }); tono();
+  // Botón pegado (celular): fuera mientras se ve el botón del hero o desde el formulario hacia abajo.
+  var pegado = document.getElementById('pegado'), heroBtn = document.querySelector('.acciones .boton'), form = document.getElementById('pedir');
+  if (pegado && heroBtn && form && 'IntersectionObserver' in window) {
+    var verHero = true, pasado = false;
+    var pon = function () {
+      // En la vitrina el botón del hero sigue en pantalla aunque ya no se vea: solo cuenta en el primer paso.
+      var paso = vit && vit.dataset.paso;
+      var fuera = (verHero && (!paso || paso === '0')) || pasado;
+      pegado.classList.toggle('fuera', fuera);
+      document.documentElement.classList.toggle('con-pegado', !fuera);
+    };
+    new IntersectionObserver(function (e) { verHero = e[0].isIntersecting; pon(); }).observe(heroBtn);
+    new IntersectionObserver(function (e) { pasado = e[0].isIntersecting || e[0].boundingClientRect.top < 0; pon(); }).observe(form);
+    if (vit && 'MutationObserver' in window) new MutationObserver(pon).observe(vit, { attributes: true, attributeFilter: ['data-paso'] });
+  } else if (pegado) pegado.classList.remove('fuera');
   if (vit && 'MutationObserver' in window) new MutationObserver(pide).observe(vit, { attributes: true, attributeFilter: ['data-paso'] });
   if (!quieto) {
     document.documentElement.classList.add('vivo');
