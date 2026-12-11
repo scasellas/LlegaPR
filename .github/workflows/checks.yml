@@ -1,0 +1,22 @@
+# Revisa cada pull request (y main) antes de que salga: las reglas de los posts del blog y de redes
+# (incluido no publicar dos veces), el build y las pruebas, que confirman que cada post está en su
+# página, en el sitemap, en /blog y con sus datos para Google. Las Routines del blog, de redes y de
+# investigación solo hacen merge cuando esto está en verde.
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check:posts
+      - run: npm run check:social
+      - run: npm test

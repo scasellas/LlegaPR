@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Imagen de redes (fuente)</title>
+<!-- Una imagen de redes de ReviewsPR: 1080 × 1350 (Instagram y Facebook) o 1080 × 1080.
+     brand/render-post.mjs abre esta página con la tarjeta en JSON después del # y le toma foto a #card.
+     Layouts (campo `layout`):
+       cover  titular grande (title + title_em), con «Desliza» si es la portada de un carrusel
+       point  un punto: kicker (etiqueta corta), title, title_em, body
+       quote  las palabras exactas para decir o mandar: kicker, quote, from (quién lo dice)
+       list   filas con ✓ o ✕: kicker, title, rows [{ ok: true|false, text }]
+       close  el cierre: title, title_em, body (p. ej. «La guía completa: link en la bio»)
+     Fondo (`ground`): sal (claro), tinta (oscuro), flamboyan (naranja), sol (amarillo).
+     Nunca dos láminas seguidas con el mismo fondo; la portada y el cierre, en tinta o flamboyán. -->
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-latin.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: "DM Mono"; src: url(fonts/dmmono-400-latin.woff2) format("woff2"); font-weight: 400; }
+  @font-face { font-family: "DM Mono"; src: url(fonts/dmmono-500-latin.woff2) format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-italic-latin.woff2) format("woff2"); font-style: italic; }
+  :root { --flamboyan: #FF4A1C; --flamboyan-osc: #B8300F; --tinta: #14110F; --sal: #F4EFE6; --sol: #FFC400; --papel: #FFFFFF; --gris: #5E574F; --linea: #D9D0C2; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #888; padding: 40px; font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+  #card { position: relative; overflow: hidden; width: 1080px; height: var(--h, 1350px); padding: 88px 88px 80px; display: flex; flex-direction: column; }
+  #card.sal { background: var(--sal); color: var(--tinta); --acento: var(--flamboyan-osc); --suave: var(--gris); --burbuja: var(--papel); }
+  #card.tinta { background: var(--tinta); color: var(--sal); --acento: var(--sol); --suave: #CFC8BC; --burbuja: #2A2521; }
+  #card.flamboyan { background: var(--flamboyan); color: var(--tinta); --acento: var(--papel); --suave: #3A1A0E; --burbuja: var(--sal); }
+  #card.sol { background: var(--sol); color: var(--tinta); --acento: var(--flamboyan-osc); --suave: #4A3B00; --burbuja: var(--papel); }
+
+  .top { display: flex; align-items: center; justify-content: space-between; font: 500 26px/1 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+  .logo { display: flex; align-items: center; gap: 14px; font-weight: 800; font-stretch: 85%; font-size: 44px; letter-spacing: -.04em; text-transform: none; font-family: "Bricolage Grotesque", sans-serif; }
+  .logo svg { height: 56px; width: auto; }
+  .logo em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--acento); }
+  .flamboyan .logo em { color: var(--papel); }
+  .main { margin-block: auto; padding-block: 40px; }
+  .kicker { font: 500 28px/1.2 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); margin-bottom: 30px; }
+  .flamboyan .kicker { color: var(--tinta); }
+  h1 { font-weight: 800; font-stretch: 80%; letter-spacing: -.035em; line-height: .95; text-wrap: balance; font-size: var(--t, 104px); white-space: pre-line; }
+  h1 em { font-style: normal; color: var(--acento); }
+  .l-cover h1 { --t: 132px; }
+  .body { margin-top: 36px; font-size: 40px; line-height: 1.35; color: var(--suave); max-width: 880px; text-wrap: pretty; white-space: pre-line; }
+  .quote { position: relative; background: var(--burbuja); color: inherit; border-radius: 40px 40px 40px 10px; padding: 48px 52px; font-size: 56px; font-weight: 600; line-height: 1.18; letter-spacing: -.015em; text-wrap: pretty; }
+  .sal .quote, .sol .quote, .flamboyan .quote { color: var(--tinta); }
+  .from { margin-top: 26px; font: 500 26px/1.3 "DM Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+  .rows { list-style: none; padding: 0; margin-top: 44px; display: grid; gap: 26px; }
+  .rows li { display: grid; grid-template-columns: 64px 1fr; gap: 24px; align-items: start; font-size: 44px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+  .rows i { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; font-style: normal; font-size: 36px; font-weight: 800; }
+  .rows .si i { background: var(--acento); color: var(--tinta); }
+  .sal .rows .si i, .sol .rows .si i { color: var(--papel); }
+  .rows .no i { background: transparent; border: 4px solid currentColor; opacity: .55; }
+  .rows .no span { opacity: .7; text-decoration: line-through; text-decoration-thickness: 3px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; font: 500 26px/1 "DM Mono", monospace; letter-spacing: .06em; color: var(--suave); }
+  .hint { display: flex; align-items: center; gap: 14px; color: inherit; font-weight: 500; }
+  .hint b { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--acento); color: var(--tinta); font-size: 32px; }
+  .flamboyan .hint b { background: var(--tinta); color: var(--sal); }
+  .onda { position: absolute; right: -180px; bottom: -180px; width: 620px; height: 620px; border-radius: 50%; border: 40px solid currentColor; opacity: .07; pointer-events: none; }
+  .onda + .onda { right: -60px; bottom: -60px; width: 380px; height: 380px; }
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script>
+  const c = JSON.parse(decodeURIComponent(location.hash.slice(1) || '{}'));
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const card = document.getElementById('card');
+  if (c.height) card.style.setProperty('--h', `${c.height}px`);
+  const ground = c.ground || (['cover', 'close'].includes(c.layout) ? 'tinta' : 'sal');
+  const pin = (fill, ondas) => `<svg viewBox="0 0 48 60" aria-hidden="true"><path fill="${fill}" d="M1.45 32.21A24 24 0 1 1 46.55 32.21C42.45 43.48 29.4 53.57 24.9 58.93Q24 60 23.1 58.93C18.6 53.57 5.55 43.48 1.45 32.21Z"/><circle cx="15.5" cy="24" r="4.2" fill="${ondas}"/><path d="M22.19 16.57A10 10 0 0 1 22.19 31.43M27.61 10.55A18.1 18.1 0 0 1 27.61 37.45" fill="none" stroke="${ondas}" stroke-width="4.2" stroke-linecap="round"/></svg>`;
+  const pinColor = { sal: ['#FF4A1C', '#FFC400'], tinta: ['#FF4A1C', '#FFC400'], flamboyan: ['#14110F', '#FFC400'], sol: ['#14110F', '#FF4A1C'] }[ground] || ['#FF4A1C', '#FFC400'];
+  const logo = `<span class="logo">${pin(...pinColor)}<span>Reviews<em>PR</em></span></span>`;
+  const page = c.total ? `${c.n} / ${c.total}` : '';
+  const arriba = `<div class="top">${logo}<span>${esc(page)}</span></div>`;
+  const title = c.title || c.title_em ? `<h1>${esc(c.title)}${c.title_em ? `${c.title ? ' ' : ''}<em>${esc(c.title_em)}</em>` : ''}</h1>` : '';
+  const kicker = c.kicker ? `<p class="kicker">${esc(c.kicker)}</p>` : '';
+  const body = c.body ? `<p class="body">${esc(c.body)}</p>` : '';
+  const hint = c.hint ? `<span class="hint">${esc(c.hint)} <b>→</b></span>` : '';
+  const foot = `<div class="foot"><span>${esc(c.footer || 'reviewspr.com/blog')}</span>${hint}</div>`;
+  const ondas = ['cover', 'close'].includes(c.layout) ? '<i class="onda"></i><i class="onda"></i>' : '';
+  let main = '';
+  if (c.layout === 'cover' || c.layout === 'close') main = kicker + title + body;
+  else if (c.layout === 'point') main = kicker + title + body;
+  else if (c.layout === 'quote') main = kicker + `<p class="quote">${esc(c.quote)}</p>` + (c.from ? `<p class="from">${esc(c.from)}</p>` : '');
+  else if (c.layout === 'list') main = kicker + title + `<ul class="rows">${(c.rows || []).map((r) => `<li class="${r.ok === false ? 'no' : 'si'}"><i>${r.ok === false ? '✕' : '✓'}</i><span>${esc(r.text)}</span></li>`).join('')}</ul>`;
+  if (!main) {
+    card.textContent = `Layout desconocido "${c.layout}" (usa cover, point, quote, list o close)`;
+  } else {
+    card.className = `${ground} l-${c.layout}`;
+    card.innerHTML = ondas + arriba + `<div class="main">${main}</div>` + foot;
+    // Achica el titular si no cabe (hasta 60 % de su tamaño); lo que aun así no quepa, lo reporta render-post.
+    const h1 = card.querySelector('h1');
+    // Cabe si lo del medio no choca con la barra de arriba ni con el pie.
+    const fits = () => {
+      const r = (s) => card.querySelector(s).getBoundingClientRect();
+      const m = card.querySelector('.main'), sobra = m.scrollHeight - m.clientHeight;
+      return r('.top').bottom <= r('.main').top + 1 && r('.main').bottom <= r('.foot').top + 1 && r('.foot').bottom <= card.getBoundingClientRect().bottom - 40 && sobra <= 0;
+    };
+    if (h1) {
+      let t = parseFloat(getComputedStyle(h1).fontSize);
+      const min = t * 0.6;
+      while (!fits() && t > min) { t -= 4; h1.style.setProperty('--t', `${t}px`); }
+    }
+    window.fitProblems = () => (fits() ? [] : ['el texto no cabe; acorta el titular, el cuerpo o la lista']);
+  }
+</script>
+</body>
+</html>

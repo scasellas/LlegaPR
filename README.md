@@ -24,6 +24,12 @@ This repo is the link service behind it: `reviewspr.com/<business>/<use>` looks 
 | `scripts/nuevo.js` | Makes a link and its print-ready QR (SVG). |
 | `reporte.sql` | Monthly report queries. |
 | `reviewspr.test.js` | `npm test`: runs the worker against the real schema in local SQLite. |
+| `blog.js` | The blog at `/blog` and `/blog/<slug>`, plus `sitemap.xml`, `robots.txt`, `llms.txt` and `/blog/rss.xml`. Posts come from `content/blog/*.md`. |
+| `redes.js` | Social feeds for Make: `/social/all.xml`, `/social/instagram.xml`, `/social/facebook.xml`, `/social/items/<guid>.json`, and a preview at `/social/preview/<key>`. Posts come from `content/social/*.md`, images from `public/social/`. |
+| `scripts/build.mjs` | `npm run build`: checks every blog and social post and writes `generado/contenido.js`, which the Worker imports. Runs before each deploy. |
+| `content/` | Blog posts (`content/blog/`, format in its README) and social posts (`content/social/`). |
+| `content-pipeline/` | The automated writing pipeline: briefs, review rules, social config and the three scheduled Claude Routines (`ROUTINES.md`). |
+| `brand/` | `npm run render:post -- <file>` renders a social post's cards to JPGs in `public/social/`. |
 | `capturas/` | Screenshots of the home page. |
 
 ## Setup (once)
@@ -135,6 +141,18 @@ npm run reporte
 ```
 
 Covers the previous calendar month in Puerto Rico time: visits per link, per week, top cities, device. Review counts are recorded in `review_counts` (see above); they are not in this report yet.
+
+## Blog and social
+
+Same setup as Estable Studio. Scheduled Claude Routines (see `content-pipeline/ROUTINES.md`) research, write and review a post, open a pull request, and it merges itself when the "Checks" workflow passes. Cloudflare redeploys from `main`, and Make posts each social item from `/social/all.xml` on its date.
+
+```
+npm run check:posts     # blog posts follow the rules
+npm run check:social    # social posts follow the rules
+npm run render:post -- content/social/2026-12-14-enlace-de-resenas.md
+```
+
+Posts never show a price, and never suggest incentives or review gating.
 
 ## Develop
 

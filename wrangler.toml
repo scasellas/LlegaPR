@@ -2,6 +2,15 @@ name = "reviewspr"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
+# Antes de cada deploy (también en Cloudflare Workers Builds): revisa y prepara el blog y las redes
+# (scripts/build.mjs → generado/). Un post que rompe una regla detiene el deploy.
+[build]
+command = "npm run build"
+
+# Las imágenes de redes (public/social/) se sirven tal cual en reviewspr.com/social/<archivo>.
+[assets]
+directory = "./public"
+
 routes = [
   { pattern = "reviewspr.com", custom_domain = true },
   { pattern = "www.reviewspr.com", custom_domain = true },

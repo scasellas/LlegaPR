@@ -532,6 +532,7 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .cierre .acciones p { color: var(--tenue-osc); }
 footer { background: var(--tinta); color: var(--sal); padding: 2rem var(--borde) 0; overflow: clip; }
+footer .fila a { color: inherit; }
 footer .fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; color: var(--pie-osc); border-top: 1px solid var(--linea-osc); padding-top: 1.5rem; }
 footer .gigante { display: flex; align-items: center; gap: .08em; margin: 2.5rem 0 -.12em; font-size: clamp(3rem, 17.8vw, 20rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.055em; line-height: .8; color: var(--flamboyan); white-space: nowrap; }
 footer .gigante em { color: var(--sal); letter-spacing: -.03em; }
@@ -615,6 +616,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
     <a href="#garantia">Garantía</a>
     <a href="#reglas">Reglas</a>
     <a href="#preguntas">Preguntas</a>
+    <a href="/blog">Blog</a>
     <a class="pastilla" href="${pedido}">Quiero mi stand</a>
   </nav>
 </header>
@@ -771,6 +773,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 <footer class="oscuro revela">
   <div class="fila">
     <span>ReviewsPR.com · Que Google lo sepa.</span>
+    <a href="/blog">Blog</a>
     <span>Hecho por Estable Studio</span>
   </div>
   <div class="gigante" aria-hidden="true">${MARCA('#FF4A1C')}<span>Reviews<em>PR</em></span></div>

@@ -1,0 +1,298 @@
+# The blog backlog: one brief per planned post. Runs take the top brief (priority 1 = first)
+# of the day's category, following the skill's planning rules, and mark it published.
+#
+# status: idea (topic only) | briefed (ready to write) | published | archived
+# category: pedir-resenas | responder-resenas | reglas-resenas | perfil-de-google (pipeline.config.yaml;
+#   the same names as the clusters in content/blog/README.md)
+# cluster: topic group; pillar: true for the group's one broad guide (the build allows one per cluster)
+#
+# Keyword targeting (written by RESEARCH, read by every blog run; git-storage.md RESEARCH step 3):
+#   primary_keyword_es: the search the page targets (Spanish only: the blog has no English)
+#   secondary_keywords_es: 2-4 close variants, same intent
+#   keyword_volume_es: monthly searches from OpenSEO (Puerto Rico), else null
+#   keyword_source: openseo-saved | openseo | free-signals
+#   links: pages the post links to besides the home page, as blog:<slug> or home:#<section>
+#     (HOME_SECTIONS in scripts/blog/rules.mjs), e.g. [blog:enlace-para-resenas-en-google, home:#reglas]
+#
+# These starter briefs were written on 2026-12-11 from PROJECT.md, docs/marca/ and the questions
+# owners ask about reviews, WITHOUT keyword research yet (researched: false, keyword_source:
+# free-signals, keyword_volume_es: null). The per-article research pass (pipeline.md Step 2)
+# checks each one against live search results before writing, and the first RESEARCH run
+# refines, re-scores or archives them. None repeats the question of the four launch posts.
+# No brief may need a price, the review panel, texts sent by ReviewsPR, or asking for Yelp reviews.
+
+briefs:
+  # ---- The four launch posts, written by hand (batch lanzamiento-2026-12); here so planning
+  # ---- counts them per category. Their dates are in their own front matter.
+  - key: enlace-para-resenas-en-google
+    status: published
+    post: enlace-para-resenas-en-google
+    category: pedir-resenas
+    cluster: pedir-resenas
+    notes: "Launch post (batch lanzamiento-2026-12): how to get the Google review link."
+
+  - key: como-pedir-resenas-a-clientes
+    status: published
+    post: como-pedir-resenas-a-clientes
+    category: pedir-resenas
+    cluster: pedir-resenas
+    notes: "Launch post (batch lanzamiento-2026-12): how to ask customers for a review."
+
+  - key: como-responder-resenas-negativas-en-google
+    status: published
+    post: como-responder-resenas-negativas-en-google
+    category: responder-resenas
+    cluster: responder-resenas
+    notes: "Launch post (batch lanzamiento-2026-12): answering a bad review."
+
+  - key: descuento-a-cambio-de-resena
+    status: published
+    post: descuento-a-cambio-de-resena
+    category: reglas-resenas
+    cluster: reglas-resenas
+    notes: "Launch post (batch lanzamiento-2026-12): why a discount for a review breaks Google's and the FTC's rules."
+
+  # ---- Pedir reseñas ----
+  - key: cuantas-resenas-necesita-un-negocio
+    status: briefed
+    category: pedir-resenas
+    cluster: pedir-resenas
+    pillar: true
+    priority: 1
+    headline_es: "¿Cuántas reseñas necesita tu negocio en Google? Y cómo llegar ahí pidiéndole a todos"
+    primary_keyword_es: cuántas reseñas necesita un negocio
+    secondary_keywords_es: ["cómo conseguir más reseñas en google", "conseguir reseñas en google", "más reseñas para mi negocio"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "Sees the competitor with many more reviews and wants to know how many is enough, and how to get there."
+    funnel_stage: problem-aware
+    topic_type: pillar guide
+    pain_point: "A good business looks small next to the one down the street with far more reviews; customers leave happy and nobody asks them (brand context, PROJECT.md)."
+    questions: ["¿Hay un número de reseñas que Google pida?", "¿Importa más el total o que sean recientes?", "¿Cómo comparo mi negocio con los de mi pueblo?", "¿Qué hago para que lleguen todas las semanas?"]
+    angle: "There is no magic number, and the post says so: no invented thresholds or percentages. The useful comparison is the businesses a customer sees next to yours in Maps for the same search, and how recent their reviews are. Then the whole cluster in one place: the review link, asking everyone the same way, the counter, WhatsApp with consent, staff. Google's own help page on local results (support.google.com) says review count and score are part of prominence: quote only what the page says."
+    notes: "PILLAR CANDIDATE for pedir-resenas. Before writing, read content/blog/: if a launch post already has pillar: true in pedir-resenas, set this brief to pillar: false and write it as a spoke on the 'how many' question only (900-1400 words). As the pillar (1600-2400 words): link every published spoke in the cluster (enlace-para-resenas-en-google, como-pedir-resenas-a-clientes and any later ones). Never a number of reviews as a target or a promise."
+    researched: false
+
+  - key: codigo-qr-para-resenas-de-google
+    status: briefed
+    category: pedir-resenas
+    cluster: pedir-resenas
+    pillar: false
+    priority: 2
+    headline_es: "Un código QR para tus reseñas de Google: cómo hacerlo, imprimirlo y dónde ponerlo"
+    primary_keyword_es: código qr para reseñas de google
+    secondary_keywords_es: ["qr para reseñas google", "código qr reseñas", "qr de google reviews"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "Has the review link (or wants it) and wants a printed QR on the counter, the tables or the receipt."
+    funnel_stage: solution-aware
+    pain_point: "Printed a QR that opened the wrong page, or one so small nobody scans it; doesn't know where people actually stop to scan."
+    questions: ["¿El QR tiene que abrir directo la página de reseñas?", "¿De qué tamaño lo imprimo?", "¿Dónde lo pongo para que lo escaneen?", "¿Cómo pruebo que funciona antes de imprimir 50?"]
+    angle: "Practical and local: start from the direct review link (link the launch post enlace-para-resenas-en-google for how to get it, don't repeat it), test the QR on two phones before printing, size and contrast, the places customers actually wait (the counter where they pay, the table when the check comes, the bag). Ask everyone the same way, nothing on the sign about stars or 'si te gustó'. The stand is the same idea with a chip too: one sentence at the end."
+    notes: "Overlap check: enlace-para-resenas-en-google covers getting the link; this one is the printed QR and where it goes. Link it in the first 150 words. Google's own help page on the review link (support.google.com) is the source for how the link is made."
+    researched: false
+
+  - key: pedir-resenas-por-whatsapp
+    status: briefed
+    category: pedir-resenas
+    cluster: pedir-resenas
+    pillar: false
+    priority: 3
+    headline_es: "Cómo pedir reseñas por WhatsApp sin molestar a tus clientes"
+    primary_keyword_es: pedir reseñas por whatsapp
+    secondary_keywords_es: ["mensaje para pedir reseñas por whatsapp", "mensaje para pedir reseña en google", "enviar link de reseña por whatsapp"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "Already talks to customers on WhatsApp and wants a message that asks for the review without sounding like spam."
+    funnel_stage: solution-aware
+    pain_point: "Owners answer customers from WhatsApp all day; sending the review link feels pushy, and they don't know what to write."
+    questions: ["¿Qué le escribo al cliente?", "¿Le puedo escribir a cualquiera que tenga en el celular?", "¿Cuándo lo mando?", "¿Y si no contesta?"]
+    angle: "Only to customers who wrote first or agreed to messages (consent, said plainly); the same message to everyone after the visit, never only to the happy ones; one message, no reminders chain. A ready example message in Puerto Rican Spanish with the review link, and what not to add (no discount, no 'si te gustó'). Cite faq.whatsapp.com or business.whatsapp.com for how WhatsApp Business labels or quick replies work, only as the help page says."
+    notes: "Overlap check: como-pedir-resenas-a-clientes covers asking in general; this one is the WhatsApp message itself, with consent. ReviewsPR sends no messages: the owner sends them from their own WhatsApp. Never mention texts sent by ReviewsPR or the review panel."
+    researched: false
+
+  - key: resenas-google-facebook-o-yelp
+    status: briefed
+    category: pedir-resenas
+    cluster: pedir-resenas
+    pillar: false
+    priority: 4
+    headline_es: "¿Reseñas en Google, Facebook o Yelp? Dónde pedirlas primero"
+    primary_keyword_es: reseñas en google o facebook
+    secondary_keywords_es: ["dónde pedir reseñas", "reseñas de facebook o google", "reseñas en yelp"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "Has reviews scattered on Google, Facebook and maybe Yelp, and wonders where to send customers."
+    funnel_stage: problem-aware
+    pain_point: "Customers leave reviews on the Facebook page and the owner isn't sure they help on Google."
+    questions: ["¿Las reseñas de Facebook cuentan en Google?", "¿Puedo pasar mis reseñas de Facebook a Google?", "¿Debo pedir reseñas en Yelp?", "¿Dónde pido primero?"]
+    angle: "One place to ask, Google, because that's where people search a business by name and on Maps; Facebook recommendations stay where they are (answer them too); never copy a review from one platform to another. Yelp: watch it and answer there, but don't ask for Yelp reviews."
+    notes: "Yelp rule (PROJECT.md): track Yelp, never ask. yelp.com is NOT in the citation domains, so the post can't link Yelp's own page: say only that Yelp asks businesses not to request reviews if research confirms it on Yelp's site, without a link, or ask Salvador to add the domain to CITATION_DOMAINS (scripts/blog/rules.mjs) and citation_domains first. Facebook's recommendations: cite www.facebook.com help pages only as they say."
+    researched: false
+
+  # ---- Responder reseñas ----
+  - key: responder-resenas-positivas
+    status: briefed
+    category: responder-resenas
+    cluster: responder-resenas
+    pillar: false
+    priority: 1
+    headline_es: "Cómo responder una reseña positiva sin sonar a copia y pega"
+    primary_keyword_es: cómo responder una reseña positiva
+    secondary_keywords_es: ["responder reseñas positivas", "ejemplos de respuestas a reseñas positivas", "cómo contestar una buena reseña"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "Gets good reviews and either doesn't answer them or answers 'Gracias' to all; wants better replies without spending the day on it."
+    funnel_stage: solution-aware
+    pain_point: "No time to answer; every reply sounds the same; doesn't know if answering the good ones matters."
+    questions: ["¿Vale la pena contestar las reseñas buenas?", "¿Qué le pongo además de gracias?", "¿Uso el nombre del cliente?", "¿Cada cuánto contesto?"]
+    angle: "Short, specific, in the owner's voice: thank by name, mention the one thing they said (the café, the corte), invite them back, no sales pitch, no keyword stuffing. Three example replies for a café, a barbería and a taller, written natively. Google's help page on replying to reviews (support.google.com) for how and where to reply."
+    notes: "Overlap check: como-responder-resenas-negativas-en-google covers bad reviews; link it. Voice reference: docs/marca/voz.md, 'Replies to reviews' row. Never mention the review panel or AI replies."
+    researched: false
+
+  - key: resena-falsa-de-la-competencia
+    status: briefed
+    category: responder-resenas
+    cluster: responder-resenas
+    pillar: false
+    priority: 2
+    headline_es: "Una reseña falsa, y sospechas de la competencia: qué hacer en Google"
+    primary_keyword_es: reportar reseña falsa en google
+    secondary_keywords_es: ["reseña falsa de la competencia", "cómo eliminar una reseña falsa de google", "reseña falsa google"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "Got a one-star review from someone who was never a customer and suspects a competitor."
+    funnel_stage: problem-aware
+    pain_point: "A review from a stranger that doesn't match any visit; the owner feels powerless and wants it gone."
+    questions: ["¿Google borra una reseña falsa?", "¿Cómo la reporto?", "¿Le contesto mientras tanto?", "¿Pago a alguien para que la quite?"]
+    angle: "Calm, step by step: check it really isn't a customer, report it through Google's own process (support.google.com, the review policy and the flag or the reviews management tool), answer once, calmly and briefly, for the next customer who reads it, and never accuse a competitor in public. Don't pay removal services. More real reviews from asking everyone make one false review weigh less."
+    notes: "Only what Google's help pages say about reporting and appeals; no promise that it will be removed. Overlap check: como-responder-resenas-negativas-en-google covers answering a bad review from a real customer; link it."
+    researched: false
+
+  - key: responder-resena-en-ingles
+    status: briefed
+    category: responder-resenas
+    cluster: responder-resenas
+    pillar: false
+    priority: 3
+    headline_es: "Te dejaron una reseña en inglés: cómo contestarla bien"
+    primary_keyword_es: responder reseña en inglés
+    secondary_keywords_es: ["contestar reseña en inglés", "reseñas en inglés de turistas", "responder reseñas en otro idioma"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "A tourist or a customer from the States left a review in English; the owner isn't sure whether to answer in English or Spanish."
+    funnel_stage: solution-aware
+    pain_point: "Doesn't feel confident writing in English and leaves the review unanswered."
+    questions: ["¿Contesto en inglés o en español?", "¿Y si mi inglés no es perfecto?", "¿Google traduce las reseñas?", "¿Le pongo las dos?"]
+    angle: "Answer in the language the review was written in, short and simple; it's fine to keep it to two plain sentences. Example replies in English kept to the minimum and clearly marked as the reply to paste, the rest of the post in Spanish. Google's help page on reviews and translation (support.google.com) only as it says."
+    notes: "The post is in Spanish; only the sample replies are in English, as quoted text. The editor and the Spanish reviewer must not flag the quoted English replies. Check scripts/blog/rules.mjs: nothing there rejects English inside a quote."
+    researched: false
+
+  - key: cliente-amenaza-con-mala-resena
+    status: briefed
+    category: responder-resenas
+    cluster: responder-resenas
+    pillar: false
+    priority: 4
+    headline_es: "Un cliente te amenaza con una mala reseña: qué hacer y qué no"
+    primary_keyword_es: cliente amenaza con mala reseña
+    secondary_keywords_es: ["amenaza de mala reseña", "chantaje con reseña negativa", "cliente amenaza con reseña negativa en google"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "A customer says 'te voy a dejar una reseña mala' unless they get a refund, a discount or something free."
+    funnel_stage: problem-aware
+    pain_point: "Owners feel cornered: give in and lose money, or refuse and get the bad review."
+    questions: ["¿Le doy lo que pide para que no la ponga?", "¿Google hace algo con eso?", "¿Cómo le contesto en el momento?", "¿Y si ya la puso?"]
+    angle: "Separate the complaint from the threat: fix a real problem the same way you'd fix it for anyone, but never trade anything for a review or for not leaving one. Keep what the person wrote (screenshots). If Google has a way to report review extortion, explain it as its help page does; if it already posted, reply calmly once. Asking every customer means one angry review doesn't decide your rating."
+    notes: "Verify on support.google.com whether Google has a reporting form for reviews used as extortion before saying it exists; if it doesn't, leave it out. No legal advice. Overlap check: link como-responder-resenas-negativas-en-google."
+    researched: false
+
+  # ---- Reglas de las reseñas ----
+  - key: empleados-y-resenas-de-google
+    status: briefed
+    category: reglas-resenas
+    cluster: reglas-resenas
+    pillar: false
+    priority: 1
+    headline_es: "Tus empleados y las reseñas de Google: qué pueden hacer y qué no"
+    primary_keyword_es: empleados pueden dejar reseñas en google
+    secondary_keywords_es: ["empleados pidiendo reseñas", "reseñas de empleados google", "pueden los empleados reseñar su negocio"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: [home:#reglas]
+    reader_intent: "Wants staff to help get reviews and isn't sure what Google allows: can they ask, can they review, can there be a bonus."
+    funnel_stage: consideration
+    pain_point: "Staff forget to ask, or ask only the customers who look happy; the owner thinks of a bonus per review."
+    questions: ["¿Mis empleados pueden pedir reseñas?", "¿Pueden dejarle una reseña al negocio?", "¿Les puedo dar un bono por reseña?", "¿Qué les digo que digan?"]
+    angle: "Staff may ask, the same way to every customer; staff and family don't review the business (Google's conflict-of-interest rule, support.google.com); no quotas, contests or bonuses per review. What staff say: one short line and point at the stand or the QR, nothing more."
+    notes: "Cite Google's prohibited and restricted content policy for reviews (support.google.com) for conflict of interest; the FTC (www.ftc.gov) only if its page speaks to it. Overlap check: descuento-a-cambio-de-resena covers rewards to customers; this one is staff. Link it."
+    researched: false
+
+  # ---- Perfil de Google ----
+  - key: resenas-de-google-desaparecieron
+    status: briefed
+    category: perfil-de-google
+    cluster: perfil-de-google
+    pillar: false
+    priority: 1
+    headline_es: "Mis reseñas de Google desaparecieron: por qué pasa y qué puedes hacer"
+    primary_keyword_es: mis reseñas de google desaparecieron
+    secondary_keywords_es: ["por qué desaparecen las reseñas de google", "reseñas de google borradas", "google borró mis reseñas"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "A review a customer swears they left isn't showing, or the total went down."
+    funnel_stage: problem-aware
+    pain_point: "Real reviews vanish or never show up, and nobody at Google explains why (owner threads seen by Estable's research, 2026-10-26)."
+    questions: ["¿Por qué Google quita reseñas reales?", "¿La reseña se puede recuperar?", "¿Hice algo mal al pedirlas?", "¿Cómo evito que pase?"]
+    angle: "Only the reasons Google's own help pages give (its spam and policy filters, reviews that break the policy, the reviewer's account), no guesses dressed as facts. What the owner controls: ask everyone the same way, no rewards, no asking many people at once from the same place or device if Google advises against it, don't write reviews for customers. How to ask Google through its own process."
+    notes: "Every reason must come from support.google.com; owner theories from forums may be quoted as 'muchos dueños cuentan que', never as fact. No promise that a review comes back."
+    researched: false
+
+  - key: no-puedo-responder-resenas-en-google
+    status: briefed
+    category: perfil-de-google
+    cluster: perfil-de-google
+    pillar: false
+    priority: 2
+    headline_es: "No puedes contestar tus reseñas de Google: casi siempre es la verificación"
+    primary_keyword_es: no puedo responder reseñas en google
+    secondary_keywords_es: ["no me deja responder reseñas google", "perfil de google no verificado", "verificar perfil de empresa en google"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "Tries to answer a review and the option isn't there, or the profile says it isn't verified."
+    funnel_stage: problem-aware
+    pain_point: "Google won't verify the business, and without it the owner can't reply (Estable's research, 2026-11-22: verification videos rejected two and three times)."
+    questions: ["¿Por qué no me sale la opción de responder?", "¿Cómo sé si mi perfil está verificado?", "¿Qué hago si Google rechaza el video?", "¿Alguien más puede contestar por mí?"]
+    angle: "Check who manages the profile and whether it's verified, step by step from Google's help pages; what verification asks for; what to do when it's rejected; adding a manager instead of sharing a password. Estable Studio's blog covers verification in depth: link estable.studio only if a published page there answers it."
+    notes: "Cite support.google.com (verification and managing users). estable.studio is an allowed citation (sister site, same owner); check the exact page exists before linking. Never mention the review panel."
+    researched: false
+
+  - key: como-se-calcula-el-promedio-de-estrellas
+    status: briefed
+    category: perfil-de-google
+    cluster: perfil-de-google
+    pillar: false
+    priority: 3
+    headline_es: "Cómo calcula Google tu promedio de estrellas"
+    primary_keyword_es: cómo se calcula el promedio de estrellas en google
+    secondary_keywords_es: ["promedio de estrellas google", "calificación de google cómo se calcula", "por qué mi promedio en google no cuadra"]
+    keyword_volume_es: null
+    keyword_source: free-signals
+    links: []
+    reader_intent: "Did the math on their reviews and the stars Google shows don't match; wonders how one bad review moves the average."
+    funnel_stage: problem-aware
+    pain_point: "Fear that one bad review ruins the rating; confusion when the number doesn't add up."
+    questions: ["¿Google saca un promedio simple?", "¿Por qué mi cuenta no cuadra con la de Google?", "¿Cuánto me baja una reseña mala?", "¿Cómo subo el promedio sin romper las reglas?"]
+    angle: "Only if Google documents how the rating is calculated: say exactly what its help page says, and do the arithmetic of a simple example clearly labeled as an example. The honest way up: ask every customer, so the rating reflects everyone and not only the angriest."
+    notes: "CONDITIONAL: research must find a support.google.com page that explains how the rating is calculated. If there is none, archive this brief (status: archived, with the reason); don't write a post that guesses. Example arithmetic is fine; no invented averages for real businesses."
+    researched: false

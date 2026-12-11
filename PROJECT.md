@@ -23,6 +23,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 |---|---|
 | ~~Name LlegaPR, domain llegapr.com.~~ llegapr.com was never registered (registry check 2026-12-11). | 2026-12-10 |
 | **Renamed to ReviewsPR.** The owner bought **reviewspr.com**; Instagram and Facebook @reviewspr looked free (TikTok @reviewspr is taken by an unused account). Products follow the brand: Stand ReviewsPR, Postal ReviewsPR, Plan ReviewsPR. QR line is now "Escanea y reseña." The logo keeps the refined tap pin; the wordmark is "Reviews" bold + "PR" italic. Risk: a local seller already uses @nfc_reviewspr on Instagram, so the name can be confused with theirs (see docs/marca/competencia.md). The repository keeps its old name. | 2026-12-11 |
+| **Blog and social like Estable Studio (2026-12-11):** Spanish blog at reviewspr.com/blog (Markdown in `content/blog/`, SEO tags, sitemap, RSS, llms.txt) and Instagram + Facebook posts fed to Make from `/social/*.xml`, written by scheduled Claude Routines and merged when Checks pass. Same rules as the site: no prices, no incentives, no review gating, no panel. | 2026-12-11 |
 | A **review tool for any business** in Puerto Rico. | 2026-12-10 |
 | **Its own business**, separate from Estable Studio (same owner). | 2026-12-10 |
 | Messages to customers and owners are **text (SMS) only**. No WhatsApp. | 2026-12-10 |

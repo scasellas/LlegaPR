@@ -1,0 +1,189 @@
+# pipeline.config.yaml — written by the SETUP interview, read by every RUN.
+# Plain values only. NO secrets in this file (they live in secrets.env).
+# Anything in <angle brackets> is filled in during setup.
+
+config_version: 1
+changelog:
+  - "<YYYY-MM-DD>: initial setup via interview"
+
+pipeline:
+  slug: <daily-articles-brand>          # kebab-case; also the pipeline home folder name
+  articles_per_run: 1
+  schedule: "daily 10:00 local"         # informational; the scheduler owns the real time
+  runs_locally: true                    # if true, a sleeping machine = no article that day
+  secrets_file: secrets.env
+
+brand:
+  name: <Brand>
+  legal_line: <"Operated by X, LLC, license #123">   # verbatim trust line, or "" if none
+  site_url: <https://www.example.com>                # canonical host
+  routes:
+    primary: /blog/{slug}
+    translations: {}                                 # e.g. { fr: /blog/fr/{slug} }
+  product_truth: >
+    <2-5 sentences on how the product actually works. Articles must never
+    contradict this.>
+
+audience:
+  who: >
+    <Real reader: situation, age range, region, what they already know,
+    how they see themselves.>
+  never_do: []        # e.g. ["talk down to them", "use internal jargon"]
+
+voice:
+  summary: <"calm certainty: outcome + proof + instruction">
+  principles: []      # short sentences, e.g. "blame the opaque system, never the reader"
+  cta: <"Soft invitation to talk with a <Brand> specialist">
+  trust_signals: []   # real, verifiable ones only
+  invent_trust_signals: false   # never make up license numbers, awards, stats
+
+positioning:
+  rules: []           # e.g. "never sell on price alone; sell the full picture"
+  competitors: never_name        # never_name | allow_generic | allow_named
+  citation_domains: []           # the ONLY domains inline links may point to
+  citation_notes: ""             # e.g. "industry standards may be named in prose but not linked"
+
+compliance:
+  regulated: false
+  rules: []           # e.g. "no guaranteed outcomes", "no current market prices"
+  banned_topics: []   # topics never to pick, e.g. "price forecasts"
+  internal_stat_footnote: ""     # e.g. "Median across recent <Brand> plans"
+  site_injects_disclaimer: true  # if true, never paste the legal disclaimer into bodies
+
+style:
+  banned_words: [unlock, leverage, transformative, seamless, empower, streamline, foster, cultivate, harness, delve]
+  banned_word_exceptions: []     # proper product names that contain a banned word
+  banned_constructions:
+    - em dashes
+    - "not X, not Y, just Z"
+    - fake urgency or scarcity
+    - inline-header bullet lists (bold label, colon, sentence)
+  banned_frames: []              # e.g. "simple/easy/fast", "you deserve", "game-changer"
+  humanize: true                 # run /humanizer (or a manual pass) on every draft
+
+article:
+  words: [1500, 2200]
+  format: markdown               # clean Markdown only; no inline HTML
+  faq_questions: [4, 6]
+  sources: [4, 8]
+  prefer_sources_from_year: <YYYY>
+  limits:
+    title: 200
+    excerpt: 500
+    content: 200000
+    meta_title: 60
+    meta_description: 155
+  slug_pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+  author_id: null                # null = no byline
+  # seo:                         # optional: exact keyword placement and money-page links
+  #   keyword_in: [meta_title, meta_description, first_paragraph, one_h2]
+  #   home_link: { href: "/", anchor: "<the home page's target keyword>" }
+  #   page_link: { <category-a>: "<the service page this category links to>" }
+
+categories:
+  weighted:                      # picked by weighted random with variety rule
+    - { slug: <category-a>, weight: 3 }
+    - { slug: <category-b>, weight: 2 }
+  reserved:                      # optional: guaranteed days for starved categories
+    days: []                     # e.g. [mon, fri]
+    slugs: []
+  scope_notes: {}                # slug: "what this category may and may not cover"
+  overlap_window_days: 21        # skip briefs answering the same question as a recent post
+  backlog_watch_threshold: 5     # warn when a weighted category has fewer briefs than this
+  clusters_hint: []              # optional starter list of cluster tags
+
+languages:
+  primary: en
+  translations: []
+  # - code: fr
+  #   locale: fr-FR
+  #   model: haiku                # haiku | same-as-main
+  #   title_case: sentence        # sentence | title
+  #   keep_verbatim: [<product names>, <agency or standard names>]
+  #   glossary: { "pricing plan": "formule tarifaire", "free trial": "essai gratuit" }
+  #   forbidden: []   # words that signal a known mistranslation
+
+database:
+  provider: supabase
+  project_ref: <project-ref>     # the connector must be pinned to this
+  schema: public
+  tables: { articles: articles, briefs: content_briefs, categories: categories }
+  translation_column_suffix: "_{code}"   # e.g. title_fr
+  column_map: {}                 # standard name -> your column, e.g. { reader_intent: user_intent }
+  completeness_trigger: true     # DB rejects status='published' unless all fields are set
+  body_chunk_kb: 5               # append bodies in plain-text chunks of about this size
+
+images:
+  provider: unsplash
+  allowed_host: images.unsplash.com   # the ONLY host the site renders
+  forbidden_hosts: [plus.unsplash.com, images.pexels.com, pixabay.com]
+  not_before: <YYYY-01-01>
+  url_format: "https://images.unsplash.com/photo-{id}?w=1200&q=80"
+  unique: true
+  prefer: "photos that carry the article's idea over generic stock scenes"
+  api_rate_note: "demo tier = 50 requests/hour"
+
+publish:
+  revalidate:
+    enabled: false
+    path: /api/revalidate
+    secret_header: x-revalidate-secret
+    body_template: '{"type":"INSERT","table":"articles","record":{"slug":"{slug}","language":"{lang}"}}'
+    expect: '"revalidated":true'
+  serves_from_db_on_request: true   # if true, a failed revalidate is a warning, not a failure
+  verify_live_routes: true
+
+backlog:
+  headline_csv: ""               # optional file in the pipeline home
+  invent_when_empty: true        # invent one topic only if no brief and no CSV row fits
+
+hub_spoke:
+  enabled: true
+  pillar_words: [3000, 4500]
+  min_spokes: 4                  # fewer viable spokes = fold into a neighbouring cluster
+  spokes_per_hub: [8, 15]
+  publish_hub_first: true
+  max_open_hubs: 2               # per category: hubs live but below min_spokes
+  sibling_links: [2, 3]
+  max_link_edits_per_run: 3      # existing articles edited to add links
+
+research:
+  audience_file: audience-research.md
+  refresh_every_days: 30          # RESEARCH mode reruns pain points + keywords on this cadence
+  last_research: null             # set by RESEARCH/SETUP
+  per_article_serp_check: true    # Step 1e: 2-4 searches per article before writing
+  tools: []                       # e.g. [search_console, dataforseo]; keys in secrets.env
+  sources: [operator_notes, reddit, forums, category_reviews, people_also_ask, autocomplete]
+  regulator_complaints: ""        # e.g. "<regulator> complaint database" for regulated industries
+  priority_formula: "demand x business_value x winnability x pain_intensity (each 1-5)"
+  locale_for_serp: en-US
+  # ranking_check:                # optional, needs Search Console: retune meta titles of articles stuck at 8-30
+  #   every_days: 28
+  #   last_run: null
+  #   window: last_3_months
+  #   position: [8, 30]
+  #   min_impressions: 10
+  #   min_age_days: 28
+  #   max_posts: 3
+  #   leave_retuned_days: 60
+
+install:
+  source: { repo: "", path: "" }    # where the skill/config live, e.g. a GitHub repo
+  secrets:
+    - { key: UNSPLASH_ACCESS_KEY, where: "Unsplash developer account > Your apps > Access Key" }
+    - { key: REVALIDATE_SECRET, where: "<host> project settings > Environment Variables" }
+  plain_env: { DEPLOY_URL: "<https://www.example.com>" }
+  files: []                         # e.g. [headline-library.csv]
+  connector:
+    type: supabase
+    pinned_url: "https://mcp.supabase.com/mcp?project_ref=<project-ref>&features=database,docs"
+  routine:
+    name: <daily-articles-brand>
+    cadence: daily
+    time: "10:00"
+    connected_folder: pipeline_home   # pipeline_home | empty; never a path that doesn't exist
+  delivery: skill                   # skill | compiled_prompt (if routines can't load skills)
+
+security:
+  rls_check: true                # warn if any public table has RLS off or anon write grants
+  expected_anon_select: [articles, categories]

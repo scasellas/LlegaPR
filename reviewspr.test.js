@@ -120,7 +120,11 @@ test('página principal, enlace desconocido y robots.txt', async () => {
     assert.equal(res.status, 404);
     assert.match(await res.text(), /Este enlace no existe o ya terminó\./);
   }
-  assert.equal(await (await visitar(DB, '/robots.txt')).text(), 'User-agent: *\nAllow: /$\nDisallow: /\n');
+  const robots = await (await visitar(DB, '/robots.txt')).text();
+  assert.match(robots, /^Allow: \/\$$/m);
+  assert.match(robots, /^Allow: \/blog$/m);
+  assert.match(robots, /^Disallow: \/$/m);
+  assert.match(robots, /^Sitemap: https:\/\/reviewspr\.com\/sitemap\.xml$/m);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM visits').get().n, 0);
 
   // Las consultas del reporte corren contra el esquema.
@@ -450,4 +454,77 @@ test('la revisión diaria encuentra entregas perdidas y saca del conteo a quien 
     assert.deepEqual(pedidas, ['https://api.easypost.com/v2/trackers/trk_1']);
     assert.deepEqual(db.prepare('SELECT business FROM places ORDER BY business').all().map((r) => r.business), ['cafe', 'pedido-1042']);
   } finally { globalThis.fetch = fetchReal; }
+});
+
+import { POSTS } from './generado/contenido.js';
+import { loadPosts } from './scripts/blog/posts.mjs';
+import { itemsDelCanal, feedTodos, itemJson } from './redes.js';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+test('el blog: lista, cada post con sus datos para Google, sitemap y llms.txt', async () => {
+  const { db, DB } = nuevaBase();
+  assert.ok(POSTS.length > 0, 'hay posts');
+  const lista = await (await visitar(DB, '/blog')).text();
+  const sitemap = await (await visitar(DB, '/sitemap.xml')).text();
+  const llms = await (await visitar(DB, '/llms.txt')).text();
+  for (const p of POSTS) {
+    assert.ok(lista.includes(`href="${p.path}"`), `${p.key} está en /blog`);
+    assert.ok(sitemap.includes(`<loc>https://reviewspr.com${p.path}</loc><lastmod>${p.date}</lastmod>`), `${p.key} está en el sitemap`);
+    assert.ok(llms.includes(`https://reviewspr.com${p.path}`), `${p.key} está en llms.txt`);
+    const res = await visitar(DB, p.path);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes(`<link rel="canonical" href="https://reviewspr.com${p.path}">`));
+    assert.ok(html.includes('"@type":"BlogPosting"') && html.includes('"@type":"BreadcrumbList"'));
+    if (p.faq.length) assert.ok(html.includes('"@type":"FAQPage"'));
+    assert.ok(html.includes('La respuesta corta'));
+    assert.doesNotMatch(html, /<\/script>[^]*<script type="application\/ld\+json">[^]*<\/script>[^]*<script type="application\/ld\+json">/);
+  }
+  assert.ok(sitemap.includes('<loc>https://reviewspr.com/</loc>'));
+  assert.equal((await visitar(DB, '/blog/no-existe')).status, 404);
+  const barra = await visitar(DB, '/blog/');
+  assert.equal(barra.status, 301);
+  assert.equal(barra.headers.get('location'), 'https://reviewspr.com/blog');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM visits').get().n, 0);
+});
+
+test('la revisión de posts rechaza precios, rayas, HTML, enlaces rotos y fuentes no permitidas', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'blog-'));
+  const relleno = Array.from({ length: 300 }, () => 'palabra').join(' ');
+  writeFileSync(join(dir, 'malo.md'), `---
+date: 2026-12-11
+cluster: pedir-resenas
+slug: malo
+title: "Un título — con raya"
+description: "Desc"
+excerpt: "Ext"
+summary: "Resumen"
+---
+
+${relleno} Cuesta $57. <b>html</b> [roto](/blog/no-existe) [fuente](https://ejemplo.com/x) [sec](/#nada)
+`);
+  assert.throws(() => loadPosts(pathToFileURL(dir + '/')), (e) =>
+    /mentions a price/.test(e.message) && /uses "—"/.test(e.message) && /HTML/.test(e.message) &&
+    /doesn't exist/.test(e.message) && /ejemplo\.com/.test(e.message) && /home section/.test(e.message));
+});
+
+test('los feeds de redes: solo lo de hoy o antes, un id por canal y día, JSON listo para Make', () => {
+  const posts = [{
+    key: '2026-12-12-x', date: '2026-12-12', kind: 'blog', slides: ['a-1.jpg', 'a-2.jpg'], alt: 'Alt', link: 'https://reviewspr.com/blog/x',
+    media: { 'a-1.jpg': 10, 'a-2.jpg': 20 },
+    versions: [{ channel: 'instagram', lang: 'es', text: 'Hola\nlink en la bio' }, { channel: 'facebook', lang: 'es', text: 'Hola https://reviewspr.com/blog/x' }],
+  }];
+  assert.equal(itemsDelCanal('instagram', '2026-12-11', posts).length, 0);
+  const [ig] = itemsDelCanal('instagram', '2026-12-12', posts);
+  assert.equal(ig.guid, 'reviewspr-instagram-2026-12-12');
+  assert.equal(ig.format, 'carousel');
+  const todo = feedTodos('2026-12-12', posts);
+  assert.match(todo, /<category>facebook<\/category>/);
+  assert.match(todo, /length="20"/);
+  const fb = JSON.parse(itemJson('reviewspr-facebook-2026-12-12', '2026-12-12', posts));
+  assert.deepEqual(fb.publish.photos.map((f) => f.url), ['https://reviewspr.com/social/a-1.jpg', 'https://reviewspr.com/social/a-2.jpg']);
+  assert.equal(JSON.parse(itemJson('reviewspr-instagram-2026-12-12', '2026-12-12', posts)).publish.images.length, 2);
 });

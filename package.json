@@ -4,11 +4,17 @@
   "private": true,
   "description": "ReviewsPR: enlaces cortos con QR para pedir reseñas en Google.",
   "type": "module",
-  "engines": { "node": ">=22.5" },
+  "engines": {
+    "node": ">=22.5"
+  },
   "scripts": {
-    "test": "node --test --no-warnings",
+    "build": "node scripts/build.mjs",
+    "check:posts": "node scripts/check-posts.mjs",
+    "check:social": "node scripts/check-social.mjs",
+    "test": "node scripts/build.mjs && node --test --no-warnings",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "render:post": "node brand/render-post.mjs",
     "nuevo": "node scripts/nuevo.js",
     "reporte": "wrangler d1 execute reviewspr --remote --file reporte.sql"
   },
@@ -16,6 +22,8 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "wrangler": "^4"
+    "marked": "^18.4.1",
+    "wrangler": "^4",
+    "yaml": "^2.9.1"
   }
 }

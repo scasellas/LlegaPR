@@ -9,6 +9,8 @@ import { paginaEntrar } from './entrar.js';
 import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
 import { recibirPedido, recibirAvisoTapTag } from './pedidos.js';
 import { recibirAvisoEasyPost, revisarEntregas } from './entregas.js';
+import { ROBOTS, buscarPost, llms, paginaBlog, paginaPost, rssBlog, sitemap } from './blog.js';
+import { CANALES, feedCanal, feedTodos, itemJson, vistaPrevia } from './redes.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
 const NO_EXISTE = 'Este enlace no existe o ya terminó.';
@@ -46,11 +48,34 @@ export default {
 
     const partes = url.pathname.toLowerCase().split('/').filter(Boolean);
     if (partes.length === 0) return html(paginaPrincipal());
-    if (url.pathname === '/robots.txt') {
-      // Los buscadores indexan solo la página principal.
-      return new Response('User-agent: *\nAllow: /$\nDisallow: /\n', {
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      });
+    // Los buscadores ven la página principal y el blog (blog.js); los enlaces cortos y el panel, no.
+    if (url.pathname === '/robots.txt') return texto(ROBOTS, 'text/plain');
+    if (url.pathname === '/sitemap.xml') return texto(sitemap(), 'application/xml');
+    if (url.pathname === '/llms.txt') return texto(llms(), 'text/plain');
+    if (partes[0] === 'blog') {
+      // Una sola dirección por página: /blog y /blog/<slug>, en minúsculas y sin barra al final.
+      const canonica = partes.length === 1 ? '/blog' : `/blog/${partes[1]}`;
+      if (partes.length <= 2 && url.pathname !== canonica) {
+        url.pathname = canonica;
+        return Response.redirect(url.toString(), 301);
+      }
+      if (partes.length === 1) return html(paginaBlog());
+      if (partes.length === 2 && partes[1] === 'rss.xml') return texto(rssBlog(), 'application/rss+xml');
+      const post = partes.length === 2 ? buscarPost(partes[1]) : null;
+      return post ? html(paginaPost(post)) : html(paginaBlog(), 404);
+    }
+    // Los feeds que Make lee para publicar en Instagram y Facebook (redes.js). Las imágenes
+    // (/social/<archivo>.jpg) las sirve Cloudflare desde public/social/ sin pasar por aquí.
+    if (partes[0] === 'social') {
+      if (url.pathname === '/social/all.xml') return texto(feedTodos(), 'application/rss+xml', 'no-store');
+      const canal = /^\/social\/([a-z]+)\.xml$/.exec(url.pathname)?.[1];
+      if (CANALES.includes(canal)) return texto(feedCanal(canal), 'application/rss+xml', 'no-store');
+      const item = /^\/social\/items\/([a-z0-9-]+)\.json$/.exec(url.pathname)?.[1];
+      const json = item && itemJson(item);
+      if (json) return texto(json, 'application/json', 'no-store');
+      const vista = partes[1] === 'preview' && partes.length === 3 && vistaPrevia(partes[2]);
+      if (vista) return html(vista);
+      return html(paginaPrincipal(NO_EXISTE), 404);
     }
     if (partes[0] === 'panel') {
       // Suscribirse al panel ($29 al mes), fuera del embudo. La enlaza el correo de la primera semana.
@@ -130,6 +155,12 @@ function dispositivo(ua) {
 function reenviar(a) {
   // 302 sin caché: cada visita pasa por aquí y se cuenta.
   return new Response(null, { status: 302, headers: { Location: a, 'Cache-Control': 'no-store' } });
+}
+
+function texto(cuerpo, tipo, cache = 'public, max-age=300') {
+  return new Response(cuerpo, {
+    headers: { 'Content-Type': `${tipo}; charset=utf-8`, 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' },
+  });
 }
 
 function html(cuerpo, status = 200) {

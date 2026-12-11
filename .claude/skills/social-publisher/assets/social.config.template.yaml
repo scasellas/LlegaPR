@@ -1,0 +1,74 @@
+# social.config.yaml — written by SETUP, read by every RUN. Plain values only, no secrets.
+
+config_version: 1
+changelog:
+  - "<YYYY-MM-DD>: initial setup"
+
+# Brand, audience, voice, positioning, compliance and style from the blog pipeline, so the two
+# never drift apart. Keys set below override the inherited ones.
+inherit:
+  from: ../pipeline.config.yaml
+  keys: [brand, audience, voice, positioning, compliance, style]
+
+pipeline:
+  slug: <brand>-social
+  posts_per_run: 1                          # one idea a day, one version per channel
+  schedule: "Monday to Friday, 8:30 local"  # informational; the Routine owns the real time
+  timezone: <Area/City>
+
+channels:                                   # remove the ones you don't use
+  linkedin:
+    account: <https://www.linkedin.com/company/...>
+    languages: { plan: alternate, start: en }   # alternate | fixed
+    chars: [600, 1300]
+    hashtags: { en: ["#SmallBusiness"] }
+    feed: <https://example.com/social/linkedin.xml>
+  facebook:
+    account: <the Facebook page>
+    languages: { plan: fixed, start: en }
+    chars: [250, 700]
+    hashtags: { en: [] }
+    feed: <https://example.com/social/facebook.xml>
+  instagram:
+    account: <the Instagram business account>
+    languages: { plan: fixed, start: en }
+    chars: [200, 600]
+    hashtags: { en: ["#SmallBusiness"] }
+    image: portrait                         # also render a 1080 x 1350 image
+    link_in_bio: <https://example.com/>
+    feed: <https://example.com/social/instagram.xml>
+
+launch:                                     # optional: the first post everywhere, prepared by hand
+  # post: launch.md
+
+mix:
+  weights: { tip: 3, myth: 2, work: 1 }     # blog shares always come first; these fill the other days
+  blog_share_within_days: 7                 # a blog post newer than this, not yet shared, goes next
+  work_cooldown_days: 45                    # the same case study at most this often
+  topic_cooldown_days: 30                   # the same idea topic at most this often
+
+facts:
+  check_domains: []                         # official help pages to confirm platform facts against
+
+ideas:
+  file: ideas.yaml
+  min_ready: { tip: 6, myth: 4 }
+  watch_threshold: 3                        # report when a kind has fewer ideas left
+  invent_when_empty: true
+
+publish:
+  method: feed                              # feed (automations post the site's feeds) | connector
+  automation: make                          # make | zapier (informational)
+  automation_check: "Monday to Friday, 9:30 local"
+  branch: main
+  auto_merge: true                          # false = each post waits as a pull request
+  # approval: each                          # each | veto | none
+  # stale_after_days: 3
+
+# review:                                   # optional: independent editor + approval card
+#   editor: <file with the rubric and procedure>
+#   approval: <file with the approval card format>
+#   feedback: <file of rules learned from reviews>
+
+research:
+  audience_file: ../audience-research.md    # shared with the blog
