@@ -305,6 +305,27 @@ footer .gigante { display: flex; align-items: center; gap: .08em; margin: 1.5rem
 footer .gigante em { color: var(--sal); letter-spacing: -.03em; }
 footer .gigante .pin { height: .72em; }
 
+/* Detalles en movimiento (solo con JS y sin movimiento reducido: la clase «vivo» la pone el script) */
+.vivo .cinta div { animation: none; will-change: transform; }
+.vivo .cinta span { display: inline-block; transform: skewX(var(--sesgo, 0deg)); }
+.vivo .tapa { clip-path: inset(var(--ti, 0%) var(--tl, 0%) 0 var(--tl, 0%) round var(--tr, 0px)); }
+.pal { display: inline-block; overflow: clip; vertical-align: top; padding: 0 .1em .14em 0; margin: 0 -.1em -.14em 0; }
+.pal > span { display: inline-block; transform: translateY(108%) rotate(4deg); transform-origin: 0 100%; transition: transform 1.1s var(--curva); transition-delay: calc(var(--i, 0) * 55ms + 120ms); }
+.visto .pal > span, .visto.partido .pal > span { transform: none; }
+.vivo footer .gigante > * { transform: translateY(105%); transition: transform 1.3s var(--curva); }
+.vivo footer .gigante > span { transition-delay: .12s; }
+.vivo footer.visto .gigante > * { transform: none; }
+.filas li { position: relative; }
+.filas li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 1.5px; background: var(--flamboyan); transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s var(--curva); }
+.filas .num { display: inline-block; transition: transform .6s var(--curva); }
+@media (hover: hover) {
+  .filas li:hover::after { transform: scaleX(1); }
+  .filas li:hover .num { transform: rotate(-8deg) scale(1.08); }
+}
+.cursor { position: fixed; left: 0; top: 0; z-index: 60; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: width .35s var(--curva), height .35s var(--curva), margin .35s var(--curva), opacity .3s; }
+.cursor.ve { opacity: 1; }
+.cursor.sobre { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+
 @media (max-width: 56rem) {
   .barra nav a:not(.pastilla) { display: none; }
   .cabeza, .garantia .caja-g, .regla { grid-template-columns: 1fr; }
@@ -347,7 +368,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
     </ol>
   </section>
 
-  <section class="bloque garantia" id="garantia">
+  <section class="bloque garantia tapa" id="garantia">
     <div class="caja-g">
       <div class="sello sube" aria-hidden="true">
         <svg viewBox="0 0 100 100"><path class="forma" d="M50.00 1.00L55.06 5.08L60.90 2.23L64.93 7.34L71.26 5.85L74.05 11.73L80.55 11.69L81.96 18.04L88.31 19.45L88.27 25.95L94.15 28.74L92.66 35.07L97.77 39.10L94.92 44.94L99.00 50.00L94.92 55.06L97.77 60.90L92.66 64.93L94.15 71.26L88.27 74.05L88.31 80.55L81.96 81.96L80.55 88.31L74.05 88.27L71.26 94.15L64.93 92.66L60.90 97.77L55.06 94.92L50.00 99.00L44.94 94.92L39.10 97.77L35.07 92.66L28.74 94.15L25.95 88.27L19.45 88.31L18.04 81.96L11.69 80.55L11.73 74.05L5.85 71.26L7.34 64.93L2.23 60.90L5.08 55.06L1.00 50.00L5.08 44.94L2.23 39.10L7.34 35.07L5.85 28.74L11.73 25.95L11.69 19.45L18.04 18.04L19.45 11.69L25.95 11.73L28.74 5.85L35.07 7.34L39.10 2.23L44.94 5.08Z"/><g class="giro"><path id="aro" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0" fill="none"/><text textLength="224" lengthAdjust="spacing"><textPath href="#aro" textLength="224">Si no funciona, es gratis · Garantía ·</textPath></text></g></svg>
@@ -361,7 +382,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
     </div>
   </section>
 
-  <section class="bloque reglas" id="reglas">
+  <section class="bloque reglas tapa" id="reglas">
     <div class="cabeza sube">
       <h2><span class="mono etiqueta">Nuestras reglas</span>Reseñas reales, <em>hechas bien.</em></h2>
       <p>Seguimos las reglas de Google. Así tus reseñas se quedan publicadas.</p>
@@ -377,7 +398,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
     <p class="nota sube">Si tu cliente llega al counter, el stand es para tu negocio.</p>
   </section>
 
-  <section class="bloque cierre oscuro" id="pedir">
+  <section class="bloque cierre oscuro tapa" id="pedir">
     <span class="mono etiqueta">Stand ReviewsPR</span>
     <h2 class="sube">Que Google <em>lo sepa.</em></h2>
     <div class="acciones sube">
@@ -387,7 +408,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   </section>
 </main>
 
-<footer class="oscuro">
+<footer class="oscuro revela">
   <div class="fila">
     <span>ReviewsPR.com · Que Google lo sepa.</span>
     <span>Hecho por Estable Studio</span>
@@ -424,8 +445,70 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   var pide = function () { if (!pend) { pend = true; requestAnimationFrame(tono); } };
   addEventListener('scroll', pide, { passive: true }); tono();
   if (vit && 'MutationObserver' in window) new MutationObserver(pide).observe(vit, { attributes: true, attributeFilter: ['data-paso'] });
+  if (!quieto) {
+    document.documentElement.classList.add('vivo');
+    // Titulares palabra por palabra: cada palabra sube desde su propia máscara.
+    document.querySelectorAll('.bloque h2, .quien p.lista').forEach(function (h) {
+      var i = 0;
+      var parte = function (n) {
+        Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var f = document.createDocumentFragment();
+            c.textContent.split(/(\\s+)/).forEach(function (w) {
+              if (!w) return;
+              if (/^\\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; }
+              var a = document.createElement('span'), b = document.createElement('span');
+              a.className = 'pal'; b.textContent = w; b.style.setProperty('--i', i++); a.appendChild(b); f.appendChild(a);
+            });
+            n.replaceChild(f, c);
+          } else if (c.nodeType === 1 && !c.classList.contains('etiqueta')) parte(c);
+        });
+      };
+      parte(h); h.classList.add('partido');
+      if (!h.closest('.sube') && !h.classList.contains('sube')) h.classList.add('sube');
+    });
+    // La cinta corre sola y se acelera y se inclina con la velocidad del scroll.
+    var cinta = document.querySelector('.cinta'), tira = cinta && cinta.firstElementChild;
+    var cx = 0, ultY = scrollY, vel = 0, sesgo = 0, vista = true;
+    if (cinta && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { vista = es[0].isIntersecting; }).observe(cinta);
+    // Las secciones de color se abren como una tarjeta que llena la pantalla.
+    var tapas = document.querySelectorAll('.tapa');
+    var ciclo = function () {
+      var dy = scrollY - ultY; ultY = scrollY;
+      vel += (dy - vel) * 0.12;
+      if (tira && vista) {
+        cx -= 1.1 + Math.min(18, Math.abs(vel) * 0.45);
+        var mitad = tira.scrollWidth / 2; if (-cx >= mitad) cx += mitad;
+        sesgo += (Math.max(-10, Math.min(10, -vel * 0.35)) - sesgo) * 0.15;
+        tira.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,0,0)';
+        tira.style.setProperty('--sesgo', sesgo.toFixed(2) + 'deg');
+      }
+      tapas.forEach(function (t) {
+        var r = t.getBoundingClientRect();
+        if (r.top > innerHeight || r.bottom < 0) return;
+        var k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.75)));
+        var e = 1 - k; e = e * e * (3 - 2 * e);
+        t.style.setProperty('--tl', (e * 5).toFixed(2) + '%');
+        t.style.setProperty('--ti', (e * 4).toFixed(2) + '%');
+        t.style.setProperty('--tr', (e * 48).toFixed(1) + 'px');
+      });
+      requestAnimationFrame(ciclo);
+    };
+    requestAnimationFrame(ciclo);
+    // Cursor: un punto que invierte el color y crece sobre lo que se puede tocar.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var cur = document.createElement('div'); cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.appendChild(cur);
+      var mx = -100, my = -100, kx = -100, ky = -100;
+      addEventListener('pointermove', function (e) {
+        mx = e.clientX; my = e.clientY; cur.classList.add('ve');
+        cur.classList.toggle('sobre', !!(e.target.closest && e.target.closest('a, button, .regla, .filas li')));
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () { cur.classList.remove('ve'); });
+      (function sigue() { kx += (mx - kx) * 0.22; ky += (my - ky) * 0.22; cur.style.transform = 'translate3d(' + kx.toFixed(1) + 'px,' + ky.toFixed(1) + 'px,0)'; requestAnimationFrame(sigue); })();
+    }
+  }
   // Lo que sube al entrar en pantalla.
-  var subes = document.querySelectorAll('.sube');
+  var subes = document.querySelectorAll('.sube, .revela');
   if (!quieto && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
