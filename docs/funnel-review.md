@@ -50,7 +50,7 @@ A first rebuild (Perfil ReviewsPR $47, the $127 sticker pack, Doble o Nada on th
 - **OTO1: Paquete Mesas, 3 stickers, $49** (86% of $57). Pass (5). Downsell: 1 sticker, $19.
 - **Continuity:** none, on purpose for now. Fail (0).
 - **Backend:** Estable Studio and Doble o Nada exist but this funnel doesn't offer them. Fail (0).
-- Las 50 Respuestas is now an included bonus, not a bump.
+- No digital bonuses: every add-on is a physical product (decided 2026-12-11). The stack is stand + link today + guarantee.
 
 Offer stack **10/20**, so the total is **65/100** ("do not launch at scale"; fine for a small test). The P1 proof fixes below are worth 20 more. Adding a backend later (for example, Doble o Nada in the receipt email) would add 5.
 
@@ -68,7 +68,6 @@ Offer stack **10/20**, so the total is **65/100** ("do not launch at scale"; fin
 
 - ~~Confirm Tap Tag's shipping to Puerto Rico ($8 or $38).~~ Confirmed $8.95 per order (2026-12-11).
 - Build the HighLevel order form with the second-stand bump, the sticker upsell and downsell, the business search, IVU, and `?placeid=&nombre=` passed to the thank-you page.
-- Attach the two bonus PDFs (`docs/bonos/`) to the receipt email.
 - The price is hidden until checkout. With cold traffic, watch the drop-off between the sales page and payment; if it is high, test showing the price on the page again.
 
 ## Next step

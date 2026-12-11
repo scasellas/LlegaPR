@@ -223,7 +223,7 @@ Visually they are interchangeable: white page, one accent color, a plain sans-se
 
 **One open question for the owner:**
 - Competitors' stands retail for $20–35, and Tap Tag's own retail stand is $29.95.
-- At $57 our case rests on Spanish, done for you, the bonuses and the guarantee. The sales page must make those visible before the price at checkout.
+- At $57 our case rests on Spanish, done for you, and the guarantee. The sales page must make those visible before the price at checkout.
 - Watch checkout drop-off in the first sales, as the funnel review already advises.
 
 ---

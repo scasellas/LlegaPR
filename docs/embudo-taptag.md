@@ -85,11 +85,10 @@ Sources: [Blur Studio](https://www.blurstudio.ai/knowledge/nicejob-vs-birdeye), 
 | Bump (only one) | **Segundo Stand ReviewsPR**: a second stand for the other register or the bar, same link, same box, no extra shipping | +$37 | $20.97 | $16.06 (before Stripe) |
 | Upsell (one click) | Paquete Mesas: 3 stickers for the tables, same box | $49 (86% of the stand) | $35.61 | $13.39 |
 | Downsell (if no) | 1 sticker | $19 | $11.87 | $7.13 |
-| Included bonus | Las 50 Respuestas Salvavidas (digital, with the receipt), plus Las 7 Palabras | $0 | — | — |
 
 Per 100 buyers at the target take rates (second stand 15%, Paquete Mesas 10%, 1 sticker 10% of the rest, 7 refunds): stands +$2,708 ($57 − $20.97 − $8.95 shipping), second stand +$240, Paquete Mesas +$134, 1 sticker +$64, custom box −$800, Stripe −$236, refunds −$399 = **about $1,711, or $17 per buyer before ads**. So the ads must find a buyer for **$17 or less**. These are targets, not results.
 
-**Stack simplified (2026-12-11, second pass):** the owner found the earlier stack confusing (two bumps, Perfil ReviewsPR $47, the $127 10-sticker pack, Doble o Nada on the thank-you page). Now: one bump, one upsell with one downsell, nothing to sell on the thank-you page. Perfil ReviewsPR and the 10-sticker pack are dropped from this funnel. Doble o Nada stays on its own page (`docs/oferta.html`) and is not offered to stand buyers for now. Las 50 Respuestas moves from a $9 bump to an included bonus (as a $9 bump it would add about $2.60 per buyer).
+**Stack simplified (2026-12-11, second pass):** the owner found the earlier stack confusing (two bumps, Perfil ReviewsPR $47, the $127 10-sticker pack, Doble o Nada on the thank-you page). Now: one bump, one upsell with one downsell, nothing to sell on the thank-you page. Perfil ReviewsPR and the 10-sticker pack are dropped from this funnel. Doble o Nada stays on its own page (`docs/oferta.html`) and is not offered to stand buyers for now. Digital bonuses were then dropped altogether (same day): every add-on is a physical product.
 
 How it runs:
 1. **HighLevel order form** (included in the Starter account): two bump checkboxes, then the one-click upsell page charged to the same card, then the downsell.

@@ -109,7 +109,6 @@ One sharp turn of phrase per piece, usually the headline. The rest stays plain s
 **Brand-specific language**
 - **Stand ReviewsPR**: the counter stand. Always capitalized, always "el Stand ReviewsPR".
 - **Las 7 Palabras**: «¿Nos dejas tu reseña? Es aquí mismo.» Never change the line.
-- **Las 50 Respuestas Salvavidas**: the reply bonus.
 - **Garantía Primera Reseña**: the 14-day guarantee.
 - **Paquete Mesas**: the 3-sticker offer.
 - Customers are **tu cliente / tus clientes**; the buyer is **tú** or **el dueño / la dueña**. Never "usuario".
@@ -148,7 +147,7 @@ One sharp turn of phrase per piece, usually the headline. The rest stays plain s
 | Order form / checkout | Plainest. Facts, totals, what happens next. | *"El stand sale el próximo día laborable y llega en 1 a 2 semanas."* |
 | Receipt and tracking emails | Helpful, short, nothing to sell. | *"Tu stand salió. Aquí lo sigues."* |
 | Support / guarantee claims | Calm, fast, on their side. No jokes. | *"Lo miramos en tu Google y te contestamos hoy."* |
-| Replies to reviews (Las 50 Respuestas) | The owner's voice: grateful, specific, never defensive. | *"¡Gracias, María! Nos alegra que el café llegara caliente. Te esperamos el sábado."* |
+| Replies to reviews | The owner's voice: grateful, specific, never defensive. | *"¡Gracias, María! Nos alegra que el café llegara caliente. Te esperamos el sábado."* |
 | UI / error messages | Plain and specific; say how to fix it. | *"No encontramos ese negocio. Prueba con el nombre como sale en Google."* |
 
 ---
