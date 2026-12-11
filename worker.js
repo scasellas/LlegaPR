@@ -6,6 +6,7 @@ import { contarResenas } from './resenasGoogle.js';
 import { paginaRegistro } from './registro.js';
 import { paginaSuscribir } from './suscribir.js';
 import { paginaEntrar } from './entrar.js';
+import { paginaSticker } from './sticker.js';
 import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
 import { recibirPedido, recibirAvisoTapTag } from './pedidos.js';
 import { recibirAvisoEasyPost, revisarEntregas } from './entregas.js';
@@ -52,6 +53,8 @@ export default {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
       });
     }
+    // Embudo B: el sticker a $27 (prueba contra la portada). No es un negocio.
+    if (partes.length === 1 && partes[0] === 'sticker') return html(paginaSticker());
     if (partes[0] === 'panel') {
       // Suscribirse al panel ($29 al mes), fuera del embudo. La enlaza el correo de la primera semana.
       if (partes.length === 1) return html(paginaSuscribir());

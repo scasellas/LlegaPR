@@ -7,6 +7,7 @@ import worker from './worker.js';
 import { crearEnlace, qrSVG } from './scripts/nuevo.js';
 import { datosDesdeD1 } from './panel.js';
 import { paginaEntrar } from './entrar.js';
+import { paginaSticker } from './sticker.js';
 import { contarResenas, resenasNuevas, tocaContar } from './resenasGoogle.js';
 import { buscarNegocios } from './buscarNegocios.js';
 
@@ -174,6 +175,14 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   assert.match(textoEntrar, /el panel todavía no está abierto/);
   assert.match(paginaEntrar({ entrar: 'https://app.reviewspr.com' }), /href="https:\/\/app\.reviewspr\.com">Entrar</);
   assert.equal((await visitar(DB, '/panel/cafe')).status, 404);
+  const sticker = await visitar(DB, '/sticker');
+  assert.equal(sticker.status, 200);
+  const textoSticker = await sticker.text();
+  assert.match(textoSticker, /\$27<\/b>/);
+  assert.match(textoSticker, /te devolvemos todo lo que pagaste en esa orden/);
+  assert.match(textoSticker, /el botón todavía no lleva al pago/);
+  assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);
+  assert.match(paginaSticker({ pedido: 'https://pago.example/b' }), /href="https:\/\/pago\.example\/b"/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
 
@@ -287,6 +296,17 @@ test('el campo «Segundo stand» de HighLevel (si / sí / no, texto) se lee bien
   assert.equal(cuantos('Sí'), 2);
   assert.equal(cuantos('no'), 1);
   assert.equal(cuantos(''), 1);
+});
+
+test('embudo B: el sticker solo no lleva stand; con el stand añadido lleva uno', () => {
+  const B = { ...COMPRA, segundo_stand: undefined };
+  const items = (extra, skus = SKUS) => armarPedido({ ...B, ...extra }, skus).pedido.items.map((i) => [i.sku, i.quantity]);
+  // Solo el sticker del frente: no hace falta el SKU del stand.
+  assert.deepEqual(items({ stands: 0, stickers: 1 }, { skuSticker: SKUS.skuSticker }), [['TT-STICKY-TAG', 1]]);
+  // Sticker + stand añadido + Paquete Mesas (3): 1 stand y 4 stickers en una sola caja.
+  assert.deepEqual(items({ stands: '1', stickers: 4 }), [['TT-STAND-SM-WHT', 1], ['TT-STICKY-TAG', 4]]);
+  assert.deepEqual(armarPedido({ ...B, stands: 0, stickers: 0 }, SKUS).problemas, ['pedido vacío: ni stands ni stickers']);
+  assert.equal(armarPedido({ ...B, stands: 5, stickers: 1 }, SKUS).problemas[0], 'stands: número entero de 0 a 2');
 });
 
 test('rechaza un pedido incompleto sin llamar a Tap Tag', () => {

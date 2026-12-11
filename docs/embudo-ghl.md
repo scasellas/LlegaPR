@@ -106,6 +106,63 @@ Automation → Workflows → New "ReviewsPR · Pedido".
 
 The shipping and delivery notices come back on their own: the Worker posts to `HIGHLEVEL_ENVIO_URL` on shipping and to `HIGHLEVEL_ENTREGA_URL` on delivery. Create two "Inbound Webhook" workflows, put their URLs in those secrets, and have the delivery one add the **entregado** tag that starts the post-delivery emails.
 
+## Embudo B: sticker $27 (prueba contra el stand a $57)
+
+Decided 2026-12-11: run both funnels with the same ad budget and keep the one that leaves more money per ad dollar after 20–30 sales each.
+
+### Created through the API (2026-12-11)
+
+| Product | Product ID | Price | Price ID | Role |
+|---|---|---|---|---|
+| Sticker de Reseñas ReviewsPR | 6b1c8a4c153f0157c302f341 | $27 | 6b1c8a523612138dc34d3ec5 | Front end (Tap Tag Review Sticky Tag) |
+| Stand de Counter ReviewsPR (añadido) | 6b1c8a4cf2b25721929924e1 | $37 | 6b1c8a5378a77859e1010303 | Order bump (Tap Tag small Standup Sign) |
+| Paquete Mesas ReviewsPR (3 stickers) | 6b1c6f11d551d196f36efbbb | $49 | 6b1c6f191657e50fa6c3cfec | Upsell, same as funnel A |
+| Sticker ReviewsPR (1) | 6b1c6f12d551d196f36efbd1 | $19 | 6b1c6f1af2b2572192957805 | Downsell, same as funnel A |
+
+New contact field: `contact.reviewspr__stands` (NUMERICAL, id UWeTKiQ6Od0kb62rjPxh). Funnel B uses it instead of «Segundo stand».
+
+Per order before ads: sticker alone $27 − $11.87 − $8.95 shipping − $1.08 Stripe = **$5.10**; the stand bump adds $37 − $20.97 − $1.37 = **$14.66** (same box, no extra shipping).
+
+### Pages
+
+1. **Landing:** `reviewspr.com/sticker` (`sticker.js`). Shows the price. Put the order page URL in `PEDIDO_STICKER` before publishing; until then the button is marked demo.
+2. **Order page:** 2-step order form, product **Sticker de Reseñas** ($27), order bump **Stand de Counter (añadido)** ($37) with the text «Añade el stand de counter: se para solo, trae QR y llega en el mismo paquete». Same business-search snippet (`docs/embudo/ghl-buscador.html`) and hidden Place ID field as funnel A.
+3. **Upsell / downsell / Gracias:** the same pages as funnel A, copied into this funnel.
+
+### Workflow «ReviewsPR · Pedido B»
+
+Same as funnel A with three changes:
+
+1. **Trigger:** Order Submitted, filtered to the "ReviewsPR · Sticker" funnel, **first purchase only** (submission type = primary). The upsell is a separate purchase and must not start a second run, or Tap Tag gets two orders.
+2. **Wait** until the contact has the Gracias page view, at most 60 minutes, then set the fields from everything the contact bought in this order:
+   - Stand de Counter bought → **Stands = 1**, else **0**.
+   - **Stickers** = 1 (the front-end sticker) + 3 if Paquete Mesas, or + 1 if the 1-sticker downsell.
+3. **Webhook body:** send `"stands"` instead of `"segundo_stand"`:
+
+```json
+{
+  "pedido": "{{order.id}}",
+  "nombre": "{{contact.first_name}}",
+  "apellido": "{{contact.last_name}}",
+  "negocio": "{{contact.business_name}}",
+  "email": "{{contact.email}}",
+  "telefono": "{{contact.phone}}",
+  "place_id": "{{contact.reviewspr__google_place_id}}",
+  "direccion1": "{{contact.address1}}",
+  "direccion2": "",
+  "ciudad": "{{contact.city}}",
+  "zip": "{{contact.postal_code}}",
+  "stands": "{{contact.reviewspr__stands}}",
+  "stickers": "{{contact.reviewspr__stickers}}"
+}
+```
+
+The Worker (`pedidos.js`) accepts both: with `stands` it ships that many stands (0 is fine); without it, funnel A's 1 or 2. An order with no stand and no sticker is refused.
+
+### Emails
+
+The 8 emails say «tu stand». For funnel B, copy them and say «tu pedido» or «tu sticker»: the receipt, the shipping notice («Tu sticker salió») and «Llegó». The guarantee line in funnel B is the one on the landing page: **all of the order is refunded** if no new Google review arrives in the 14 days after delivery; claims by replying within 30 days of delivery.
+
 ## Before the first real sale
 
 - **IVU 11.5%**: create the tax in Payments → Settings → Taxes, attach it to the four products, and confirm with the accountant how it applies. It wasn't created by API because it's a money decision.

@@ -27,6 +27,7 @@ export const TAPTAG_API = 'https://fkvjikytizswjgkyqmdm.supabase.co/functions/v1
 // El SKU exacto de cada uno sale del catálogo (scripts/taptag.js) y va en wrangler.toml.
 
 const MAX_STICKERS = 10;
+const MAX_STANDS = 2;
 
 // Enlace directo para dejar reseña en Google. Va igual en cada producto: a todos por igual.
 export function enlaceResena(placeId) {
@@ -36,7 +37,9 @@ export function enlaceResena(placeId) {
 // Convierte el aviso de HighLevel en el pedido de Tap Tag. Devuelve { pedido } o { problemas }.
 // Lo que manda HighLevel (cuerpo personalizado del webhook del flujo):
 //   pedido, nombre, apellido, negocio, place_id, direccion1, direccion2, ciudad, zip,
-//   telefono, segundo_stand (true/false o «si»/«sí» del campo de HighLevel), stickers (0, 1 o 3)
+//   telefono, stickers (0 a 10) y los stands de una de dos formas:
+//     embudo A (stand $57): segundo_stand (true/false o «si»/«sí») → 1 o 2 stands
+//     embudo B (sticker $27): stands (0 o 1, el stand añadido); stickers ya incluye el del frente
 export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
   const problemas = [];
   const txt = (v) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
@@ -57,9 +60,18 @@ export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
 
   const stickers = Number(d?.stickers ?? 0);
   if (!Number.isInteger(stickers) || stickers < 0 || stickers > MAX_STICKERS) problemas.push('stickers: número entero de 0 a 10');
-  const segundo = d?.segundo_stand === true || ['true', 'si', 'sí', 'yes', '1'].includes(String(d?.segundo_stand ?? '').trim().toLowerCase());
+  // Con «stands» manda ese número (embudo B). Sin él, el embudo A: 1 stand, o 2 con el segundo.
+  let stands;
+  if (d?.stands !== undefined && d?.stands !== null && String(d.stands).trim() !== '') {
+    stands = Number(d.stands);
+    if (!Number.isInteger(stands) || stands < 0 || stands > MAX_STANDS) problemas.push('stands: número entero de 0 a 2');
+  } else {
+    const segundo = d?.segundo_stand === true || ['true', 'si', 'sí', 'yes', '1'].includes(String(d?.segundo_stand ?? '').trim().toLowerCase());
+    stands = segundo ? 2 : 1;
+  }
+  if (stands === 0 && stickers === 0) problemas.push('pedido vacío: ni stands ni stickers');
 
-  if (!skuStand) problemas.push('SKU_STAND: falta el SKU del stand');
+  if (stands > 0 && !skuStand) problemas.push('SKU_STAND: falta el SKU del stand');
   if (stickers > 0 && !skuSticker) problemas.push('SKU_STICKER: falta el SKU del sticker');
   if (problemas.length) return { problemas };
 
@@ -67,7 +79,8 @@ export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
   const business = negocio || undefined;
   // Siempre con enlace: nunca "setup_on_arrival", que le enseña al comprador la app de Tap Tag.
   // Sin artwork_url: el diseño es el estándar de Tap Tag (la API rechaza arte en productos listos).
-  const items = [{ sku: skuStand, quantity: segundo ? 2 : 1, business, review_link }];
+  const items = [];
+  if (stands > 0) items.push({ sku: skuStand, quantity: stands, business, review_link });
   if (stickers > 0) items.push({ sku: skuSticker, quantity: stickers, business, review_link });
 
   const pedido = {
