@@ -51,7 +51,7 @@ export default {
       // un enlace firmado para que nadie vea los números de otro.
       if (partes.length === 2 && partes[1] === 'demo') return html(paginaPanel(datosDeEjemplo()));
       if (partes.length === 3 && partes[1] === 'demo' && partes[2] === 'resenas') return html(paginaResenas(resenasDeEjemplo()));
-      // Crear el panel (incluido con el stand). Demostración: todavía no crea cuentas.
+      // Crear el panel después de pagar la suscripción ($29 al mes, aparte del stand). Demostración: todavía no crea cuentas.
       if (partes.length === 2 && partes[1] === 'registro') return html(paginaRegistro());
       return html(paginaPrincipal(NO_EXISTE), 404);
     }

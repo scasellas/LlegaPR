@@ -1,4 +1,5 @@
-// ReviewsPR: página para crear el Panel ReviewsPR ($29 al mes, se vende después de los stickers).
+// ReviewsPR: página para crear el Panel ReviewsPR después de pagarlo ($29 al mes, aparte del stand;
+// se vende después de los stickers y en reviewspr.com/panel).
 // Para empezar, el panel real es una subcuenta de HighLevel por cliente; esta página es la versión propia, para más adelante.
 // Por ahora es una demostración: no crea cuentas ni conecta nada. Las conexiones reales
 // están descritas en resenas.js (Google Business Profile y Meta con la cuenta del dueño;
@@ -83,8 +84,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--tinta); outline
     <h2 id="t1">1. Tu negocio</h2>
     <form class="datos" id="datos" novalidate>
       <label>Nombre del negocio, como sale en Google<input name="negocio" autocomplete="organization" required placeholder="Café del Pueblo"></label>
-      <label>Tu email<small>Para entrar a tu panel. No te mandamos nada más.</small><input name="email" type="email" autocomplete="email" required placeholder="tu@negocio.com"></label>
-      <label>Número de orden<small>Está en tu recibo.</small><input name="orden" inputmode="numeric" required placeholder="10482"></label>
+      <label>Tu email<small>El mismo con el que pagaste el panel. Ahí te llegan los avisos de reseñas nuevas.</small><input name="email" type="email" autocomplete="email" required placeholder="tu@negocio.com"></label>
+      <label>Número de recibo del panel<small>Está en el recibo de tu suscripción de $29 al mes.</small><input name="orden" inputmode="numeric" required placeholder="10482"></label>
       <p class="error" id="error" role="alert" hidden></p>
       <button type="submit" class="principal">Crear mi panel</button>
     </form>
