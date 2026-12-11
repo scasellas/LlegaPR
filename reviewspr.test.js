@@ -246,10 +246,10 @@ const COMPRA = {
   place_id: 'ChIJabc123XYZ_-', direccion1: 'Calle Luna 12', ciudad: 'Ponce', zip: '00730',
   telefono: '+17875550100', segundo_stand: true, stickers: 3,
 };
-const ARTE = { arteStand: 'https://arte.example/stand.pdf', arteSticker: 'https://arte.example/sticker.png' };
+const SKUS = { skuStand: 'TT-STAND-SM-WHT', skuSticker: 'TT-STICKY-TAG' };
 
 test('arma un solo pedido de Tap Tag con stands y stickers, al enlace de reseña y a Puerto Rico', () => {
-  const { pedido, problemas } = armarPedido(COMPRA, ARTE);
+  const { pedido, problemas } = armarPedido(COMPRA, SKUS);
   assert.equal(problemas, undefined);
   assert.equal(pedido.order_id, '1042');
   assert.deepEqual(pedido.ship_to, {
@@ -257,10 +257,11 @@ test('arma un solo pedido de Tap Tag con stands y stickers, al enlace de reseña
     city: 'Ponce', province_code: 'PR', zip: '00730', country_code: 'US', phone: '+17875550100',
   });
   assert.equal(pedido.items.length, 2);
-  assert.deepEqual(pedido.items.map((i) => [i.sku, i.quantity]), [['TT-CUSTOM-STAND-SM', 2], ['TT-CUSTOM-TAG', 3]]);
+  assert.deepEqual(pedido.items.map((i) => [i.sku, i.quantity]), [['TT-STAND-SM-WHT', 2], ['TT-STICKY-TAG', 3]]);
   for (const i of pedido.items) {
     assert.equal(i.review_link, enlaceResena('ChIJabc123XYZ_-'));
     assert.equal(i.setup_on_arrival, undefined);
+    assert.equal(i.artwork_url, undefined);
     assert.equal(i.website_link, undefined);
   }
   assert.equal(pedido.test, undefined);
@@ -268,8 +269,8 @@ test('arma un solo pedido de Tap Tag con stands y stickers, al enlace de reseña
 });
 
 test('el pedido sin extras lleva solo un stand, y en modo prueba va marcado', () => {
-  const { pedido } = armarPedido({ ...COMPRA, segundo_stand: false, stickers: 0 }, { arteStand: ARTE.arteStand, prueba: true });
-  assert.deepEqual(pedido.items.map((i) => [i.sku, i.quantity]), [['TT-CUSTOM-STAND-SM', 1]]);
+  const { pedido } = armarPedido({ ...COMPRA, segundo_stand: false, stickers: 0 }, { skuStand: SKUS.skuStand, prueba: true });
+  assert.deepEqual(pedido.items.map((i) => [i.sku, i.quantity]), [['TT-STAND-SM-WHT', 1]]);
   assert.equal(pedido.test, true);
 });
 
@@ -289,7 +290,7 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     }
     return new Response('ok');
   };
-  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', ARTE_STAND: ARTE.arteStand, ARTE_STICKER: ARTE.arteSticker };
+  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', SKU_STAND: SKUS.skuStand, SKU_STICKER: SKUS.skuSticker };
   const pendientes = [];
   const ctx = { waitUntil: (p) => pendientes.push(p) };
   try {

@@ -14,15 +14,15 @@
 //   HIGHLEVEL_ENVIO_URL   webhook entrante del flujo de HighLevel que manda el correo de envío
 // Variables (wrangler.toml → [vars]):
 //   TAPTAG_PRUEBA         "1" = pedidos de prueba (se revisan, no se cobran ni se envían)
-//   ARTE_STAND, ARTE_STICKER   enlaces https públicos al arte listo para imprimir
+//   SKU_STAND, SKU_STICKER     SKUs de Tap Tag con su diseño estándar de Google (sin arte nuestro).
+//                              Sácalos de `node scripts/taptag.js catalogo`.
 
 export const TAPTAG_API = 'https://fkvjikytizswjgkyqmdm.supabase.co/functions/v1/partner-orders';
 
-// SKUs de Tap Tag. Confírmalos con `node scripts/taptag.js catalogo` antes de vender.
-export const SKU = {
-  stand: 'TT-CUSTOM-STAND-SM', // Standup sign pequeño, 2.75 × 3.9 in, con nuestro arte
-  sticker: 'TT-CUSTOM-TAG',    // Sticker redondo de 30 mm, con nuestro arte
-};
+// Productos listos de Tap Tag, con su diseño estándar de Google: no llevan arte nuestro.
+//   stand:   Standup Sign pequeño, blanco, 4 × 2.75 in ($20.97 de 1 a 9)
+//   sticker: Review Sticky Tag ($11.87 de 1 a 9, $8.48 de 10 en adelante)
+// El SKU exacto de cada uno sale del catálogo (scripts/taptag.js) y va en wrangler.toml.
 
 const MAX_STICKERS = 10;
 
@@ -35,7 +35,7 @@ export function enlaceResena(placeId) {
 // Lo que manda HighLevel (cuerpo personalizado del webhook del flujo):
 //   pedido, nombre, apellido, negocio, place_id, direccion1, direccion2, ciudad, zip,
 //   telefono, segundo_stand (true/false), stickers (0, 1 o 3)
-export function armarPedido(d, { arteStand, arteSticker, prueba = false } = {}) {
+export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
   const problemas = [];
   const txt = (v) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
 
@@ -57,15 +57,16 @@ export function armarPedido(d, { arteStand, arteSticker, prueba = false } = {}) 
   if (!Number.isInteger(stickers) || stickers < 0 || stickers > MAX_STICKERS) problemas.push('stickers: número entero de 0 a 10');
   const segundo = d?.segundo_stand === true || d?.segundo_stand === 'true' || d?.segundo_stand === 'si';
 
-  if (!arteStand) problemas.push('ARTE_STAND: falta el enlace al arte del stand');
-  if (stickers > 0 && !arteSticker) problemas.push('ARTE_STICKER: falta el enlace al arte del sticker');
+  if (!skuStand) problemas.push('SKU_STAND: falta el SKU del stand');
+  if (stickers > 0 && !skuSticker) problemas.push('SKU_STICKER: falta el SKU del sticker');
   if (problemas.length) return { problemas };
 
   const review_link = enlaceResena(placeId);
   const business = negocio || undefined;
   // Siempre con enlace: nunca "setup_on_arrival", que le enseña al comprador la app de Tap Tag.
-  const items = [{ sku: SKU.stand, quantity: segundo ? 2 : 1, business, review_link, artwork_url: arteStand }];
-  if (stickers > 0) items.push({ sku: SKU.sticker, quantity: stickers, business, review_link, artwork_url: arteSticker });
+  // Sin artwork_url: el diseño es el estándar de Tap Tag (la API rechaza arte en productos listos).
+  const items = [{ sku: skuStand, quantity: segundo ? 2 : 1, business, review_link }];
+  if (stickers > 0) items.push({ sku: skuSticker, quantity: stickers, business, review_link });
 
   const pedido = {
     order_id: orderId,
@@ -99,7 +100,7 @@ export async function recibirPedido(request, env) {
   try { datos = await request.json(); } catch { return json({ ok: false, error: 'El cuerpo no es JSON.' }, 400); }
 
   const { pedido, problemas } = armarPedido(datos, {
-    arteStand: env.ARTE_STAND, arteSticker: env.ARTE_STICKER, prueba: env.TAPTAG_PRUEBA === '1',
+    skuStand: env.SKU_STAND, skuSticker: env.SKU_STICKER, prueba: env.TAPTAG_PRUEBA === '1',
   });
   if (problemas) return json({ ok: false, error: 'Pedido incompleto.', problemas }, 400);
 

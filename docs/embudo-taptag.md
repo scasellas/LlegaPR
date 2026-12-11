@@ -97,7 +97,7 @@ How it runs:
 4. Tap Tag's "shipped" webhook comes back to the Worker, which triggers the tracking email. The rest of the sequence is in `docs/embudo/correos.html`.
 
 **Built (2026-12-11), from Tap Tag's Partner API guide:** `pedidos.js`.
-- `POST /api/pedidos`: HighLevel's workflow webhook (header `X-ReviewsPR-Clave`) → one Tap Tag order: `TT-CUSTOM-STAND-SM` ×1 or ×2 plus `TT-CUSTOM-TAG` ×N, all with `review_link` = the direct Google link, shipped to `country_code: US`, `province_code: PR`. Saved in the D1 table `pedidos`. Retries are safe: Tap Tag never makes two orders with the same `order_id`.
+- `POST /api/pedidos`: HighLevel's workflow webhook (header `X-ReviewsPR-Clave`) → one Tap Tag order: the standard small Standup Sign ×1 or ×2 plus Review Sticky Tags ×N (Tap Tag's default Google design, no artwork of ours; SKUs in `wrangler.toml`), all with `review_link` = the direct Google link, shipped to `country_code: US`, `province_code: PR`. Saved in the D1 table `pedidos`. Retries are safe: Tap Tag never makes two orders with the same `order_id`.
 - `POST /api/taptag`: Tap Tag's signed webhook (HMAC-SHA256, 5-minute window, repeats ignored by `X-TapTag-Delivery`). Saves stage and tracking; on `order.shipped` it forwards email + tracking to HighLevel's inbound webhook (`HIGHLEVEL_ENVIO_URL`), which sends the "ya salió" email.
 - `scripts/taptag.js catalogo | saldo | cotizar | pedido <id>`: checks SKUs, prices, deposit and the Puerto Rico shipping charge.
 - Starts in test mode (`TAPTAG_PRUEBA = "1"`): orders are checked but never charged, printed or shipped.
@@ -109,9 +109,9 @@ How it runs:
 - **Shipping:** the guide says $8 per US order, $38 international. Puerto Rico goes as `US` + `PR`; run `cotizar` once to confirm it is not charged $38 (the owner was quoted $8.95).
 - **Volume tiers count per product per order:** 2 stands stay in the 1–9 tier; 10+ stickers in one order get 50% off.
 - **Packing slip** shows our order number, the items and the address; no Tap Tag name and no prices.
-- **Artwork** is a public https link per item, downloaded once when the order arrives. Stand: 2.75 × 3.9 in, at least 825 × 1170 px. Sticker: square file, 30 mm circle, at least 355 × 355 px. Keep text and QR 3 mm inside the edge.
+- **Artwork: decided 2026-12-11, we use Tap Tag's default design** (the white Google stand and sticky tag). No print files to make. These are the products the cost model already used ($20.97 stand, $11.87 sticker), so the numbers don't change. The printed text is Tap Tag's, not ours: ask whether it comes in Spanish, and until then don't promise Spanish text on the stand.
 
-Still to do: the artwork files (`ARTE_STAND`, `ARTE_STICKER`), the secrets, the deposit, registering `https://reviewspr.com/api/taptag` as a webhook (event `order.shipped` at least), and the HighLevel form and workflow (its webhook body must send: pedido, nombre, apellido, negocio, email, place_id, direccion1, direccion2, ciudad, zip, telefono, segundo_stand, stickers).
+Still to do: the two SKUs (`SKU_STAND`, `SKU_STICKER`, from `scripts/taptag.js catalogo`), the secrets, the deposit, registering `https://reviewspr.com/api/taptag` as a webhook (event `order.shipped` at least), and the HighLevel form and workflow (its webhook body must send: pedido, nombre, apellido, negocio, email, place_id, direccion1, direccion2, ciudad, zip, telefono, segundo_stand, stickers).
 
 ---
 
