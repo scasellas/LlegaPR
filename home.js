@@ -54,7 +54,8 @@ const QR_ADORNO = (() => {
 const BENTO = (MARCA) => `
     <div class="bento">
       <article class="bt bt-stand sube">
-        <div class="bt-txt"><span class="mono">01 · El stand</span><h3>Se para solo, <em>al lado de la caja.</em></h3><p>${RECIBES[0][1]}</p></div>
+        <div class="bt-txt"><span class="mono">01 · El stand</span><h3>Se para solo, <em>al lado de la caja.</em></h3><p>Una sola pieza en forma de L, sin pegamento ni tornillos. Lo pones donde tu cliente paga.</p></div>
+        <ul class="specs" aria-label="Medidas"><li>7 × 10 cm</li><li>PVC blanco · 4 mm</li><li>Chip + QR</li></ul>
         <div class="mini" aria-hidden="true"><div class="mini-cara"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><b class="g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></b><small>Reviews <span>★★★★★</span></small><div class="mini-qr">${QR_ADORNO}</div><div class="franja"></div></div><div class="mini-base"></div></div>
       </article>
       <article class="bt bt-chip oscuro sube">
@@ -66,7 +67,7 @@ const BENTO = (MARCA) => `
         <div class="bt-txt"><span class="mono">QR</span><h3>¿Sin chip? <em>La cámara.</em></h3></div>
       </article>
       <article class="bt bt-prog sube">
-        <div class="bt-txt"><span class="mono">02 · ${RECIBES[1][0]}</span><h3>Lo sacas de la caja <em>y funciona.</em></h3><p>${RECIBES[1][1]}</p></div>
+        <div class="bt-txt"><span class="mono">02 · ${RECIBES[1][0]}</span><h3>Lo sacas de la caja <em>y funciona.</em></h3><p>Antes de salir lo enlazamos con la página de reseñas de tu negocio en Google. No tienes que configurar nada.</p></div>
         <div class="enlace" aria-hidden="true"><span class="pildora">${MARCA('#14110F', '#FFC400')} Stand</span><span class="raya"></span><span class="pildora blanca"><b class="g4"><i></i><i></i><i></i><i></i></b>Tu página de reseñas <em>✓</em></span></div>
       </article>
       <article class="bt bt-envio sube">
@@ -281,9 +282,9 @@ ${VITRINA_CSS}
 .cinta .sep .pin { height: .8em; }
 @keyframes correr { to { transform: translateX(-50%); } }
 /* Dos cintas cruzadas, como cinta adhesiva sobre la página */
-.cintas { position: relative; overflow: clip; padding: clamp(3rem, 6vw, 5.5rem) 0; }
-.cintas .cinta { position: relative; z-index: 1; width: 112%; margin-left: -6%; transform: rotate(-2.6deg); box-shadow: 0 18px 40px -18px rgba(20,17,15,.5); }
-.cintas .cinta.atras { position: absolute; z-index: 0; top: 50%; left: -6%; margin: 0; translate: 0 -50%; transform: rotate(2.8deg); background: var(--sol); color: var(--tinta); box-shadow: none; }
+.cintas { position: relative; overflow: clip; padding: clamp(4rem, 8vw, 7.5rem) 0; }
+.cintas .cinta { position: relative; z-index: 1; width: 112%; margin-left: -6%; transform: rotate(-4.2deg); box-shadow: 0 18px 40px -18px rgba(20,17,15,.5); }
+.cintas .cinta.atras { position: absolute; z-index: 0; top: 50%; left: -6%; margin: 0; translate: 0 -50%; transform: rotate(3.6deg); background: var(--sol); color: var(--tinta); box-shadow: none; }
 .cinta.atras span em { color: var(--flamboyan-osc); }
 .cinta.atras div { animation-direction: reverse; }
 
@@ -330,6 +331,8 @@ ${VITRINA_CSS}
 .bt-gar { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta); }
 .bt-gar .grande b { font-size: 1.9em; letter-spacing: -.06em; line-height: .8; color: var(--flamboyan); }
 .bt-gar .ver { display: block; margin-top: .6rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.specs { list-style: none; padding: 0; margin: auto 0 0; display: flex; flex-wrap: wrap; gap: .45rem; position: relative; z-index: 1; max-width: 60%; }
+.specs li { font: 500 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .6rem .85rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(20,17,15,.25); }
 .bt-txt { display: grid; gap: .8rem; position: relative; z-index: 1; }
 .bt-chip .bt-txt, .bt-qr .bt-txt { margin-top: auto; }
 /* mini stand */
@@ -372,8 +375,9 @@ ${VITRINA_CSS}
 @media (max-width: 900px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
   .bt-stand, .bt-chip, .bt-qr, .bt-prog, .bt-envio, .bt-app, .bt-gar { grid-column: auto; grid-row: auto; }
-  .bt-stand { min-height: 33rem; }
   .bt-stand .mini { width: 55%; left: 50%; right: auto; translate: -50% 0; }
+  .specs { max-width: none; margin: 0; }
+  .bt-stand { min-height: 38rem; }
   .bt-prog { grid-template-columns: minmax(0, 1fr); }
   .enlace { justify-self: start; flex-direction: column; align-items: flex-start; gap: .5rem; }
   .raya { width: 2px; height: 1.6rem; margin-left: 1.6rem; background: repeating-linear-gradient(180deg, var(--tinta) 0 5px, transparent 5px 9px); background-size: 2px 18px; animation-name: raya-v; }
