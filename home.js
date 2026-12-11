@@ -6,14 +6,14 @@ import { VITRINA_CSS, VITRINA_JS, vitrinaHTML } from './vitrina.js';
 // PENDIENTE: poner aquí el enlace antes de publicar. Mientras, el botón baja al final de la página.
 export const PEDIDO = '';
 
-const escapar = (s) =>
+export const escapar = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 // La marca: un pin de mapa con el toque (las ondas del chip) adentro. Ver docs/marca/logo/.
-const MARCA = (color = 'currentColor', ondas = '#FFC400') =>
+export const MARCA = (color = 'currentColor', ondas = '#FFC400') =>
   `<svg class="pin" viewBox="0 0 24 30" aria-hidden="true"><path fill="${color}" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="${ondas}"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="${ondas}" stroke-width="2.1" stroke-linecap="round"/></svg>`;
 
-const ICONO = `data:image/svg+xml,${encodeURIComponent(
+export const ICONO = `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -1 32 32"><path fill="#FF4A1C" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg>`
 )}`;
 
