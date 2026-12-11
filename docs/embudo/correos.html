@@ -28,38 +28,77 @@
 .reglas { margin-top: 1.5rem; display: grid; gap: .5rem; font-size: .925rem; color: var(--gris); }
 .reglas b { color: var(--tinta); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .bandeja { position: static; } }
+.secuencia { margin-top: 3rem; }
+.secuencia > h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
+.secuencia > p.gris { margin-top: .6rem; max-width: 42rem; }
+.carta { background: var(--papel); border: 1px solid var(--linea); border-radius: 1.25rem; padding: 1.25rem 1.4rem; display: grid; grid-template-columns: 5.5rem minmax(0,1fr); gap: 1.25rem; }
+.carta .cuando { font-weight: 800; font-size: 1.45rem; font-stretch: 78%; letter-spacing: -.03em; line-height: 1; color: var(--flamboyan); }
+.carta .cuando small { display: block; font: 500 .68rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); margin-top: .35rem; }
+.carta .asunto { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; }
+.carta .vista { color: var(--gris); font-size: .9rem; margin-top: .15rem; }
+.carta .cuerpo { margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed var(--linea); display: grid; gap: .6rem; font-size: .975rem; }
+.carta .cuerpo q { display: block; quotes: none; background: var(--sal); border-left: 3px solid var(--sol); padding: .6rem .8rem; border-radius: .4rem; }
+.carta .tipo { margin-top: .8rem; font: 500 .68rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.carta.pico { background: var(--tinta); color: var(--sal); border-color: var(--tinta); }
+.carta.pico .cuando { color: var(--sol); }
+.carta.pico .vista, .carta.pico .tipo { color: #A69C90; }
+.carta.pico .cuerpo { border-color: #3A332D; }
+.carta.pico .cuerpo q { background: #26201C; }
+.lista { display: grid; gap: 1rem; }
+@media (max-width: 600px) { .carta { grid-template-columns: minmax(0,1fr); gap: .5rem; } }
 </style>
 </head>
 <body>
 <div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Página de venta (portada)</a><a href="oto.html">3 Stickers</a><a href="oto-panel.html">4 Panel</a><a href="gracias.html">5 Gracias</a><b>6 Correos</b></div>
 <section style="padding-top:2.5rem">
   <div class="envoltura">
-    <span class="mono etiqueta">Paso 5 · Solo lo necesario</span>
-    <h1 style="font-size:clamp(2.2rem,5.4vw,3.8rem);max-width:18ch">Tres correos. <em class="s" style="color:var(--flamboyan)">El stand hace el resto.</em></h1>
-    <p class="gris" style="margin-top:1rem;max-width:42rem;font-size:1.0625rem">El stand llega programado y listo, así que no hay nada que perseguir. El recibo con su enlace, el aviso de envío y, cuando ya pasaron los 14 días, un solo correo con su enlace para recomendarnos. Nada de conteos, nada de recordatorios, nada de textos.</p>
-    <div class="grid">
-      <div class="bandeja" aria-label="Ejemplo de la bandeja de entrada del comprador">
-        <div class="tope">Bandeja de entrada <span>ReviewsPR</span></div>
-        <div class="correo"><div class="de"><span>Día 0</span><span>Al pagar</span></div><b>Tu enlace ya funciona (tu stand sale mañana)</b><p>Su enlace de reseñas de Google · dónde ponerlo · qué va en la caja.</p></div>
-        <div class="correo pico"><div class="de"><span>Día 1–2</span><span>Envío</span></div><b>Tu stand salió. Aquí lo sigues.</b><p>Número de rastreo de USPS. Llega en 1 a 2 semanas. Si en 14 días después de recibirlo no tienes ni una reseña nueva, contesta este correo.</p></div>
-        <div class="correo"><div class="de"><span>Entrega + 15 días</span><span>Una sola vez</span></div><b>Tu enlace para recomendar ReviewsPR</b><p>$15 por cada stand que se venda con tu enlace · 2 meses del panel si grabas un video · y si no llegó ninguna reseña, contesta y te devolvemos el dinero. P.D.: ¿tienes página web?</p></div>
+    <span class="mono etiqueta">Paso 6 · Del pedido al día 15</span>
+    <h1 style="font-size:clamp(2.2rem,5.4vw,3.8rem);max-width:18ch">Ocho correos. <em class="s" style="color:var(--flamboyan)">Cada uno con una sola cosa que hacer.</em></h1>
+    <p class="gris" style="margin-top:1rem;max-width:42rem;font-size:1.0625rem">Cuatro mientras el stand viaja y cuatro en los 15 días después de que llega. Ninguno vende el stand otra vez: preparan al dueño para que el stand funcione, y el último le pide recomendarnos. Sin textos. Las palabras entre {llaves} las llena HighLevel con los datos de cada orden.</p>
+    <div class="secuencia">
+      <h2>Antes de que llegue</h2>
+      <p class="gris">Del pago a la entrega: el enlace hoy, el rastreo, dónde ponerlo y un aviso si se tarda. Los de Día 4 y Día 10 solo salen si USPS todavía no lo marca entregado.</p>
+      <div class="grid">
+      <div class="bandeja" aria-label="Ejemplo de la bandeja de entrada del comprador"><div class="tope">Mientras viaja <span>ReviewsPR</span></div>
+        <div class="correo"><div class="de"><span>Día 0</span><span>Al pagar</span></div><b>Tu enlace ya funciona (tu stand sale mañana)</b><p>No tienes que esperar por el stand para empezar.</p></div>
+        <div class="correo pico"><div class="de"><span>Día 1–2</span><span>Tap Tag: enviado</span></div><b>Tu stand salió. Aquí lo sigues.</b><p>Llega en 1 a 2 semanas por USPS.</p></div>
+        <div class="correo"><div class="de"><span>Día 4</span><span>Si no ha llegado</span></div><b>Dónde va el stand (decídelo antes de que llegue)</b><p>Al lado de donde se paga, de frente al cliente.</p></div>
+        <div class="correo"><div class="de"><span>Día 10</span><span>Solo si no ha llegado</span></div><b>Tu stand sigue en camino</b><p>Aquí está el rastreo otra vez.</p></div>
       </div>
-      <div>
-        <div class="etapas">
-          <div class="etapa"><div class="cuando">Día 0<small>Recibo</small></div><div><h3>El enlace, hoy</h3><p>Su enlace para mandarlo por WhatsApp esta semana y dónde poner el stand (al lado de donde se paga, de frente al cliente). Sin adjuntos: solo la lista de lo que viene en la caja: el stand, el segundo stand y los stickers si los pidió. Nada que vender: es el recibo.</p></div></div>
-          <div class="etapa pico"><div class="cuando">Día 1–2<small>Envío</small></div><div><h3>El rastreo</h3><p>Sale solo cuando el aviso de Tap Tag dice "enviado". Corta el "¿dónde está mi orden?" y deja escrita la garantía: si no llega ninguna reseña, contesta este correo.</p></div></div>
-          <div class="etapa"><div class="cuando">Entrega + 15<small>Recomienda</small></div><div><h3>Su enlace y el video</h3><p>Sale una sola vez, 15 días después de que el rastreo dice "entregado": ya pasó la garantía y el dueño sabe si funcionó. Lleva tres cosas, en este orden:</p>
-            <p><b>1. Si no llegó ninguna reseña:</b> contesta este correo y te devolvemos los $57. Te quedas el stand. (Va primero, para que nadie tenga que buscarlo.)</p>
-            <p><b>2. Su enlace propio</b> (reviewspr.com/?r=su-código): $15 por cada stand que alguien compre con él, pagados cuando esa orden pasa sus 14 días de garantía. Si lo comparte, que lo diga: «Me pagan $15 si compras con mi enlace.» La línea va lista en el correo para copiarla.</p>
-            <p><b>3. El video:</b> 2 meses del Panel ReviewsPR gratis por grabar un video corto contando cómo le fue, bueno o malo. Los meses son por el video, no por lo que diga. Donde lo pongamos va la nota «Recibió 2 meses del panel gratis por este video». No es una reseña de Google y no se lo pedimos para Google. Si no tiene el panel, los 2 meses terminan solos: no se cobra nada después si no se suscribe él mismo.</p>
-            <p><b>P.D. ¿Tienes página web?</b> Si no tienes, o la que tienes no te trae clientes, Estable Studio las hace. Es del mismo dueño que ReviewsPR, y así lo dice el correo. Contesta «web» y te escribimos. Sin precio en el correo y sin otro correo después: si no contesta, ahí queda.</p></div></div>
-        </div>
-        <div class="reglas">
-          <p><b>La garantía no necesita correos de seguimiento.</b> Si alguien la pide, miramos su Google: el servidor anota sus reseñas el día que llega el stand y a los 14 días.</p>
-          <p><b>Sin textos ni listas.</b> Los dos primeros son correos de la orden. El tercero es el único de mercadeo: sale una vez y lleva el enlace para darse de baja.</p>
-          <p><b>Desde dónde:</b> HighLevel (incluido en la cuenta Starter). Las respuestas llegan a la misma bandeja.</p>
-        </div>
+      <div class="lista">
+      <div class="carta"><div class="cuando">Día 0<small>Al pagar</small></div><div><div class="asunto">Tu enlace ya funciona (tu stand sale mañana)</div><div class="vista">No tienes que esperar por el stand para empezar.</div><div class="cuerpo"><p>Hola {nombre}:</p><p>Gracias por tu orden. Tu stand sale mañana y llega por correo en 1 a 2 semanas.</p><p>Mientras tanto, este es tu enlace de reseñas de Google. Es el mismo que abre el stand:</p><q>{enlace}</q><p>Mándalo hoy por WhatsApp a 10 clientes de esta semana. Este mensaje ya está listo para copiar:</p><q>¡Gracias por visitarnos! ¿Nos dejas tu reseña en Google? Nos ayuda muchísimo: {enlace}</q><p>Mándalo a todos igual, no solo a los que se ven contentos, y sin nada a cambio: ni descuentos ni regalos. Así lo pide Google.</p><p>Tu orden: {productos}. Total: {total}, envío incluido.</p><p>— ReviewsPR · Si algo no se ve bien, contesta este correo.</p></div><div class="tipo">De la orden</div></div></div>
+      <div class="carta pico"><div class="cuando">Día 1–2<small>Tap Tag: enviado</small></div><div><div class="asunto">Tu stand salió. Aquí lo sigues.</div><div class="vista">Llega en 1 a 2 semanas por USPS.</div><div class="cuerpo"><p>Hola {nombre}:</p><p>Tu stand ya va en camino. Aquí lo sigues: {rastreo}</p><p>Cuando USPS diga «entregado», te escribimos con lo único que hay que hacer. Toma 2 minutos.</p><p>Tu garantía empieza el día que llegue: si en 14 días no entra ni una reseña nueva en Google, contesta este correo y te devolvemos tu dinero. El stand te lo quedas.</p><p>— ReviewsPR</p></div><div class="tipo">De la orden</div></div></div>
+      <div class="carta"><div class="cuando">Día 4<small>Si no ha llegado</small></div><div><div class="asunto">Dónde va el stand (decídelo antes de que llegue)</div><div class="vista">Al lado de donde se paga, de frente al cliente.</div><div class="cuerpo"><p>Hola {nombre}:</p><p>Tu stand está en camino. Hay una sola decisión que tomar antes de que llegue: dónde ponerlo.</p><p>Al lado de la registradora o de la máquina de tarjetas, de frente al cliente. Ahí la persona ya tiene el celular en la mano y todavía está contigo. Detrás del counter o en una pared lejos, nadie lo ve.</p><p>{si_segundo_stand}Tu segundo stand va en el otro sitio donde se paga, o en la barra.{/si}</p><p>{si_stickers}Los stickers: uno en la puerta y los demás en las mesas o donde la gente espera.{/si}</p><p>Y dile a tu equipo desde ya: cuando cobren, señalan el stand y le piden la reseña a todo el mundo igual. Una frase corta, la misma para todos.</p><p>¿Ya mandaste tu enlace por WhatsApp? Mira tu perfil de Google: puede que ya tengas una nueva.</p><p>— ReviewsPR · Darse de baja: {baja}</p></div><div class="tipo">Mercadeo · lleva enlace para darse de baja</div></div></div>
+      <div class="carta"><div class="cuando">Día 10<small>Solo si no ha llegado</small></div><div><div class="asunto">Tu stand sigue en camino</div><div class="vista">Aquí está el rastreo otra vez.</div><div class="cuerpo"><p>Hola {nombre}:</p><p>USPS todavía no marca tu stand como entregado. Así va: {rastreo}</p><p>Lo normal es de 1 a 2 semanas a Puerto Rico. Si pasan 3 semanas sin llegar, contesta este correo y te mandamos otro.</p><p>Tus 14 días de garantía no empiezan hasta que llegue.</p><p>— ReviewsPR</p></div><div class="tipo">De la orden</div></div></div>
       </div>
+      </div>
+    </div>
+
+    <div class="secuencia">
+      <h2>Después de que llega</h2>
+      <p class="gris">Empieza cuando USPS marca «entregado». Ponerlo, que lo usen, contestar lo que llega y, a los 15 días, la garantía y la recomendación.</p>
+      <div class="grid">
+      <div class="bandeja" aria-label="Ejemplo de la bandeja de entrada del comprador"><div class="tope">Sus primeros 15 días <span>ReviewsPR</span></div>
+        <div class="correo pico"><div class="de"><span>Entrega</span><span>USPS: entregado</span></div><b>Llegó tu stand. 2 minutos y está listo.</b><p>Ponlo donde se paga y pruébalo con tu celular.</p></div>
+        <div class="correo"><div class="de"><span>Entrega + 3</span><span>Que lo usen</span></div><b>¿Ya alguien tocó tu stand?</b><p>Tres cosas que hacen que funcione.</p></div>
+        <div class="correo"><div class="de"><span>Entrega + 7</span><span>Contestar</span></div><b>Tu primera semana: contesta lo que llegó</b><p>Google le enseña tus respuestas a todo el que lee.</p></div>
+        <div class="correo pico"><div class="de"><span>Entrega + 15</span><span>Una sola vez</span></div><b>¿Cómo te fue? (y tu enlace para recomendarnos)</b><p>Si no llegó ninguna reseña, te devolvemos tu dinero.</p></div>
+      </div>
+      <div class="lista">
+      <div class="carta pico"><div class="cuando">Entrega<small>USPS: entregado</small></div><div><div class="asunto">Llegó tu stand. 2 minutos y está listo.</div><div class="vista">Ponlo donde se paga y pruébalo con tu celular.</div><div class="cuerpo"><p>Hola {nombre}:</p><p>USPS dice que tu stand llegó. Esto es todo lo que hay que hacer:</p><p>1. Ponlo al lado de donde se paga, de frente al cliente.</p><p>2. Pruébalo: acerca tu celular a la parte de arriba del stand, con la pantalla encendida. Si tu Android no reacciona, enciende NFC en ajustes. O escanea el QR con la cámara. Tiene que abrir tu página de reseñas en Google.</p><p>3. Si abre otra cosa, o nada, contesta este correo hoy.</p><p>Desde hoy cuentan tus 14 días de garantía. Hoy anotamos cuántas reseñas tienes en Google, para comparar el día 14.</p><p>— ReviewsPR</p></div><div class="tipo">De la orden</div></div></div>
+      <div class="carta"><div class="cuando">Entrega + 3</div><div><div class="asunto">¿Ya alguien tocó tu stand?</div><div class="vista">Tres cosas que hacen que funcione.</div><div class="cuerpo"><p>Hola {nombre}:</p><p>Tu stand lleva 3 días en el counter. Lo que más cambia el resultado:</p><p>1. Que se vea. A la altura del cliente, sin papeles ni la máquina de tarjetas encima.</p><p>2. Que lo señalen. El stand no habla solo: cuando cobran, alguien lo señala y pide la reseña. A todo el mundo igual.</p><p>3. Que el enlace siga saliendo. El stand cubre a los que vienen; el WhatsApp cubre a los que ya vinieron esta semana.</p><p>Si alguien te dice que no le funcionó en su celular, contesta este correo con la marca del teléfono y lo miramos.</p><p>— ReviewsPR · Darse de baja: {baja}</p></div><div class="tipo">Mercadeo · lleva enlace para darse de baja</div></div></div>
+      <div class="carta"><div class="cuando">Entrega + 7</div><div><div class="asunto">Tu primera semana: contesta lo que llegó</div><div class="vista">Google le enseña tus respuestas a todo el que lee.</div><div class="cuerpo"><p>Hola {nombre}:</p><p>Una semana con el stand. Entra a tu perfil de Google y contesta cada reseña nueva, buena o mala. La gente que lee tus reseñas lee también cómo contestas.</p><p>Una buena: da las gracias con algo concreto de lo que dijeron. Una mala: sin pelear, di qué vas a hacer y da un teléfono o un email. Contéstala aunque duela: una mala sin contestar pesa más que una mala bien contestada.</p><p>¿Todavía no llega ninguna? Revisa los 3 puntos del correo anterior. Y recuerda: si al día 14 no hay ni una, te devolvemos tu dinero.</p><p>{si_no_panel}Si prefieres que te avisemos de cada reseña nueva, con la respuesta escrita para que solo la apruebes, eso es el Panel ReviewsPR: $29 al mes hasta que lo canceles. Contesta «panel» y te mandamos el enlace.{/si}</p><p>— ReviewsPR · Darse de baja: {baja}</p></div><div class="tipo">Mercadeo · lleva enlace para darse de baja</div></div></div>
+      <div class="carta pico"><div class="cuando">Entrega + 15<small>Una sola vez</small></div><div><div class="asunto">¿Cómo te fue? (y tu enlace para recomendarnos)</div><div class="vista">Si no llegó ninguna reseña, te devolvemos tu dinero.</div><div class="cuerpo"><p>Hola {nombre}:</p><p>Ya pasaron 15 días con tu stand.</p><p>Si no llegó ninguna reseña nueva: contesta este correo y te devolvemos tu dinero. El stand te lo quedas.</p><p>Si te funcionó, tienes tu propio enlace para recomendarnos: {enlace_afiliado}. Te pagamos $15 por cada stand que alguien compre con él, cuando esa orden pase sus 14 días de garantía. Si lo compartes, di que te pagan. Esta línea ya está lista:</p><q>Me pagan $15 si compras con mi enlace: {enlace_afiliado}</q><p>¿Nos grabas un video corto contando cómo te fue? Bueno o malo, te damos 2 meses del Panel ReviewsPR gratis. Los meses son por el video, no por lo que digas, y donde lo pongamos dirá que recibiste los 2 meses. Si no tienes el panel, los 2 meses terminan solos y no se cobra nada después. Contesta «video» y te decimos cómo.</p><p>P.D. ¿Tienes página web? Si no tienes, o la que tienes no te trae clientes, Estable Studio las hace. Es del mismo dueño que ReviewsPR. Contesta «web» y te escribimos.</p><p>— ReviewsPR · Darse de baja: {baja}</p></div><div class="tipo">Mercadeo · lleva enlace para darse de baja</div></div></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="reglas">
+      <p><b>Cuándo salen:</b> Día 0 al pagar; el rastreo cuando Tap Tag avisa «enviado»; los de después, contando desde que USPS marca «entregado». Por hacer: que el Worker lea el estado de USPS y se lo pase a HighLevel.</p>
+      <p><b>De la orden o de mercadeo:</b> el recibo, el rastreo, «sigue en camino» y «llegó» son de la orden. Los otros cuatro son de mercadeo y llevan el enlace para darse de baja. Si alguien se da de baja, sigue recibiendo los de la orden.</p>
+      <p><b>Lo que nunca dicen:</b> nada de pedirle la reseña solo a los contentos, nada de descuentos o regalos por reseñas, nada de conteos inventados. La garantía va escrita en el rastreo, en «llegó», en el de la semana y en el de los 15 días.</p>
+      <p><b>Si compró el panel:</b> además le llega su acceso al pagar y el recibo de cada mes. No recibe la línea del panel del correo de la semana.</p>
+      <p><b>Desde dónde:</b> HighLevel (incluido en la cuenta Starter). Las respuestas («panel», «video», «web») llegan a la misma bandeja.</p>
     </div>
   </div>
 </section>
