@@ -98,8 +98,8 @@ autocomplete, who answers it today), writes `keyword_source: free-signals` and l
 - [ ] The site is live: the Worker `reviewspr` deploys `main` from `scasellas/LlegaPR` with
       Workers Builds, and reports the check `Workers Builds: reviewspr` on GitHub.
 - [ ] `npm run check:posts`, `npm run check:social`, `npm run build` and `npm test` pass on `main`,
-      and a GitHub check named **Checks** runs them on every pull request (runs merge only when it
-      is green; without it they can't merge).
+      and the GitHub check **Checks** (`.github/workflows/checks.yml`) is green on `main` (runs
+      merge only when it is green on their pull request).
 - [ ] Salvador has read `pipeline.config.yaml` (product truth, voice, what it must never say).
 - [ ] Optional: a first RESEARCH run, to replace the starter notes in `audience-research.md` and
       check the starter briefs against real searches.

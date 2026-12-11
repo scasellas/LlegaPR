@@ -196,15 +196,17 @@ The site is the Cloudflare Worker `reviewspr`, connected to the GitHub repositor
   and move on.
 - **The build of `main` after a merge** is what publishes. "Checks" passing doesn't mean
   Cloudflare deployed: a merged post isn't done until it is live.
-  1. This repository has no automatic retry for a failed Cloudflare build. Don't push anything
-     to kick it (no empty commits, no close and reopen).
+  1. When that build fails, the repository's **Retry Cloudflare build** workflow
+     (`.github/workflows/retry-cloudflare.yml`) retries it on its own, up to twice, a minute
+     apart. Don't push anything to kick it (no empty commits, no close and reopen).
   2. After a merge (this run's, or on the next run for a post Salvador approved), check the
      live addresses about every two minutes for up to 15 minutes (Step 8).
-  3. Still not live: read the `Workers Builds: reviewspr` check on the merge commit (GitHub). A
-     failure there means Cloudflare didn't deploy. The run has FAILED: the report's first line
-     says "Merged but not live: the Cloudflare build of main failed", with the check's link, and
-     that re-running it from the check's Details → Rerun (or from the Worker's Deployments in
-     Cloudflare) publishes it.
+  3. Still not live: read that workflow's runs for the merge commit (GitHub `actions_list`,
+     `list_workflow_runs`, `retry-cloudflare.yml`, branch `main`) and the `Workers Builds:
+     reviewspr` check on that commit. A `failure` means Cloudflare failed three times. The run has
+     FAILED: the report's first line says "Merged but not live: the Cloudflare build of main
+     failed", with the link, and that re-running it from the Cloudflare check's Details → Rerun
+     (or fixing it in Cloudflare) publishes it.
 
 The same applies to any pull request a run merges itself (research, social, `approval: none`).
 

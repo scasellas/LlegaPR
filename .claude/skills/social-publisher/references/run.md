@@ -8,7 +8,7 @@ questions during a run.
 **In this repository (ReviewsPR):** two channels, Instagram and Facebook, both always in Spanish.
 No LinkedIn, no English, no second card in another language. A post file is
 `content/social/<YYYY-MM-DD>-<slug>.md` with only the `<!-- instagram es -->` and
-`<!-- facebook es -->` versions; its images go in `public/social/images/`. Instagram's formats
+`<!-- facebook es -->` versions; its images go in `public/social/`. Instagram's formats
 are `photo` and `carousel`, in turn. **Reels are off until `brand/render-reel.mjs` is ported:** the
 steps marked "(Reels, off)" below are kept for then and skipped now. Never a price or `$`, never the
 review panel.
@@ -97,7 +97,9 @@ A post may only say what is true and what the site already stands behind:
 Follow `references/writing.md`: the kind's shape, then each channel's section (Instagram and
 Facebook). Write each version natively for its channel, from the same idea and facts, in Puerto
 Rican Spanish with tú (`docs/marca/voz.md`); never paste one channel's text into the other. Aim for
-`cfg.channels.<c>.chars`; the build enforces the hard limits (`content/social/README.md`).
+`cfg.channels.<c>.chars`; the build enforces the hard limits (`RULES` in `scripts/blog/social.mjs`:
+150 to 2,200 characters, a first line under 125 on Instagram and 140 on Facebook, 3 to 8
+hashtags on Instagram and up to 3 on Facebook, no Markdown, no link in an Instagram caption).
 
 ## 3B. Adversarial revisions (a script with words to say)
 
@@ -122,29 +124,32 @@ constructions and frames from `cfg.style`; vary rhythm; cut filler). Keep every 
 First the Instagram format: `cfg.channels.instagram.formats.rotation` lists them in order
 (`[carousel, photo]`), and the post takes the one after the format the last Instagram post used (no
 post yet: the first in the list). The format of a past post is in its files: `slides` is a
-carousel, else a photo (`video` would be a Reel). Then:
+carousel, else a photo (`video` would be a Reel).
 
-1. Fill `card:` for the kind (`references/writing.md` "The card"): a `cover`, the headline over
-   one flat picture, or a `scene`, the headline and one device, as the ported templates allow
-   (`brand/templates/social-post.html` and the files it uses). Never the picture or device of the
-   last two posts, or the ground of the last one. Spanish. Every format has it: it's the square
-   image.
-2. `image:` is `<file name>.png` (square). `alt: { es: … }` (a carousel's alt says what the
-   slides say).
-3. The Instagram format (`references/writing.md` "Instagram formats"). Its images are `.jpg`:
-   Instagram's API takes JPEG only, the renderer saves each file by the ending of its name, and
-   `check:social` stops on a PNG headed there. Facebook's post goes out with these same files (the
-   photo or the slides); it needs none of its own.
-   - **photo**: `image_portrait: <file name>-4x5.jpg` (if `cfg.channels.instagram.image: portrait`;
-     without it, name the square image `.jpg` instead, because then it is Instagram's photo).
-   - **carousel**: `slides:` (`<file name>-1.jpg` … `-N.jpg`, within `cfg...formats.carousel.slides`)
-     and `cards:`, one card per slide, in order (the cover is the same card as `card:`).
-   - **reel** (Reels, off): `video:`, `poster:` and `reel.beats:`, rendered with
-     `brand/render-reel.mjs` once it is ported.
-4. `node brand/render-post.mjs content/social/<file>.md` (with `CHROME_PATH` if needed) draws the
-   square image, the 4:5 one and the slides into `public/social/images/`. It stops if text doesn't
-   fit; shorten and re-render.
-5. Look at every image. Check spelling, accents, nothing cut off, readable at phone size, the
+The templates (`brand/templates/social-post.html`) have five layouts: `cover` (the headline,
+`title` + `title_em`; a carousel's cover gets «Desliza»), `point` (`kicker`, `title`, `title_em`,
+`body`), `quote` (the exact words to say or send: `kicker`, `quote`, `from`), `list` (`kicker`,
+`title`, `rows: [{ ok: true|false, text }]`) and `close` (`title`, `title_em`, `body`, ending in
+"link en la bio"); and four grounds: `sal` (light), `tinta` (dark), `flamboyan` (orange), `sol`
+(yellow). Never two slides in a row on the same ground; the cover and the close on `tinta` or
+`flamboyan`. Where `references/writing.md` names a layout, device or picture the templates don't
+have (`scene`, `message`, `rows`, `verdict`, a phone or a map), use the nearest one here (`quote`
+for exact words, `list` for rows, `point` for one finding) and say in the report what was missing.
+
+1. **photo**: `image: <file name>.jpg` (1080 × 1350, the 4:5 photo; there is no separate square
+   image) and `card:`, one `cover` or `point` card. Never the ground of the last post.
+2. **carousel**: `slides:` (`<file name>-1.jpg` … `-N.jpg`, within
+   `cfg.channels.instagram.formats.carousel.slides`) and `cards:`, one card per slide, in order:
+   a `cover`, one slide per point (`point`, `quote`, `list`), and a `close`. Every slide stands
+   alone; no kicker on the cover. A post is a photo or a carousel, never both.
+3. **reel** (Reels, off): `video:`, `poster:` and `reel.beats:`, rendered with
+   `brand/render-reel.mjs` once it is ported.
+4. `alt: { es: … }`, at most 250 characters (a carousel's alt says what the slides say), and
+   `link: { es: https://reviewspr.com/blog/<slug> }`.
+5. `node brand/render-post.mjs content/social/<file>.md` (with `CHROME_PATH` if needed) draws the
+   images into `public/social/`, all JPEG (Instagram's API takes no other kind; Facebook's post
+   goes out with the same files). It stops if text doesn't fit; shorten and re-render.
+6. Look at every image. Check spelling, accents, nothing cut off, readable at phone size, the
    ReviewsPR pin logo where the template puts it; a carousel reads in order and every slide stands
    alone.
 
@@ -185,7 +190,7 @@ ElevenLabs' speech-to-text, and then runs `npm run check:social` and `npm run bu
 ## 7. Publish
 
 1. Branch from main: `claude/social-<date>-<slug>`.
-2. One commit with only: the post file, its images in `public/social/images/`, and, if an idea was
+2. One commit with only: the post file, its images in `public/social/`, and, if an idea was
    used, its status in `ideas.yaml` (`status: used`, `used: <date>`, `post: <file name>`).
    Message: `Social: <Instagram first line>`.
 3. Push, and open a pull request into main titled the same, written as the approval card
@@ -211,6 +216,7 @@ After a merge (this run's, or on the next run for an approved post), fetch
 `https://reviewspr.com/social/all.xml` and each channel's feed and confirm an item with guid
 `reviewspr-<channel>-<date>` (`reviewspr-instagram-2026-12-14`), and that its JSON
 (`https://reviewspr.com/social/items/<guid>.json`) answers 200 and its media addresses open.
+The page `https://reviewspr.com/social/preview/<key>` shows every version of a post with its images, for a quick look.
 Posting is the automation's job; confirming the post on each account is the operator's.
 
 ## 9. Report

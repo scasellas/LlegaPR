@@ -6,9 +6,11 @@ description: "Automated social publishing pipeline for LinkedIn, Facebook and In
 # Social Publisher
 
 > **In this repository** (ReviewsPR, reviewspr.com) the pipeline home is
-> `content-pipeline/social/`, posts are files in `content/social/<YYYY-MM-DD>-<slug>.md` (format and
-> checks: `content/social/README.md`) with their images in `public/social/images/`, images render
-> with `brand/render-post.mjs` (`brand/templates/social-post.html`, in ReviewsPR's brand), and the
+> `content-pipeline/social/`, posts are files in `content/social/<YYYY-MM-DD>-<slug>.md` (checks:
+> `scripts/blog/social.mjs`; the format also in `content/social/README.md` when it exists) with
+> their images in `public/social/` (served at `reviewspr.com/social/<file>`), images render as JPEG
+> with `brand/render-post.mjs` (layouts `cover`, `point`, `quote`, `list`, `close` and grounds `sal`,
+> `tinta`, `flamboyan`, `sol` in `brand/templates/social-post.html`, ReviewsPR's brand), and the
 > site serves `/social/all.xml`, one feed per channel (`/social/instagram.xml`,
 > `/social/facebook.xml`) and each item's JSON (`/social/items/<guid>.json`). Two channels, both in
 > Spanish: **Instagram** and **Facebook**. There is no LinkedIn and no English version anywhere.

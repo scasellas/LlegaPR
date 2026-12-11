@@ -22,11 +22,13 @@
 # No brief may need a price, the review panel, texts sent by ReviewsPR, or asking for Yelp reviews.
 
 briefs:
-  # ---- The four launch posts, written by hand (batch lanzamiento-2026-12); here so planning
-  # ---- counts them per category. Their dates are in their own front matter.
+  # ---- The four launch posts, written by hand (batch lanzamiento-2026-12, all dated 2026-12-11,
+  # ---- none a pillar); here so planning counts them per category.
   - key: enlace-para-resenas-en-google
     status: published
     post: enlace-para-resenas-en-google
+    published: 2026-12-11
+    pillar: false
     category: pedir-resenas
     cluster: pedir-resenas
     notes: "Launch post (batch lanzamiento-2026-12): how to get the Google review link."
@@ -34,6 +36,8 @@ briefs:
   - key: como-pedir-resenas-a-clientes
     status: published
     post: como-pedir-resenas-a-clientes
+    published: 2026-12-11
+    pillar: false
     category: pedir-resenas
     cluster: pedir-resenas
     notes: "Launch post (batch lanzamiento-2026-12): how to ask customers for a review."
@@ -41,6 +45,8 @@ briefs:
   - key: como-responder-resenas-negativas-en-google
     status: published
     post: como-responder-resenas-negativas-en-google
+    published: 2026-12-11
+    pillar: false
     category: responder-resenas
     cluster: responder-resenas
     notes: "Launch post (batch lanzamiento-2026-12): answering a bad review."
@@ -48,6 +54,8 @@ briefs:
   - key: descuento-a-cambio-de-resena
     status: published
     post: descuento-a-cambio-de-resena
+    published: 2026-12-11
+    pillar: false
     category: reglas-resenas
     cluster: reglas-resenas
     notes: "Launch post (batch lanzamiento-2026-12): why a discount for a review breaks Google's and the FTC's rules."
@@ -71,7 +79,7 @@ briefs:
     pain_point: "A good business looks small next to the one down the street with far more reviews; customers leave happy and nobody asks them (brand context, PROJECT.md)."
     questions: ["¿Hay un número de reseñas que Google pida?", "¿Importa más el total o que sean recientes?", "¿Cómo comparo mi negocio con los de mi pueblo?", "¿Qué hago para que lleguen todas las semanas?"]
     angle: "There is no magic number, and the post says so: no invented thresholds or percentages. The useful comparison is the businesses a customer sees next to yours in Maps for the same search, and how recent their reviews are. Then the whole cluster in one place: the review link, asking everyone the same way, the counter, WhatsApp with consent, staff. Google's own help page on local results (support.google.com) says review count and score are part of prominence: quote only what the page says."
-    notes: "PILLAR CANDIDATE for pedir-resenas. Before writing, read content/blog/: if a launch post already has pillar: true in pedir-resenas, set this brief to pillar: false and write it as a spoke on the 'how many' question only (900-1400 words). As the pillar (1600-2400 words): link every published spoke in the cluster (enlace-para-resenas-en-google, como-pedir-resenas-a-clientes and any later ones). Never a number of reviews as a target or a promise."
+    notes: "PILLAR CANDIDATE for pedir-resenas. None of the four launch posts is a pillar (checked 2026-12-11). Before writing, read content/blog/ again: if a post has pillar: true in pedir-resenas by then, set this brief to pillar: false and write it as a spoke on the 'how many' question only (900-1400 words). As the pillar (1600-2400 words): link every published spoke in the cluster (enlace-para-resenas-en-google, como-pedir-resenas-a-clientes and any later ones). Never a number of reviews as a target or a promise."
     researched: false
 
   - key: codigo-qr-para-resenas-de-google

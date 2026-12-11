@@ -1,0 +1,114 @@
+# social.config.yaml: ReviewsPR on Instagram and Facebook. Read by every run of the
+# social-publisher skill (.claude/skills/social-publisher). No secrets here.
+
+config_version: 1
+changelog:
+  - "2026-12-11: ported from Estable Studio's social pipeline (same owner, Salvador). Two channels, Instagram and Facebook, both always in Spanish; no LinkedIn and no English anywhere. Blog shares only (mix.only: [blog]); tips and myths stay in the config, off; no Palabra del día series. Instagram formats: carousel and photo in turn; Reels off until brand/render-reel.mjs is ported (the voice block below is kept, commented, for then). Images render as JPEG with brand/render-post.mjs (brand/templates/social-post.html, ReviewsPR's brand) into public/social/. One Make scenario, \"ReviewsPR social\", watches https://reviewspr.com/social/all.xml. approval: none, auto_merge: true as on Estable today; the editor and the Spanish reviewer still gate every post. Never a price or $, never the review panel"
+
+# While true, a run publishes nothing and reports "paused", and the research Routine skips social
+# ideas.
+paused: false
+
+inherit:
+  from: ../pipeline.config.yaml
+  keys: [brand, audience, voice, positioning, compliance, style]
+
+pipeline:
+  slug: reviewspr-social
+  posts_per_run: 1                   # one blog post a day, a version per channel (Instagram, Facebook)
+  schedule: "Monday to Friday, 8:47 Puerto Rico time"   # the Routine owns the real time; the blog opens and merges its pull request from 6:43 on Mon, Wed, Fri
+  timezone: America/Puerto_Rico
+
+# Each channel gets its own version of the day's post, written natively for it, in Spanish.
+channels:
+  instagram:
+    account: "@reviewspr"                       # informational (Make does the posting); a professional account linked to the ReviewsPR Facebook Page
+    languages: { plan: fixed, start: es }       # always Spanish (the checks stop any other)
+    chars: [200, 600]                           # aim; the check allows 150 to 2,200, first line under 125
+    hashtags: { es: ["#PuertoRico", "#PequeñosNegocios", "#NegociosPR"] }   # plus 1-2 on the topic (#ReseñasDeGoogle); the check allows 3 to 8
+    image: portrait                             # every image is 1080 × 1350 JPEG; there is no separate square image
+    link_in_bio: https://reviewspr.com/blog     # captions can't link; the profile's link opens the blog, newest post first
+    feed: https://reviewspr.com/social/instagram.xml
+    # Formats taken in turn: each blog share gets the format after the one the last Instagram post
+    # used (the first share was a carousel). Writing rules per format: the skill's references/writing.md;
+    # the fields: references/run.md step 5 and brand/templates/social-post.html.
+    formats:
+      rotation: [carousel, photo]               # add reel once brand/render-reel.mjs is ported: [carousel, photo, reel]
+      carousel: { slides: [4, 7] }              # the cover, one slide per point, the close; 1080 × 1350 JPEG
+      photo: {}                                 # one 4:5 card (cover or point), 1080 × 1350 JPEG
+      # reel: off until brand/render-reel.mjs is ported. Kept as Estable runs it, for then.
+      # reel:
+      #   beats: [4, 6]                         # the hook, 2 to 4 beats, the close
+      #   seconds: [15, 35]
+      #   render: brand/render-reel.mjs
+      #   captions: true
+      #   pace: fast
+      #   # The voice: each beat's `say` line, spoken by ElevenLabs. The API key is the cloud
+      #   # environment's network secret for api.elevenlabs.io, never written here. Pick a Puerto
+      #   # Rican voice (or Salvador's own clone) and put its id here.
+      #   voice:
+      #     provider: elevenlabs
+      #     voice_id: "<an ElevenLabs voice id>"
+      #     voice_name: "<the voice's name>"
+      #     model: eleven_v4                    # check the account's /v1/models for the newest
+      #     language: es
+      #     settings: { stability: 0.5, similarity_boost: 0.8 }
+      #     words_per_second: 2.6
+  facebook:
+    account: "the ReviewsPR Facebook Page (@reviewspr)"   # informational (Make does the posting)
+    languages: { plan: fixed, start: es }       # always Spanish
+    chars: [250, 700]                           # aim; the check allows 150 to 2,200, first line under 140
+    hashtags: { es: ["#PuertoRico"] }           # none, or this one; the check allows up to 3
+    feed: https://reviewspr.com/social/facebook.xml
+    # No formats of its own: it goes out with the media the day's Instagram format made (the 4:5
+    # photo or the slides). The text is its own, with the full link to the post in it.
+
+mix:
+  # Blog shares only: a run looks for the newest blog post on main (dated within
+  # blog_share_within_days) that no social post links to yet, and shares it on both channels.
+  # With none, it stops and reports "nothing to share". Remove `only` to get tips and myths
+  # (weights) back on the days without a new blog post; the research Routine then tops up
+  # ideas.yaml again.
+  only: [blog]
+  blog_share_within_days: 14         # a late merge still gets its share; older posts stay just on the blog
+  weights: { tip: 3, myth: 2 }
+  topic_cooldown_days: 30
+
+# No series (Estable's "Palabra del día" isn't part of ReviewsPR).
+
+facts:
+  check_domains:                     # official pages to confirm a platform fact before stating it
+    - support.google.com
+    - business.google.com
+    - www.ftc.gov
+    - faq.whatsapp.com
+    - business.whatsapp.com
+    - www.facebook.com
+    - help.instagram.com
+
+ideas:
+  file: ideas.yaml
+  min_ready: { tip: 6, myth: 4 }     # the research Routine tops up to these, only while tips and myths are on
+  watch_threshold: 3
+  invent_when_empty: true
+
+publish:
+  method: feed                      # the site publishes /social/all.xml (and one feed per channel); one Make scenario posts both channels
+  automation: make                  # scenario "ReviewsPR social" (.claude/skills/social-publisher/README.md, section 2)
+  all_feed: https://reviewspr.com/social/all.xml
+  items: https://reviewspr.com/social/items/<guid>.json   # guid: reviewspr-<channel>-<YYYY-MM-DD>
+  automation_check: "Monday to Friday, 12:00 and 15:00 Puerto Rico time"   # a post merged before a check goes out at that check
+  branch: main
+  auto_merge: true                  # the run merges its own pull request once "Checks" is green
+  approval: none                    # each = Salvador merges every post | veto | none (../review/approval.md)
+  stale_after_days: 3               # only used with approval: each
+
+review:
+  adversarial: ../review/adversarial.md   # a carousel with words to say (and Reels, when on): two critics, at least two rounds, before the editor
+  editor: ../review/editor.md          # independent review of both versions
+  spanish: ../review/spanish.md        # both versions, line by line
+  approval: ../review/approval.md
+  feedback: ../feedback.md             # rules learned from Salvador's reviews, read by every run
+
+research:
+  audience_file: ../audience-research.md

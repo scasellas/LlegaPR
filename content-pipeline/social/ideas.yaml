@@ -1,0 +1,18 @@
+# Social ideas: tips and myths waiting to be posted. Not used while mix.only is [blog] in
+# social.config.yaml (runs share blog posts only); kept for when those kinds are turned back on.
+# Blog shares don't need ideas (runs take them from content/blog/). A run takes the top unused
+# idea of the day's kind and marks it used.
+#
+# kind: tip | myth
+# topic: for cooldowns (the same topic at most every 30 days)
+# angle: the post's point, one line
+# link: where the post sends people, as a page key; the run uses its full address:
+#   blog:<file name in content/blog>, home:#<section> (HOME_SECTIONS in scripts/blog/rules.mjs), home
+# status: idea | used (with used: <date>, post: <file name>)
+# added: <date> (research adds it; freshest first)
+#
+# Every idea follows the rules that cannot be broken (PROJECT.md): the same ask for everyone, no
+# reward for a review, no fake or moved reviews, never ask for Yelp reviews, texts only with
+# consent. No price, no review panel. A blog: link only works once that post is live.
+
+ideas: []

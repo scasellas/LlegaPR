@@ -9,11 +9,14 @@ they can use today. One idea, the same facts, a version written natively for eac
 > until `brand/render-reel.mjs` is ported; their section stays for then). Never a price or `$`,
 > never the review panel. The brand is ReviewsPR's (`docs/marca/voz.md`, `docs/marca/mensajes.md`):
 > flamboyán `#FF4A1C`, tinta `#14110F`, sal `#F4EFE6`, sol `#FFC400` (stars), Bricolage Grotesque,
-> DM Mono, the pin logo. Which layouts, devices, pictures and grounds exist is whatever the ported
-> templates (`brand/templates/`) define: read them before filling a card, and where this guide
-> names one they don't have, use the nearest one they do and say so in the report. The "Make it
-> real" fake business is never a real one; the device that fits most posts here is `place` (the
-> listing with its stars) or a phone opening the Google review page.
+> DM Mono, the pin logo. The ported template (`brand/templates/social-post.html`) has five
+> layouts, `cover`, `point`, `quote`, `list` and `close`, on four grounds, `sal`, `tinta`,
+> `flamboyan` and `sol`, and no devices or pictures yet: the card sections below that describe
+> `scene`, devices, `art` pictures and the grounds `night`, `cobalt`, `paper`, `map` are Estable's,
+> kept for when the templates grow. Until then: the headline idea is the same (the moment as the
+> owner lives it, never a topic or a label), the cover carries it alone with no `kicker`, exact
+> words go in a `quote`, a short list in a `list`, one finding in a `point`. `references/run.md`
+> step 5 has the fields. Any example business is made up, never a real one.
 
 ## Start from the reader
 
