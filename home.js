@@ -67,7 +67,7 @@ const BENTO = (MARCA) => `
         <div class="bt-txt"><span class="mono">QR</span><h3>¿Sin chip? <em>La cámara.</em></h3></div>
       </article>
       <article class="bt bt-prog sube">
-        <div class="bt-txt"><span class="mono">02 · ${RECIBES[1][0]}</span><h3>Lo sacas de la caja <em>y funciona.</em></h3><p>Antes de salir lo enlazamos con la página de reseñas de tu negocio en Google. No tienes que configurar nada.</p></div>
+        <div class="bt-txt"><span class="mono">02 · ${RECIBES[1][0]}</span><h3>Lo sacas de la caja <em>y funciona.</em></h3><p>Antes de salir lo enlazamos con la página de reseñas de tu negocio en Google. No tienes que configurar nada. Solo necesitas tu perfil de negocio en Google.</p></div>
         <div class="enlace" aria-hidden="true"><span class="pildora">${MARCA('#14110F', '#FFC400')} Stand</span><span class="raya"></span><span class="pildora blanca"><b class="g4"><i></i><i></i><i></i><i></i></b>Tu página de reseñas <em>✓</em></span></div>
       </article>
       <article class="bt bt-envio sube">
@@ -89,15 +89,15 @@ const BENTO = (MARCA) => `
 
 export function paginaPrincipal(aviso = '') {
   const pedido = escapar(PEDIDO || '#pedir');
-  const cinta = ['Que Google lo sepa', 'Acerca el celular y ya', 'Para negocios en Puerto Rico', 'A todos igual', 'Sin app']
+  const cinta = ['Que Google lo sepa', 'Acerca el celular y ya', 'Para negocios en Puerto Rico', 'A todos igual', 'Reseñas reales']
     .map((t, i) => `<span>${i % 2 ? `<em>${t}</em>` : t}</span><span class="sep">${MARCA('#FF4A1C', '#14110F')}</span>`).join('');
-  const cinta2 = ['Chip + QR', 'Ya programado', 'Envío incluido', 'Garantía de 14 días', 'Sin pedirlas tú']
+  const cinta2 = ['Restaurantes', 'Cafés', 'Salones', 'Barberías', 'Talleres', 'Panaderías']
     .map((t, i) => `<span>${i % 2 ? `<em>${t}</em>` : t}</span><span class="sep">${MARCA('#14110F', '#FFC400')}</span>`).join('');
   const portada = `<div class="vit-paso activo portada-paso">
           <span class="mono">Stand ReviewsPR · para tu counter</span>
           <h1>${linea('Más reseñas')} ${linea('en Google,')} <em>${linea('sin pedirlas tú.')}</em></h1>
           <p>Un stand con chip y QR. Tu cliente acerca el celular y se abre tu página de reseñas, lista para escribir.</p>
-          <div class="acciones"><a class="boton" href="${pedido}">Quiero mi stand <i aria-hidden="true">→</i></a></div>
+          <div class="acciones"><a class="boton" href="${pedido}">Quiero mi stand <i aria-hidden="true">→</i></a><a class="ver-mas" href="#recibes"><span class="vm-ver">Ver q</span><span class="vm-q">Q</span>ué incluye <span aria-hidden="true">↓</span></a></div>
         </div>`;
   const extra = `
       <div class="stickers" aria-hidden="true">
@@ -263,7 +263,8 @@ ${VITRINA_CSS}
   .vitrina .vit-textos { min-height: 21rem; }
   .portada-paso p { font-size: .95rem; }
   .vitrina .vit-fijo { padding-top: 5.2rem; padding-bottom: 3rem; }
-  .portada-paso .acciones { margin-top: 1.1rem; }
+  .portada-paso .acciones { margin-top: 1.1rem; flex-wrap: nowrap; gap: .9rem; }
+  .ver-mas { font-size: .95rem; white-space: nowrap; }
   .portada-paso .boton { font-size: 1rem; min-height: 3rem; padding: .7rem .75rem .7rem 1.25rem; }
   .portada-paso .boton i { width: 2rem; height: 2rem; }
   .vit-fondo { padding: 52% 0 0; }
@@ -472,6 +473,38 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .cierre h2 { font-size: clamp(3.6rem, 13vw, 14rem); line-height: .86; }
 .cierre h2 em { color: var(--flamboyan); display: block; font-size: 1.05em; }
 .cierre .acciones { justify-content: center; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.pedido { max-width: 34rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; text-align: left; background: var(--sal); color: var(--tinta); border-radius: clamp(1.4rem, 2.2vw, 2rem); padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1rem; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+.pedido-cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.pedido-cab b { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.035em; }
+.pedido .demo { font: 500 .68rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .5rem .7rem; border-radius: 99px; background: var(--sol); white-space: nowrap; }
+.pedido .campo { display: grid; gap: .35rem; font-weight: 700; font-size: .95rem; }
+.pedido .campo small { font-weight: 500; color: var(--gris); font-size: .85rem; }
+.pedido input[type=text], .pedido input[type=email] { font: inherit; font-weight: 500; padding: .9rem 1rem; border: 1.5px solid #CFC6B8; border-radius: .9rem; background: var(--papel); color: var(--tinta); min-height: 3.2rem; }
+.pedido input:focus-visible { outline: none; border-color: var(--tinta); box-shadow: 0 0 0 4px rgba(255,74,28,.25); }
+.pedido .marca-req { display: flex; gap: .65rem; align-items: flex-start; font-weight: 600; font-size: .95rem; line-height: 1.35; }
+.pedido .marca-req input { width: 1.25rem; height: 1.25rem; margin-top: .05rem; accent-color: var(--flamboyan); flex: none; }
+.pedido .boton.ancho { justify-content: space-between; width: 100%; margin-top: .3rem; }
+.pedido .consent { font-size: .85rem; color: var(--gris); }
+.pedido .falta { border-color: var(--flamboyan) !important; }
+.pedido-ok { background: var(--tinta); color: var(--sal); border-radius: 1rem; padding: 1rem 1.1rem; display: grid; gap: .3rem; }
+.pedido-ok p { color: #CFC8BC; font-size: .95rem; }
+.pedido-ok[hidden] { display: none; }
+.oscuro .pedido .boton:hover { color: var(--sal); }
+.oscuro .pedido .boton:hover::before { background: var(--tinta); }
+.pie-cierre { margin-top: 1.4rem; color: #B9B1A6; }
+.vm-q { display: none; }
+.portada-paso .boton { white-space: nowrap; }
+@media (max-width: 380px) { .vm-ver { display: none; } .vm-q { display: inline; } }
+.ver-mas { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1.5px; padding: .6rem .2rem; }
+/* Preguntas */
+.faq { margin-top: clamp(2.5rem, 5vw, 4.5rem); border-top: 1.5px solid var(--tinta); }
+.faq details { border-bottom: 1.5px solid var(--tinta); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: clamp(1.1rem, 2.2vw, 1.6rem) 0; font-size: clamp(1.25rem, 2.2vw, 1.9rem); font-weight: 800; font-stretch: 84%; letter-spacing: -.025em; line-height: 1.1; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tinta); color: var(--sal); font-weight: 500; font-size: 1.4rem; transition: transform .5s var(--curva), background .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--flamboyan); }
+.faq details p { max-width: 44rem; padding: 0 0 1.5rem; font-size: 1.1rem; line-height: 1.5; font-weight: 500; color: var(--gris); }
+@media (hover: hover) { .faq summary:hover { color: var(--flamboyan); } }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .cierre .acciones p { color: #B9B1A6; }
 footer { background: var(--tinta); color: var(--sal); padding: 2rem var(--borde) 0; overflow: clip; }
@@ -517,6 +550,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
     <a href="#recibes">Qué recibes</a>
     <a href="#garantia">Garantía</a>
     <a href="#reglas">Reglas</a>
+    <a href="#preguntas">Preguntas</a>
     <a class="pastilla" href="${pedido}">Quiero mi stand</a>
   </nav>
 </header>
@@ -569,13 +603,38 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
     <p class="nota sube">Si tu cliente llega al counter, el stand es para tu negocio.</p>
   </section>
 
+  <section class="bloque preguntas-b" id="preguntas">
+    <div class="cabeza sube">
+      <h2><span class="mono etiqueta">Preguntas</span>Lo que todos <em>preguntan.</em></h2>
+      <p>Si tienes otra, nos escribes al ordenar y te contestamos por email.</p>
+    </div>
+    <div class="faq sube">
+      <details><summary>¿Qué necesito para que funcione?</summary><p>Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el stand no tiene adónde llevar a tu cliente.</p></details>
+      <details><summary>¿Todos los celulares lo leen?</summary><p>Los iPhone desde el XR y casi todos los Android con NFC lo leen con solo acercarlos, sin app. Los iPhone 7 a X lo leen desde el Centro de control. Y cualquier celular con cámara puede escanear el QR, que abre lo mismo.</p></details>
+      <details><summary>¿Necesita baterías, WiFi o enchufe?</summary><p>No. El chip no usa batería: lo activa el celular de tu cliente cuando lo acerca. Y el internet es el del celular, no el tuyo.</p></details>
+      <details><summary>¿Cuándo llega?</summary><p>Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.</p></details>
+      <details><summary>¿Hay mensualidad?</summary><p>No. Es un solo pago, con envío incluido (más IVU). No hay mensualidad ni nada que renovar.</p></details>
+      <details><summary>¿Y si tengo dos cajas o dos locales?</summary><p>Dos cajas en el mismo negocio: al ordenar puedes añadir un segundo stand, que va en la misma caja. Dos locales: cada local tiene su propia página en Google, así que cada uno lleva su propio stand.</p></details>
+      <details><summary>¿Y si me dejan una reseña mala?</summary><p>Le pides a todos igual, así que ves la foto real. La mayoría de tus clientes están contentos: son los que nunca escriben porque nadie se lo pide. Y si llega una mala, contéstala el mismo día, con calma: das las gracias, dices qué vas a arreglar y no discutes.</p></details>
+      <details><summary>¿Cómo pido la garantía?</summary><p>Si en 14 días no llega ni una reseña nueva, nos contestas el correo de tu orden y te devolvemos el dinero. El stand te lo quedas.</p></details>
+    </div>
+  </section>
+
   <section class="bloque cierre oscuro tapa" id="pedir">
     <span class="mono etiqueta">Stand ReviewsPR</span>
     <h2 class="sube">Que Google <em>lo sepa.</em></h2>
-    <div class="acciones sube">
-      <a class="boton" href="${pedido}">Quiero mi stand <i aria-hidden="true">→</i></a>
-      <p>Pago único · Envío incluido · Garantía de 14 días</p>
-    </div>
+    <!-- DEMO: aquí va el formulario de HighLevel (GHL). Este no envía nada. -->
+    <form class="pedido sube" id="form-pedido" aria-label="Pedir el Stand ReviewsPR (demostración)" novalidate>
+      <div class="pedido-cab"><b>Pide tu stand</b><span class="demo">Demo · no envía nada</span></div>
+      <label class="campo">Nombre de tu negocio, como sale en Google<input name="negocio" type="text" placeholder="Café del Pueblo" autocomplete="organization" required></label>
+      <label class="campo">Tu email<small>Ahí te llegan el recibo y el número de rastreo.</small><input name="email" type="email" placeholder="tu@negocio.com" autocomplete="email" required></label>
+      <label class="campo">Dirección para el correo<input name="direccion" type="text" placeholder="Calle, número, pueblo, código postal" autocomplete="street-address" required></label>
+      <label class="marca-req"><input name="perfil" type="checkbox" required> Mi negocio tiene perfil en Google (sale en Maps con reseñas).</label>
+      <button class="boton ancho" type="submit">Pedir mi stand <i aria-hidden="true">→</i></button>
+      <p class="consent">Solo te escribimos sobre tu orden y tu envío. Nada de textos, nada de cadenas de correos.</p>
+      <div class="pedido-ok" role="status" hidden><b>Así se ve cuando alguien pide.</b><p>Esto es una demostración: no se envió nada. Cuando conectemos el formulario de HighLevel, aquí sigue el pago.</p></div>
+    </form>
+    <p class="pie-cierre">Pago único · Envío incluido · Garantía de 14 días</p>
   </section>
 </main>
 
@@ -700,6 +759,14 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       b.addEventListener('pointerleave', function () { b.style.transform = ''; });
     });
   }
+  // Formulario de demostración: revisa los campos y enseña cómo se vería, sin enviar nada.
+  var fp = document.getElementById('form-pedido');
+  if (fp) fp.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var malos = [].filter.call(fp.querySelectorAll('input[required]'), function (i) { var ok = i.checkValidity(); i.classList.toggle('falta', !ok); return !ok; });
+    if (malos.length) { malos[0].focus(); return; }
+    var ok = fp.querySelector('.pedido-ok'); ok.hidden = false; ok.scrollIntoView({ block: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
+  });
   // Los enlaces internos bajan suave (respetando movimiento reducido).
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
