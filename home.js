@@ -96,8 +96,8 @@ export function paginaPrincipal(aviso = '') {
   const portada = `<div class="vit-paso activo portada-paso">
           <span class="mono">Stand ReviewsPR · para tu counter</span>
           <h1>${linea('Más reseñas')} ${linea('en Google,')} <em>${linea('sin pedirlas tú.')}</em></h1>
-          <p>Un stand con chip y QR. Tu cliente acerca el celular y se abre tu página de reseñas, lista para escribir.</p>
-          <div class="acciones"><a class="boton" href="${pedido}">Quiero mi stand <i aria-hidden="true">→</i></a><a class="ver-mas" href="#recibes"><span class="vm-ver">Ver q</span><span class="vm-q">Q</span>ué incluye <span aria-hidden="true">↓</span></a></div>
+          <p>Un stand con chip y QR. Tu cliente acerca el celular y se abre tu página de reseñas. Si en 14 días no llega ni una nueva, te devolvemos el dinero.</p>
+          <div class="acciones"><a class="boton" href="${pedido}">Quiero mi stand <i aria-hidden="true">→</i></a><a class="ver-mas" href="#razon"><span class="vm-ver">Ver por qué funciona</span><span class="vm-q">Por qué funciona</span> <span aria-hidden="true">↓</span></a></div>
         </div>`;
   const extra = `
       <div class="stickers" aria-hidden="true">
@@ -554,6 +554,49 @@ footer .gigante .pin { height: .72em; }
   .js .sube { opacity: 1; transform: none; }
   .plazo::after { transform: none !important; transition: none; }
 }
+/* La razón (historia), por qué es buena oferta, excusas resueltas, para quién no es, posdata */
+.razon-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+.razon h2 { font-size: clamp(3rem, 7vw, 7rem); }
+.razon h2 em { color: var(--flamboyan); }
+.razon-txt { display: grid; gap: 1.2rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; font-weight: 500; }
+.razon-txt .cita { font-family: var(--cursiva); font-style: italic; font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1; color: var(--flamboyan); letter-spacing: -.01em; }
+.pd-caja { max-width: 52rem; margin: 0 auto; border: 1.5px dashed var(--tinta); border-radius: 1.6rem; padding: clamp(1.6rem, 4vw, 3rem); display: grid; gap: 1.5rem; justify-items: start; }
+.pd-caja p { font-family: var(--cursiva); font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.25; }
+.pd-caja b { font-family: var(--titular); font-weight: 800; color: var(--flamboyan); }
+.pd { padding-top: 0 !important; }
+.valor h2 em { color: var(--flamboyan); }
+.valor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.vc { position: relative; background: #E9E2D6; border-radius: 1.6rem; padding: clamp(1.4rem, 2.2vw, 2rem); display: grid; gap: .8rem; align-content: start; min-height: 20rem; }
+.vc:nth-child(2) { background: var(--sol); } .vc:nth-child(3) { background: var(--papel); } .vc:nth-child(4) { background: var(--tinta); color: var(--sal); }
+.vc h3 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); line-height: .98; letter-spacing: -.035em; margin-top: auto; }
+.vc p { font-size: 1rem; line-height: 1.45; font-weight: 500; }
+.flecha { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; }
+.sube-f { background: var(--flamboyan); color: var(--tinta); } .baja-f { background: var(--tinta); color: var(--sal); }
+.vc:nth-child(4) .baja-f { background: var(--sol); color: var(--tinta); }
+.frenos { background: var(--tinta); color: var(--sal); }
+.frenos .cabeza h2 em { color: var(--sol); }
+.frenos .etiqueta::before { background: var(--sol); }
+.frenos-lista { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 0; }
+.frenos-lista li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem 2rem; align-items: baseline; padding: clamp(1.1rem, 2.2vw, 1.7rem) 0; border-top: 1.5px solid #3A342E; }
+.frenos-lista li:last-child { border-bottom: 1.5px solid #3A342E; }
+.frenos-lista s { font-size: clamp(1.3rem, 2.4vw, 2.2rem); font-weight: 800; font-stretch: 84%; letter-spacing: -.03em; line-height: 1.05; color: #B9B1A6; text-decoration-color: var(--flamboyan); text-decoration-thickness: 2px; }
+.frenos-lista span { display: flex; gap: .7rem; align-items: baseline; font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 600; line-height: 1.35; }
+.frenos-lista span::before { content: "✓"; flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--sol); color: var(--tinta); font-size: .85rem; font-weight: 800; translate: 0 .2rem; }
+.no-caja { border: 2px solid var(--tinta); border-radius: 1.8rem; padding: clamp(1.6rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem 3rem; align-items: start; }
+.no-caja .etiqueta { grid-column: 1 / -1; margin: 0; }
+.no-caja h2 { font-size: clamp(2.6rem, 6vw, 6rem); }
+.no-caja h2 em { color: var(--flamboyan); }
+.no-caja ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.no-caja li { display: flex; gap: .8rem; font-size: clamp(1.05rem, 1.5vw, 1.25rem); font-weight: 600; line-height: 1.4; }
+.no-caja li::before { content: "✕"; flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--flamboyan); color: var(--tinta); font-weight: 800; font-size: .9rem; }
+@media (max-width: 900px) {
+  .razon-grid, .no-caja { grid-template-columns: minmax(0, 1fr); }
+  .valor-grid { grid-template-columns: minmax(0, 1fr); }
+  .vc { min-height: 0; }
+  .frenos-lista li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 901px) and (max-width: 1200px) { .valor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 </style>
 </head>
 <body>
@@ -575,12 +618,55 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
 <div class="cintas" aria-hidden="true"><div class="cinta atras"><div>${cinta2}${cinta2}</div></div><div class="cinta"><div>${cinta}${cinta}</div></div></div>
 
+  <section class="bloque razon" id="razon">
+    <div class="razon-grid">
+      <div class="sube">
+        <span class="mono etiqueta">La razón</span>
+        <h2>No es tu servicio. <em>Es que nadie lo pide.</em></h2>
+      </div>
+      <div class="razon-txt sube">
+        <p class="cita">«Todo bien, gracias.»</p>
+        <p>Conoces la escena. El cliente paga, sonríe, te dice eso y se va. Le encantó. Pero en Google no queda nada.</p>
+        <p>No es que no quiera ayudarte. Es que nadie se lo pidió en el momento, y después se le olvida. Las reseñas no se pierden por un mal servicio: se pierden justo después de pagar.</p>
+        <p><b>Por eso el stand va donde pagan.</b> Le pide la reseña a cada cliente ahí mismo, sin que tú tengas que decir nada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque valor" id="valor">
+    <div class="cabeza sube">
+      <h2><span class="mono etiqueta">Por qué es buena oferta</span>Más de lo que quieres. <em>Menos de lo que te cuesta.</em></h2>
+      <p>Cuatro preguntas que se hace cualquier dueño antes de comprar algo para su negocio.</p>
+    </div>
+    <div class="valor-grid">
+      <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Lo que quieres</span><h3>Más reseñas en Google.</h3><p>De tus clientes de verdad, para que la gente que te busca vea lo que piensan los que ya vinieron.</p></article>
+      <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Qué tan seguro es</span><h3>Lo ve cada cliente.</h3><p>Está donde pagan, funciona con casi todos los celulares y, si en 14 días no llega ni una reseña nueva, te devolvemos el dinero.</p></article>
+      <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto tarda</span><h3>Funciona el día que llega.</h3><p>Llega en 1 a 2 semanas, ya programado con tu página de reseñas.</p></article>
+      <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto trabajo</span><h3>Ninguno.</h3><p>Lo pones al lado de la caja. No hay app, ni cuenta, ni mensualidad.</p></article>
+    </div>
+  </section>
+
   <section class="bloque" id="recibes">
     <div class="cabeza sube">
       <h2><span class="mono etiqueta">Qué recibes</span>Un stand, <em>listo.</em></h2>
       <p>Lo pones al lado de la caja. Cada cliente que paga lo tiene de frente.</p>
     </div>
     ${BENTO(MARCA)}
+  </section>
+
+  <section class="bloque frenos oscuro" id="frenos">
+    <div class="cabeza sube">
+      <h2><span class="mono etiqueta">Lo que te frena</span>Cada excusa, <em>resuelta.</em></h2>
+      <p>Las razones de siempre para no tener más reseñas, y lo que hace el stand con cada una.</p>
+    </div>
+    <ul class="frenos-lista">
+      <li class="sube"><s>Me da vergüenza pedir reseñas.</s><span>El stand pide por ti. Tú no dices nada.</span></li>
+      <li class="sube"><s>Mis clientes no saben dónde dejarla.</s><span>El toque abre tu página de reseñas, lista para escribir.</span></li>
+      <li class="sube"><s>No tengo tiempo para otra cosa.</s><span>Después de ponerlo, no hay nada que hacer.</span></li>
+      <li class="sube"><s>No sé de tecnología.</s><span>Llega programado. Lo sacas de la caja y funciona.</span></li>
+      <li class="sube"><s>¿Y si Google me borra las reseñas?</s><span>Seguimos sus reglas: a todos igual y sin premios.</span></li>
+      <li class="sube"><s>¿Y si no funciona?</s><span>Te devolvemos el dinero y te quedas el stand.</span></li>
+    </ul>
   </section>
 
   <section class="bloque garantia tapa" id="garantia">
@@ -600,6 +686,18 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       <li><span class="mono">Días 1 a 14</span><b>Lo usan tus clientes.</b><p>Nosotros miramos las reseñas nuevas en tu perfil de Google.</p></li>
       <li><span class="mono">Día 14</span><b>¿Ni una reseña nueva?</b><p>Te devolvemos tu dinero. El stand se queda contigo.</p></li>
     </ol>
+  </section>
+
+  <section class="bloque no-es" id="no-es">
+    <div class="no-caja sube">
+      <span class="mono etiqueta">Para quién NO es</span>
+      <h2>No lo compres <em>si…</em></h2>
+      <ul>
+        <li>Tu negocio no tiene perfil en Google. Sin perfil, el stand no tiene adónde llevar a tu cliente.</li>
+        <li>Tus clientes nunca pasan por una caja o un counter: todo lo vendes por internet.</li>
+        <li>Quieres escoger a quién se le pide la reseña. Eso va contra las reglas de Google, y no lo hacemos.</li>
+      </ul>
+    </div>
   </section>
 
   <section class="bloque reglas tapa" id="reglas">
@@ -658,6 +756,12 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       <p class="consent">Solo te escribimos sobre tu orden y tu envío. Nada de textos, nada de cadenas de correos.</p>
       <div class="pedido-ok" role="status" hidden><b>Así se ve cuando alguien pide.</b><p>Esto es una demostración: no se envió nada. Cuando conectemos el formulario de HighLevel, aquí sigue el pago.</p></div>
     </form>
+    </div>
+  </section>
+  <section class="bloque pd">
+    <div class="pd-caja sube">
+      <p><b>P.D.</b> Si bajaste hasta aquí sin pedir, una cosa más: el stand tiene garantía de 14 días. Si no llega ni una reseña nueva, te devolvemos el dinero y te lo quedas. Lo peor que puede pasar es que termines con un stand gratis en tu counter.</p>
+      <a class="boton" href="${pedido}">Pedir mi stand <i aria-hidden="true">→</i></a>
     </div>
   </section>
 </main>
