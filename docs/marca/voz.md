@@ -108,7 +108,6 @@ One sharp turn of phrase per piece, usually the headline. The rest stays plain s
 
 **Brand-specific language**
 - **Stand ReviewsPR**: the counter stand. Always capitalized, always "el Stand ReviewsPR".
-- **Las 7 Palabras**: «¿Nos dejas tu reseña? Es aquí mismo.» Never change the line.
 - **Garantía Primera Reseña**: the 14-day guarantee.
 - **Paquete Mesas**: the 3-sticker offer.
 - Customers are **tu cliente / tus clientes**; the buyer is **tú** or **el dueño / la dueña**. Never "usuario".
@@ -124,7 +123,7 @@ One sharp turn of phrase per piece, usually the headline. The rest stays plain s
 - Exclamation marks: rare, at most one per piece, never doubled.
 - Ellipses: no.
 - Long dashes: avoid; use a period or a colon.
-- Quotes: «comillas latinas» for words people say out loud (Las 7 Palabras).
+- Quotes: «comillas latinas» for words people say out loud.
 
 **Capitalization:** Sentence case for everything, headlines included (Spanish norm). Capitals only for names: Stand ReviewsPR, Google, ReviewsPR, Garantía Primera Reseña. Never all caps for emphasis.
 

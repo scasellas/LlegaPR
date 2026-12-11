@@ -108,7 +108,7 @@ Proof to collect *(después del piloto)*, never invented:
 
 **For the staff** (cashiers and barbers who say the line).
 - **Cares about:** not feeling pushy; not having one more task; not explaining technology.
-- **Lead with:** «Siete palabras y señalas el stand. Nada más.»
+- **Lead with:** «Señalas el stand. Nada más.» (Las 7 palabras were dropped 2026-12-11.)
 - **Proof that lands hardest:** they say the same thing to everyone, so nobody has to judge who looks happy; the stand does the explaining.
 - **Avoid:** quotas, contests or rewards for reviews collected (against Google's rules and our own).
 

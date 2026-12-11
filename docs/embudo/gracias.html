@@ -26,15 +26,10 @@
 .chico { display: inline-block; background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 700; padding: .65rem 1rem; border-radius: .75rem; font-size: .9375rem; white-space: nowrap; }
 .chico.claro { background: var(--sal); color: var(--tinta); }
 
-.palabras { margin-top: 2.5rem; background: var(--flamboyan); color: var(--papel); border-radius: 1.75rem; padding: clamp(1.5rem, 5vw, 3rem); text-align: center; }
-.palabras .frase { font-size: clamp(2rem, 5.6vw, 3.8rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; line-height: 1.55; margin: 1rem auto 0; max-width: 16ch; }
-.palabras .frase span { display: inline-block; position: relative; margin: 0 .08em; }
-.palabras .frase span sup { position: absolute; top: -.9em; left: 50%; transform: translateX(-50%); font: 500 .7rem/1 var(--mono); color: var(--sol); }
-.palabras .cuando { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; text-align: left; }
-.palabras .cuando div { background: rgba(0,0,0,.14); border-radius: 1rem; padding: 1rem; font-size: .95rem; }
-.palabras .cuando b { display: block; color: var(--sol); font: 500 .72rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .4rem; }
 
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.dos > *, .contador > *, .bono > * { min-width: 0; }
+.contador, .bono { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
 .contador { background: var(--tinta); color: var(--sal); border-radius: 1.5rem; padding: 1.5rem; display: grid; gap: .5rem; }
 .compartir { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .4rem; }
 .compartir .wa { background: #25D366; color: #0B2E13; text-decoration: none; font-weight: 800; padding: .8rem 1.1rem; border-radius: .9rem; }
@@ -45,7 +40,7 @@
 @media (max-width: 780px) {
   .paso { grid-template-columns: auto 1fr; }
   .paso .acc { grid-column: 1 / -1; justify-content: flex-start; }
-  .palabras .cuando, .dos, }
+}
 </style>
 </head>
 <body>
@@ -56,8 +51,8 @@
 
   <div class="cabeza">
     <h1>Tu stand va en camino. <em class="s">Empieza hoy.</em></h1>
-    <p>Sale el próximo día laborable y llega por correo en 1 a 2 semanas. Mientras llega, tu enlace de reseñas ya funciona: está aquí abajo y en tu email. Sigue estos 3 pasos y empieza a pedir reseñas antes de cerrar.</p>
-    <span class="reloj">⏱ Hoy: 10 minutos · Cuando llegue el stand: 2</span>
+    <p>Sale el próximo día laborable y llega por correo en 1 a 2 semanas. Mientras llega, tu enlace de reseñas ya funciona: está aquí abajo y en tu email. Sigue estos 2 pasos y empieza a pedir reseñas antes de cerrar.</p>
+    <span class="reloj">⏱ Hoy: 10 minutos · Cuando llegue el stand: 2 minutos</span>
   </div>
 
   <div class="pasos-kit">
@@ -68,24 +63,8 @@
     </div>
     <div class="paso">
       <span class="n">2</span>
-      <div><h3>Cuando llegue: pon el stand donde se paga</h3><p>Al lado de la registradora o la máquina de tarjetas, de frente al cliente. Si pediste stickers, uno en la puerta y los demás en las mesas o donde la gente espera.</p></div>
+      <div><h3>Cuando llegue: pon el stand donde se paga</h3><p>Al lado de la registradora o la máquina de tarjetas, de frente al cliente. Si pediste stickers, uno en la puerta y los demás en las mesas o donde la gente espera. Pídela a todos por igual y nunca a cambio de descuentos o regalos: así lo pide Google.</p></div>
       <div class="acc"><a class="chico claro" href="#">Ver ejemplos</a></div>
-    </div>
-    <div class="paso">
-      <span class="n">3</span>
-      <div><h3>Dile las 7 palabras a tu equipo</h3><p>Están aquí abajo. Mándales esta página por WhatsApp.</p></div>
-      <div class="acc"><a class="chico" href="#">Compartir por WhatsApp</a></div>
-    </div>
-  </div>
-
-  <div class="palabras">
-    <span class="mono" style="color:var(--sol)">Las 7 palabras</span>
-    <p class="frase"><span><sup>1</sup>¿Nos</span> <span><sup>2</sup>dejas</span> <span><sup>3</sup>tu</span> <span><sup>4</sup>reseña?</span> <span><sup>5</sup>Es</span> <span><sup>6</sup>aquí</span> <span><sup>7</sup>mismo.</span></p>
-    <p style="margin-top:1rem;font-size:1.0625rem">Y señalas el stand. Nada más.</p>
-    <div class="cuando">
-      <div><b>Cuándo</b>Al entregar el cambio o el recibo. El cliente ya pagó y todavía está contigo.</div>
-      <div><b>A quién</b>A todos, igual. No escojas a los que se ven contentos: así lo pide Google.</div>
-      <div><b>Nunca</b>Ofrecer descuentos ni regalos por la reseña. Va contra las reglas y tus reseñas pierden valor.</div>
     </div>
   </div>
 

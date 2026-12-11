@@ -167,7 +167,7 @@ The real competition is Amazon, where review stands and cards sell for $15–30.
 | Piece | Price |
 |---|---|
 | **Stand ReviewsPR**: counter stand with a chip and QR, already programmed with your Google review page | $37, free shipping |
-| Las 7 palabras (card for staff) + how to place it (one page) | included |
+| ~~Las 7 palabras (card for staff) + how to place it (one page)~~ dropped 2026-12-11 | — |
 | Weekly email: how many people tapped or scanned it | included (the ascension hook, if we ever want one) |
 | **Bump 1: Las 50 Respuestas Salvavidas** (digital) | +$9 |
 | **Bump 2: Sticky tag for the door or the second register** (Review Sticky Tag, same box) | +$19 (costs $11.87) |
