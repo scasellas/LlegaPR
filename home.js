@@ -38,10 +38,60 @@ const GRANO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w
 
 const linea = (t) => `<span class="linea"><span>${t}</span></span>`;
 
+// Un QR de adorno (no se puede escanear): tres esquinas y puntos fijos, siempre iguales.
+const QR_ADORNO = (() => {
+  const n = 25, celdas = []; let x = 7;
+  const esquina = (i, j) => [[0, 0], [n - 7, 0], [0, n - 7]].some(([a, b]) => i >= a && i < a + 7 && j >= b && j < b + 7);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    x = (x * 1103515245 + 12345) % 2147483648;
+    if (!esquina(i, j) && x / 2147483648 < 0.48) celdas.push(`M${i} ${j}h1v1h-1z`);
+  }
+  const ojo = (a, b) => `M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z`;
+  return `<svg viewBox="-1 -1 27 27" aria-hidden="true"><path fill-rule="evenodd" d="${ojo(0, 0)}${ojo(n - 7, 0)}${ojo(0, n - 7)}${celdas.join('')}"/></svg>`;
+})();
+
+// Qué recibes, en tarjetas (bento): cada una con su dibujito, todo con CSS y SVG.
+const BENTO = (MARCA) => `
+    <div class="bento">
+      <article class="bt bt-stand sube">
+        <div class="bt-txt"><span class="mono">01 · El stand</span><h3>Se para solo, <em>al lado de la caja.</em></h3><p>${RECIBES[0][1]}</p></div>
+        <div class="mini" aria-hidden="true"><div class="mini-cara"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><b class="g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></b><small>Reviews <span>★★★★★</span></small><div class="mini-qr">${QR_ADORNO}</div><div class="franja"></div></div><div class="mini-base"></div></div>
+      </article>
+      <article class="bt bt-chip oscuro sube">
+        <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><span>${MARCA('#FFC400', '#14110F')}</span></div>
+        <div class="bt-txt"><span class="mono">Chip</span><h3>Acercan el celular <em>y abre.</em></h3></div>
+      </article>
+      <article class="bt bt-qr sube">
+        <div class="qr-grande" aria-hidden="true">${QR_ADORNO}</div>
+        <div class="bt-txt"><span class="mono">QR</span><h3>¿Sin chip? <em>La cámara.</em></h3></div>
+      </article>
+      <article class="bt bt-prog sube">
+        <div class="bt-txt"><span class="mono">02 · ${RECIBES[1][0]}</span><h3>Lo sacas de la caja <em>y funciona.</em></h3><p>${RECIBES[1][1]}</p></div>
+        <div class="enlace" aria-hidden="true"><span class="pildora">${MARCA('#14110F', '#FFC400')} Stand</span><span class="raya"></span><span class="pildora blanca"><b class="g4"><i></i><i></i><i></i><i></i></b>Tu página de reseñas <em>✓</em></span></div>
+      </article>
+      <article class="bt bt-envio sube">
+        <span class="mono">03 · ${RECIBES[2][0]}</span>
+        <p class="grande">Cualquiera de los <em>78 pueblos.</em></p>
+        <p>${RECIBES[2][1]}</p>
+      </article>
+      <article class="bt bt-app oscuro sube">
+        <span class="mono">Sin app</span>
+        <p class="grande">Ni la tuya, <em>ni la de tu cliente.</em></p>
+        <p>Abre la página de reseñas de Google en el navegador del celular.</p>
+      </article>
+      <a class="bt bt-gar sube" href="#garantia">
+        <span class="mono">Garantía</span>
+        <p class="grande"><b>14</b> <em>días.</em></p>
+        <p>Si no llega ni una reseña nueva, te devolvemos el dinero. <span class="ver">Cómo funciona →</span></p>
+      </a>
+    </div>`;
+
 export function paginaPrincipal(aviso = '') {
   const pedido = escapar(PEDIDO || '#pedir');
   const cinta = ['Que Google lo sepa', 'Acerca el celular y ya', 'Para negocios en Puerto Rico', 'A todos igual', 'Sin app']
     .map((t, i) => `<span>${i % 2 ? `<em>${t}</em>` : t}</span><span class="sep">${MARCA('#FF4A1C', '#14110F')}</span>`).join('');
+  const cinta2 = ['Chip + QR', 'Ya programado', 'Envío incluido', 'Garantía de 14 días', 'Sin pedirlas tú']
+    .map((t, i) => `<span>${i % 2 ? `<em>${t}</em>` : t}</span><span class="sep">${MARCA('#14110F', '#FFC400')}</span>`).join('');
   const portada = `<div class="vit-paso activo portada-paso">
           <span class="mono">Stand ReviewsPR · para tu counter</span>
           <h1>${linea('Más reseñas')} ${linea('en Google,')} <em>${linea('sin pedirlas tú.')}</em></h1>
@@ -49,6 +99,11 @@ export function paginaPrincipal(aviso = '') {
           <div class="acciones"><a class="boton" href="${pedido}">Quiero mi stand <i aria-hidden="true">→</i></a></div>
         </div>`;
   const extra = `
+      <div class="stickers" aria-hidden="true">
+        <span class="sk sk-1">Chip <i>+</i> QR</span>
+        <span class="sk sk-2">Sin app</span>
+        <span class="sk sk-3"><b>14</b>días de<br>garantía</span>
+      </div>
       <div class="vit-fondo" aria-hidden="true">${FONDOS.map((t) => `<span>${t}</span>`).join('')}</div>
       <div class="vit-riel" aria-hidden="true">
         <span class="riel-n">${RIEL.map((t, i) => `<b>${String(i).padStart(2, '0')} · ${t}</b>`).join('')}</span>
@@ -74,6 +129,7 @@ export function paginaPrincipal(aviso = '') {
 <style>
 :root {
   --flamboyan: #FF4A1C;
+  --flamboyan-osc: #B8300F;
   --tinta: #14110F;
   --sal: #F4EFE6;
   --sol: #FFC400;
@@ -224,6 +280,108 @@ ${VITRINA_CSS}
 .cinta .sep { display: inline-flex; padding-right: .5em; }
 .cinta .sep .pin { height: .8em; }
 @keyframes correr { to { transform: translateX(-50%); } }
+/* Dos cintas cruzadas, como cinta adhesiva sobre la página */
+.cintas { position: relative; overflow: clip; padding: clamp(3rem, 6vw, 5.5rem) 0; }
+.cintas .cinta { position: relative; z-index: 1; width: 112%; margin-left: -6%; transform: rotate(-2.6deg); box-shadow: 0 18px 40px -18px rgba(20,17,15,.5); }
+.cintas .cinta.atras { position: absolute; z-index: 0; top: 50%; left: -6%; margin: 0; translate: 0 -50%; transform: rotate(2.8deg); background: var(--sol); color: var(--tinta); box-shadow: none; }
+.cinta.atras span em { color: var(--flamboyan-osc); }
+.cinta.atras div { animation-direction: reverse; }
+
+/* Stickers sobre el stand en la portada */
+.stickers { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity .5s var(--curva), transform .7s var(--curva); }
+.vitrina[data-paso]:not([data-paso="0"]) .stickers { opacity: 0; transform: scale(.9); }
+.sk { position: absolute; display: inline-flex; align-items: center; gap: .3em; font-weight: 800; font-stretch: 82%; letter-spacing: -.02em; font-size: clamp(1rem, 1.5vw, 1.35rem); line-height: 1; padding: .7em 1.05em; border-radius: 99px; box-shadow: 0 14px 30px -12px rgba(20,17,15,.45), inset 0 0 0 1.5px rgba(20,17,15,.08); animation: flota 5s ease-in-out infinite; }
+.sk i { font-style: normal; font-family: var(--cursiva); font-weight: 400; font-size: 1.3em; }
+.sk-1 { background: var(--sol); color: var(--tinta); left: 54%; top: 27%; rotate: -9deg; }
+.sk-2 { background: var(--tinta); color: var(--sal); left: 86%; top: 15%; rotate: 8deg; animation-delay: -1.7s; }
+.sk-3 { background: var(--flamboyan); color: var(--tinta); left: 60%; top: 70%; rotate: -4deg; width: 7.2em; height: 7.2em; border-radius: 50%; flex-direction: column; justify-content: center; text-align: center; font-size: clamp(.8rem, 1vw, .95rem); line-height: 1.05; padding: 0; animation-delay: -3.1s; }
+.sk-3 b { font-size: 2.6em; letter-spacing: -.05em; line-height: .85; }
+@keyframes flota { 50% { transform: translateY(-10px); } }
+@media (max-width: 820px) {
+  .sk { font-size: .85rem; }
+  .sk-1 { left: 4%; top: 71%; }
+  .sk-2 { left: auto; right: 4%; top: 75%; }
+  .sk-3 { display: none; }
+}
+
+/* Bento: qué recibes */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.75rem, 1.2vw, 1rem); margin-top: clamp(3rem, 6vw, 5rem); }
+.bt { position: relative; overflow: clip; border-radius: clamp(1.4rem, 2.2vw, 2rem); padding: clamp(1.4rem, 2.4vw, 2.2rem); background: #E9E2D6; color: var(--tinta); display: flex; flex-direction: column; gap: .9rem; text-decoration: none; transition: transform .7s var(--curva), box-shadow .7s var(--curva); }
+.bt .mono { font-size: .75rem; }
+.bt h3 { font-size: clamp(1.8rem, 2.9vw, 2.9rem); line-height: .95; letter-spacing: -.035em; }
+.bt h3 em, .bt .grande em { font-family: var(--cursiva); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.bt p { font-size: 1.02rem; line-height: 1.45; font-weight: 500; max-width: 30rem; }
+.bt .grande { font-size: clamp(2rem, 3.2vw, 3.2rem); font-weight: 800; font-stretch: 82%; letter-spacing: -.04em; line-height: .95; margin-top: auto; }
+.bt.oscuro { background: var(--tinta); color: var(--sal); }
+@media (hover: hover) { .bt:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 30px 60px -30px rgba(20,17,15,.45); } }
+.bt-stand { grid-column: span 7; grid-row: span 2; min-height: 34rem; }
+.bt-stand h3 em { color: var(--flamboyan); }
+.bt-chip, .bt-qr { grid-column: span 5; min-height: 16.5rem; }
+.bt-chip h3 em { color: var(--sol); }
+.bt-qr { background: var(--sol); }
+.bt-qr h3 em { color: var(--flamboyan-osc); }
+.bt-prog { grid-column: span 12; background: var(--flamboyan); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+.bt-prog h3 em { color: var(--papel); }
+.bt-envio, .bt-app, .bt-gar { grid-column: span 4; min-height: 19rem; }
+.bt-envio { background: var(--papel); }
+.bt-envio .grande em { color: var(--flamboyan); }
+.bt-app .grande em { color: var(--sol); }
+.bt-app p:last-child { color: #CFC8BC; }
+.bt-gar { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.bt-gar .grande b { font-size: 1.9em; letter-spacing: -.06em; line-height: .8; color: var(--flamboyan); }
+.bt-gar .ver { display: block; margin-top: .6rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.bt-txt { display: grid; gap: .8rem; position: relative; z-index: 1; }
+.bt-chip .bt-txt, .bt-qr .bt-txt { margin-top: auto; }
+/* mini stand */
+.mini { position: absolute; right: clamp(1.5rem, 5%, 4rem); bottom: -1rem; width: min(46%, 17rem); perspective: 900px; }
+.mini-cara { position: relative; aspect-ratio: 275 / 400; background: #fff; border-radius: 6px 6px 2px 2px; transform: rotateY(-22deg) rotateX(6deg) rotateZ(2deg); transform-origin: 50% 100%; box-shadow: 18px 24px 40px -14px rgba(20,17,15,.35); font-family: "Poppins", var(--texto); overflow: hidden; transition: transform 1s var(--curva); }
+@media (hover: hover) { .bt-stand:hover .mini-cara { transform: rotateY(-8deg) rotateX(3deg); } }
+.mini-cara i { position: absolute; border-radius: 50%; }
+.mini-cara .d1 { width: 22%; aspect-ratio: 1; background: #EA4335; left: 6%; top: 6%; }
+.mini-cara .d2 { width: 14%; aspect-ratio: 1; background: #34A853; left: 34%; top: 2%; }
+.mini-cara .d3 { width: 30%; aspect-ratio: 1; background: #4285F4; right: 8%; top: 4%; }
+.mini-cara .d4 { width: 11%; aspect-ratio: 1; background: #FBBC05; left: 22%; top: 25%; }
+.mini-cara .g { position: absolute; left: 0; right: 0; top: 36%; text-align: center; font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2.3rem); letter-spacing: -.03em; }
+.mini-cara .g span:nth-child(1), .mini-cara .g span:nth-child(4) { color: #4285F4; } .mini-cara .g span:nth-child(2), .mini-cara .g span:nth-child(6) { color: #EA4335; } .mini-cara .g span:nth-child(3) { color: #FBBC05; } .mini-cara .g span:nth-child(5) { color: #34A853; }
+.mini-cara small { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font-size: clamp(.6rem, .9vw, .8rem); font-weight: 500; color: #5f6368; }
+.mini-cara small span { color: #FBBC05; letter-spacing: .05em; }
+.mini-qr { position: absolute; right: 10%; bottom: 13%; width: 30%; }
+.mini-qr svg, .qr-grande svg { display: block; width: 100%; fill: currentColor; }
+.mini-cara .franja { position: absolute; left: 0; right: 0; bottom: 4%; height: 2.5%; background: linear-gradient(90deg, #4285F4 0 25%, #EA4335 0 50%, #FBBC05 0 75%, #34A853 0); }
+.mini-base { height: 1.6rem; margin: -.4rem -8% 0; background: linear-gradient(#fff, #E4DCCF); border-radius: 4px; transform: perspective(500px) rotateX(55deg); box-shadow: 0 20px 30px -10px rgba(20,17,15,.3); }
+/* ondas del chip */
+.ondas { position: absolute; right: 1.5rem; top: 1.5rem; width: 8rem; height: 8rem; display: grid; place-items: center; }
+.ondas span { position: relative; z-index: 1; width: 2.6rem; }
+.ondas span .pin { width: 100%; height: auto; }
+.ondas i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--sol); animation: onda 2.4s ease-out infinite; opacity: 0; }
+.ondas i:nth-child(2) { animation-delay: .8s; } .ondas i:nth-child(3) { animation-delay: 1.6s; }
+@keyframes onda { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+.qr-grande { position: absolute; right: 1.4rem; top: 1.4rem; width: 7.5rem; color: var(--tinta); transform: rotate(6deg); transition: transform .8s var(--curva); }
+@media (hover: hover) { .bt-qr:hover .qr-grande { transform: rotate(-4deg) scale(1.06); } }
+/* stand → página de reseñas */
+.enlace { display: flex; align-items: center; gap: .8rem; justify-self: end; }
+.pildora { display: inline-flex; align-items: center; gap: .55rem; padding: .8rem 1.1rem; border-radius: 99px; background: var(--tinta); color: var(--sal); font-weight: 700; white-space: nowrap; box-shadow: 0 14px 30px -14px rgba(20,17,15,.5); }
+.pildora .pin { height: 1.3rem; }
+.pildora.blanca { background: var(--papel); color: var(--tinta); }
+.pildora em { font-style: normal; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: .8rem; }
+.g4 { display: grid; grid-template-columns: repeat(2, .5rem); gap: 2px; }
+.g4 i { width: .5rem; height: .5rem; border-radius: 50%; } .g4 i:nth-child(1) { background: #4285F4; } .g4 i:nth-child(2) { background: #EA4335; } .g4 i:nth-child(3) { background: #FBBC05; } .g4 i:nth-child(4) { background: #34A853; }
+.raya { width: clamp(2rem, 6vw, 5rem); height: 2px; background: repeating-linear-gradient(90deg, var(--tinta) 0 6px, transparent 6px 11px); background-size: 22px 2px; animation: raya 1s linear infinite; }
+@keyframes raya { to { background-position: 22px 0; } }
+@keyframes raya-v { to { background-position: 0 18px; } }
+@media (max-width: 900px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bt-stand, .bt-chip, .bt-qr, .bt-prog, .bt-envio, .bt-app, .bt-gar { grid-column: auto; grid-row: auto; }
+  .bt-stand { min-height: 33rem; }
+  .bt-stand .mini { width: 55%; left: 50%; right: auto; translate: -50% 0; }
+  .bt-prog { grid-template-columns: minmax(0, 1fr); }
+  .enlace { justify-self: start; flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .raya { width: 2px; height: 1.6rem; margin-left: 1.6rem; background: repeating-linear-gradient(180deg, var(--tinta) 0 5px, transparent 5px 9px); background-size: 2px 18px; animation-name: raya-v; }
+  .cintas { padding: 3.4rem 0; }
+  .cintas .cinta { transform: rotate(-6deg); }
+  .cintas .cinta.atras { transform: rotate(5deg); }
+  .bt-chip, .bt-qr, .bt-envio, .bt-app, .bt-gar { min-height: 15rem; }
+}
 
 /* Secciones */
 section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--borde); }
@@ -238,13 +396,6 @@ section.bloque { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--bor
 .js .sube { opacity: 0; transform: translateY(2.75rem); transition: opacity 1s var(--curva), transform 1.2s var(--curva); }
 .js .sube.visto { opacity: 1; transform: none; }
 
-/* Qué recibes: filas editoriales */
-.filas { list-style: none; padding: 0; margin: clamp(3rem, 7vw, 6rem) 0 0; border-top: 1.5px solid var(--tinta); }
-.filas li { display: grid; grid-template-columns: minmax(4rem, .5fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: baseline; padding: clamp(1.6rem, 3.4vw, 2.8rem) 0; border-bottom: 1.5px solid var(--tinta); transition: padding .6s var(--curva); }
-.filas .num { font-family: var(--cursiva); font-style: italic; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: .8; color: var(--flamboyan); }
-.filas h3 { font-size: clamp(2.2rem, 5.2vw, 4.8rem); transition: transform .6s var(--curva); }
-.filas p { font-size: 1.125rem; line-height: 1.45; color: var(--gris); font-weight: 500; max-width: 26rem; }
-@media (hover: hover) { .filas li:hover h3 { transform: translateX(.6rem); } }
 
 /* Garantía */
 .garantia { background: var(--flamboyan); overflow: clip; }
@@ -315,13 +466,6 @@ footer .gigante .pin { height: .72em; }
 .vivo footer .gigante > * { transform: translateY(105%); transition: transform 1.3s var(--curva); }
 .vivo footer .gigante > span { transition-delay: .12s; }
 .vivo footer.visto .gigante > * { transform: none; }
-.filas li { position: relative; }
-.filas li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 1.5px; background: var(--flamboyan); transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s var(--curva); }
-.filas .num { display: inline-block; transition: transform .6s var(--curva); }
-@media (hover: hover) {
-  .filas li:hover::after { transform: scaleX(1); }
-  .filas li:hover .num { transform: rotate(-8deg) scale(1.08); }
-}
 .cursor { position: fixed; left: 0; top: 0; z-index: 60; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: width .35s var(--curva), height .35s var(--curva), margin .35s var(--curva), opacity .3s; }
 .cursor.ve { opacity: 1; }
 .cursor.sobre { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
@@ -329,13 +473,12 @@ footer .gigante .pin { height: .72em; }
 @media (max-width: 56rem) {
   .barra nav a:not(.pastilla) { display: none; }
   .cabeza, .garantia .caja-g, .regla { grid-template-columns: 1fr; }
-  .filas li { grid-template-columns: 3.2rem minmax(0, 1fr); }
-  .filas p { grid-column: 2; }
 }
 .vit-estatico .vit-fijo { padding-top: 7rem; }
-.vit-estatico .vit-fondo, .vit-estatico .vit-riel { display: none; }
+.vit-estatico .vit-fondo, .vit-estatico .vit-riel, .vit-estatico .stickers { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .cinta div, .sello .giro { animation: none; }
+  .cinta div, .sello .giro, .sk, .ondas i, .raya { animation: none; }
+  .ondas i:first-child { opacity: .6; transform: scale(.9); }
   .js .sube { opacity: 1; transform: none; }
 }
 </style>
@@ -356,16 +499,14 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
 <main>
 ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
 
-<div class="cinta" aria-hidden="true"><div>${cinta}${cinta}</div></div>
+<div class="cintas" aria-hidden="true"><div class="cinta atras"><div>${cinta2}${cinta2}</div></div><div class="cinta"><div>${cinta}${cinta}</div></div></div>
 
   <section class="bloque" id="recibes">
     <div class="cabeza sube">
       <h2><span class="mono etiqueta">Qué recibes</span>Un stand, <em>listo.</em></h2>
       <p>Lo pones al lado de la caja. Cada cliente que paga lo tiene de frente.</p>
     </div>
-    <ol class="filas">
-      ${RECIBES.map(([t, d], i) => `<li class="sube"><span class="num">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n      ')}
-    </ol>
+    ${BENTO(MARCA)}
   </section>
 
   <section class="bloque garantia tapa" id="garantia">
@@ -468,7 +609,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       if (!h.closest('.sube') && !h.classList.contains('sube')) h.classList.add('sube');
     });
     // La cinta corre sola y se acelera y se inclina con la velocidad del scroll.
-    var cinta = document.querySelector('.cinta'), tira = cinta && cinta.firstElementChild;
+    var cinta = document.querySelector('.cintas'), tira = cinta && cinta.querySelector('.cinta:not(.atras) > div'), tira2 = cinta && cinta.querySelector('.atras > div'), cx2 = 0;
     var cx = 0, ultY = scrollY, vel = 0, sesgo = 0, vista = true;
     if (cinta && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { vista = es[0].isIntersecting; }).observe(cinta);
     // Las secciones de color se abren como una tarjeta que llena la pantalla.
@@ -482,6 +623,10 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
         sesgo += (Math.max(-10, Math.min(10, -vel * 0.35)) - sesgo) * 0.15;
         tira.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,0,0)';
         tira.style.setProperty('--sesgo', sesgo.toFixed(2) + 'deg');
+        if (tira2) {
+          var mitad2 = tira2.scrollWidth / 2; cx2 += 0.9 + Math.min(14, Math.abs(vel) * 0.35); if (cx2 >= 0) cx2 -= mitad2;
+          tira2.style.transform = 'translate3d(' + cx2.toFixed(1) + 'px,0,0)'; tira2.style.setProperty('--sesgo', (-sesgo).toFixed(2) + 'deg');
+        }
       }
       tapas.forEach(function (t) {
         var r = t.getBoundingClientRect();
@@ -501,7 +646,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       var mx = -100, my = -100, kx = -100, ky = -100;
       addEventListener('pointermove', function (e) {
         mx = e.clientX; my = e.clientY; cur.classList.add('ve');
-        cur.classList.toggle('sobre', !!(e.target.closest && e.target.closest('a, button, .regla, .filas li')));
+        cur.classList.toggle('sobre', !!(e.target.closest && e.target.closest('a, button, .regla, .bt')));
       }, { passive: true });
       document.addEventListener('pointerleave', function () { cur.classList.remove('ve'); });
       (function sigue() { kx += (mx - kx) * 0.22; ky += (my - ky) * 0.22; cur.style.transform = 'translate3d(' + kx.toFixed(1) + 'px,' + ky.toFixed(1) + 'px,0)'; requestAnimationFrame(sigue); })();
