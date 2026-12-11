@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "funnel-review": {
+      "commit": "63c3c91b5d8a46d1b5625d144abb6543259d30a5",
+      "computedHash": "940b35b0091b2f9d61c664567058603e06c9656ef889453b207ac97d4bb0e404",
+      "skillPath": "skills/gtm/funnel-review/SKILL.md",
+      "source": "unempyd/revenueos",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
