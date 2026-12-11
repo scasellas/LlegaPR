@@ -94,9 +94,24 @@ How it runs:
 1. **HighLevel order form** (included in the Starter account): two bump checkboxes, then the one-click upsell page charged to the same card, then the downsell.
 2. When the buyer finishes (or after 30 minutes), a **HighLevel workflow sends a webhook** to our Cloudflare Worker.
 3. The Worker builds the business's **direct Google review link**, `https://search.google.com/local/writereview?placeid=<Place ID>`, from the Place ID the buyer picked in the order form's business search, and sends **one order** to Tap Tag's API: the stand plus every sticker, all programmed with that link (about 75 characters, under Tap Tag's ~130 limit). One order means one $8 shipping charge, and stickers from bump 1 plus the upsell count together toward the 10+ price.
-4. Tap Tag's "shipped" webhook comes back to the Worker, which triggers the tracking email. That and the receipt are the only emails.
+4. Tap Tag's "shipped" webhook comes back to the Worker, which triggers the tracking email. The rest of the sequence is in `docs/embudo/correos.html`.
 
-Not built yet: the Worker route (needs Tap Tag's API guide from the partner settings page) and the HighLevel form and workflow.
+**Built (2026-12-11), from Tap Tag's Partner API guide:** `pedidos.js`.
+- `POST /api/pedidos`: HighLevel's workflow webhook (header `X-ReviewsPR-Clave`) → one Tap Tag order: `TT-CUSTOM-STAND-SM` ×1 or ×2 plus `TT-CUSTOM-TAG` ×N, all with `review_link` = the direct Google link, shipped to `country_code: US`, `province_code: PR`. Saved in the D1 table `pedidos`. Retries are safe: Tap Tag never makes two orders with the same `order_id`.
+- `POST /api/taptag`: Tap Tag's signed webhook (HMAC-SHA256, 5-minute window, repeats ignored by `X-TapTag-Delivery`). Saves stage and tracking; on `order.shipped` it forwards email + tracking to HighLevel's inbound webhook (`HIGHLEVEL_ENVIO_URL`), which sends the "ya salió" email.
+- `scripts/taptag.js catalogo | saldo | cotizar | pedido <id>`: checks SKUs, prices, deposit and the Puerto Rico shipping charge.
+- Starts in test mode (`TAPTAG_PRUEBA = "1"`): orders are checked but never charged, printed or shipped.
+
+**What the API guide settles or flags:**
+- **Branded gift box: keep it OFF on the partner settings page.** If it is on, Tap Tag adds `TT-GIFT-BOX` ($8) to every order automatically.
+- **No "delivered" event.** Webhooks stop at `order.shipped`. The delivery-day and +3/+7/+15 emails still need the USPS tracking check.
+- **Never `setup_on_arrival`:** the buyer would set it up in Tap Tag's app and see the Tap Tag name. The code always sends a link.
+- **Shipping:** the guide says $8 per US order, $38 international. Puerto Rico goes as `US` + `PR`; run `cotizar` once to confirm it is not charged $38 (the owner was quoted $8.95).
+- **Volume tiers count per product per order:** 2 stands stay in the 1–9 tier; 10+ stickers in one order get 50% off.
+- **Packing slip** shows our order number, the items and the address; no Tap Tag name and no prices.
+- **Artwork** is a public https link per item, downloaded once when the order arrives. Stand: 2.75 × 3.9 in, at least 825 × 1170 px. Sticker: square file, 30 mm circle, at least 355 × 355 px. Keep text and QR 3 mm inside the edge.
+
+Still to do: the artwork files (`ARTE_STAND`, `ARTE_STICKER`), the secrets, the deposit, registering `https://reviewspr.com/api/taptag` as a webhook (event `order.shipped` at least), and the HighLevel form and workflow (its webhook body must send: pedido, nombre, apellido, negocio, email, place_id, direccion1, direccion2, ciudad, zip, telefono, segundo_stand, stickers).
 
 ---
 

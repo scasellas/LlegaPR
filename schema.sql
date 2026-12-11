@@ -45,3 +45,31 @@ CREATE TABLE IF NOT EXISTS review_counts (
 );
 
 CREATE INDEX IF NOT EXISTS review_counts_business_ts ON review_counts (business, ts);
+
+-- Pedidos del embudo enviados a Tap Tag (ver pedidos.js). Uno por compra: el stand,
+-- el segundo stand y los stickers van en un solo pedido, con un solo envío.
+CREATE TABLE IF NOT EXISTS pedidos (
+  order_id        TEXT PRIMARY KEY,          -- número de pedido de HighLevel; Tap Tag lo usa para no duplicar
+  email           TEXT,                      -- para los correos de envío y entrega
+  negocio         TEXT,
+  place_id        TEXT NOT NULL,             -- el enlace de reseña sale de aquí
+  etapa           TEXT NOT NULL,             -- etapa de Tap Tag: received, on_hold, in_production, shipped, ... o 'error'
+  hub_order_id    TEXT,
+  costo           REAL,                      -- lo que salió del depósito (productos + envío)
+  prueba          INTEGER NOT NULL DEFAULT 0,
+  rastreo_empresa TEXT,
+  rastreo_numero  TEXT,
+  rastreo_url     TEXT,
+  enviado         TEXT,                      -- fecha ISO en que salió
+  detalle         TEXT,                      -- el error de Tap Tag, si lo rechazó
+  creado          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+  actualizado     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+-- Entregas de webhook ya procesadas (X-TapTag-Delivery), para ignorar repeticiones.
+CREATE TABLE IF NOT EXISTS avisos_taptag (
+  entrega  TEXT PRIMARY KEY,
+  tipo     TEXT NOT NULL,
+  order_id TEXT NOT NULL,
+  recibido TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);

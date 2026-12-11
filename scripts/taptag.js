@@ -1,0 +1,33 @@
+// Consultas a la API de socio de Tap Tag, desde tu computadora. No crea pedidos.
+//   TAPTAG_KEY=ttp_... node scripts/taptag.js catalogo    → SKUs, precios y tamaños de impresión
+//   TAPTAG_KEY=ttp_... node scripts/taptag.js saldo       → depósito y si la cuenta está en modo prueba
+//   TAPTAG_KEY=ttp_... node scripts/taptag.js cotizar     → cuánto sale un stand a Puerto Rico (envío incluido)
+//   TAPTAG_KEY=ttp_... node scripts/taptag.js pedido 1042 → etapa y rastreo de un pedido
+// La clave va en la variable de entorno, nunca en el código ni en el repositorio.
+import { TAPTAG_API, SKU } from '../pedidos.js';
+
+const clave = process.env.TAPTAG_KEY;
+if (!clave) { console.error('Falta TAPTAG_KEY.'); process.exit(1); }
+const [accion = 'catalogo', arg] = process.argv.slice(2);
+const cab = { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' };
+
+let res;
+if (accion === 'catalogo') res = await fetch(`${TAPTAG_API}?catalog=1`, { headers: cab });
+else if (accion === 'saldo') res = await fetch(`${TAPTAG_API}?balance=1`, { headers: cab });
+else if (accion === 'pedido') res = await fetch(`${TAPTAG_API}?order_id=${encodeURIComponent(arg)}`, { headers: cab });
+else if (accion === 'cotizar') {
+  // Prueba si Puerto Rico cobra el envío de EE. UU. ($8) o el internacional ($38).
+  res = await fetch(TAPTAG_API, { method: 'POST', headers: cab, body: JSON.stringify({
+    action: 'quote', country_code: 'US',
+    items: [{ sku: SKU.stand, quantity: 1 }, { sku: SKU.sticker, quantity: 3 }],
+  }) });
+} else { console.error('Acciones: catalogo, saldo, cotizar, pedido <id>'); process.exit(1); }
+
+const cuerpo = await res.json();
+if (accion === 'catalogo' && cuerpo.ok) {
+  for (const k of Object.values(SKU)) {
+    const p = cuerpo.products.find((x) => x.sku === k);
+    console.log(p ? `${k}: ${p.product} ${p.option ?? ''} · $${p.your_price} · ${p.print?.size ?? 'sin arte'}` : `${k}: NO ESTÁ en el catálogo. Corrige SKU en pedidos.js.`);
+  }
+  console.log('Envío:', cuerpo.shipping);
+} else console.log(JSON.stringify(cuerpo, null, 2));

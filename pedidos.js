@@ -1,0 +1,216 @@
+// Pedidos del embudo → Tap Tag, y avisos de Tap Tag → HighLevel.
+//
+// 1. POST /api/pedidos: el flujo de HighLevel avisa que el comprador terminó (después
+//    del upsell y el downsell). Armamos UN pedido de Tap Tag con todo lo que compró y lo
+//    enviamos a su API. Tap Tag lo imprime, lo programa y lo envía sin su marca.
+// 2. POST /api/taptag: Tap Tag avisa cada paso del pedido (webhook firmado). Guardamos
+//    la etapa y el rastreo, y cuando sale ("shipped") se lo pasamos a HighLevel, que
+//    manda el correo "Tu stand ya salió". Tap Tag nunca le escribe al comprador.
+//
+// Secretos (npx wrangler secret put, nunca en el código):
+//   TAPTAG_KEY            clave ttp_… de la página de socio ("Send orders from your own system")
+//   TAPTAG_FIRMA          secreto whsec_… del webhook que registramos en Tap Tag
+//   PEDIDOS_SECRETO       clave que HighLevel manda en X-ReviewsPR-Clave
+//   HIGHLEVEL_ENVIO_URL   webhook entrante del flujo de HighLevel que manda el correo de envío
+// Variables (wrangler.toml → [vars]):
+//   TAPTAG_PRUEBA         "1" = pedidos de prueba (se revisan, no se cobran ni se envían)
+//   ARTE_STAND, ARTE_STICKER   enlaces https públicos al arte listo para imprimir
+
+export const TAPTAG_API = 'https://fkvjikytizswjgkyqmdm.supabase.co/functions/v1/partner-orders';
+
+// SKUs de Tap Tag. Confírmalos con `node scripts/taptag.js catalogo` antes de vender.
+export const SKU = {
+  stand: 'TT-CUSTOM-STAND-SM', // Standup sign pequeño, 2.75 × 3.9 in, con nuestro arte
+  sticker: 'TT-CUSTOM-TAG',    // Sticker redondo de 30 mm, con nuestro arte
+};
+
+const MAX_STICKERS = 10;
+
+// Enlace directo para dejar reseña en Google. Va igual en cada producto: a todos por igual.
+export function enlaceResena(placeId) {
+  return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`;
+}
+
+// Convierte el aviso de HighLevel en el pedido de Tap Tag. Devuelve { pedido } o { problemas }.
+// Lo que manda HighLevel (cuerpo personalizado del webhook del flujo):
+//   pedido, nombre, apellido, negocio, place_id, direccion1, direccion2, ciudad, zip,
+//   telefono, segundo_stand (true/false), stickers (0, 1 o 3)
+export function armarPedido(d, { arteStand, arteSticker, prueba = false } = {}) {
+  const problemas = [];
+  const txt = (v) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
+
+  const orderId = txt(d?.pedido);
+  if (!orderId) problemas.push('pedido: falta el número de pedido');
+  else if (orderId.length > 100) problemas.push('pedido: más de 100 caracteres');
+
+  const placeId = txt(d?.place_id);
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(placeId)) problemas.push('place_id: falta o no parece un Place ID de Google');
+
+  const nombre = txt(d?.nombre), apellido = txt(d?.apellido), negocio = txt(d?.negocio);
+  if (!nombre && !negocio) problemas.push('nombre o negocio: hace falta uno');
+  for (const k of ['direccion1', 'ciudad']) if (!txt(d?.[k])) problemas.push(`${k}: falta`);
+  const zip = txt(d?.zip);
+  // Puerto Rico: los códigos postales empiezan con 006, 007 o 009.
+  if (!/^00[679]\d{2}(-\d{4})?$/.test(zip)) problemas.push('zip: no es un código postal de Puerto Rico');
+
+  const stickers = Number(d?.stickers ?? 0);
+  if (!Number.isInteger(stickers) || stickers < 0 || stickers > MAX_STICKERS) problemas.push('stickers: número entero de 0 a 10');
+  const segundo = d?.segundo_stand === true || d?.segundo_stand === 'true' || d?.segundo_stand === 'si';
+
+  if (!arteStand) problemas.push('ARTE_STAND: falta el enlace al arte del stand');
+  if (stickers > 0 && !arteSticker) problemas.push('ARTE_STICKER: falta el enlace al arte del sticker');
+  if (problemas.length) return { problemas };
+
+  const review_link = enlaceResena(placeId);
+  const business = negocio || undefined;
+  // Siempre con enlace: nunca "setup_on_arrival", que le enseña al comprador la app de Tap Tag.
+  const items = [{ sku: SKU.stand, quantity: segundo ? 2 : 1, business, review_link, artwork_url: arteStand }];
+  if (stickers > 0) items.push({ sku: SKU.sticker, quantity: stickers, business, review_link, artwork_url: arteSticker });
+
+  const pedido = {
+    order_id: orderId,
+    order_name: `ReviewsPR ${orderId}`,
+    ship_to: {
+      first_name: nombre || undefined,
+      last_name: apellido || undefined,
+      company: negocio || undefined,
+      address1: txt(d.direccion1),
+      address2: txt(d.direccion2) || undefined,
+      city: txt(d.ciudad),
+      // Puerto Rico es envío de EE. UU. por USPS. Confirma el cargo con `scripts/taptag.js cotizar`.
+      province_code: 'PR',
+      zip,
+      country_code: 'US',
+      phone: txt(d.telefono) || undefined,
+    },
+    items,
+  };
+  if (prueba) pedido.test = true;
+  return { pedido: JSON.parse(JSON.stringify(pedido)) }; // quita los undefined
+}
+
+// POST /api/pedidos
+export async function recibirPedido(request, env) {
+  if (!env.PEDIDOS_SECRETO || !env.TAPTAG_KEY) return json({ ok: false, error: 'Faltan secretos en el Worker.' }, 503);
+  if (!(await igualSeguro(request.headers.get('X-ReviewsPR-Clave') || '', env.PEDIDOS_SECRETO))) {
+    return json({ ok: false, error: 'Clave incorrecta.' }, 401);
+  }
+  let datos;
+  try { datos = await request.json(); } catch { return json({ ok: false, error: 'El cuerpo no es JSON.' }, 400); }
+
+  const { pedido, problemas } = armarPedido(datos, {
+    arteStand: env.ARTE_STAND, arteSticker: env.ARTE_STICKER, prueba: env.TAPTAG_PRUEBA === '1',
+  });
+  if (problemas) return json({ ok: false, error: 'Pedido incompleto.', problemas }, 400);
+
+  // Reintentar es seguro: Tap Tag no crea dos pedidos con el mismo order_id.
+  let res, cuerpo;
+  try {
+    res = await fetch(TAPTAG_API, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.TAPTAG_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(pedido),
+    });
+    cuerpo = await res.json().catch(() => ({}));
+  } catch (e) {
+    console.error('Tap Tag no contestó:', e);
+    return json({ ok: false, error: 'Tap Tag no contestó. Reintenta con el mismo pedido.' }, 502);
+  }
+
+  const etapa = cuerpo.ok ? (cuerpo.stage || (res.status === 202 ? 'on_hold' : 'received')) : 'error';
+  await env.DB.prepare(
+    `INSERT INTO pedidos (order_id, email, negocio, place_id, etapa, hub_order_id, costo, prueba, detalle)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (order_id) DO UPDATE SET etapa = excluded.etapa, hub_order_id = COALESCE(excluded.hub_order_id, pedidos.hub_order_id),
+       costo = COALESCE(excluded.costo, pedidos.costo), detalle = excluded.detalle, actualizado = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`
+  ).bind(
+    pedido.order_id,
+    typeof datos.email === 'string' ? datos.email.trim().toLowerCase() || null : null,
+    datos.negocio ?? null,
+    datos.place_id,
+    etapa,
+    cuerpo.hub_order_id ?? null,
+    cuerpo.wholesale_total ?? null,
+    pedido.test ? 1 : 0,
+    cuerpo.ok ? null : JSON.stringify({ status: res.status, error: cuerpo.error, problems: cuerpo.problems, code: cuerpo.code }),
+  ).run();
+
+  if (!cuerpo.ok) {
+    // 402 = falta depósito, 400/422 = datos. Nada se creó; se corrige y se reenvía.
+    console.error('Tap Tag rechazó el pedido', pedido.order_id, res.status, cuerpo);
+    return json({ ok: false, error: cuerpo.error || 'Tap Tag rechazó el pedido.', problemas: cuerpo.problems, status_taptag: res.status }, 502);
+  }
+  return json({ ok: true, order_id: pedido.order_id, etapa, costo: cuerpo.wholesale_total ?? null });
+}
+
+// POST /api/taptag
+export async function recibirAvisoTapTag(request, env, ctx) {
+  if (!env.TAPTAG_FIRMA) return json({ ok: false }, 503);
+  const crudo = await request.text();
+  const firmaOk = await verificarFirma(crudo, request.headers.get('X-TapTag-Signature') || '', env.TAPTAG_FIRMA);
+  if (!firmaOk) return json({ ok: false, error: 'Firma inválida.' }, 401);
+
+  const entrega = request.headers.get('X-TapTag-Delivery') || '';
+  let aviso;
+  try { aviso = JSON.parse(crudo); } catch { return json({ ok: false }, 400); }
+  const o = aviso?.data?.order;
+  if (!o?.order_id) return json({ ok: true, ignorado: true });
+
+  // Una entrega repetida se ignora.
+  if (entrega) {
+    const r = await env.DB.prepare('INSERT OR IGNORE INTO avisos_taptag (entrega, tipo, order_id) VALUES (?, ?, ?)')
+      .bind(entrega, aviso.type || '', o.order_id).run();
+    if ((r?.meta?.changes ?? r?.changes ?? 1) === 0) return json({ ok: true, repetido: true });
+  }
+
+  const t = o.tracking || {};
+  await env.DB.prepare(
+    `UPDATE pedidos SET etapa = ?, rastreo_empresa = COALESCE(?, rastreo_empresa), rastreo_numero = COALESCE(?, rastreo_numero),
+       rastreo_url = COALESCE(?, rastreo_url), enviado = COALESCE(?, enviado), actualizado = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+     WHERE order_id = ?`
+  ).bind(o.stage || aviso.type?.replace('order.', '') || 'received', t.company ?? null, t.number ?? null, t.url ?? null, o.shipped_at ?? null, o.order_id).run();
+
+  // Salió: HighLevel manda el correo con el rastreo. Se hace después de contestar (Tap Tag espera 10 s).
+  if (aviso.type === 'order.shipped' && !aviso.test && env.HIGHLEVEL_ENVIO_URL) {
+    const fila = await env.DB.prepare('SELECT email, negocio FROM pedidos WHERE order_id = ?').bind(o.order_id).first();
+    ctx.waitUntil(fetch(env.HIGHLEVEL_ENVIO_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        pedido: o.order_id, email: fila?.email ?? null, negocio: fila?.negocio ?? null,
+        rastreo_empresa: t.company ?? null, rastreo_numero: t.number ?? null, rastreo_url: t.url ?? null, enviado: o.shipped_at ?? null,
+      }),
+    }).catch((e) => console.error('HighLevel no recibió el envío:', e)));
+  }
+  return json({ ok: true });
+}
+
+// X-TapTag-Signature: t=<segundos>,v1=<hex>. v1 = HMAC-SHA256 de "<t>.<cuerpo>" con el secreto.
+export async function verificarFirma(crudo, cabecera, secreto, ahora = Date.now()) {
+  const partes = Object.fromEntries(cabecera.split(',').map((p) => {
+    const i = p.indexOf('=');
+    return [p.slice(0, i).trim(), p.slice(i + 1).trim()];
+  }));
+  const t = Number(partes.t);
+  if (!Number.isFinite(t) || Math.abs(ahora / 1000 - t) > 300 || !partes.v1) return false;
+  const esperado = await hmacHex(secreto, `${partes.t}.${crudo}`);
+  return igualSeguro(esperado, partes.v1);
+}
+
+export async function hmacHex(secreto, texto) {
+  const clave = await crypto.subtle.importKey('raw', new TextEncoder().encode(secreto), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const firma = await crypto.subtle.sign('HMAC', clave, new TextEncoder().encode(texto));
+  return [...new Uint8Array(firma)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Comparación en tiempo constante (compara los HMAC de ambos lados).
+async function igualSeguro(a, b) {
+  const [x, y] = await Promise.all([hmacHex('cmp', a), hmacHex('cmp', b)]);
+  let dif = 0;
+  for (let i = 0; i < x.length; i++) dif |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return dif === 0;
+}
+
+function json(obj, status = 200) {
+  return new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+}

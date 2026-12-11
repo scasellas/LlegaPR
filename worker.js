@@ -6,6 +6,7 @@ import { contarResenas } from './resenasGoogle.js';
 import { paginaRegistro } from './registro.js';
 import { paginaSuscribir } from './suscribir.js';
 import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
+import { recibirPedido, recibirAvisoTapTag } from './pedidos.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
 const NO_EXISTE = 'Este enlace no existe o ya terminó.';
@@ -32,6 +33,9 @@ export default {
       }
       if (request.method === 'GET') return buscarNegocios(request, env);
     }
+    // Pedido terminado (flujo de HighLevel) → Tap Tag. Y los avisos de Tap Tag de vuelta.
+    if (url.pathname === '/api/pedidos' && request.method === 'POST') return recibirPedido(request, env);
+    if (url.pathname === '/api/taptag' && request.method === 'POST') return recibirAvisoTapTag(request, env, ctx);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Método no permitido', { status: 405, headers: { Allow: 'GET, HEAD' } });
     }

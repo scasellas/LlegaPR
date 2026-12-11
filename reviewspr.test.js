@@ -237,3 +237,101 @@ test('el buscador de negocios llama a Google desde el servidor y devuelve nombre
   assert.equal((await worker.fetch(pedir('ca'), env, { waitUntil() {} })).status, 200);
   assert.throws(() => crearEnlace({ business: 'api', destination: 'https://x.com' }), /reservado/);
 });
+
+// ---------- Pedidos a Tap Tag (pedidos.js) ----------
+import { armarPedido, verificarFirma, hmacHex, enlaceResena } from './pedidos.js';
+
+const COMPRA = {
+  pedido: '1042', nombre: 'Ana', apellido: 'Rivera', negocio: 'Café La Plaza', email: 'Ana@Example.com',
+  place_id: 'ChIJabc123XYZ_-', direccion1: 'Calle Luna 12', ciudad: 'Ponce', zip: '00730',
+  telefono: '+17875550100', segundo_stand: true, stickers: 3,
+};
+const ARTE = { arteStand: 'https://arte.example/stand.pdf', arteSticker: 'https://arte.example/sticker.png' };
+
+test('arma un solo pedido de Tap Tag con stands y stickers, al enlace de reseña y a Puerto Rico', () => {
+  const { pedido, problemas } = armarPedido(COMPRA, ARTE);
+  assert.equal(problemas, undefined);
+  assert.equal(pedido.order_id, '1042');
+  assert.deepEqual(pedido.ship_to, {
+    first_name: 'Ana', last_name: 'Rivera', company: 'Café La Plaza', address1: 'Calle Luna 12',
+    city: 'Ponce', province_code: 'PR', zip: '00730', country_code: 'US', phone: '+17875550100',
+  });
+  assert.equal(pedido.items.length, 2);
+  assert.deepEqual(pedido.items.map((i) => [i.sku, i.quantity]), [['TT-CUSTOM-STAND-SM', 2], ['TT-CUSTOM-TAG', 3]]);
+  for (const i of pedido.items) {
+    assert.equal(i.review_link, enlaceResena('ChIJabc123XYZ_-'));
+    assert.equal(i.setup_on_arrival, undefined);
+    assert.equal(i.website_link, undefined);
+  }
+  assert.equal(pedido.test, undefined);
+  assert.equal(JSON.stringify(pedido).includes('GIFT'), false);
+});
+
+test('el pedido sin extras lleva solo un stand, y en modo prueba va marcado', () => {
+  const { pedido } = armarPedido({ ...COMPRA, segundo_stand: false, stickers: 0 }, { arteStand: ARTE.arteStand, prueba: true });
+  assert.deepEqual(pedido.items.map((i) => [i.sku, i.quantity]), [['TT-CUSTOM-STAND-SM', 1]]);
+  assert.equal(pedido.test, true);
+});
+
+test('rechaza un pedido incompleto sin llamar a Tap Tag', () => {
+  const { problemas } = armarPedido({ ...COMPRA, place_id: '', zip: '10001', stickers: 99 }, {});
+  assert.equal(problemas.length, 5);
+});
+
+test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el rastreo y avisa a HighLevel', async () => {
+  const { db, DB } = nuevaBase();
+  const llamadas = [];
+  const fetchReal = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    llamadas.push({ url: String(url), init });
+    if (String(url).includes('partner-orders')) {
+      return new Response(JSON.stringify({ ok: true, hub_order_id: 'hub-1', status: 'created', stage: 'in_production', wholesale_total: 61.37 }), { status: 201 });
+    }
+    return new Response('ok');
+  };
+  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', ARTE_STAND: ARTE.arteStand, ARTE_STICKER: ARTE.arteSticker };
+  const pendientes = [];
+  const ctx = { waitUntil: (p) => pendientes.push(p) };
+  try {
+    const sinClave = await worker.fetch(new Request('https://reviewspr.com/api/pedidos', { method: 'POST', body: JSON.stringify(COMPRA) }), env, ctx);
+    assert.equal(sinClave.status, 401);
+    assert.equal(llamadas.length, 0);
+
+    const res = await worker.fetch(new Request('https://reviewspr.com/api/pedidos', {
+      method: 'POST', headers: { 'X-ReviewsPR-Clave': 'clave-hl' }, body: JSON.stringify(COMPRA),
+    }), env, ctx);
+    assert.equal(res.status, 200);
+    assert.equal(llamadas[0].init.headers.Authorization, 'Bearer ttp_prueba');
+    let fila = db.prepare('SELECT * FROM pedidos').get();
+    assert.deepEqual([fila.order_id, fila.email, fila.etapa, fila.costo], ['1042', 'ana@example.com', 'in_production', 61.37]);
+
+    const cuerpo = JSON.stringify({ id: 'e1', type: 'order.shipped', test: false, data: { order: { order_id: '1042', stage: 'shipped', shipped_at: '2026-12-14T15:01:40Z', tracking: { company: 'USPS', number: '9400', url: 'https://tools.usps.com/x' } } } });
+    const t = Math.floor(Date.now() / 1000);
+    const firma = `t=${t},v1=${await hmacHex('whsec_x', `${t}.${cuerpo}`)}`;
+    const aviso = () => new Request('https://reviewspr.com/api/taptag', { method: 'POST', headers: { 'X-TapTag-Signature': firma, 'X-TapTag-Delivery': 'd1' }, body: cuerpo });
+    assert.equal((await worker.fetch(aviso(), env, ctx)).status, 200);
+    await Promise.all(pendientes);
+    fila = db.prepare('SELECT * FROM pedidos').get();
+    assert.deepEqual([fila.etapa, fila.rastreo_numero, fila.enviado], ['shipped', '9400', '2026-12-14T15:01:40Z']);
+    const hl = llamadas.filter((l) => l.url === 'https://hl.example/envio');
+    assert.equal(hl.length, 1);
+    assert.equal(JSON.parse(hl[0].init.body).email, 'ana@example.com');
+
+    // La misma entrega repetida no manda otro correo.
+    assert.deepEqual(await (await worker.fetch(aviso(), env, ctx)).json(), { ok: true, repetido: true });
+    await Promise.all(pendientes);
+    assert.equal(llamadas.filter((l) => l.url === 'https://hl.example/envio').length, 1);
+
+    const mala = new Request('https://reviewspr.com/api/taptag', { method: 'POST', headers: { 'X-TapTag-Signature': `t=${t},v1=00` }, body: cuerpo });
+    assert.equal((await worker.fetch(mala, env, ctx)).status, 401);
+  } finally {
+    globalThis.fetch = fetchReal;
+  }
+});
+
+test('la firma de Tap Tag vence a los 5 minutos', async () => {
+  const t = 1_800_000_000;
+  const firma = `t=${t},v1=${await hmacHex('s', `${t}.{}`)}`;
+  assert.equal(await verificarFirma('{}', firma, 's', t * 1000 + 60_000), true);
+  assert.equal(await verificarFirma('{}', firma, 's', t * 1000 + 301_000), false);
+});

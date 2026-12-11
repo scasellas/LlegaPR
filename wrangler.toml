@@ -17,3 +17,10 @@ database_id = "PEGAR-ID-AQUI"
 # Solo consulta los negocios que tocan ese día (ver resenasGoogle.js).
 [triggers]
 crons = ["13 10 * * *"]
+
+# Pedidos a Tap Tag (pedidos.js). Las claves van con `npx wrangler secret put`:
+# TAPTAG_KEY, TAPTAG_FIRMA, PEDIDOS_SECRETO, HIGHLEVEL_ENVIO_URL.
+[vars]
+TAPTAG_PRUEBA = "1"   # "1" = pedidos de prueba (no se cobran ni se envían). Ponlo en "0" para vender.
+ARTE_STAND = ""       # enlace https al PDF del stand: 2.75 × 3.9 in, mínimo 825 × 1170 px, margen 3 mm
+ARTE_STICKER = ""     # enlace https al arte del sticker: cuadrado, círculo de 30 mm, mínimo 355 × 355 px
