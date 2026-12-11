@@ -6,6 +6,7 @@
 <title>Stand ReviewsPR: reseñas en Google con un toque del celular</title>
 <link rel="stylesheet" href="estilo.css">
 <script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&text=GoogleReviewsPlaseurTpScnab">
 <style>
 /* ---------- Sistema de la página (inspiración Awwwards: tipo gigante, índices mono, bloques de color) ---------- */
 body { overflow-x: hidden; }
@@ -42,14 +43,19 @@ body { overflow-x: hidden; }
 .escena { position: relative; background: var(--flamboyan); border-radius: 1.75rem; min-height: 26rem; overflow: hidden; }
 .escena .esq { position: absolute; font: 500 .66rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.85); }
 .escena .esq.a { left: 1.1rem; top: 1rem; } .escena .esq.b { right: 1.1rem; top: 1rem; } .escena .esq.c { left: 1.1rem; bottom: 1rem; } .escena .esq.d { right: 1.1rem; bottom: 1rem; }
-.stand { position: absolute; left: 22%; top: 13%; width: 46%; height: 68%; background: var(--papel); border-radius: .9rem; box-shadow: 0 28px 50px rgba(20,17,15,.28); transform: rotate(-4deg);
-  display: grid; align-content: space-between; justify-items: center; text-align: center; padding: 1.3rem .9rem 1rem; }
-.stand .est { color: var(--sol); font-size: 1.25rem; letter-spacing: .1em; }
-.stand b { font-size: clamp(1rem, 2vw, 1.4rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.03em; line-height: 1; }
-.stand .nfc { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--tinta); color: var(--sol); display: grid; place-items: center; }
-.stand .nfc svg { width: 55%; }
-.stand .q { width: 40%; aspect-ratio: 1; }
-.stand small { font: 500 .6rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.stand { position: absolute; left: 46%; top: 12%; height: min(72%, 23rem); aspect-ratio: 275 / 400; translate: -58% 0; background: #fff; border-radius: .9rem; box-shadow: 0 28px 50px rgba(20,17,15,.28); transform: rotate(-4deg); overflow: hidden; container-type: inline-size;
+  font-family: "Poppins", var(--texto); color: #202124; text-align: center; }
+.stand .pts i { position: absolute; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+.stand .marca { position: absolute; left: 0; right: 0; top: 32%; display: grid; justify-items: center; }
+.stand .gw { font-weight: 500; font-size: 20cqw; line-height: 1; letter-spacing: -.04em; }
+.stand .gw b { font-weight: inherit; }
+.stand .rv { font-weight: 500; font-size: 6.9cqw; color: #5f6368; line-height: 1.1; }
+.stand .rv i { font-style: normal; color: #F4511E; font-size: .7em; letter-spacing: .05em; }
+.stand small { display: block; font-size: 3.7cqw; font-weight: 500; margin-top: 1cqw; }
+.stand .tos { position: absolute; left: 6%; bottom: 7%; font-weight: 600; font-size: 5.6cqw; display: flex; align-items: center; gap: 2cqw; }
+.stand .tos svg { width: 9cqw; }
+.stand .q { position: absolute; right: 5%; bottom: 6%; width: 29%; aspect-ratio: 1; }
+.stand .franja { position: absolute; left: 0; right: 0; bottom: 3%; height: 1.6%; background: linear-gradient(90deg, #4285F4 25%, #EA4335 0 50%, #34A853 0 75%, #FBBC05 0); }
 .tel { position: absolute; z-index: 3; width: 20%; aspect-ratio: 9 / 18; left: 63%; top: 34%; background: var(--tinta); border-radius: 1rem; border: .3rem solid #2a2420; transform: rotate(14deg); box-shadow: 0 18px 36px rgba(20,17,15,.35); display: grid; place-items: center; }
 .tel i { width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--sol); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 1.4rem; color: var(--tinta); }
 .ondas { position: absolute; z-index: 2; left: 58%; top: 40%; width: 18%; aspect-ratio: 1; }
@@ -309,19 +315,21 @@ details p { margin-top: .6rem; color: var(--gris); }
 .vit-obj .c.cara::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.55) 48%, rgba(255,255,255,0) 60%); transform: translateX(calc(var(--brillo, 0) * 1%)); pointer-events: none; }
 .vit-obj .c.cara::before { content: ""; position: absolute; inset: 0; background: rgba(20,17,15,var(--sombra-cara, 0)); pointer-events: none; z-index: 5; }
 
-/* arte del frente (275 × 400: 7 × 10 cm) */
-.arte { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto auto; padding: 22px 20px 0; color: var(--tinta); font-family: var(--texto); }
-.arte .arriba { display: flex; justify-content: space-between; align-items: center; font: 500 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
-.arte .arriba svg { width: 26px; height: 26px; color: var(--flamboyan); }
-.arte .titulo { align-self: center; font-weight: 800; font-size: 37px; line-height: .92; letter-spacing: -.045em; }
-.arte .titulo em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--flamboyan); font-size: 34px; margin-top: 6px; }
-.arte .modos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; padding-bottom: 16px; }
-.arte .modo { display: grid; gap: 7px; justify-items: start; font-weight: 700; font-size: 12.5px; line-height: 1.1; letter-spacing: -.01em; }
-.arte .modo.qr { justify-items: end; text-align: right; }
-.arte .modo .ico { width: 58px; height: 58px; border-radius: 50%; background: var(--tinta); color: var(--sol); display: grid; place-items: center; }
-.arte .modo .ico svg { width: 30px; height: 30px; }
-.arte .modo .qrsvg { width: 86px; height: 86px; display: block; }
-.arte .banda { margin: 0 -20px; background: var(--flamboyan); color: #fff; font: 500 9px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; display: flex; justify-content: space-between; padding: 12px 20px 13px; }
+/* arte del frente (275 × 400: 7 × 10 cm), el diseño estándar del stand */
+.arte { position: absolute; inset: 0; color: #202124; font-family: "Poppins", var(--texto); }
+.arte .pt { position: absolute; border-radius: 50%; width: var(--d); height: var(--d); left: calc(var(--x) - var(--d) / 2); top: calc(var(--y) - var(--d) / 2); background: var(--c); }
+.arte .nfc-ico { position: absolute; right: 12px; top: 9px; width: 15px; height: 15px; color: #202124; }
+.arte .marca { position: absolute; left: 0; right: 0; top: 128px; display: grid; justify-items: center; text-align: center; }
+.arte .gw { font-weight: 500; font-size: 56px; line-height: 1; letter-spacing: -2px; }
+.arte .gw b { font-weight: inherit; }
+.arte .rv { margin-top: 2px; font-weight: 500; font-size: 19px; line-height: 1; color: #5f6368; display: flex; align-items: center; gap: 6px; }
+.arte .rv .st { color: #F4511E; font-size: 13px; letter-spacing: 1px; }
+.arte .marca small { margin-top: 5px; font-size: 10px; font-weight: 500; color: #202124; }
+.arte .mano { position: absolute; left: 6px; top: 280px; width: 70px; height: 88px; }
+.arte .tos { position: absolute; left: 80px; top: 350px; font-weight: 600; font-size: 14px; letter-spacing: -.3px; }
+.arte .qrsvg { position: absolute; right: 13px; top: 284px; width: 80px; height: 80px; display: block; }
+.arte .franja { position: absolute; left: 0; right: 0; bottom: 12px; height: 6px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.arte .franja i:nth-child(1) { background: #4285F4; } .arte .franja i:nth-child(2) { background: #EA4335; } .arte .franja i:nth-child(3) { background: #34A853; } .arte .franja i:nth-child(4) { background: #FBBC05; }
 /* chip visto por dentro */
 .chip { position: absolute; right: 18px; top: 16px; width: 64px; height: 64px; border-radius: 10px; opacity: var(--chip, 0); z-index: 6; pointer-events: none;
   background: repeating-radial-gradient(circle at 50% 50%, rgba(255,196,0,.0) 0 5px, rgba(255,196,0,.95) 5px 7px), radial-gradient(circle, rgba(255,74,28,.9) 0 6px, transparent 7px);
@@ -391,7 +399,7 @@ html:not(.js) .vit-escena { display: none; }
       </div>
       <div class="escena" aria-label="Ilustración: el Stand ReviewsPR en el mostrador y un teléfono que lo toca">
         <span class="esq a">Stand ReviewsPR</span><span class="esq b">Chip + QR</span><span class="esq c">Ilustración</span><span class="esq d">Programado</span>
-        <div class="stand"><b>¿Nos dejas tu reseña? Es aquí mismo.</b><span class="nfc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg></span><svg class="q" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path fill="#14110F" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#14110F" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v2H8zM9 6h3v2H9zM0 8h3v2H0zM4 8h2v3H4zM7 9h3v2H7zM12 8h4v2h-4zM17 8h4v2h-4zM8 12h2v4H8zM11 11h3v2h-3zM15 11h2v3h-2zM18 11h3v2h-3zM11 14h2v3h-2zM14 15h3v2h-3zM18 14h2v3h-2zM8 17h2v4H8zM11 18h4v2h-4zM16 18h2v3h-2zM19 18h2v2h-2z"/></svg><small>Toca o escanea</small></div>
+        <div class="stand" role="img" aria-label="Stand de reseñas de Google con chip y código QR"><span class="pts" aria-hidden="true"><i style="left:10.9%;top:11.2%;width:23.3%;background:#EA4335"></i><i style="left:35.3%;top:4.5%;width:14.5%;background:#34A853"></i><i style="left:69.1%;top:10.5%;width:31.3%;background:#4285F4"></i><i style="left:91.6%;top:16.5%;width:16.0%;background:#EA4335"></i><i style="left:32.7%;top:19.0%;width:9.5%;background:#FBBC05"></i><i style="left:2.2%;top:29.5%;width:10.9%;background:#4285F4"></i><i style="left:95.3%;top:27.5%;width:8.0%;background:#FBBC05"></i><i style="left:100.4%;top:10.0%;width:8.7%;background:#34A853"></i></span><span class="marca" aria-hidden="true"><span class="gw"><b style="color:#4285F4">G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span><span class="rv">Reviews <i>★★★★★</i></span><small>Please leave us a review</small></span><span class="tos" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 6a9 9 0 0 1 0 12"/><path d="M14 3.5a13 13 0 0 1 0 17"/></svg>Tap or Scan</span><svg class="q" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path fill="#14110F" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#14110F" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v2H8zM9 6h3v2H9zM0 8h3v2H0zM4 8h2v3H4zM7 9h3v2H7zM12 8h4v2h-4zM17 8h4v2h-4zM8 12h2v4H8zM11 11h3v2h-3zM15 11h2v3h-2zM18 11h3v2h-3zM11 14h2v3h-2zM14 15h3v2h-3zM18 14h2v3h-2zM8 17h2v4H8zM11 18h4v2h-4zM16 18h2v3h-2zM19 18h2v2h-2z"/></svg><span class="franja"></span></div>
         <div class="ondas" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="tel" aria-hidden="true"><i>★</i></div>
       </div>
@@ -542,19 +550,19 @@ html:not(.js) .vit-escena { display: none; }
         <div class="vit-sombra"></div>
         <div class="vit-piso"><div class="vit-obj" id="vit-obj"></div></div>
       </div>
-      <span class="vit-nota">Ilustración · el diseño impreso puede variar</span>
+      <span class="vit-nota">Ilustración del diseño estándar del stand</span>
     </div>
   </div>
 </section>
 <template id="vit-arte">
   <div class="arte">
-    <div class="arriba"><span>Reseñas en Google</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M10.5 6a9 9 0 0 1 0 12"/><path d="M14 3.5a13 13 0 0 1 0 17"/></svg></div>
-    <div class="titulo">¿Nos dejas tu reseña?<em>Es aquí mismo.</em></div>
-    <div class="modos">
-      <div class="modo"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="9" height="17" rx="2"/><path d="M18 8.5a4 4 0 0 1 0 6"/><path d="M20.5 6.5a7 7 0 0 1 0 10"/></svg></span>Acerca tu<br>celular</div>
-      <div class="modo qr"><svg class="qrsvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>o escanea</div>
-    </div>
-    <div class="banda"><span>Tu negocio</span><span>ReviewsPR</span></div>
+    <i class="pt" style="--x:30px;--y:45px;--d:64px;--c:#EA4335"></i><i class="pt" style="--x:97px;--y:18px;--d:40px;--c:#34A853"></i><i class="pt" style="--x:190px;--y:42px;--d:86px;--c:#4285F4"></i><i class="pt" style="--x:252px;--y:66px;--d:44px;--c:#EA4335"></i><i class="pt" style="--x:90px;--y:76px;--d:26px;--c:#FBBC05"></i><i class="pt" style="--x:6px;--y:118px;--d:30px;--c:#4285F4"></i><i class="pt" style="--x:262px;--y:110px;--d:22px;--c:#FBBC05"></i><i class="pt" style="--x:276px;--y:40px;--d:24px;--c:#34A853"></i>
+    <svg class="nfc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 6a9 9 0 0 1 0 12"/><path d="M14 3.5a13 13 0 0 1 0 17"/></svg>
+    <div class="marca"><span class="gw" aria-hidden="true"><b style="color:#4285F4">G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span><span class="rv">Reviews <span class="st">★★★★★</span></span><small>Please leave us a review</small></div>
+    <svg class="mano" viewBox="0 0 70 88" fill="none" stroke="#202124" stroke-linecap="round" stroke-linejoin="round"><path d="M46 8a9 9 0 0 1 4 9M50 3a15 15 0 0 1 6 15" stroke-width="3"/><g transform="rotate(24 34 40)"><rect x="22" y="12" width="24" height="44" rx="4" fill="#fff" stroke-width="4.5"/><path d="M30 17h8" stroke-width="2.5"/></g><path d="M3 86l11-24c2-5 4-9 8-12l9-7c3-2 6 0 5 3l-5 9 9 1c3 0 4 3 2 5l-4 3c2 1 2 4 0 5l-3 2c1 2 0 4-2 5l-9 3-6 9" fill="#202124" stroke-width="2"/></svg>
+    <span class="tos">Tap or Scan</span>
+    <svg class="qrsvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
+    <div class="franja"><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="chip"></div>
   <div class="chip-ondas"><span></span><span></span><span></span></div>
