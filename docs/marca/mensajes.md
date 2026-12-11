@@ -43,7 +43,7 @@ The current line, "Escanea y reseña.", is a print instruction more than a tagli
 | Un toque y te dejan la reseña. | Functional | Plain and concrete; slightly generic, since every NFC stand could say it. |
 | Pide a todos. Gana reseñas reales. | Aspirational | Puts honesty up front; reads like a rule more than a promise. |
 
-**Recommended: «Que Google lo sepa.»**
+**Adopted (2026-12-11): «Que Google lo sepa.»**
 - It pairs with the headline we already use: problem in the headline, answer in the tagline.
 - It's short enough for the logo, the bio and the box.
 - It promises visibility, not stars, so it's honest and policy-safe.
@@ -169,7 +169,7 @@ Proof to collect *(después del piloto)*, never invented:
 
 ## Next steps
 
-- Decide on the tagline. If it's «Que Google lo sepa.», add it under the logo on the box and in the bio, and update `brand-context.md`.
+- ~~Decide on the tagline.~~ Adopted «Que Google lo sepa.»: it's in `brand-context.md`, the page footers and `docs/marca/logo/logo-lema`. Use it in the bio and on the box.
 - Ask Tap Tag whether the stand's printed text can say «Acerca tu celular o escanea. Deja tu reseña.» (question 5 in the draft already asks about Spanish artwork).
 - After the pilot: fill the proof bank with named results and real photos.
 

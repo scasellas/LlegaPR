@@ -101,7 +101,7 @@ Not checked: whether the HighLevel plan includes the reputation tools, unlimited
 ## Brand and copy
 
 - Write the domain as **ReviewsPR.com** in print.
-- Print line under every QR: **"Escanea y reseña."**
+- Tagline: **«Que Google lo sepa.»** (2026-12-11). Print line on the stand: **«Acerca tu celular o escanea. Deja tu reseña.»** Under a QR on its own: **"Escanea y reseña."** Full framework: `docs/marca/mensajes.md`.
 - Home page headline: **"Más reseñas en Google, *sin tener que pedirlas tú.*"** Button: **"Quiero más reseñas"**.
 - **Its own brand** (decided 2026-12-10), no longer Estable Studio's look:
   - Colours: flamboyán `#FF4A1C` (main), tinta `#14110F`, sal `#F4EFE6` (background), sol `#FFC400` (stars), white.

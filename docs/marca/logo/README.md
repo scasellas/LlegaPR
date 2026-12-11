@@ -5,6 +5,8 @@ Direction **A · Pin de toque**, chosen 2026-12-11 (wordmark changed to ReviewsP
 | File | Use |
 |---|---|
 | `logo.svg` / `logo.png` | Main logo, on light backgrounds (cream or white) |
+| `logo-lema.svg` / `logo-lema.png` | Logo with the tagline «Que Google lo sepa.», on light backgrounds. For the box, print and the first slide of anything |
+| `logo-lema-oscuro.svg` / `logo-lema-oscuro.png` | The same on dark backgrounds |
 | `logo-oscuro.svg` / `logo-oscuro.png` | On dark backgrounds (cream letters, PR in yellow) |
 | `logo-una-tinta.svg` | One color (near-black), waves cut out: stamps, engraving, receipts |
 | `logo-blanco.svg` | All white, waves cut out: on the red or on photos |

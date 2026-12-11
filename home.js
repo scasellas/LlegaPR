@@ -67,7 +67,7 @@ const telefono = (contenido, extra = '') => `<div class="telefono ${extra}" aria
 
 export function paginaPrincipal(aviso = '') {
   const contacto = escapar(CONTACTO || '#contacto');
-  const cinta = ['Escanea y reseña', 'Reseñas reales', 'Hecho en Puerto Rico', 'Más estrellas', 'Sin pedirlas tú']
+  const cinta = ['Que Google lo sepa', 'Reseñas reales', 'Hecho en Puerto Rico', 'A todos igual', 'Sin pedirlas tú']
     .map((t, i) => `<span>${i % 2 ? `<em>${t}</em>` : t}</span><span class="sep">★</span>`).join('');
 
   return `<!DOCTYPE html>
@@ -363,7 +363,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
 
 <footer class="oscuro">
   <div class="fila">
-    <span>ReviewsPR.com · Servicio de reseñas en Puerto Rico</span>
+    <span>ReviewsPR.com · Que Google lo sepa.</span>
     <span>Hecho por Estable Studio</span>
   </div>
   <div class="gigante" aria-hidden="true">${MARCA('#FF4A1C')}<span>Reviews<em>PR</em></span></div>

@@ -6,7 +6,7 @@
 - **Description**: ReviewsPR gets a business more Google reviews, and makes sure each one gets a reply. Front product: the Stand ReviewsPR, a counter stand with a chip and QR that opens the business's Google review page.
 - **Stage**: Pre-launch (funnel drafted, pilot not yet run)
 - **Website**: reviewspr.com
-- **Tagline in use**: "Escanea y reseña." Ad hook: "Si no funciona, es gratis."
+- **Tagline**: «Que Google lo sepa.» (adopted 2026-12-11; pairs with the headline «Tú eres mejor. Google no lo sabe.»). Print line on the stand: «Acerca tu celular o escanea. Deja tu reseña.» Under a QR alone: "Escanea y reseña." Ad hook: "Si no funciona, es gratis."
 
 ## Audience
 - **Primary Audience**: Owners of small, walk-in businesses in Puerto Rico (cafés, restaurants, barbershops, salons, shops) with a Google Business profile. Spanish-speaking, busy, wary of software and monthly fees.
