@@ -62,6 +62,9 @@ CREATE TABLE IF NOT EXISTS pedidos (
   rastreo_url     TEXT,
   enviado         TEXT,                      -- fecha ISO en que salió
   detalle         TEXT,                      -- el error de Tap Tag, si lo rechazó
+  tracker_id      TEXT,                      -- rastreador de EasyPost (ver entregas.js)
+  estado_envio    TEXT,                      -- último estado de USPS según EasyPost: in_transit, delivered, return_to_sender, ...
+  entregado       TEXT,                      -- fecha ISO en que USPS lo marcó entregado; aquí empieza la garantía
   creado          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
   actualizado     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );

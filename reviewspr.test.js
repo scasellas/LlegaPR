@@ -336,3 +336,103 @@ test('la firma de Tap Tag vence a los 5 minutos', async () => {
   assert.equal(await verificarFirma('{}', firma, 's', t * 1000 + 60_000), true);
   assert.equal(await verificarFirma('{}', firma, 's', t * 1000 + 301_000), false);
 });
+
+// ---------- Entregas por USPS vía EasyPost (entregas.js) ----------
+import { aplicarEstado, revisarEntregas, firmaEasyPostValida, fechaEntrega } from './entregas.js';
+
+async function hmacV1(secreto, texto) {
+  const { createHmac } = await import('node:crypto');
+  return 'hmac-sha256-hex=' + createHmac('sha256', secreto.normalize('NFKD')).update(texto).digest('hex');
+}
+
+function pedidoEnviado(db, extra = {}) {
+  const p = { order_id: '1042', email: 'ana@example.com', negocio: 'Café La Plaza', place_id: 'ChIJabc123XYZ_-', etapa: 'shipped',
+    rastreo_numero: '9400111', rastreo_empresa: 'USPS', enviado: '2026-12-14T15:01:40Z', tracker_id: 'trk_1', prueba: 0, ...extra };
+  const k = Object.keys(p);
+  db.prepare(`INSERT INTO pedidos (${k.join(',')}) VALUES (${k.map(() => '?').join(',')})`).run(...Object.values(p));
+}
+
+const ENTREGADO = { id: 'trk_1', object: 'Tracker', status: 'delivered', updated_at: '2026-12-19T20:00:00Z',
+  tracking_details: [{ status: 'in_transit', datetime: '2026-12-16T10:00:00Z' }, { status: 'delivered', datetime: '2026-12-19T17:42:00Z' }] };
+
+test('la fecha de entrega es la del escaneo "delivered"', () => {
+  assert.equal(fechaEntrega(ENTREGADO), '2026-12-19T17:42:00Z');
+  assert.equal(fechaEntrega({ updated_at: '2026-12-20T01:00:00Z' }), '2026-12-20T01:00:00Z');
+});
+
+test('al llegar: guarda la fecha, empieza el conteo de la garantía y avisa a HighLevel una sola vez', async () => {
+  const { db, DB } = nuevaBase();
+  pedidoEnviado(db);
+  const avisos = [];
+  const fetchReal = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { avisos.push({ url: String(url), body: JSON.parse(init.body) }); return new Response('ok'); };
+  try {
+    const env = { DB, HIGHLEVEL_ENTREGA_URL: 'https://hl.example/entrega' };
+    assert.equal(await aplicarEstado(env, '1042', { status: 'in_transit' }), false);
+    assert.equal(db.prepare('SELECT estado_envio FROM pedidos').get().estado_envio, 'in_transit');
+    assert.equal(await aplicarEstado(env, '1042', ENTREGADO), true);
+    assert.equal(await aplicarEstado(env, '1042', ENTREGADO), false); // el webhook y la revisión diaria pueden coincidir
+    assert.equal(db.prepare('SELECT entregado FROM pedidos').get().entregado, '2026-12-19T17:42:00Z');
+    assert.deepEqual({ ...db.prepare('SELECT * FROM places').get() }, { business: 'pedido-1042', place_id: 'ChIJabc123XYZ_-', desde: '2026-12-19T17:42:00Z' });
+    assert.equal(avisos.length, 1);
+    assert.deepEqual(avisos[0].body, { pedido: '1042', email: 'ana@example.com', negocio: 'Café La Plaza', entregado: '2026-12-19T17:42:00Z' });
+  } finally { globalThis.fetch = fetchReal; }
+});
+
+test('/api/easypost exige firma y confirma el estado con EasyPost antes de marcar la entrega', async () => {
+  const { db, DB } = nuevaBase();
+  pedidoEnviado(db);
+  const pedidas = [];
+  const fetchReal = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    pedidas.push(String(url));
+    if (String(url).endsWith('/trackers/trk_1')) {
+      assert.equal(init.headers.Authorization, 'Basic ' + btoa('EZAK_prueba:'));
+      return new Response(JSON.stringify(ENTREGADO));
+    }
+    return new Response('ok');
+  };
+  try {
+    const env = { DB, EASYPOST_KEY: 'EZAK_prueba', EASYPOST_FIRMA: 'secreto-ep', HIGHLEVEL_ENTREGA_URL: 'https://hl.example/entrega' };
+    // El cuerpo dice "in_transit", pero manda lo que contesta EasyPost.
+    const cuerpo = JSON.stringify({ object: 'Event', description: 'tracker.updated', result: { id: 'trk_1', object: 'Tracker', status: 'in_transit' } });
+    const sinFirma = await worker.fetch(new Request('https://reviewspr.com/api/easypost', { method: 'POST', body: cuerpo }), env, {});
+    assert.equal(sinFirma.status, 401);
+    assert.equal(pedidas.length, 0);
+
+    const res = await worker.fetch(new Request('https://reviewspr.com/api/easypost', {
+      method: 'POST', body: cuerpo, headers: { 'X-Hmac-Signature': await hmacV1('secreto-ep', cuerpo) },
+    }), env, {});
+    assert.deepEqual(await res.json(), { ok: true, estado: 'delivered', entregado: true });
+    assert.equal(db.prepare('SELECT entregado FROM pedidos').get().entregado, '2026-12-19T17:42:00Z');
+  } finally { globalThis.fetch = fetchReal; }
+});
+
+test('la firma v2 de EasyPost incluye hora, método y ruta, y vence', async () => {
+  const cuerpo = '{"a":1}';
+  const ts = 'Fri, 11 Dec 2026 15:00:00 -0000';
+  const ahora = Date.parse(ts) + 60_000;
+  const { createHmac } = await import('node:crypto');
+  const v2 = 'hmac-sha256-hex=' + createHmac('sha256', 's').update(`${ts}POST/api/easypost${cuerpo}`).digest('hex');
+  const req = (h) => new Request('https://reviewspr.com/api/easypost', { method: 'POST', headers: h, body: cuerpo });
+  const h = { 'x-hmac-signature-v2': v2.toUpperCase().replace('HMAC-SHA256-HEX=', 'hmac-sha256-hex='), 'x-timestamp': ts, 'x-path': '/api/easypost' };
+  assert.equal(await firmaEasyPostValida(req(h), cuerpo, 's', ahora), true);
+  assert.equal(await firmaEasyPostValida(req(h), cuerpo, 's', ahora + 600_000), false);
+  assert.equal(await firmaEasyPostValida(req(h), cuerpo + ' ', 's', ahora), false);
+});
+
+test('la revisión diaria encuentra entregas perdidas y saca del conteo a quien ya pasó la garantía', async () => {
+  const { db, DB } = nuevaBase();
+  pedidoEnviado(db);
+  pedidoEnviado(db, { order_id: 'viejo', tracker_id: 'trk_9', enviado: '2026-10-01T00:00:00Z' }); // más de 30 días: no se pregunta
+  db.prepare("INSERT INTO places (business, place_id, desde) VALUES ('pedido-antiguo', 'ChIJx', '2026-11-01T00:00:00Z'), ('cafe', 'ChIJy', '2026-11-01T00:00:00Z')").run();
+  const pedidas = [];
+  const fetchReal = globalThis.fetch;
+  globalThis.fetch = async (url) => { pedidas.push(String(url)); return new Response(JSON.stringify(ENTREGADO)); };
+  try {
+    const hechos = await revisarEntregas({ DB, EASYPOST_KEY: 'k' }, { hoy: new Date('2026-12-20T10:13:00Z') });
+    assert.deepEqual(hechos, { revisados: 1, entregados: 1 });
+    assert.deepEqual(pedidas, ['https://api.easypost.com/v2/trackers/trk_1']);
+    assert.deepEqual(db.prepare('SELECT business FROM places ORDER BY business').all().map((r) => r.business), ['cafe', 'pedido-1042']);
+  } finally { globalThis.fetch = fetchReal; }
+});

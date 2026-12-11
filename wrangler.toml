@@ -13,13 +13,15 @@ database_name = "reviewspr"
 # Pega aquí el id que devuelve `npx wrangler d1 create reviewspr`.
 database_id = "PEGAR-ID-AQUI"
 
-# Cuenta las reseñas de Google cada día a las 6:13 a. m. de PR (10:13 UTC).
+# Cada día a las 6:13 a. m. de PR (10:13 UTC): revisa entregas pendientes (respaldo de EasyPost)
+# y cuenta las reseñas de Google.
 # Solo consulta los negocios que tocan ese día (ver resenasGoogle.js).
 [triggers]
 crons = ["13 10 * * *"]
 
 # Pedidos a Tap Tag (pedidos.js). Las claves van con `npx wrangler secret put`:
 # TAPTAG_KEY, TAPTAG_FIRMA, PEDIDOS_SECRETO, HIGHLEVEL_ENVIO_URL.
+# Entregas (entregas.js): EASYPOST_KEY, EASYPOST_FIRMA, HIGHLEVEL_ENTREGA_URL.
 [vars]
 TAPTAG_PRUEBA = "1"   # "1" = pedidos de prueba (no se cobran ni se envían). Ponlo en "0" para vender.
 # Diseño estándar de Tap Tag (sin arte nuestro). Copia los SKUs de `node scripts/taptag.js catalogo`.

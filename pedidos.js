@@ -7,6 +7,8 @@
 //    la etapa y el rastreo, y cuando sale ("shipped") se lo pasamos a HighLevel, que
 //    manda el correo "Tu stand ya salió". Tap Tag nunca le escribe al comprador.
 //
+import { crearRastreo } from './entregas.js';
+
 // Secretos (npx wrangler secret put, nunca en el código):
 //   TAPTAG_KEY            clave ttp_… de la página de socio ("Send orders from your own system")
 //   TAPTAG_FIRMA          secreto whsec_… del webhook que registramos en Tap Tag
@@ -171,7 +173,11 @@ export async function recibirAvisoTapTag(request, env, ctx) {
      WHERE order_id = ?`
   ).bind(o.stage || aviso.type?.replace('order.', '') || 'received', t.company ?? null, t.number ?? null, t.url ?? null, o.shipped_at ?? null, o.order_id).run();
 
-  // Salió: HighLevel manda el correo con el rastreo. Se hace después de contestar (Tap Tag espera 10 s).
+  // Salió: EasyPost empieza a rastrear la entrega (entregas.js). Después de contestar: Tap Tag espera 10 s.
+  if (aviso.type === 'order.shipped' && !aviso.test && t.number) {
+    ctx.waitUntil(crearRastreo(env, o.order_id, t.number, t.company).catch((e) => console.error('No se abrió el rastreo:', e)));
+  }
+  // Y HighLevel manda el correo con el rastreo.
   if (aviso.type === 'order.shipped' && !aviso.test && env.HIGHLEVEL_ENVIO_URL) {
     const fila = await env.DB.prepare('SELECT email, negocio FROM pedidos WHERE order_id = ?').bind(o.order_id).first();
     ctx.waitUntil(fetch(env.HIGHLEVEL_ENVIO_URL, {

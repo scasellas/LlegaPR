@@ -7,6 +7,7 @@ import { paginaRegistro } from './registro.js';
 import { paginaSuscribir } from './suscribir.js';
 import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
 import { recibirPedido, recibirAvisoTapTag } from './pedidos.js';
+import { recibirAvisoEasyPost, revisarEntregas } from './entregas.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
 const NO_EXISTE = 'Este enlace no existe o ya terminó.';
@@ -36,6 +37,8 @@ export default {
     // Pedido terminado (flujo de HighLevel) → Tap Tag. Y los avisos de Tap Tag de vuelta.
     if (url.pathname === '/api/pedidos' && request.method === 'POST') return recibirPedido(request, env);
     if (url.pathname === '/api/taptag' && request.method === 'POST') return recibirAvisoTapTag(request, env, ctx);
+    // Escaneos de USPS vía EasyPost: cuándo llegó el stand.
+    if (url.pathname === '/api/easypost' && request.method === 'POST') return recibirAvisoEasyPost(request, env);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Método no permitido', { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
@@ -89,9 +92,15 @@ export default {
     return reenviar(destino(link, url.searchParams));
   },
 
-  // Trabajo programado (wrangler.toml → [triggers]): anota el total de reseñas en Google.
+  // Trabajo programado (wrangler.toml → [triggers]): primero revisa entregas pendientes
+  // (un stand que llegó entra al conteo), luego anota el total de reseñas en Google.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(contarResenas(env, { hoy: new Date(event.scheduledTime) }));
+    const hoy = new Date(event.scheduledTime);
+    ctx.waitUntil(
+      revisarEntregas(env, { hoy })
+        .catch((e) => console.error('No se revisaron las entregas:', e))
+        .then(() => contarResenas(env, { hoy }))
+    );
   },
 };
 
