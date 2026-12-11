@@ -30,11 +30,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-of
 .r small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
 input[type=range]{width:100%;height:32px;accent-color:var(--a)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
 .fig{background:var(--bg);padding:14px 16px}
 .fig span{display:block;color:var(--soft);font-size:13px}
 .fig b{font:800 clamp(24px,3vw,34px)/1.1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.fig:last-child{grid-column:1/-1}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fig.neg b{color:#ff9b8a}
 .chart{position:relative}
 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:6px}
@@ -63,7 +63,7 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
 <body>
 <header class="w">
   <h1 id="h">The stand pays for the ads. The panel is the profit.</h1>
-  <p id="sub">Each stand buyer brings in about $17 after costs, so the stand alone barely covers the ads. Every panel subscriber adds $27.66 a month, and they pile up. Move the sliders to see when the business turns positive and how much cash you need until then.</p>
+  <p id="sub">Each stand buyer brings in about $17 after costs, counting the second-stand bump and the sticker upsell at their target rates, so the stand alone barely covers the ads. Every panel subscriber adds $27.66 a month, and they pile up. Move the sliders to see when the business turns positive and how much cash you need until then.</p>
 </header>
 
 <div class="w top">
@@ -103,7 +103,7 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
     <div>
       <h2>What the model assumes</h2>
       <ul>
-        <li>$17.11 per stand buyer before ads: the $57 sale minus Tap Tag, the box, shipping, Stripe, the extras at their target take rates and 7% refunds (docs/embudo-taptag.md).</li>
+        <li>$12.73 per stand buyer before ads: the $57 sale minus Tap Tag, the box, shipping, Stripe and 7% refunds. On top: $16.00 for each second stand, $13.40 for each 3-sticker pack and $7.11 for each single sticker (docs/embudo-taptag.md). At the target rates (15%, 10%, 10% of the rest) that is $17.11.</li>
         <li>Panel net $27.66 a month at $29: Stripe 2.9% + $0.30 and about $0.20 of AI per subscriber.</li>
         <li>HighLevel $97 a month (Starter) for up to two sub-accounts, $297 (Unlimited) from the third.</li>
         <li>Subscribers cancel at a flat monthly rate. New ones only come from stand buyers.</li>
@@ -125,20 +125,24 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 40px}
 
 <script>
 {
-const FRONT=17.11;
+// Margen por comprador antes de anuncios (docs/embudo-taptag.md): stand $12.73 neto de caja, Stripe y 7% reembolsos;
+// segundo stand +$16.00 por quien lo toma, 3 stickers +$13.40, 1 sticker +$7.11 (10% de quienes dicen no a los 3).
+const front=o=>12.73+o.bump/100*16+o.up/100*13.40+(1-o.up/100)*.10*7.11;
 const S={
-  pes:{cpa:35,ad:300,take:5,churn:15},
-  base:{cpa:22,ad:600,take:10,churn:10},
-  opt:{cpa:15,ad:600,take:15,churn:6}
+  pes:{cpa:35,ad:300,take:5,churn:15,bump:8,up:5},
+  base:{cpa:22,ad:600,take:10,churn:10,bump:15,up:10},
+  opt:{cpa:15,ad:600,take:15,churn:6,bump:20,up:15}
 };
 const SL=[
   {k:'cpa',t:'Ad cost per stand sold',min:10,max:50,step:1,f:v=>'$'+v,n:'What Meta charges you for each $57 sale.'},
   {k:'ad',t:'Ad budget per month',min:150,max:1500,step:50,f:v=>'$'+v+' ($'+Math.round(v/30)+'/day)'},
+  {k:'bump',t:'Buyers who add the second stand ($37)',min:0,max:40,step:1,f:v=>v+'%',n:'Order bump at checkout.'},
+  {k:'up',t:'Buyers who take 3 stickers ($49)',min:0,max:30,step:1,f:v=>v+'%',n:'Upsell. 10% of the rest take 1 sticker ($19).'},
   {k:'take',t:'Buyers who add the panel',min:0,max:30,step:1,f:v=>v+'%'},
   {k:'churn',t:'Subscribers who cancel each month',min:2,max:25,step:1,f:v=>v+'%'}
 ];
-let st={...S.base,price:29,hor:24,p:'base'};
-try{const s=JSON.parse(localStorage.getItem('rpr-num')||'null');if(s)st={...st,...s}}catch(e){}
+let st={...S.base,price:29,hor:24,p:'base'};const D={bump:15,up:10};
+try{const s=JSON.parse(localStorage.getItem('rpr-num')||'null');if(s)st={...st,...D,...s}}catch(e){}
 
 document.getElementById('sl').innerHTML=SL.map(s=>`<div class="r"><label for="s-${s.k}">${s.t}<b id="v-${s.k}"></b></label><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.step}">${s.n?`<small>${s.n}</small>`:''}</div>`).join('');
 
@@ -149,7 +153,7 @@ function run(o,take){
     const buyers=o.ad/o.cpa;
     subs=subs*(1-o.churn/100)+buyers*take/100;
     const plan=take>0?(subs<=2?97:297):0;
-    const p=buyers*FRONT-o.ad+subs*net-plan;
+    const p=buyers*front(o)-o.ad+subs*net-plan;
     cum+=p;low=Math.min(low,cum);
     if(be===null&&cum>0)be=m;
     rows.push({m,buyers,subs,plan,p,cum});
@@ -205,8 +209,9 @@ function render(){
   document.querySelectorAll('#hor button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.hor));
   A=run(st,st.take);B=run(st,0);
   const last=A.rows[A.rows.length-1];
-  const ltv=A.net/(st.churn/100),maxCpa=FRONT+st.take/100*ltv;
+  const ltv=A.net/(st.churn/100),maxCpa=front(st)+st.take/100*ltv;
   const F=[
+    {t:'Each buyer before ads',v:'$'+front(st).toFixed(2)},
     {t:'Break-even',v:A.be?'Month '+A.be:'Not in '+st.hor+' mo',neg:!A.be},
     {t:'Cash needed (lowest point)',v:$(A.low),neg:A.low<0},
     {t:'Profit in month '+st.hor,v:$(last.p),neg:last.p<0},

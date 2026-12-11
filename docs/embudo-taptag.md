@@ -2,7 +2,7 @@
 
 ## Profit check (2026-12-10): $37 loses money; $47 is the floor; price set at $57
 
-Per buyer, at the target take rates (sticker bump 25%, 50 Respuestas 30%, upsell 10%, downsell 10% of the rest) and 7% guarantee refunds. Tap Tag partner prices from the pasted table (1–9 tier for single units, 10–99 for the 10-sticker upsell), $8 shipping per order, Stripe 2.9% + 30¢. Script: the numbers below come from a small Python model.
+This check used the stack of 2026-12-10, since replaced (see "Order bumps and upsell" below for the current stack and its $17.11 per buyer at $57). Per buyer, at that stack's target take rates (sticker bump 25%, 50 Respuestas 30%, upsell 10%, downsell 10% of the rest) and 7% guarantee refunds. Tap Tag partner prices from the pasted table (1–9 tier for single units, 10–99 for the 10-sticker upsell), $8 shipping per order, Stripe 2.9% + 30¢. Script: the numbers below come from a small Python model.
 
 | Offer | Margin per buyer before ads | After ads at $20 / $35 / $50 per buyer |
 |---|---|---|
