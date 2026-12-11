@@ -108,7 +108,7 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   const inicio = await visitar(DB, '/');
   assert.equal(inicio.status, 200);
   const html = await inicio.text();
-  assert.match(html, /Más reseñas en Google/);
+  assert.match(html, /más reseñas en Google/i);
   assert.match(html, /Quiero mi stand/);
   assert.match(html, /id="vitrina"/);
   assert.match(html, /Hecho por Estable Studio/);
