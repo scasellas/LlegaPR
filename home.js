@@ -18,7 +18,7 @@ const ICONO = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 const RECIBES = [
-  ['El stand', 'PVC blanco de 4 mm, 7 × 10 cm, con chip y código QR. Se para solo, al lado de la caja.'],
+  ['El stand', 'PVC blanco de 4 mm, 7 × 10 cm, con chip y código QR. Se sostiene solo, donde cobras.'],
   ['Ya programado', 'Antes de salir lo enlazamos con la página de reseñas de tu negocio en Google. Lo sacas de la caja y funciona.'],
   ['Envío incluido', 'Te llega a tu negocio, en cualquier pueblo de Puerto Rico. Pagas una vez y es tuyo.'],
 ];
@@ -30,7 +30,7 @@ const REGLAS = [
 ];
 
 // Lo que se ve detrás del stand en cada paso de la vitrina.
-const FONDOS = ['Reseñas', 'Solo', 'Chip', 'Toca', 'Publica', 'Escanea'];
+const FONDOS = ['Reseñas', 'Firme', 'Chip', 'Toca', 'Publica', 'Escanea'];
 const RIEL = ['El stand', 'Forma', 'Chip', 'Toque', 'Reseña', 'QR'];
 
 // Ruido fino para que el color no se vea plano.
@@ -54,13 +54,13 @@ const QR_ADORNO = (() => {
 const BENTO = (MARCA) => `
     <div class="bento">
       <article class="bt bt-stand sube">
-        <div class="bt-txt"><span class="mono">01 · El stand</span><h3>Se para solo, <em>al lado de la caja.</em></h3><p>Una sola pieza en forma de L, sin pegamento ni tornillos. Lo pones donde tu cliente paga.</p></div>
+        <div class="bt-txt"><span class="mono">01 · El stand</span><h3>Se sostiene solo, <em>donde cobras.</em></h3><p>Una sola pieza en forma de L, sin pegamento ni tornillos. Lo pones donde tu cliente paga.</p></div>
         <ul class="specs" aria-label="Medidas"><li>7 × 10 cm</li><li>PVC blanco · 4 mm</li><li>Chip + QR</li></ul>
-        <div class="mini" aria-hidden="true"><div class="mini-cara"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><b class="g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></b><small>Reviews <span>★★★★★</span></small><div class="mini-qr">${QR_ADORNO}</div><div class="franja"></div></div><div class="mini-base"></div></div>
+        <div class="mini" aria-hidden="true"><div class="mini-cara"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><b class="g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></b><small>Reseñas <span>★★★★★</span></small><div class="mini-qr">${QR_ADORNO}</div><div class="franja"></div></div><div class="mini-base"></div></div>
       </article>
       <article class="bt bt-chip oscuro sube">
         <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><span>${MARCA('#FFC400', '#14110F')}</span></div>
-        <div class="bt-txt"><span class="mono">Chip</span><h3>Acercan el celular <em>y abre.</em></h3></div>
+        <div class="bt-txt"><span class="mono">Chip</span><h3>Acercan el celular <em>y se abre.</em></h3></div>
       </article>
       <article class="bt bt-qr sube">
         <div class="qr-grande" aria-hidden="true">${QR_ADORNO}</div>
@@ -125,7 +125,7 @@ export function paginaPrincipal(aviso = '') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&text=GoogleReviewsPlaseurTpScnab" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&text=GoogleRese%C3%B1asD%C3%A9jnoutrcTOE" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root {
@@ -639,17 +639,17 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       <p>Cuatro preguntas que se hace cualquier dueño antes de comprar algo para su negocio.</p>
     </div>
     <div class="valor-grid">
-      <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Lo que quieres</span><h3>Más reseñas en Google.</h3><p>De tus clientes de verdad, para que la gente que te busca vea lo que piensan los que ya vinieron.</p></article>
+      <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Lo que quieres</span><h3>Más reseñas en Google.</h3><p>De tus clientes de verdad, para que la gente que te busca vea lo que piensan los que ya te visitaron.</p></article>
       <article class="vc sube"><span class="flecha sube-f">↑</span><span class="mono">Qué tan seguro es</span><h3>Lo ve cada cliente.</h3><p>Está donde pagan, funciona con casi todos los celulares y, si en 14 días no llega ni una reseña nueva, te devolvemos el dinero.</p></article>
       <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto tarda</span><h3>Funciona el día que llega.</h3><p>Llega en 1 a 2 semanas, ya programado con tu página de reseñas.</p></article>
-      <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto trabajo</span><h3>Ninguno.</h3><p>Lo pones al lado de la caja. No hay app, ni cuenta, ni mensualidad.</p></article>
+      <article class="vc sube"><span class="flecha baja-f">↓</span><span class="mono">Cuánto trabajo</span><h3>Ninguno.</h3><p>Lo pones donde cobras. No hay app, ni cuenta, ni mensualidad.</p></article>
     </div>
   </section>
 
   <section class="bloque" id="recibes">
     <div class="cabeza sube">
       <h2><span class="mono etiqueta">Qué recibes</span>Un stand, <em>listo.</em></h2>
-      <p>Lo pones al lado de la caja. Cada cliente que paga lo tiene de frente.</p>
+      <p>Lo pones donde cobras. Cada cliente que paga lo tiene de frente.</p>
     </div>
     ${BENTO(MARCA)}
   </section>
@@ -682,7 +682,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       </div>
     </div>
     <ol class="plazo sube" aria-label="Cómo funciona la garantía">
-      <li><span class="mono">Día 1</span><b>Te llega el stand.</b><p>Lo pones al lado de la caja, donde pagan.</p></li>
+      <li><span class="mono">Día 1</span><b>Te llega el stand.</b><p>Lo pones donde cobras, de frente al cliente.</p></li>
       <li><span class="mono">Días 1 a 14</span><b>Lo usan tus clientes.</b><p>Nosotros miramos las reseñas nuevas en tu perfil de Google.</p></li>
       <li><span class="mono">Día 14</span><b>¿Ni una reseña nueva?</b><p>Te devolvemos tu dinero. El stand se queda contigo.</p></li>
     </ol>
@@ -694,7 +694,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       <h2>No lo compres <em>si…</em></h2>
       <ul>
         <li>Tu negocio no tiene perfil en Google. Sin perfil, el stand no tiene adónde llevar a tu cliente.</li>
-        <li>Tus clientes nunca pasan por una caja o un counter: todo lo vendes por internet.</li>
+        <li>Tus clientes nunca pasan por un counter o una registradora: todo lo vendes por internet.</li>
         <li>Quieres escoger a quién se le pide la reseña. Eso va contra las reglas de Google, y no lo hacemos.</li>
       </ul>
     </div>
@@ -727,9 +727,9 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       <details><summary>¿Necesita baterías, WiFi o enchufe?</summary><p>No. El chip no usa batería: lo activa el celular de tu cliente cuando lo acerca. Y el internet es el del celular, no el tuyo.</p></details>
       <details><summary>¿Cuándo llega?</summary><p>Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.</p></details>
       <details><summary>¿Hay mensualidad?</summary><p>No. Es un solo pago, con envío incluido (más IVU). No hay mensualidad ni nada que renovar.</p></details>
-      <details><summary>¿Y si tengo dos cajas o dos locales?</summary><p>Dos cajas en el mismo negocio: al ordenar puedes añadir un segundo stand, que va en la misma caja. Dos locales: cada local tiene su propia página en Google, así que cada uno lleva su propio stand.</p></details>
+      <details><summary>¿Y si tengo dos registradoras o dos locales?</summary><p>Dos registradoras en el mismo negocio: al ordenar puedes añadir un segundo stand, que llega en el mismo paquete. Dos locales: cada local tiene su propia página en Google, así que cada uno lleva su propio stand.</p></details>
       <details><summary>¿Y si me dejan una reseña mala?</summary><p>Le pides a todos igual, así que ves la foto real. La mayoría de tus clientes están contentos: son los que nunca escriben porque nadie se lo pide. Y si llega una mala, contéstala el mismo día, con calma: das las gracias, dices qué vas a arreglar y no discutes.</p></details>
-      <details><summary>¿Cómo pido la garantía?</summary><p>Si en 14 días no llega ni una reseña nueva, nos contestas el correo de tu orden y te devolvemos el dinero. El stand te lo quedas.</p></details>
+      <details><summary>¿Cómo pido la garantía?</summary><p>Si en 14 días no llega ni una reseña nueva, nos contestas el email de tu orden y te devolvemos el dinero. El stand te lo quedas.</p></details>
     </div>
   </section>
 
@@ -753,7 +753,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
       <label class="campo">Dirección para el correo<input name="direccion" type="text" placeholder="Calle, número, pueblo, código postal" autocomplete="street-address" required></label>
       <label class="marca-req"><input name="perfil" type="checkbox" required> Mi negocio tiene perfil en Google (sale en Maps con reseñas).</label>
       <button class="boton ancho" type="submit">Pedir mi stand <i aria-hidden="true">→</i></button>
-      <p class="consent">Solo te escribimos sobre tu orden y tu envío. Nada de textos, nada de cadenas de correos.</p>
+      <p class="consent">Solo te escribimos sobre tu orden y tu envío. Nada de textos, nada de cadenas de emails.</p>
       <div class="pedido-ok" role="status" hidden><b>Así se ve cuando alguien pide.</b><p>Esto es una demostración: no se envió nada. Cuando conectemos el formulario de HighLevel, aquí sigue el pago.</p></div>
     </form>
     </div>

@@ -44,7 +44,7 @@ export const VITRINA_CSS = String.raw`/* ---------- VITRINA 3D: el stand de cerc
 .arte .rv .st { color: #F4511E; font-size: 13px; letter-spacing: 1px; }
 .arte .marca small { margin-top: 5px; font-size: 10px; font-weight: 500; color: #202124; }
 .arte .mano { position: absolute; left: 6px; top: 280px; width: 70px; height: 88px; }
-.arte .tos { position: absolute; left: 80px; top: 350px; font-weight: 600; font-size: 14px; letter-spacing: -.3px; }
+.arte .tos { position: absolute; left: 80px; top: 334px; font-weight: 600; font-size: 14px; line-height: 1.1; letter-spacing: -.3px; }
 .arte .qrsvg { position: absolute; right: 13px; top: 284px; width: 80px; height: 80px; display: block; }
 .arte .franja { position: absolute; left: 0; right: 0; bottom: 12px; height: 6px; display: grid; grid-template-columns: repeat(4, 1fr); }
 .arte .franja i:nth-child(1) { background: #4285F4; } .arte .franja i:nth-child(2) { background: #EA4335; } .arte .franja i:nth-child(3) { background: #34A853; } .arte .franja i:nth-child(4) { background: #FBBC05; }
@@ -117,7 +117,7 @@ export const vitrinaHTML = (primerPaso = PASO_STAND, extra = '', portada = '') =
     <div class="vit-fijo">${extra}
       <div class="vit-textos">
         ${primerPaso}
-        <div class="vit-paso"><span class="mono">01 · Forma</span><h2>Se para <em>solo.</em></h2><p>Es una sola pieza en forma de L, de 4 mm de grueso. No hay que pegarlo, ni atornillarlo, ni armarlo.</p></div>
+        <div class="vit-paso"><span class="mono">01 · Forma</span><h2>Se sostiene <em>solo.</em></h2><p>Es una sola pieza en forma de L, de 4 mm de grueso. No hay que pegarlo, ni atornillarlo, ni armarlo.</p></div>
         <div class="vit-paso"><span class="mono">02 · Chip</span><h2>Con un chip <em>adentro.</em></h2><p>Antes de salir lo programamos con tu página de reseñas de Google. Nadie tiene que configurar nada.</p></div>
         <div class="vit-paso"><span class="mono">03 · Toque</span><h2>Acercan el celular. <em>Y ya.</em></h2><p>Se abre tu página de reseñas, lista para escribir. Sin bajar apps, sin buscarte en Google.</p></div>
         <div class="vit-paso"><span class="mono">04 · Reseña</span><h2>Ponen sus estrellas. <em>Publican.</em></h2><p>Sus estrellas y sus palabras: dos líneas y tocan Publicar. En menos de un minuto queda en tu perfil de Google.</p></div>
@@ -128,7 +128,7 @@ export const vitrinaHTML = (primerPaso = PASO_STAND, extra = '', portada = '') =
         <div class="vit-sombra"></div>
         <div class="vit-piso"><div class="vit-obj" id="vit-obj"></div></div>
       </div>
-      <span class="vit-nota">Ilustración del diseño estándar del stand</span>
+      <span class="vit-nota">Ilustración: el diseño final puede variar</span>
     </div>
   </div>
 </section>
@@ -136,9 +136,9 @@ export const vitrinaHTML = (primerPaso = PASO_STAND, extra = '', portada = '') =
   <div class="arte">
     <i class="pt" style="--x:30px;--y:45px;--d:64px;--c:#EA4335"></i><i class="pt" style="--x:97px;--y:18px;--d:40px;--c:#34A853"></i><i class="pt" style="--x:190px;--y:42px;--d:86px;--c:#4285F4"></i><i class="pt" style="--x:252px;--y:66px;--d:44px;--c:#EA4335"></i><i class="pt" style="--x:90px;--y:76px;--d:26px;--c:#FBBC05"></i><i class="pt" style="--x:6px;--y:118px;--d:30px;--c:#4285F4"></i><i class="pt" style="--x:262px;--y:110px;--d:22px;--c:#FBBC05"></i><i class="pt" style="--x:276px;--y:40px;--d:24px;--c:#34A853"></i>
     <svg class="nfc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 6a9 9 0 0 1 0 12"/><path d="M14 3.5a13 13 0 0 1 0 17"/></svg>
-    <div class="marca"><span class="gw" aria-hidden="true"><b style="color:#4285F4">G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span><span class="rv">Reviews <span class="st">★★★★★</span></span><small>Please leave us a review</small></div>
+    <div class="marca"><span class="gw" aria-hidden="true"><b style="color:#4285F4">G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span><span class="rv">Reseñas <span class="st">★★★★★</span></span><small>Déjanos tu reseña</small></div>
     <svg class="mano" viewBox="0 0 70 88" fill="none" stroke="#202124" stroke-linecap="round" stroke-linejoin="round"><path d="M46 8a9 9 0 0 1 4 9M50 3a15 15 0 0 1 6 15" stroke-width="3"/><g transform="rotate(24 34 40)"><rect x="22" y="12" width="24" height="44" rx="4" fill="#fff" stroke-width="4.5"/><path d="M30 17h8" stroke-width="2.5"/></g><path d="M3 86l11-24c2-5 4-9 8-12l9-7c3-2 6 0 5 3l-5 9 9 1c3 0 4 3 2 5l-4 3c2 1 2 4 0 5l-3 2c1 2 0 4-2 5l-9 3-6 9" fill="#202124" stroke-width="2"/></svg>
-    <span class="tos">Tap or Scan</span>
+    <span class="tos">Toca o<br>escanea</span>
     <svg class="qrsvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
     <div class="franja"><i></i><i></i><i></i><i></i></div>
   </div>
