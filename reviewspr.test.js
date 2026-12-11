@@ -109,7 +109,8 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   assert.equal(inicio.status, 200);
   const html = await inicio.text();
   assert.match(html, /Más reseñas en Google/);
-  assert.match(html, /Quiero más reseñas/);
+  assert.match(html, /Quiero mi stand/);
+  assert.match(html, /id="vitrina"/);
   assert.match(html, /Hecho por Estable Studio/);
   assert.doesNotMatch(html, /Este enlace no existe/);
 

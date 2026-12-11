@@ -14,7 +14,8 @@ This repo is the link service behind it: `reviewspr.com/<business>/<use>` looks 
 | File | What it does |
 |---|---|
 | `worker.js` | Cloudflare Worker: looks up the link, records the visit, forwards with campaign tags. |
-| `home.js` | The home page. `CONTACTO` at the top sets where the button goes. |
+| `home.js` | The home page, built around the 3D stand. `PEDIDO` at the top sets where the "Quiero mi stand" button goes. |
+| `vitrina.js` | The 3D stand used by the home page (a copy also lives in `docs/embudo/kit.html`). |
 | `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `reviewspr.com/panel/demo`. |
 | `resenas.js` | The owner's reviews page: star rating, new reviews per month, AI replies waiting for the owner's OK, recent reviews with their replies. Demo with sample data at `reviewspr.com/panel/demo/resenas`. |
 | `schema.sql` | Cloudflare D1 tables: `links`, `visits`, `places` and `review_counts`. |
@@ -30,7 +31,7 @@ This repo is the link service behind it: `reviewspr.com/<business>/<use>` looks 
 Needs Node 22.5 or newer.
 
 1. Free Cloudflare account; add reviewspr.com; change the nameservers at the registrar.
-2. Set `CONTACTO` at the top of `home.js` (calendar link, `tel:` or `mailto:`). Until then the button only scrolls to the bottom of the page.
+2. Set `PEDIDO` at the top of `home.js` to the checkout link. Until then the button only scrolls to the bottom of the page.
 3. Install and create the database:
 
    ```bash

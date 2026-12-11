@@ -161,7 +161,8 @@ Before fixing prices, add up the cost per business: HighLevel sub-account, texts
 | File | What it does |
 |---|---|
 | `worker.js` | Cloudflare Worker. `reviewspr.com/<business>[/<use>]` looks up the link, records the visit, forwards with campaign tags; passes the visitor's own tags through (e.g. an affiliate id). Expired links go to a fallback page. Bots and link previews are not counted. Unknown links get the home page with "Este enlace no existe o ya terminó." `robots.txt` lets search engines index only the home page. |
-| `home.js` | The home page: sells the review service (how it works, the three rules, button to get in touch), footer credit to Estable Studio. **Its button points to Estable Studio's booking calendar** until ReviewsPR has its own (`CONTACTO`, top of the file). |
+| `home.js` | The home page, built around the Stand ReviewsPR: the 3D stand that turns as you scroll is the hero, then what you get, the 14-day guarantee, the three rules, who it is for, and the order button. **The button needs the checkout link** (`PEDIDO`, top of the file); until then it scrolls to the bottom of the page. |
+| `vitrina.js` | The 3D stand (CSS, HTML, browser script) used by `home.js`. `docs/embudo/kit.html` carries a pasted copy: change both. |
 | `panel.js` | The owner's scans page: visits per day, per link, cities, phone, and when people scan. Demo with sample data at `reviewspr.com/panel/demo`. The real per-business page still needs a signed link so owners only see their own numbers. |
 | `resenas.js` | The owner's reviews page, demo only (sample data at `reviewspr.com/panel/demo/resenas`): star rating, new reviews per month, AI replies waiting for the owner's OK (1–3 stars), recent reviews with the reply that went out. Real reviews need HighLevel's or Google's data behind it. |
 | `schema.sql` | Cloudflare D1 tables: `links` and `visits`. |
