@@ -12,7 +12,7 @@
 .pasos .ahora { background: var(--tinta); border-color: var(--tinta); color: var(--sol); font-weight: 700; }
 .demo { display: inline-block; margin-top: 1rem; background: var(--sol); font: 500 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: .4rem .75rem; border-radius: 99px; }
 .cabeza { text-align: center; padding: 1.5rem 0 0; }
-.cabeza h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+.cabeza h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); }
 
 .pago { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.25rem, 3vw, 2rem); margin: 2rem 0 4rem; align-items: start; }
 form { display: grid; gap: 1.25rem; }
@@ -40,7 +40,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 .total b { font-size: 2.6rem; font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; }
 .prod { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: center; }
 .mini { width: 4.5rem; height: 4.5rem; border-radius: 1rem; background: var(--sol); display: grid; place-items: center; }
-.mini i { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--papel); box-shadow: 0 2px 6px rgba(20,17,15,.2); display: grid; place-items: center; font: normal 800 1.1rem/1 var(--texto); color: #4285F4; }
+.mini i { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--papel); box-shadow: 0 2px 6px rgba(20,17,15,.2); display: grid; place-items: center; }
 .prod p { font-size: .9rem; color: var(--gris); }
 .prod b { display: block; font-size: 1.05rem; color: var(--tinta); }
 .chico-gris { font-size: .85rem; color: var(--gris); }
@@ -55,6 +55,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 <div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Portada</a><b>Pago</b><a href="oto.html">3 Stickers</a><a href="oto-panel.html">4 Panel</a><a href="gracias.html">5 Gracias</a><a href="correos.html">6 Correos</a></div>
 
 <div class="envoltura">
+  <div class="marca"><a href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a></div>
   <div class="pasos" aria-label="Progreso"><span class="ahora">1 · Tu pedido</span><span>2 · Tus mesas</span><span>3 · Tu sticker</span></div>
 
   <div class="cabeza">
@@ -107,7 +108,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
     <aside class="resumen" aria-label="Resumen del pedido">
       <div class="tarjeta">
         <div class="prod">
-          <div class="mini" aria-hidden="true"><i>G</i></div>
+          <div class="mini" aria-hidden="true"><i><svg viewBox="0 0 24 30" aria-hidden="true" style="width:42%;height:auto"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg></i></div>
           <p><b>Sticker de Reseñas ReviewsPR</b>Redondo, 3 cm, con chip. Programado con tu enlace de Google.</p>
         </div>
         <div style="margin-top:1rem">
