@@ -5,6 +5,7 @@ import { paginaResenas, resenasDeEjemplo } from './resenas.js';
 import { contarResenas } from './resenasGoogle.js';
 import { paginaRegistro } from './registro.js';
 import { paginaSuscribir } from './suscribir.js';
+import { paginaEntrar } from './entrar.js';
 import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
 import { recibirPedido, recibirAvisoTapTag } from './pedidos.js';
 import { recibirAvisoEasyPost, revisarEntregas } from './entregas.js';
@@ -54,6 +55,8 @@ export default {
     if (partes[0] === 'panel') {
       // Suscribirse al panel ($29 al mes), fuera del embudo. La enlaza el correo de la primera semana.
       if (partes.length === 1) return html(paginaSuscribir());
+      // Entrar al panel: lleva a la subcuenta de HighLevel de cada dueño (con nuestra marca).
+      if (partes.length === 2 && partes[1] === 'entrar') return html(paginaEntrar());
       // Por ahora solo la demostración. El panel real de cada negocio necesita
       // un enlace firmado para que nadie vea los números de otro.
       if (partes.length === 2 && partes[1] === 'demo') return html(paginaPanel(datosDeEjemplo()));

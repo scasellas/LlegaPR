@@ -6,6 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import worker from './worker.js';
 import { crearEnlace, qrSVG } from './scripts/nuevo.js';
 import { datosDesdeD1 } from './panel.js';
+import { paginaEntrar } from './entrar.js';
 import { contarResenas, resenasNuevas, tocaContar } from './resenasGoogle.js';
 import { buscarNegocios } from './buscarNegocios.js';
 
@@ -166,6 +167,12 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   assert.match(textoSuscribir, /cada mes<\/b>, hasta que lo canceles/);
   assert.match(textoSuscribir, /el botón todavía no cobra/);
   assert.doesNotMatch(textoSuscribir, /checked|gratis por \d+ días|prueba gratis de/i);
+  const entrar = await visitar(DB, '/panel/entrar');
+  assert.equal(entrar.status, 200);
+  const textoEntrar = await entrar.text();
+  assert.match(textoEntrar, /Entra a <em>tu panel/);
+  assert.match(textoEntrar, /el panel todavía no está abierto/);
+  assert.match(paginaEntrar({ entrar: 'https://app.reviewspr.com' }), /href="https:\/\/app\.reviewspr\.com">Entrar</);
   assert.equal((await visitar(DB, '/panel/cafe')).status, 404);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
