@@ -194,6 +194,7 @@ One sharp turn of phrase per piece, usually the headline. The rest stays plain s
 ## 08 · Things we never say
 
 - **Hollow hype:** revolucionario, de clase mundial, el mejor de Puerto Rico, game-changer.
+- **False origin:** "hecho en Puerto Rico", "fabricado aquí". The stand is made off the island. We serve Puerto Rico; we don't make the stand here.
 - **Invented proof:** made-up review counts, testimonials or "+500 negocios confían en nosotros" before it's true. Example numbers are always labeled as examples.
 - **Fake urgency or scarcity:** countdowns, "últimas unidades", "solo hoy", "el precio sube mañana".
 - **"Valued at" totals:** "valorado en $X", crossed-out prices.

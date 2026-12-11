@@ -183,7 +183,7 @@ Visually they are interchangeable: white page, one accent color, a plain sans-se
 - *Why it's available:* the category runs on hype, and Tap Tag sells gating, so honesty reads as rare.
 - *How to take it:* keep «Reseñas reales · A todos se les pide igual · Nunca regalos por reseñas · Así lo pide Google» near the checkout. Answer "¿esto lo permite Google?" with a yes. Never quote growth percentages until we have our own.
 
-**2. Hecho para Puerto Rico, en español.**
+**2. Para Puerto Rico, en español.**
 - *Why it's available:* every brand is English-only and US-shipped. The one local seller has no brand or site.
 - *How to take it:*
   - Spanish everywhere, starting with the stand itself (ask Tap Tag about Spanish artwork, question 5 in the draft).

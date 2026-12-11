@@ -31,7 +31,7 @@ const REGLAS = [
 
 export function paginaPrincipal(aviso = '') {
   const pedido = escapar(PEDIDO || '#pedir');
-  const cinta = ['Que Google lo sepa', 'Acerca el celular y ya', 'Hecho en Puerto Rico', 'A todos igual', 'Sin app']
+  const cinta = ['Que Google lo sepa', 'Acerca el celular y ya', 'Para negocios en Puerto Rico', 'A todos igual', 'Sin app']
     .map((t, i) => `<span>${i % 2 ? `<em>${t}</em>` : t}</span><span class="sep">★</span>`).join('');
   const portada = `<div class="vit-paso activo portada-paso">
           <span class="mono">Stand ReviewsPR · para tu counter</span>

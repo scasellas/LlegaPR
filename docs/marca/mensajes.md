@@ -147,6 +147,7 @@ Proof to collect *(después del piloto)*, never invented:
 - Growth multipliers or percentages ("3X más reseñas", "300% más") until we have our own pilot data.
 - "Más clientes garantizado" or "Sube al #1 en Google Maps". We don't control ranking.
 - Big customer counts or "miles de negocios confían en nosotros".
+- "Hecho en Puerto Rico" or anything that says the stand is made here. It is made by a supplier off the island; we program it and send it to Puerto Rican businesses. Say "para negocios en Puerto Rico".
 
 **Category clichés**
 - "Reseñas de 5 estrellas" as the promise: the stars are the customer's call.
