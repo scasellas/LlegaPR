@@ -30,8 +30,8 @@ const REGLAS = [
 ];
 
 // Lo que se ve detrás del stand en cada paso de la vitrina.
-const FONDOS = ['Reseñas', 'Solo', 'Chip', 'Toca', 'Escanea'];
-const RIEL = ['El stand', 'Forma', 'Chip', 'Toque', 'QR'];
+const FONDOS = ['Reseñas', 'Solo', 'Chip', 'Toca', 'Publica', 'Escanea'];
+const RIEL = ['El stand', 'Forma', 'Chip', 'Toque', 'Reseña', 'QR'];
 
 // Ruido fino para que el color no se vea plano.
 const GRANO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="r"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#r)"/></svg>')}`;
@@ -140,6 +140,7 @@ ${VITRINA_CSS}
 .vitrina { --fondo: var(--sal); --tx-v: var(--tinta); --acento: var(--flamboyan); background: var(--fondo); color: var(--tx-v); transition: background-color .9s var(--curva), color .9s var(--curva); }
 .vitrina[data-paso="2"] { --fondo: var(--tinta); --tx-v: var(--sal); --acento: var(--sol); }
 .vitrina[data-paso="3"] { --fondo: var(--flamboyan); --tx-v: var(--tinta); --acento: var(--papel); }
+.vitrina[data-paso="4"] { --fondo: var(--sol); --tx-v: var(--tinta); --acento: #B8300F; }
 @media (min-width: 821px) { .vitrina .vit-fijo { max-width: 84rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
 .vitrina .vit-textos, .vitrina .vit-escena { z-index: 1; }
 .vitrina .vit-paso .mono { color: var(--acento); transition: color .9s; }
@@ -166,18 +167,18 @@ ${VITRINA_CSS}
 /* La palabra gigante detrás del stand */
 .vit-fondo { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; padding-left: 44%; pointer-events: none; }
 .vit-fondo span { grid-area: 1 / 1; font-family: var(--cursiva); font-style: italic; font-size: clamp(7rem, 19vw, 20rem); line-height: 1; letter-spacing: -.03em; white-space: nowrap; color: currentColor; opacity: 0; transform: translateY(8%) scale(.96); transition: opacity .9s var(--curva), transform 1.2s var(--curva); }
-.vitrina:not([data-paso]) .vit-fondo span:nth-child(1), .vitrina[data-paso="0"] .vit-fondo span:nth-child(1), .vitrina[data-paso="1"] .vit-fondo span:nth-child(2), .vitrina[data-paso="2"] .vit-fondo span:nth-child(3), .vitrina[data-paso="3"] .vit-fondo span:nth-child(4), .vitrina[data-paso="4"] .vit-fondo span:nth-child(5) { opacity: .075; transform: none; }
+.vitrina:not([data-paso]) .vit-fondo span:nth-child(1), .vitrina[data-paso="0"] .vit-fondo span:nth-child(1), .vitrina[data-paso="1"] .vit-fondo span:nth-child(2), .vitrina[data-paso="2"] .vit-fondo span:nth-child(3), .vitrina[data-paso="3"] .vit-fondo span:nth-child(4), .vitrina[data-paso="4"] .vit-fondo span:nth-child(5), .vitrina[data-paso="5"] .vit-fondo span:nth-child(6) { opacity: .075; transform: none; }
 .vitrina[data-paso="2"] .vit-fondo span:nth-child(3) { opacity: .11; }
 
 /* El riel: en qué paso vas */
 .vit-riel { position: absolute; left: clamp(1rem, 4vw, 2.5rem); bottom: 1.4rem; z-index: 2; display: flex; align-items: center; gap: 1rem; font: 500 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .riel-n { display: grid; min-width: 7.5rem; }
 .riel-n b { grid-area: 1 / 1; font-weight: inherit; opacity: 0; transform: translateY(.6rem); transition: opacity .5s, transform .6s var(--curva); }
-.vitrina:not([data-paso]) .riel-n b:nth-child(1), .vitrina[data-paso="0"] .riel-n b:nth-child(1), .vitrina[data-paso="1"] .riel-n b:nth-child(2), .vitrina[data-paso="2"] .riel-n b:nth-child(3), .vitrina[data-paso="3"] .riel-n b:nth-child(4), .vitrina[data-paso="4"] .riel-n b:nth-child(5) { opacity: 1; transform: none; }
+.vitrina:not([data-paso]) .riel-n b:nth-child(1), .vitrina[data-paso="0"] .riel-n b:nth-child(1), .vitrina[data-paso="1"] .riel-n b:nth-child(2), .vitrina[data-paso="2"] .riel-n b:nth-child(3), .vitrina[data-paso="3"] .riel-n b:nth-child(4), .vitrina[data-paso="4"] .riel-n b:nth-child(5), .vitrina[data-paso="5"] .riel-n b:nth-child(6) { opacity: 1; transform: none; }
 .riel-l { width: clamp(5rem, 12vw, 10rem); height: 2px; background: currentColor; opacity: .9; position: relative; overflow: hidden; }
 .riel-l::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .2; }
 .riel-l i { position: absolute; inset: 0; background: var(--acento); transform-origin: left; transform: scaleX(var(--p, 0)); }
-.vitrina[data-paso="3"] .riel-l i { background: var(--tinta); }
+.vitrina[data-paso="3"] .riel-l i, .vitrina[data-paso="4"] .riel-l i { background: var(--tinta); }
 .riel-l { background: none; }
 .riel-baja { opacity: .6; transition: opacity .5s; }
 .vitrina[data-paso]:not([data-paso="0"]) .riel-baja { opacity: 0; }
@@ -396,7 +397,7 @@ ${vitrinaHTML(portada, extra, '1.34 0.2 1.04')}
   var barra = document.querySelector('.barra');
   // y toma el color de lo que tiene debajo (en la vitrina, el del paso).
   var vit = document.getElementById('vitrina'), aviso = document.querySelector('.aviso');
-  var TONOS = { 2: [20, 17, 15], 3: [255, 74, 28] };
+  var TONOS = { 2: [20, 17, 15], 3: [255, 74, 28], 4: [255, 196, 0] };
   var pend = false;
   var tono = function () {
     pend = false;
