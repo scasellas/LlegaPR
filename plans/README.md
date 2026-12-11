@@ -8,12 +8,12 @@ Execution order (design system first):
 
 | Plan | Flags | Status |
 |---|---|---|
-| 001 Off-token neutrals into tokens | TOUCHES-DS | done · COMMIT |
-| 002 Shadows only for real layers | — | done · COMMIT |
-| 003 Pointer feedback | — | done · COMMIT |
-| 004 Fine print 14px | — | done · COMMIT |
-| 007 No label above every heading | — | done · COMMIT |
-| 009 Cards only for real objects | — | done · COMMIT |
+| 001 Off-token neutrals into tokens | TOUCHES-DS | done · efc15c9 |
+| 002 Shadows only for real layers | — | done · efc15c9 |
+| 003 Pointer feedback | — | done · efc15c9 |
+| 004 Fine print 14px | — | done · efc15c9 |
+| 007 No label above every heading | — | done · efc15c9 |
+| 009 Cards only for real objects | — | done · efc15c9 |
 | 005 Type scale | REQUIRES-APPROVAL · TOUCHES-DS | waiting on owner |
 | 006 Custom cursor | REQUIRES-APPROVAL | waiting on owner |
 | 008 Monospace in the interface | REQUIRES-APPROVAL · TOUCHES-DS | waiting on owner |
