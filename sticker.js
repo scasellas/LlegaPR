@@ -27,10 +27,20 @@ const PREGUNTAS = [
   ['¿Hay mensualidad?', 'No. Pagas el stand y es tuyo. La cuenta viene incluida.'],
   ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google, el que sale en Maps. Si no lo tienes, lo creas gratis.'],
   ['¿Funciona con todos los celulares?', 'Los iPhone desde el XR y casi todos los Android: lo acercan y listo. Los demás escanean el QR. Nadie baja una app.'],
-  ['Google ya me da un QR gratis. ¿Para qué el stand?', 'Ese QR funciona. El stand le suma lo que el papel no tiene: el chip para acercar el celular, una pieza firme que se para sola, viene programado y, desde tu cuenta, cambias adónde lleva y ves cuántas veces lo usan.'],
   ['¿Cuánto tarda en llegar?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
   ['¿Está en español?', 'El stand dice «Tap or Scan», en inglés. La frase la dices tú, en español.'],
   ['¿Y si alguien deja una reseña mala?', 'Se le pide a todos igual, así que tu perfil enseña tu negocio de verdad. Contesta con calma: la gente también lee cómo contestas.'],
+];
+
+// Comparado con las otras maneras de conseguir un stand o un QR de reseñas. Solo lo que se puede comprobar:
+// Amazon y eBay revisados el 2026-12-11 y 2026-12-12 (docs/marca/competencia.md); sin marcas ni precios ajenos.
+const COLUMNAS = ['ReviewsPR', 'Amazon o eBay', 'El QR gratis de Google'];
+const COMPARA = [
+  ['Lo que pagas', ['$37. Sin mensualidad', 'Un pago, según el vendedor', 'Nada']],
+  ['Cómo lo pones a funcionar', ['Llega programado: escoges tu negocio al pedir', 'Depende del vendedor: unos llegan en blanco y los programas tú con una app; otros te piden tu enlace por mensaje', 'Lo buscas en tu perfil de Google, lo bajas y lo imprimes']],
+  ['Lo que ve el cliente en el counter', ['Un stand firme con chip y QR', 'Un stand o una tarjeta con chip y QR', 'Un papel con un QR, sin chip']],
+  ['Cambiar adónde lleva y ver cuántas veces lo usan', ['Desde tu cuenta, sin mensualidad', 'Depende del vendedor', 'No: siempre lleva a tu página y no cuenta los escaneos']],
+  ['Si no llegan reseñas', ['14 días de garantía: te devolvemos lo que pagaste', 'La política de devoluciones de la tienda', 'No pagaste nada']],
 ];
 
 // Lo que llega con la orden: cada parte quita un obstáculo entre el cliente contento y la reseña.
@@ -122,6 +132,22 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 .precio { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
 .precio__num { font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; }
 .pd { max-width: 60ch; color: var(--p-inv-muted); }
+/* la comparación: filas en la rejilla, la columna de ReviewsPR en negrita */
+.compara { margin-top: var(--s-2); }
+.compara__fila { padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.compara__fila:last-child { border-bottom: 0; }
+.compara__cab { padding-block: 0 var(--s-2); font-weight: 600; border-bottom: 0; }
+.compara__cab .compara__q { color: var(--muted); font-weight: 500; }
+.compara__q { font-weight: 500; }
+.compara .compara__yo { font-weight: 600; }
+.compara__col { display: none; }
+@media (max-width: 639px) {
+  .compara__cab { display: none; }
+  .compara__fila { grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s-2) var(--s-4); }
+  .compara__fila > .compara__q { grid-column: 1 / -1; font-size: var(--t-lead); }
+  .compara__fila > [role="cell"] { grid-column: 2; }
+  .compara__col { display: block; grid-column: 1; font-size: var(--t-small); color: var(--muted); font-weight: 500; }
+}
 /* el pedido al pie: el formulario sobre el fondo oscuro */
 .pago { align-items: start; row-gap: var(--s-8); }
 .pedido { padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
@@ -213,7 +239,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
     </div>
   </section>
 
-  <section class="section" id="oferta" style="--hm: 2" aria-labelledby="oferta-h">
+  <section class="section" id="oferta" aria-labelledby="oferta-h">
     <div class="wrap grid">
       <div class="span-5 stack-5">
         <h2 id="oferta-h">Esto es todo lo que te llega</h2>
@@ -227,6 +253,17 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
         <p class="t-small confianza">Sin mensualidad · Sale el próximo día laborable</p>
       </div>
       <figure class="foto develop span-6 start-7" data-moment="picture-develops"><img src="/img/stand-counter.webp" srcset="/img/stand-counter-700.webp 700w, /img/stand-counter.webp 880w" sizes="(max-width: 639px) 100vw, 50vw" alt="El stand sobre el counter de granito de un restaurante" width="880" height="1086" loading="lazy" data-source="client" data-subject="el stand en un counter"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="compara" aria-labelledby="compara-h">
+    <div class="wrap">
+      <div class="section-head stack-4"><h2 id="compara-h">Comparado con Amazon, eBay y el QR gratis de Google</h2>
+        <p class="t-lead">Los tres te pueden llevar a la reseña. La diferencia está en quién lo deja listo y qué pasa si no funciona.</p></div>
+      <div class="compara" role="table" aria-labelledby="compara-h">
+        <div class="grid compara__fila compara__cab" role="row"><span class="span-3 compara__q" role="columnheader">Qué comparas</span>${COLUMNAS.map((c, i) => `<span class="span-3${i ? '' : ' compara__yo'}" role="columnheader">${c}</span>`).join('')}</div>
+        ${COMPARA.map(([q, v]) => `<div class="grid compara__fila" role="row"><span class="span-3 compara__q" role="rowheader">${q}</span>${v.map((t, i) => `<span class="compara__col${i ? '' : ' compara__yo'}" aria-hidden="true">${COLUMNAS[i]}</span><span class="span-3${i ? '' : ' compara__yo'}" role="cell">${t}</span>`).join('')}</div>`).join('\n        ')}
+      </div>
     </div>
   </section>
 
@@ -257,7 +294,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
     </div>
   </section>
 
-  <section class="section" id="preguntas" style="--hm: 2" aria-labelledby="preguntas-h">
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
     <div class="wrap">
       <div class="section-head"><h2 id="preguntas-h">Preguntas antes de pedir</h2></div>
       <div class="faq faq--dos">

@@ -2,6 +2,7 @@
   {"check": "no-visual", "target": "section#preguntas", "reason": "the FAQ recipe has no visual; seven questions are the content, and every photo of the stand is already used once above"},
   {"check": "copy-headline", "target": "h1#hero-h", "reason": "the owner chose this headline («Tus clientes ya están contentos.») as the hook; the lead right under it names the stand and Google, and the photograph shows it"},
   {"check": "copy-headings", "target": "h2#para-ti-h", "reason": "Spanish headings that name the counter, the business and the order (counter, negocio, pedir); the checker's noun list is English"},
-  {"check": "section-gaps", "target": "section#garantia / section#para-ti", "reason": "phone only: the guarantee fills its screen with no slack, so its gap is the plain section padding; the 563px median comes from sections a phone stretches to a full screen. Stretching the guarantee to two screens left a 46% empty section and three more gap FAILs (tried and reverted)"},
-  {"check": "copy-headings", "target": "li.mo-ph__ch:nth-of-type(3) h3", "reason": "Spanish step heading that names the customer and the phone (cliente, celular); the checker's noun list is English"}
+  {"check": "copy-headings", "target": "li.mo-ph__ch:nth-of-type(3) h3", "reason": "Spanish step heading that names the customer and the phone (cliente, celular); the checker's noun list is English"},
+  {"check": "no-visual", "target": "section#compara", "reason": "the comparison-table recipe has no picture: the rows are the content, and every photo of the stand is already used once"},
+  {"check": "section-gaps", "target": "main#top > section.hero.hero--photo / section#problema", "reason": "the hero photograph runs to the screen's edge, so this gap is only the next section's top padding; the 337px median comes from the empty tails of one-screen sections at 1440"}
 ]
