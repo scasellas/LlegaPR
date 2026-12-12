@@ -112,7 +112,9 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   assert.equal(inicio.status, 200);
   const portada = await inicio.text();
   // La portada es el embudo B (sticker $27) y se puede indexar; /sticker no.
-  assert.match(portada, /Quiero el stand por \$37/);
+  assert.match(portada, /Quiero el stand/);
+  // Ni precio ni envío en la portada: salen por primera vez en el pago.
+  assert.doesNotMatch(portada, /\$\d|env[ií]o/i);
   assert.doesNotMatch(portada, /noindex/);
   assert.match(await (await visitar(DB, '/sticker')).text(), /noindex/);
   const stand = await visitar(DB, '/stand');
@@ -186,7 +188,7 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   const sticker = await visitar(DB, '/sticker');
   assert.equal(sticker.status, 200);
   const textoSticker = await sticker.text();
-  assert.match(textoSticker, /\$37<\/b>/);
+  assert.doesNotMatch(textoSticker, /\$\d|env[ií]o/i);
   assert.match(textoSticker, /te devolvemos todo lo que pagaste en esa orden/);
   assert.match(textoSticker, /el botón todavía no lleva al pago/);
   assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);
