@@ -24,28 +24,28 @@ const PIN = `<svg class="pin" viewBox="0 0 24 30" aria-hidden="true"><path fill=
 const FLECHA = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 
 const PREGUNTAS = [
-  ['¿Hay mensualidad?', 'No. Pagas el stand y es tuyo. La cuenta para cambiar adónde lleva y ver cuántas veces lo usan viene incluida.'],
-  ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google, el que sale en Maps con tus reseñas. Si no lo tienes, lo creas gratis en Google.'],
-  ['¿Funciona con todos los celulares?', 'Los iPhone desde el XR y casi todos los Android lo leen con solo acercarlo. Los demás escanean el QR. Nadie tiene que bajar una app.'],
-  ['Google ya me da un QR gratis. ¿Para qué el stand?', 'Ese QR funciona, y si lo imprimes ya estás pidiendo reseñas. El stand le suma el chip para acercar el celular, es una pieza firme que se para sola, llega programado y, desde tu cuenta, cambias adónde lleva y ves cuántas veces lo usan.'],
+  ['¿Hay mensualidad?', 'No. Pagas el stand y es tuyo. La cuenta viene incluida.'],
+  ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google, el que sale en Maps. Si no lo tienes, lo creas gratis.'],
+  ['¿Funciona con todos los celulares?', 'Los iPhone desde el XR y casi todos los Android: lo acercan y listo. Los demás escanean el QR. Nadie baja una app.'],
+  ['Google ya me da un QR gratis. ¿Para qué el stand?', 'Ese QR funciona. El stand le suma lo que el papel no tiene: el chip para acercar el celular, una pieza firme que se para sola, viene programado y, desde tu cuenta, cambias adónde lleva y ves cuántas veces lo usan.'],
   ['¿Cuánto tarda en llegar?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
-  ['¿Está en español?', 'El diseño dice «Tap or Scan», en inglés. La frase al cobrar la dices tú, en español.'],
-  ['¿Y si alguien deja una reseña mala?', 'Se le pide a todos igual, así que tu perfil enseña cómo es tu negocio de verdad. Contesta con calma: la gente también lee cómo contestas.'],
+  ['¿Está en español?', 'El stand dice «Tap or Scan», en inglés. La frase la dices tú, en español.'],
+  ['¿Y si alguien deja una reseña mala?', 'Se le pide a todos igual, así que tu perfil enseña tu negocio de verdad. Contesta con calma: la gente también lee cómo contestas.'],
 ];
 
 // Lo que llega con la orden: cada parte quita un obstáculo entre el cliente contento y la reseña.
 const OFERTA = [
-  ['El stand de reseñas', 'Chip para acercar el celular y código QR, en una pieza firme que se para sola en el counter.'],
-  ['Programado con tu negocio', 'Al pedir escoges tu negocio en la lista de Google. Lo sacas del paquete y ya funciona.'],
-  ['Tu cuenta, sin mensualidad', 'Cambia adónde lleva el stand y mira cuántas veces lo usan: hoy, en 7 días y en 30 días.'],
-  ['Garantía de 14 días', 'Si no llega ni una reseña nueva, te devolvemos lo que pagaste por el producto.'],
+  ['El stand', 'Chip y código QR en una pieza firme que se para sola en el counter.'],
+  ['Programado con tu negocio', 'Lo escoges al pedir. No configuras nada.'],
+  ['Tu cuenta, sin mensualidad', 'Cambia adónde lleva el stand y mira cuántas veces lo usan: hoy, en 7 y en 30 días.'],
+  ['Garantía de 14 días', 'Si no llega ni una reseña nueva, te devolvemos lo que pagaste.'],
 ];
 
 const NEGOCIOS = [
-  ['Restaurantes, cafeterías y food trucks', 'El cliente paga contento, con el celular en la mano.'],
-  ['Barberías, salones y spas', 'Se va mirándose en el espejo. Ese es el momento.'],
-  ['Tiendas, colmados y farmacias', 'Todos pasan por la registradora.'],
-  ['Talleres, clínicas y oficinas de servicio', 'Donde se cobra o se entrega, ahí va el stand.'],
+  ['Restaurantes, cafeterías y food trucks', 'Pagan contentos, con el celular en la mano.'],
+  ['Barberías, salones y spas', 'Se van mirándose en el espejo. Ese es el momento.'],
+  ['Tiendas, colmados y farmacias', 'Todo el mundo pasa por la registradora.'],
+  ['Talleres, clínicas y oficinas', 'Donde cobras o entregas, ahí va el stand.'],
 ];
 
 export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false } = {}) {
@@ -146,9 +146,9 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Tus clientes ya están contentos.</h1>
-        <p class="hero__lead">Falta que lo digan en Google. El stand de reseñas para tu counter: al pagar, el cliente acerca el celular y se le abre tu página para dejarte la reseña. Sin app, sin buscarte, sin «después lo hago».</p>
+        <p class="hero__lead">Falta que lo digan en Google. Con este stand de reseñas en tu counter, el cliente acerca el celular al pagar y le sale tu página para dejarte la reseña. Sin app. Sin buscarte. Sin «después lo hago».</p>
         <div class="btn-row"><a class="btn btn--primary" href="${destino}">Quiero el stand${FLECHA}</a></div>
-        <p class="t-small confianza">Llega programado con tu negocio · Garantía de 14 días</p>
+        <p class="t-small confianza">Llega programado · Garantía de 14 días · Sin mensualidad</p>
       </div>
     </div></div>
   </section>
@@ -156,11 +156,11 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
   <section class="section" id="problema" aria-labelledby="problema-h">
     <div class="wrap grid">
       <div class="span-5 stack-5">
-        <h2 id="problema-h">Te dicen «qué bueno todo»… y se van sin dejar la reseña.</h2>
-        <p class="t-lead">No es que no quieran. Es que en la casa son cuatro pasos, y para entonces ya se les olvidó. Y cada reseña cuenta: según Google, más reseñas y buenas notas ayudan a que tu negocio salga más arriba cuando alguien busca cerca.</p>
+        <h2 id="problema-h">Te dicen «qué bueno todo». Y se van sin dejar la reseña.</h2>
+        <p class="t-lead">No es que no quieran. Es que en la casa son cuatro pasos, y se les olvida. Y cada reseña cuenta: según Google, más reseñas y buenas notas pueden subirte cuando alguien busca un negocio cerca.</p>
         <ul class="rows rows--grande">
-          <li><span class="rows__name">En la casa, más tarde</span><p>Abrir Google, buscar tu negocio, encontrar las reseñas y tocar «Escribir reseña»</p><span class="rows__value">4 pasos</span></li>
-          <li><span class="rows__name">En el counter, al pagar</span><p>Acercar el celular al stand</p><span class="rows__value">1 toque</span></li>
+          <li><span class="rows__name">En la casa, después</span><p>Abrir Google, buscarte, encontrar las reseñas, tocar «Escribir reseña».</p><span class="rows__value">4 pasos</span></li>
+          <li><span class="rows__name">En el counter, al pagar</span><p>Acercar el celular.</p><span class="rows__value">1 toque</span></li>
         </ul>
       </div>
       <div class="frame frame--split frame--photo span-6 start-7">
@@ -171,22 +171,22 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 
   <section class="section" id="como" data-moment="photo-chapters" aria-labelledby="como-h">
     <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="como-h">La reseña se pide en el counter, no en la casa</h2><p>Tres pasos, y el único que haces tú es decir una frase.</p></div>
+      <div class="mo-ph__head"><h2 id="como-h">La reseña se pide en el counter, no en la casa</h2><p>Tres pasos. Tú solo haces uno: decir una frase.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="/img/stand-escritorio.webp" srcset="/img/stand-escritorio-700.webp 700w, /img/stand-escritorio.webp 1200w" sizes="(max-width: 639px) 100vw, 1280px" alt="Dos stands de reseñas sobre un mostrador, al lado de una computadora" width="1200" height="900" loading="lazy"></figure>
+          <figure class="mo-ph__pic"><img src="/img/stand-escritorio.webp" alt="Dos stands de reseñas sobre un mostrador, al lado de una computadora" width="1200" height="900" loading="lazy"></figure>
           <h3>Lo pones donde cobras</h3>
-          <p>De frente al cliente, al lado de la registradora. Llega programado con tu negocio: no configuras nada.</p>
+          <p>Al lado de la registradora, de frente al cliente. Llega programado: lo sacas del paquete y funciona.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="/img/paso-mesa.webp" srcset="/img/paso-mesa-700.webp 700w, /img/paso-mesa.webp 1400w" sizes="(max-width: 639px) 100vw, 1280px" alt="El stand de reseñas sobre una mesa de madera en la terraza de un restaurante" width="1400" height="924" loading="lazy"></figure>
+          <figure class="mo-ph__pic"><img src="/img/paso-mesa.webp" alt="El stand de reseñas sobre una mesa de madera en la terraza de un restaurante" width="1400" height="924" loading="lazy"></figure>
           <h3>Al cobrar, dices una frase</h3>
-          <p>«Si te gustó, acerca el celular aquí y déjanos una reseña.» La dices tú o quien esté cobrando.</p>
+          <p>«Si te gustó, acerca el celular aquí y déjanos una reseña.» Tú o quien esté cobrando.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="/img/paso-toque.webp" srcset="/img/paso-toque-700.webp 700w, /img/paso-toque.webp 2000w" sizes="(max-width: 639px) 100vw, 1280px" alt="De cerca: el dibujo del celular sobre el chip, las palabras Tap or Scan y el código QR del stand" width="2000" height="1152" loading="lazy"></figure>
+          <figure class="mo-ph__pic"><img src="/img/paso-toque.webp" alt="De cerca: el dibujo del celular sobre el chip, las palabras Tap or Scan y el código QR del stand" width="2000" height="1152" loading="lazy"></figure>
           <h3>El cliente acerca el celular</h3>
-          <p>Se abre tu página de reseñas al instante, sin app. Si su celular no tiene chip, escanea el QR.</p>
+          <p>Le sale tu página de reseñas. Sin app. ¿Su celular no tiene chip? Escanea el QR.</p>
         </li>
       </ol>
     </div>
@@ -215,8 +215,8 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
         <h2 id="garantia-h">14 días. Si no llega ni una reseña nueva, te devolvemos lo que pagaste.</h2>
         <p class="t-lead">Si en los 14 días después de que te llegue no llega ni una reseña nueva a tu perfil de Google, te devolvemos lo que pagaste por los productos de esa orden. El envío y el IVU no se devuelven. Lo que te llegó, te lo quedas.</p>
         <ul class="rows">
-          <li><span class="rows__name">Contestas el email de tu orden</span><p>Antes de que pasen 30 días desde que te llegó.</p></li>
-          <li><span class="rows__name">Miramos tu perfil de Google</span><p>Si en esos 14 días no llegó ni una reseña nueva, te hacemos el reembolso.</p></li>
+          <li><span class="rows__name">Contestas el email de tu orden</span><p>Dentro de los 30 días después de que te llegó.</p></li>
+          <li><span class="rows__name">Miramos tu perfil de Google</span><p>Si en esos 14 días no llegó ni una reseña nueva, te reembolsamos.</p></li>
         </ul>
       </div>
       <figure class="foto span-6 start-7"><img src="/img/stand-esquina.webp" srcset="/img/stand-esquina-700.webp 700w, /img/stand-esquina.webp 960w" sizes="(max-width: 639px) 100vw, 50vw" alt="De cerca: la esquina del stand con los círculos de colores y el símbolo del chip" width="960" height="720" loading="lazy" data-source="client" data-subject="la esquina del stand"></figure>
@@ -226,11 +226,11 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
   <section class="section" id="para-ti" aria-labelledby="para-ti-h">
     <div class="wrap grid">
       <div class="span-5 stack-5">
-        <h2 id="para-ti-h">Es para ti si tus clientes pasan por un counter</h2>
+        <h2 id="para-ti-h">Es para ti si cobras en un counter</h2>
         <ul class="rows">
           ${NEGOCIOS.map(([n, d]) => `<li><span class="rows__name">${n}</span><p>${d}</p></li>`).join('\n          ')}
         </ul>
-        <p>No es para ti si tu negocio no tiene perfil en Google, o si tus clientes nunca pasan por donde cobras.</p>
+        <p>No es para ti si tu negocio no tiene perfil en Google, o si nadie pasa por donde cobras.</p>
       </div>
       <figure class="foto span-6 start-7"><img src="/img/stand-base.webp" srcset="/img/stand-base-700.webp 700w, /img/stand-base.webp 900w" sizes="(max-width: 639px) 100vw, 50vw" alt="La base doblada del stand, de lado, sobre una mesa" width="900" height="540" loading="lazy" data-source="client" data-subject="la base del stand"></figure>
     </div>
@@ -246,12 +246,12 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="pedir" style="--hm: 2" aria-labelledby="close-h">
+<footer class="footer closing footer--dark ground-inverse" id="pedir" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta">
       <div class="section-head--split">
-        <div class="stack-4"><h2 id="close-h">Pon el stand en tu counter esta semana</h2><p class="t-lead">El stand programado con tu negocio, tu cuenta sin mensualidad y 14 días de garantía, por $${PRECIO_STAND}.</p>
-          <p class="pd">P.D. Cada cliente que se va contento sin dejar la reseña es una reseña que no vuelve. Con el stand se la pides cuando está contento: al pagar. Y si en 14 días no llega ni una, te devolvemos lo que pagaste (no el envío ni el IVU).</p></div>
+        <div class="stack-4"><h2 id="close-h">Ponlo en tu counter esta semana</h2><p class="t-lead">El stand programado, tu cuenta sin mensualidad y 14 días de garantía. Por $${PRECIO_STAND}.</p>
+          <p class="pd">P.D. Cada cliente que se va contento sin dejar la reseña es una reseña que no vuelve. Con el stand se la pides en el mejor momento: cuando acaba de pagar, contento. Y si en 14 días no llega ni una, te devolvemos lo que pagaste (no el envío ni el IVU).</p></div>
         <div class="btn-row"><a class="btn btn--primary" href="${demo ? '#pedir' : destino}">Quiero el stand${FLECHA}</a>${avisoDemo}</div>
       </div>
     </div>
