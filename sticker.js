@@ -118,9 +118,9 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .terminal .pant { background: #DDEFE3; border-radius: 2cqi; height: 17cqi; display: grid; place-items: center; font: 700 4.2cqi/1 var(--titular); color: #1F6B3E; letter-spacing: -.02em; }
 .terminal .teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqi; align-content: start; }
 .terminal .teclas i { aspect-ratio: 1.4; border-radius: 1.4cqi; background: #3B3530; }
-.sticker { position: absolute; left: 13cqi; top: 72cqi; width: 32cqi; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 .6cqi 0 #DCD6CB, 0 3cqi 5cqi -2cqi rgba(20,17,15,.4); z-index: 1; }
+.sticker { position: absolute; left: 29cqi; top: 84cqi; width: 14cqi; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 .6cqi 0 #DCD6CB, 0 3cqi 5cqi -2cqi rgba(20,17,15,.4); z-index: 1; }
 .sticker img, .d-sticker img { display: block; width: 100%; height: 100%; border-radius: 50%; }
-.onda { position: absolute; left: 29cqi; top: 88cqi; width: 32cqi; aspect-ratio: 1; margin: -16cqi 0 0 -16cqi; border-radius: 50%; border: .9cqi solid var(--flamboyan); opacity: 0; z-index: 1; }
+.onda { position: absolute; left: 36cqi; top: 91cqi; width: 14cqi; aspect-ratio: 1; margin: -7cqi 0 0 -7cqi; border-radius: 50%; border: .9cqi solid var(--flamboyan); opacity: 0; z-index: 1; }
 .tel { position: absolute; left: 50cqi; top: 22cqi; width: 40cqi; aspect-ratio: 9 / 18.5; background: var(--tinta); border-radius: 6.5cqi; padding: 1.8cqi; transform: translate(42cqi, 70cqi) rotate(24deg); box-shadow: -2cqi 5cqi 8cqi -2cqi rgba(20,17,15,.5); z-index: 3; }
 .tel .pantalla { position: relative; height: 100%; border-radius: 5cqi; background: #1E1A17; overflow: hidden; }
 .tel .isla { position: absolute; top: 2.4cqi; left: 50%; width: 11cqi; height: 3cqi; margin-left: -5.5cqi; border-radius: 3cqi; background: #000; z-index: 2; }
@@ -145,9 +145,9 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .jugar .estr i { animation: estrella 3.6s linear .5s both; }
 .jugar .estr i:nth-child(2) { animation-name: estrella2; } .jugar .estr i:nth-child(3) { animation-name: estrella3; }
 .jugar .estr i:nth-child(4) { animation-name: estrella4; } .jugar .estr i:nth-child(5) { animation-name: estrella5; }
-@keyframes acerca { 0% { transform: translate(42cqi, 70cqi) rotate(24deg); } 36%, 100% { transform: translate(-3cqi, 6cqi) rotate(-12deg); } }
+@keyframes acerca { 0% { transform: translate(42cqi, 70cqi) rotate(24deg); } 36%, 100% { transform: translate(-12cqi, 3cqi) rotate(-12deg); } }
 @keyframes hoja { 0%, 38% { transform: translateY(100%); } 52%, 100% { transform: none; } }
-@keyframes onda { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes onda { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(3.2); } }
 @keyframes estrella { 0%, 60% { background: #D9D0C2; } 64%, 100% { background: var(--sol); } }
 @keyframes estrella2 { 0%, 66% { background: #D9D0C2; } 70%, 100% { background: var(--sol); } }
 @keyframes estrella3 { 0%, 72% { background: #D9D0C2; } 76%, 100% { background: var(--sol); } }
@@ -267,7 +267,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .tel { transform: translate(-3cqi, 6cqi) rotate(-12deg); } .hoja { transform: none; } .estr i { background: var(--sol); }
+  .tel { transform: translate(-12cqi, 3cqi) rotate(-12deg); } .hoja { transform: none; } .estr i { background: var(--sol); }
   .frase q .p { color: var(--tinta); } .frase q .p.ac { color: var(--flamboyan-tx); }
 }
 </style>
@@ -299,7 +299,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         </div>
       </div>
       <figure class="escena" id="escena" role="img" aria-label="Ilustración: un cliente acerca su celular al sticker en el counter y se abre la página para escribir una reseña.">
-        <span class="marca-ilus">Ilustración · el sticker es la foto real, de unos 3 cm</span>
+        <span class="marca-ilus">Ilustración a escala · el sticker es la foto real, de unos 3 cm</span>
         <div class="terminal" aria-hidden="true"><div class="pant">Aprobado ✓</div><div class="teclas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <span class="onda" aria-hidden="true"></span><span class="onda dos" aria-hidden="true"></span>
         <div class="sticker" aria-hidden="true"><img src="${FOTO_STICKER}" alt="" width="300" height="300"></div>
