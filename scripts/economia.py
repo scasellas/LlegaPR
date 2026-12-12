@@ -4,7 +4,6 @@
 IVU=0.115; FEE_P=0.029; FEE_F=0.30
 STAND, STICKER, SHIP = 20.97, 11.87, 8.95
 REFUND=0.07   # share of buyers who use the guarantee (assumption, same as earlier model)
-GHL=97.0
 
 def fee(amount_products, ship=0.0, fixed=True):
     return FEE_P*(amount_products*(1+IVU)+ship) + (FEE_F if fixed else 0)
@@ -35,7 +34,7 @@ def per_buyer(front=37, b2_price=29, b2_take=0.14, stk_take=0.15, oto_take=0.10,
     return dict(products=products, contrib=contrib, refunds=refunds, net=net)
 
 print('== Base case: stand $37, 2nd stand bump $29')
-r=per_buyer(verbose=True); print(f'  NET per buyer before ads and HighLevel: ${r["net"]:.2f}  (avg products ${r["products"]:.2f})')
+r=per_buyer(verbose=True); print(f'  NET per buyer before ads: ${r["net"]:.2f}  (avg products ${r["products"]:.2f})')
 print('\n== Second-stand price options (take rate guesses rise as price falls)')
 for p,t in [(37,0.08),(32,0.11),(29,0.14),(27,0.16),(25,0.18)]:
     m=p-STAND-fee(p,fixed=False)
@@ -49,9 +48,9 @@ net=per_buyer()['net']
 for cpa in [8,10,12,15,20,25]:
     out=[]
     for n in [30,60,100]:
-        out.append(f'{n}/mo: ${n*(net-cpa)-GHL:8.2f}')
+        out.append(f'{n}/mo: ${n*(net-cpa):8.2f}')
     print(f'  CPA ${cpa:>2}: per buyer ${net-cpa:6.2f} | '+' | '.join(out))
-print(f'  break-even CPA (before HighLevel): ${net:.2f}; at 60 buyers/mo incl. HighLevel: ${net-GHL/60:.2f}')
+print(f'  break-even CPA: ${net:.2f} (HighLevel costs us nothing)')
 print('\n== Affiliates')
 r=per_buyer(); prod=r['products']
 for label,c in [('flat $8',8),('flat $10',10),('flat $12',12),('15% of products',0.15*prod),('20% of products',0.20*prod)]:

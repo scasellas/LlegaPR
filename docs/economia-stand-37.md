@@ -12,7 +12,7 @@ Every number here comes from `scripts/economia.py` (run `python3 scripts/economi
 | Tap Tag sticker | $11.87 each | same |
 | Stripe | 2.9% + $0.30 on everything charged, IVU included | Stripe's standard rate |
 | IVU | 11.5% on products, passed through (ask the accountant how it applies) | |
-| HighLevel | $97 a month | |
+| HighLevel | $0: the account costs us nothing | confirmed 2026-12-12 |
 | Refunds (guess) | 7% of buyers use the guarantee: products refunded; Tap Tag cost and Stripe fees are lost | same guess as the earlier model |
 
 ## Per buyer, before ads
@@ -47,30 +47,28 @@ Checkout copy (in `docs/embudo/pago.html`): «Sí, añade un segundo stand por +
 
 **In HighLevel (you do this; I don't touch GHL):** on the product «Segundo Stand ReviewsPR» (`6b1c6f1139887f98c78dd2e3`), change the price from $37 to $29, or add a $29 price and use it in the order bump. Paste the copy above as the bump text, unchecked. The workflow already sends `segundo_stand` and the Worker orders 2 stands (`pedidos.js`).
 
-## Ads: the stop line is now about $12 a sale
+## Ads: the stop line is now about $14 a sale
 
-At $37 you keep $14.42 a buyer before ads. That is the most you can pay Meta or Google for a sale and break even, and HighLevel's $97 comes on top.
+At $37 you keep $14.42 a buyer before ads. That is the most you can pay Meta or Google for a sale and break even. There is no monthly software bill on top: HighLevel costs us nothing.
 
 | Cost per sale | Per buyer | 30 sales/mo | 60 sales/mo | 100 sales/mo |
 |---|---|---|---|---|
-| $8 | $6.42 | +$96 | +$288 | +$545 |
-| $10 | $4.42 | +$36 | +$168 | +$345 |
-| $12 | $2.42 | −$24 | +$48 | +$145 |
-| $15 | −$0.58 | −$114 | −$132 | −$155 |
-| $20 | −$5.58 | −$264 | −$432 | −$655 |
-| $25 | −$10.58 | −$414 | −$732 | −$1,155 |
-
-(Monthly figures include HighLevel's $97.)
+| $8 | $6.42 | +$193 | +$385 | +$642 |
+| $10 | $4.42 | +$133 | +$265 | +$442 |
+| $12 | $2.42 | +$73 | +$145 | +$242 |
+| $15 | −$0.58 | −$17 | −$35 | −$58 |
+| $20 | −$5.58 | −$167 | −$335 | −$558 |
+| $25 | −$10.58 | −$317 | −$635 | −$1,058 |
 
 **This replaces the old $30 stop line, which was set when the stand was $57.** The new rules:
 
 - **Under $10 a sale:** profitable, scale slowly.
-- **$10–12:** about break-even.
-- **Over $12 after 30 sales:** stop and fix the ad or the offer.
+- **$10–14:** thin, about $0–4 a buyer.
+- **Over $14 after 30 sales:** stop and fix the ad or the offer.
 
 We don't know yet what a sale costs in Puerto Rico; the first $300–500 of ads answers that.
 
-If ads come in above $12, these are the levers, biggest first:
+If ads come in above $14, these are the levers, biggest first:
 
 1. **Price.** At $47 the net is $23.39 a buyer, so ads can cost up to about $23. At $42 it is $18.91. Test it only once the $37 page has real numbers to compare against.
 2. **Cost per stand.** Tap Tag is $20.97. Shipping our own stands (an earlier estimate: about $4 for stand and chip, plus postage) would roughly double the margin, but it means doing the packing ourselves. Worth it once the funnel works.
