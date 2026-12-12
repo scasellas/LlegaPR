@@ -189,7 +189,7 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   assert.equal(sticker.status, 200);
   const textoSticker = await sticker.text();
   assert.deepEqual(textoSticker.match(/\$\d[\d.]*/g), ['$37']);
-  assert.match(textoSticker, /te devolvemos todo lo que pagaste en esa orden/);
+  assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
   assert.match(textoSticker, /el botón todavía no lleva al pago/);
   assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);
   assert.match(paginaSticker({ pedido: 'https://pago.example/b' }), /href="https:\/\/pago\.example\/b"/);

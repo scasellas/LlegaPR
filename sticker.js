@@ -14,16 +14,17 @@ export const PRECIO_STICKER_ANADIDO = 19;
 export const ENVIO = '8.95';
 
 const PREGUNTAS = [
-  ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el stand no tiene adónde llevar a tu cliente.'],
+  ['¿Hay mensualidad?', 'No. Pagas una sola vez y el stand es tuyo. La cuenta para cambiar el enlace y ver los usos va incluida.'],
   ['¿Todos los celulares lo leen?', 'Con el chip, acercando el celular: los iPhone desde el XR y casi todos los Android con NFC, sin app. Los que no lo leen escanean el código QR con la cámara. Entre los dos, llegas a casi todos.'],
+  ['¿Y si me dejan una reseña mala?', 'Le pides a todos igual, así que tu perfil enseña cómo es tu negocio de verdad. Contesta el mismo día, con calma: la gente que lee tus reseñas lee también cómo contestas.'],
+  ['¿Y si no me llega ninguna reseña?', 'Contestas el email de tu orden antes de que pasen 30 días desde que te llegó. Miramos tu perfil de Google y, si en los 14 días no llegó ni una reseña nueva, te devolvemos lo que pagaste por los productos de esa orden. El envío y el IVU no se devuelven.'],
+  ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el stand no tiene adónde llevar a tu cliente.'],
+  ['¿Tengo que configurar algo?', 'No. Al pedir escoges tu negocio de la lista de Google, y el stand llega programado con tu página de reseñas. Lo sacas del paquete, lo pones y lo pruebas con tu celular.'],
   ['¿En qué idioma está?', 'El diseño dice «Google Reviews · Please leave us a review · Tap or Scan», en inglés. Por eso lo señalas al cobrar con una frase en español.'],
   ['¿Dónde lo pongo?', 'Al lado de donde cobras: junto a la registradora o al lector de tarjetas, de frente al cliente. El metal puede tapar la señal del chip: si tu counter es de metal, pruébalo con tu celular antes de dejarlo fijo.'],
   ['¿Cuándo llega?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
-  ['¿Hay mensualidad?', 'No. Pagas una sola vez y el stand es tuyo. La cuenta para cambiar el enlace y ver los usos va incluida.'],
-  ['¿Y si cambio de negocio o de enlace?', 'Lo cambias tú, sin tocar el stand. Con tu pedido te llega por email el enlace de tu cuenta: ahí escoges otro negocio de Google o pegas tu enlace de reseñas de Facebook, Yelp o Tripadvisor, y desde ese momento el stand lleva ahí. El chip y el QR abren reviewspr.com, que pasa a tu cliente a esa página al instante.'],
+  ['¿Y si cambio de negocio o de enlace?', 'Lo cambias tú, sin tocar el stand. Con tu pedido te llega el enlace de tu cuenta: ahí escoges otro negocio de Google o pegas tu enlace de reseñas de Facebook, Yelp o Tripadvisor, y desde ese momento el stand lleva ahí. El chip y el QR abren reviewspr.com, que pasa a tu cliente a esa página al instante.'],
   ['¿Puedo ver cuántas veces lo usan?', 'Sí. En tu cuenta ves cuántas veces tocaron el chip o escanearon el código: hoy, en la semana, en el mes y por semana. Cuenta usos, no reseñas: las reseñas nuevas las ves en Google.'],
-  ['¿Y si me dejan una reseña mala?', 'Le pides a todos igual, así que ves la foto real. Contéstala el mismo día, con calma: la gente que lee tus reseñas lee también cómo contestas.'],
-  ['¿Cómo pido la garantía?', 'Contestas el email de tu orden antes de que pasen 30 días desde que te llegó. Miramos tu perfil de Google y, si en los 14 días no llegó ni una reseña nueva, te devolvemos todo lo que pagaste en esa orden.'],
 ];
 
 const escapar = (s) =>
@@ -91,6 +92,7 @@ a { color: inherit; }
 .demo { display: inline-block; font: 500 .7rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--sol); padding: .4rem .65rem; border-radius: 6px; }
 
 section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
+.problema { padding-bottom: 0; }
 .titulo { font-size: clamp(2.6rem, 6.4vw, 5.6rem); }
 .bajada { color: var(--gris); font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 34rem; }
 
@@ -256,9 +258,9 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
   <section class="portada" aria-labelledby="h-portada">
     <div class="envoltura">
       <div class="entra">
-        <p class="mono">Stand de Reseñas ReviewsPR</p>
+        <p class="mono">Stand de reseñas para el counter</p>
         <h1 id="h-portada"><span>Más reseñas</span><span>en Google,</span><span><em>desde el counter.</em></span></h1>
-        <p class="bajada">Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y se abre tu página de reseñas en Google. Llega programado con tu negocio.</p>
+        <p class="bajada">Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y se abre tu página de reseñas en Google, lista para escribir. Llega programado con tu negocio.</p>
         <div class="precio"><b>$${PRECIO_STAND}</b><span>una sola vez, sin mensualidad</span></div>
         <div class="acciones">
           <a class="boton" href="${destino}">Quiero el stand <i aria-hidden="true">→</i></a>
@@ -275,13 +277,24 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
   <section class="datos" aria-label="Lo básico">
     <div class="envoltura">
       <ul>
+        <li><b>Llega programado</b><span>Con tu página de reseñas. No configuras nada.</span></li>
         <li><b>Un solo pago</b><span>Sin mensualidad. Cambiar el enlace y ver los usos va incluido.</span></li>
-        <li><b>A todo Puerto Rico</b><span>Llega por correo a cualquier pueblo, en 1 a 2 semanas.</span></li>
-        <li><b>Garantía de 14 días</b><span>Si no llega ni una reseña nueva, te devolvemos el dinero.</span></li>
+        <li><b>Garantía de 14 días</b><span>Si no llega ni una reseña nueva, te devolvemos lo que pagaste por el stand.</span></li>
       </ul>
     </div>
   </section>
 
+  <section class="problema" aria-labelledby="h-problema">
+    <div class="envoltura">
+      <div class="pasos-cab">
+        <h2 class="titulo" id="h-problema">Te dicen «¡qué bueno todo!» y se van.</h2>
+        <div>
+          <p class="bajada">Les pides la reseña, te dicen que sí, y en la casa se les olvida. Buscar tu negocio en Google y encontrar dónde se escribe son pasos de más, y el momento ya pasó.</p>
+          <p class="bajada" style="margin-top:1rem">El stand pide la reseña en el único momento en que tu cliente todavía está ahí: cuando paga. Sirve en cafeterías, barberías, salones, colmados, talleres y en cualquier negocio donde la gente pasa por el counter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <section id="como" aria-labelledby="h-como">
     <div class="envoltura">
       <div class="pasos-cab">
@@ -309,7 +322,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
       <p class="dias" aria-hidden="true">14<small>días</small></p>
       <div>
         <h2 class="mono" id="h-garantia" style="color:var(--sol);margin-bottom:1.25rem">Garantía de 14 días</h2>
-        <p class="grande">Si en los 14 días después de que te llegue no llega ni una reseña nueva a tu perfil de Google, te devolvemos todo lo que pagaste en esa orden. Lo que te llegó, te lo quedas.</p>
+        <p class="grande">Si en los 14 días después de que te llegue no llega ni una reseña nueva a tu perfil de Google, te devolvemos lo que pagaste por los productos de esa orden. El envío y el IVU no se devuelven. Lo que te llegó, te lo quedas.</p>
         <p class="como">Para pedirla, contestas el email de tu orden antes de que pasen 30 días desde que te llegó.</p>
       </div>
     </div>
