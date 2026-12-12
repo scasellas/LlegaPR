@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu sticker ReviewsPR va en camino</title>
+<title>Tu stand ReviewsPR va en camino</title>
 <link rel="stylesheet" href="estilo.css">
 <style>
 .pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
@@ -48,7 +48,7 @@
 
 <div class="envoltura">
   <div class="marca"><a href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a></div>
-  <div class="pasos" aria-label="Progreso"><span>✓ Pago</span><span>✓ Tus mesas</span><span class="ahora">3 · Tu sticker</span></div>
+  <div class="pasos" aria-label="Progreso"><span>✓ Pago</span><span>✓ Tus mesas</span><span class="ahora">3 · Tu stand</span></div>
 
   <div class="cabeza">
     <h1>Tu pedido va en camino. <em class="s">Empieza hoy.</em></h1>
@@ -59,12 +59,12 @@
   <div class="pasos-kit">
     <div class="paso">
       <span class="n">1</span>
-      <div><h3>Hoy: comparte tu enlace</h3><p>Con todos los clientes de esta semana, desde tu WhatsApp o tu Instagram. Es tu misma página de reseña de Google, la que abre el sticker.</p></div>
+      <div><h3>Hoy: comparte tu enlace</h3><p>Con todos los clientes de esta semana, desde tu WhatsApp o tu Instagram. Es tu misma página de reseña de Google, la que abre el stand.</p></div>
       <div class="acc"><a class="chico" href="#">Copiar mi enlace</a><a class="chico claro" href="#">Mensaje listo</a></div>
     </div>
     <div class="paso">
       <span class="n">2</span>
-      <div><h3>Cuando llegue: pega el sticker donde se paga</h3><p>Al lado de la registradora o la máquina de tarjetas, de frente al cliente, y no sobre metal. Si pediste el stand, va ahí mismo y el sticker a la puerta. Los stickers de más, en las mesas o donde la gente espera. Al cobrar, señálalo: «Si te gustó, acerca el celular aquí». Pídela a todos por igual y nunca a cambio de descuentos o regalos: así lo pide Google.</p></div>
+      <div><h3>Cuando llegue: pon el stand donde se paga</h3><p>Al lado de la registradora o la máquina de tarjetas, de frente al cliente. Si pediste stickers, uno a la puerta y los demás en las mesas o donde la gente espera, nunca sobre metal. Al cobrar, señálalo: «Si te gustó, acerca el celular aquí». Pídela a todos por igual y nunca a cambio de descuentos o regalos: así lo pide Google.</p></div>
       <div class="acc"><a class="chico claro" href="#">Ver ejemplos</a></div>
     </div>
   </div>
@@ -101,7 +101,7 @@
   const q = new URLSearchParams(location.search);
   const placeId = (q.get('placeid') || '').replace(/[^A-Za-z0-9_-]/g, '');
   const nombre = q.get('nombre') || 'nuestro negocio';
-  // El enlace directo de Google, el mismo que lleva el sticker.
+  // El enlace directo de Google, el mismo que lleva el stand.
   const enlace = 'https://search.google.com/local/writereview?placeid=' + (placeId || 'TU-PLACE-ID');
   const texto = `¡Gracias por visitarnos en ${nombre}! ¿Nos dejas tu reseña en Google? Nos ayuda muchísimo. Es un toque: ${enlace}`;
   document.getElementById('enlace').textContent = enlace.replace('https://', '');

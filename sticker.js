@@ -1,22 +1,21 @@
-import { FOTO_STICKER } from './sticker-foto.js';
-// ReviewsPR: página del embudo B (reviewspr.com/sticker). La oferta de entrada es el
-// Sticker de Reseñas a $27 con envío incluido; al pagar se puede añadir el stand de counter ($37).
-// Es una prueba contra la portada (embudo A, stand a $57). Ver docs/embudo-ghl.md, «Embudo B».
+import { FOTO_STICKER, FOTO_STAND, FOTO_STAND_CERCA } from './sticker-foto.js';
+// ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37 con envío
+// incluido; al pagar se puede añadir un sticker con chip ($19). Ver docs/embudo-ghl.md, «Embudo B».
 
 // Adónde va el botón: la página de orden del embudo B en HighLevel.
 // PENDIENTE: poner el enlace antes de publicar. Mientras, el botón baja al final y se marca como demo.
 export const PEDIDO_STICKER = '';
 
-export const PRECIO_STICKER = 27;
-export const PRECIO_STAND_ANADIDO = 37;
+export const PRECIO_STAND = 37;
+export const PRECIO_STICKER_ANADIDO = 19;
 
 const PREGUNTAS = [
-  ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el sticker no tiene adónde llevar a tu cliente.'],
-  ['¿Todos los celulares lo leen?', 'El sticker se lee acercando el celular: los iPhone desde el XR y casi todos los Android con NFC, sin app. Los celulares más viejos no lo leen. Si quieres que también lo escaneen con la cámara, al pagar puedes añadir el stand de counter, que trae código QR.'],
-  ['¿Qué dice el sticker?', 'Nada: es la G de Google, redonda y de unos 3 cm. Por eso lo señalas al cobrar con la frase, para que el cliente sepa que se toca con el celular.'],
-  ['¿Dónde lo pego?', 'Al lado de donde cobras: junto a la registradora o al lector de tarjetas, de frente al cliente. Pega en superficies lisas. No lo pegues sobre metal: el metal no deja leer el chip.'],
+  ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el stand no tiene adónde llevar a tu cliente.'],
+  ['¿Todos los celulares lo leen?', 'Con el chip, acercando el celular: los iPhone desde el XR y casi todos los Android con NFC, sin app. Los que no lo leen escanean el código QR con la cámara. Entre los dos, llegas a casi todos.'],
+  ['¿En qué idioma está?', 'El diseño dice «Google Reviews · Please leave us a review · Tap or Scan», en inglés. Por eso lo señalas al cobrar con una frase en español.'],
+  ['¿Dónde lo pongo?', 'Al lado de donde cobras: junto a la registradora o al lector de tarjetas, de frente al cliente. El metal puede tapar la señal del chip: si tu counter es de metal, pruébalo con tu celular antes de dejarlo fijo.'],
   ['¿Cuándo llega?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
-  ['¿Hay mensualidad?', `No. Son $${PRECIO_STICKER}, una sola vez, con envío incluido (más IVU).`],
+  ['¿Hay mensualidad?', `No. Son $${PRECIO_STAND}, una sola vez, con envío incluido (más IVU).`],
   ['¿Y si me dejan una reseña mala?', 'Le pides a todos igual, así que ves la foto real. Contéstala el mismo día, con calma: la gente que lee tus reseñas lee también cómo contestas.'],
   ['¿Cómo pido la garantía?', 'Contestas el email de tu orden antes de que pasen 30 días desde que te llegó. Miramos tu perfil de Google y, si en los 14 días no llegó ni una reseña nueva, te devolvemos todo lo que pagaste en esa orden.'],
 ];
@@ -35,8 +34,8 @@ export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false } = {})
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sticker de Reseñas ReviewsPR: $${PRECIO_STICKER}, envío incluido</title>
-<meta name="description" content="Un sticker con chip para el lado de donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. $${PRECIO_STICKER} con envío incluido a cualquier pueblo de Puerto Rico.">
+<title>Stand de Reseñas ReviewsPR: $${PRECIO_STAND}, envío incluido</title>
+<meta name="description" content="Un stand con chip y código QR para el lado de donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. $${PRECIO_STAND} con envío incluido a cualquier pueblo de Puerto Rico.">
 ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta name="theme-color" content="#F4EFE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,50 +108,13 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .portada h1 span { animation: sube 1s var(--curva) both; }
 .portada h1 span:nth-child(2) { animation-delay: .08s; } .portada h1 span:nth-child(3) { animation-delay: .16s; }
 
-/* La escena: counter visto desde arriba */
-.escena { position: relative; container-type: inline-size; width: 100%; max-width: 34rem; justify-self: end; aspect-ratio: 4 / 5; max-height: calc(100svh - 9rem); border-radius: clamp(1.5rem, 3vw, 2.5rem); background:
-  radial-gradient(120% 70% at 20% 0%, #FFD23F 0%, transparent 60%), var(--sol); overflow: hidden; animation: sube 1s var(--curva) .1s both; }
-.escena::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-8deg, transparent 0 22px, rgba(20,17,15,.035) 22px 23px); }
-.marca-ilus { position: absolute; top: 4cqi; left: 4cqi; z-index: 5; font: 500 max(11px, 2.3cqi)/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: rgba(255,255,255,.75); padding: .35em .6em; border-radius: .5em; max-width: 70%; }
-.terminal { position: absolute; left: 10cqi; top: 17cqi; width: 34cqi; aspect-ratio: 3 / 4.6; background: #2A2521; border-radius: 5cqi; transform: rotate(-9deg); box-shadow: 0 3cqi 6cqi -2cqi rgba(20,17,15,.45), inset 0 -1.2cqi 0 #1C1916; padding: 3.2cqi; display: grid; grid-template-rows: auto 1fr; gap: 3cqi; }
-.terminal .pant { background: #DDEFE3; border-radius: 2cqi; height: 17cqi; display: grid; place-items: center; font: 700 4.2cqi/1 var(--titular); color: #1F6B3E; letter-spacing: -.02em; }
-.terminal .teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqi; align-content: start; }
-.terminal .teclas i { aspect-ratio: 1.4; border-radius: 1.4cqi; background: #3B3530; }
-.sticker { position: absolute; left: 29cqi; top: 84cqi; width: 14cqi; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 .6cqi 0 #DCD6CB, 0 3cqi 5cqi -2cqi rgba(20,17,15,.4); z-index: 1; }
-.sticker img, .d-sticker img { display: block; width: 100%; height: 100%; border-radius: 50%; }
-.onda { position: absolute; left: 36cqi; top: 91cqi; width: 14cqi; aspect-ratio: 1; margin: -7cqi 0 0 -7cqi; border-radius: 50%; border: .9cqi solid var(--flamboyan); opacity: 0; z-index: 1; }
-.tel { position: absolute; left: 50cqi; top: 22cqi; width: 40cqi; aspect-ratio: 9 / 18.5; background: var(--tinta); border-radius: 6.5cqi; padding: 1.8cqi; transform: translate(42cqi, 70cqi) rotate(24deg); box-shadow: -2cqi 5cqi 8cqi -2cqi rgba(20,17,15,.5); z-index: 3; }
-.tel .pantalla { position: relative; height: 100%; border-radius: 5cqi; background: #1E1A17; overflow: hidden; }
-.tel .isla { position: absolute; top: 2.4cqi; left: 50%; width: 11cqi; height: 3cqi; margin-left: -5.5cqi; border-radius: 3cqi; background: #000; z-index: 2; }
-.hoja { position: absolute; inset: 0; background: var(--papel); padding: 10cqi 3.6cqi 3.6cqi; display: grid; align-content: start; gap: 2.4cqi; transform: translateY(100%); }
-.hoja .neg { display: flex; align-items: center; gap: 2cqi; }
-.hoja .neg i { width: 7cqi; height: 7cqi; border-radius: 50%; background: var(--flamboyan); flex: none; }
-.hoja .neg b { font: 800 3.6cqi/1.1 var(--titular); letter-spacing: -.02em; }
-.hoja .neg span { display: block; font: 500 2.4cqi/1.2 var(--titular); color: var(--gris); }
-.hoja p { font: 700 3.2cqi/1.15 var(--titular); letter-spacing: -.01em; }
-.estr { display: flex; gap: 1cqi; }
-.estr i { width: 5.6cqi; aspect-ratio: 1; background: #D9D0C2; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.hoja .campo-t { height: 16cqi; border: .4cqi solid var(--linea); border-radius: 2cqi; }
-.hoja .pub { justify-self: end; background: #1A73E8; color: #fff; font: 700 2.6cqi/1 var(--titular); padding: 1.6cqi 3cqi; border-radius: 99px; }
-.repetir { position: absolute; right: 4cqi; bottom: 4cqi; z-index: 6; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 99px; background: var(--tinta); color: var(--sal); font: 700 .9rem/1 var(--titular); cursor: pointer; transition: transform .15s var(--curva), background .2s; }
-.repetir:hover { background: var(--flamboyan); color: var(--tinta); transform: translateY(-1px); }
-.repetir:active { transform: scale(.96); }
-
-.jugar .tel { animation: acerca 3.6s var(--curva) .5s both; }
-.jugar .hoja { animation: hoja 3.6s var(--curva) .5s both; }
-.jugar .onda { animation: onda 1.4s ease-out 1.55s both; }
-.jugar .onda.dos { animation-delay: 1.85s; }
-.jugar .estr i { animation: estrella 3.6s linear .5s both; }
-.jugar .estr i:nth-child(2) { animation-name: estrella2; } .jugar .estr i:nth-child(3) { animation-name: estrella3; }
-.jugar .estr i:nth-child(4) { animation-name: estrella4; } .jugar .estr i:nth-child(5) { animation-name: estrella5; }
-@keyframes acerca { 0% { transform: translate(42cqi, 70cqi) rotate(24deg); } 36%, 100% { transform: translate(-12cqi, 3cqi) rotate(-12deg); } }
-@keyframes hoja { 0%, 38% { transform: translateY(100%); } 52%, 100% { transform: none; } }
-@keyframes onda { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(3.2); } }
-@keyframes estrella { 0%, 60% { background: #D9D0C2; } 64%, 100% { background: var(--sol); } }
-@keyframes estrella2 { 0%, 66% { background: #D9D0C2; } 70%, 100% { background: var(--sol); } }
-@keyframes estrella3 { 0%, 72% { background: #D9D0C2; } 76%, 100% { background: var(--sol); } }
-@keyframes estrella4 { 0%, 78% { background: #D9D0C2; } 82%, 100% { background: var(--sol); } }
-@keyframes estrella5 { 0%, 84% { background: #D9D0C2; } 88%, 100% { background: var(--sol); } }
+/* Foto del stand */
+.foto { position: relative; width: 100%; max-width: 34rem; justify-self: end; aspect-ratio: 4 / 5; max-height: calc(100svh - 9rem); border-radius: clamp(1.5rem, 3vw, 2.5rem); overflow: hidden; background: #2A2521; animation: sube 1s var(--curva) .1s both; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--curva); }
+.foto:hover img { transform: scale(1.025); }
+.foto .marca-ilus { position: absolute; top: 1rem; left: 1rem; font: 500 .7rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: rgba(255,255,255,.85); padding: .4rem .6rem; border-radius: .5rem; }
+.foto .chip { position: absolute; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: .6rem; background: var(--sol); padding: .5rem .9rem .5rem .5rem; border-radius: 99px; font-weight: 700; font-size: .9rem; box-shadow: 0 10px 24px -12px rgba(20,17,15,.6); }
+.foto .chip img { width: 2.2rem; height: 2.2rem; border-radius: 50%; }
 
 /* Tres datos */
 .datos { border-block: 1px solid var(--linea); padding: 0; }
@@ -174,12 +136,15 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .pasos .n { font: 800 1rem/1 var(--titular); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--tinta); color: var(--sol); }
 .pasos h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); display: flex; gap: .7rem; align-items: center; }
 .pasos p { color: var(--gris); max-width: 24rem; }
+.d-foto { width: 100%; height: 100%; object-fit: cover; }
 .d-sticker { width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--papel); box-shadow: 0 0 0 1px var(--linea), 0 14px 24px -14px rgba(20,17,15,.5); display: grid; place-items: center; }
 
 .d-mano { position: absolute; right: 16%; bottom: 14%; width: 22%; aspect-ratio: 1; border: 3px dashed var(--flamboyan); border-radius: 50%; }
 .d-globo { max-width: 78%; background: var(--sal); color: var(--tinta); font: 700 clamp(1rem, 1.6vw, 1.25rem)/1.2 var(--titular); letter-spacing: -.01em; padding: 1rem 1.2rem; border-radius: 1.2rem 1.2rem 1.2rem .25rem; }
 .d-tel { width: 30%; aspect-ratio: 9 / 17; background: var(--tinta); border-radius: 14% / 8%; padding: 4%; transform: rotate(-6deg); box-shadow: 0 18px 30px -16px rgba(20,17,15,.6); }
 .d-tel div { height: 100%; border-radius: 10% / 6%; background: var(--papel); display: grid; place-items: center; align-content: center; gap: 8%; }
+.estr { display: flex; }
+.estr i { aspect-ratio: 1; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 .d-tel .estr { gap: 3%; justify-content: center; } .d-tel .estr i { width: 16%; background: var(--sol); }
 .d-tel b { font: 800 clamp(.6rem, 1vw, .8rem)/1.1 var(--titular); text-align: center; padding: 0 8%; }
 
@@ -254,7 +219,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
 @media (max-width: 900px) {
   .portada .envoltura, .cierre .envoltura, .preguntas .envoltura, .reglas .envoltura, .pasos-cab, .garantia .envoltura { grid-template-columns: minmax(0, 1fr); }
   .portada .envoltura { min-height: 0; }
-  .escena { justify-self: stretch; max-width: 30rem; margin-inline: auto; max-height: none; aspect-ratio: 4 / 5; }
+  .foto { justify-self: stretch; max-width: 30rem; margin-inline: auto; max-height: none; }
   .pasos { grid-template-columns: minmax(0, 1fr); }
   .dibujo { aspect-ratio: 16 / 9; }
   .reglas .col + .col { border-left: 0; padding: 3rem 0 0; }
@@ -267,7 +232,6 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .tel { transform: translate(-12cqi, 3cqi) rotate(-12deg); } .hoja { transform: none; } .estr i { background: var(--sol); }
   .frase q .p { color: var(--tinta); } .frase q .p.ac { color: var(--flamboyan-tx); }
 }
 </style>
@@ -280,7 +244,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
       <a href="#como">Cómo funciona</a>
       <a href="#garantia">Garantía</a>
       <a href="#preguntas">Preguntas</a>
-      <a class="pastilla" href="${destino}">Pedir por $${PRECIO_STICKER}</a>
+      <a class="pastilla" href="${destino}">Pedir por $${PRECIO_STAND}</a>
     </nav>
   </div>
 </header>
@@ -289,30 +253,19 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
   <section class="portada" aria-labelledby="h-portada">
     <div class="envoltura">
       <div class="entra">
-        <p class="mono">Sticker de Reseñas ReviewsPR</p>
+        <p class="mono">Stand de Reseñas ReviewsPR</p>
         <h1 id="h-portada"><span>Más reseñas</span><span>en Google,</span><span><em>desde el counter.</em></span></h1>
-        <p class="bajada">Un sticker con chip al lado de donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. Llega programado con tu negocio.</p>
-        <div class="precio"><b>$${PRECIO_STICKER}</b><span>una sola vez, envío incluido (más IVU)</span></div>
+        <p class="bajada">Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y se abre tu página de reseñas en Google. Llega programado con tu negocio.</p>
+        <div class="precio"><b>$${PRECIO_STAND}</b><span>una sola vez, envío incluido (más IVU)</span></div>
         <div class="acciones">
-          <a class="boton" href="${destino}">Quiero el sticker <i aria-hidden="true">→</i></a>
+          <a class="boton" href="${destino}">Quiero el stand <i aria-hidden="true">→</i></a>
           ${demo ? '<span class="demo">Demo · el botón todavía no lleva al pago</span>' : '<span class="sello-chico"><b>14</b>días de garantía</span>'}
         </div>
       </div>
-      <figure class="escena" id="escena" role="img" aria-label="Ilustración: un cliente acerca su celular al sticker en el counter y se abre la página para escribir una reseña.">
-        <span class="marca-ilus">Ilustración a escala · el sticker es la foto real, de unos 3 cm</span>
-        <div class="terminal" aria-hidden="true"><div class="pant">Aprobado ✓</div><div class="teclas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <span class="onda" aria-hidden="true"></span><span class="onda dos" aria-hidden="true"></span>
-        <div class="sticker" aria-hidden="true"><img src="${FOTO_STICKER}" alt="" width="300" height="300"></div>
-        <div class="tel" aria-hidden="true"><div class="pantalla"><span class="isla"></span>
-          <div class="hoja">
-            <div class="neg"><i></i><div><b>Tu negocio</b><span>Escribe una reseña</span></div></div>
-            <p>¿Cómo te fue hoy?</p>
-            <div class="estr"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="campo-t"></div>
-            <span class="pub">Publicar</span>
-          </div>
-        </div></div>
-        <button class="repetir" type="button" id="repetir">Verlo otra vez</button>
+      <figure class="foto">
+        <img src="${FOTO_STAND}" alt="El stand de counter, blanco con el logo de Google, chip y código QR, junto a la registradora de una cafetería." width="900" height="1125" fetchpriority="high">
+        <span class="marca-ilus">Foto del stand real</span>
+        <span class="chip"><img src="${FOTO_STICKER}" alt="" width="300" height="300">Sticker para la puerta: +$${PRECIO_STICKER_ANADIDO}</span>
       </figure>
     </div>
   </section>
@@ -320,7 +273,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
   <section class="datos" aria-label="Lo básico">
     <div class="envoltura">
       <ul>
-        <li><b>$${PRECIO_STICKER}, una vez</b><span>Sin mensualidad, sin contrato.</span></li>
+        <li><b>$${PRECIO_STAND}, una vez</b><span>Sin mensualidad, sin contrato.</span></li>
         <li><b>Envío incluido</b><span>A cualquier pueblo de Puerto Rico, en 1 a 2 semanas.</span></li>
         <li><b>Garantía de 14 días</b><span>Si no llega ni una reseña nueva, te devolvemos el dinero.</span></li>
       </ul>
@@ -331,12 +284,12 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
     <div class="envoltura">
       <div class="pasos-cab">
         <h2 class="titulo" id="h-como">Así funciona.</h2>
-        <p class="bajada">El sticker hace la parte difícil: llevar a tu cliente directo a escribir la reseña. Tú pones la frase.</p>
+        <p class="bajada">El stand hace la parte difícil: llevar a tu cliente directo a escribir la reseña. Tú pones la frase.</p>
       </div>
       <ol class="pasos">
-        <li><div class="dibujo" aria-hidden="true"><div class="d-sticker"><img src="${FOTO_STICKER}" alt="" width="300" height="300" loading="lazy"></div></div><h3><span class="n">1</span>Lo pegas donde cobras.</h3><p>Junto a la registradora o al lector de tarjetas, de frente al cliente.</p></li>
-        <li><div class="dibujo" aria-hidden="true"><div class="d-globo">«Si te gustó, acerca el celular aquí.»</div></div><h3><span class="n">2</span>Lo señalas al cobrar.</h3><p>Una frase, a todos por igual. Tú o quien cobre.</p></li>
-        <li><div class="dibujo" aria-hidden="true"><div class="d-tel"><div><div class="estr"><i></i><i></i><i></i><i></i><i></i></div><b>Escribe una reseña</b></div></div></div><h3><span class="n">3</span>El cliente acerca el celular.</h3><p>Se abre tu página de reseñas en Google. Sin app, sin buscar tu negocio.</p></li>
+        <li><div class="dibujo" aria-hidden="true"><img class="d-foto" src="${FOTO_STAND_CERCA}" alt="" width="640" height="640" loading="lazy"></div><h3><span class="n">1</span>Lo pones donde cobras.</h3><p>Junto a la registradora o al lector de tarjetas, de frente al cliente.</p></li>
+        <li><div class="dibujo" aria-hidden="true"><div class="d-globo">«Si te gustó, acerca el celular aquí o escanea el código.»</div></div><h3><span class="n">2</span>Lo señalas al cobrar.</h3><p>Una frase, a todos por igual. Tú o quien cobre.</p></li>
+        <li><div class="dibujo" aria-hidden="true"><div class="d-tel"><div><div class="estr"><i></i><i></i><i></i><i></i><i></i></div><b>Escribe una reseña</b></div></div></div><h3><span class="n">3</span>El cliente acerca el celular.</h3><p>O escanea el QR. Se abre tu página de reseñas en Google, sin app y sin buscar tu negocio.</p></li>
       </ol>
     </div>
   </section>
@@ -393,25 +346,25 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
   <section class="cierre" id="pedir" aria-labelledby="h-pedir">
     <div class="envoltura">
       <div>
-        <h2 class="titulo" id="h-pedir">Pide tu sticker.</h2>
+        <h2 class="titulo" id="h-pedir">Pide tu stand.</h2>
         <ul class="incluye">
-          <li>El sticker, programado con tu página de reseñas</li>
+          <li>El stand, con chip y QR programados con tu página de reseñas</li>
           <li>Envío incluido a cualquier pueblo de Puerto Rico</li>
           <li>Garantía de 14 días</li>
           <li>Una sola vez: sin mensualidad</li>
         </ul>
         <div class="acciones">
-          <a class="boton" href="${demo ? '#pedir' : destino}">Quiero el sticker por $${PRECIO_STICKER} <i aria-hidden="true">→</i></a>
+          <a class="boton" href="${demo ? '#pedir' : destino}">Quiero el stand por $${PRECIO_STAND} <i aria-hidden="true">→</i></a>
           ${demo ? '<span class="demo">Demo · el botón todavía no lleva al pago</span>' : ''}
         </div>
-        <p class="anadido">Al pagar puedes añadir el stand de counter por $${PRECIO_STAND_ANADIDO}: se para solo, trae código QR para los celulares sin chip y llega en el mismo paquete, sin envío extra.</p>
+        <p class="anadido">Al pagar puedes añadir un sticker con chip por $${PRECIO_STICKER_ANADIDO}, para la puerta o la otra registradora: es la G de Google, de unos 3 cm, con el mismo enlace y en el mismo paquete.</p>
       </div>
-      <div class="disco" aria-hidden="true"><b>$${PRECIO_STICKER}</b><span>envío incluido a todo Puerto Rico</span></div>
+      <div class="disco" aria-hidden="true"><b>$${PRECIO_STAND}</b><span>envío incluido a todo Puerto Rico</span></div>
     </div>
   </section>
 </main>
 
-<div class="fija" id="fija"><b>$${PRECIO_STICKER}</b><a href="${demo ? '#pedir' : destino}">Quiero el sticker</a></div>
+<div class="fija" id="fija"><b>$${PRECIO_STAND}</b><a href="${demo ? '#pedir' : destino}">Quiero el stand</a></div>
 
 <footer>
   <div class="envoltura">
@@ -421,10 +374,6 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
 </footer>
 <script>
 {
-  const escena = document.getElementById('escena');
-  const jugar = () => { escena.classList.remove('jugar'); void escena.offsetWidth; escena.classList.add('jugar'); };
-  jugar();
-  document.getElementById('repetir').addEventListener('click', jugar);
   const frase = document.getElementById('frase');
   const fija = document.getElementById('fija');
   const portada = document.querySelector('.portada');

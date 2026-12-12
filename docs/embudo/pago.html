@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tu pedido: Sticker de Reseñas ReviewsPR</title>
+<title>Tu pedido: Stand de Reseñas ReviewsPR</title>
 <link rel="stylesheet" href="estilo.css">
 <style>
 .pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
@@ -28,6 +28,8 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 .bump { border: 2px dashed var(--flamboyan); background: #FFF6F2; border-radius: 1.25rem; padding: 1.1rem 1.2rem; display: grid; grid-template-columns: auto minmax(0, 1fr) 9.5rem; gap: .9rem 1.1rem; cursor: pointer; align-items: start; }
 .bump img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 44% 55%; border-radius: .9rem; transition: transform .4s cubic-bezier(.16,1,.3,1); }
 .bump:hover img { transform: scale(1.03); }
+.bump img.redondo { aspect-ratio: 1; border-radius: 50%; object-fit: contain; width: 7rem; justify-self: center; box-shadow: 0 10px 20px -10px rgba(20,17,15,.5); }
+.mini img.foto-stand { width: 100%; height: 100%; border-radius: 1rem; object-fit: cover; box-shadow: none; }
 @media (max-width: 520px) { .bump { grid-template-columns: auto minmax(0, 1fr); } .bump img { grid-column: 1 / -1; aspect-ratio: 16 / 10; } }
 .bump input { width: 1.5rem; height: 1.5rem; margin: .15rem 0 0; accent-color: var(--flamboyan); cursor: pointer; }
 .bump .t { display: block; font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; }
@@ -60,10 +62,10 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 
 <div class="envoltura">
   <div class="marca"><a href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a></div>
-  <div class="pasos" aria-label="Progreso"><span class="ahora">1 · Tu pedido</span><span>2 · Tus mesas</span><span>3 · Tu sticker</span></div>
+  <div class="pasos" aria-label="Progreso"><span class="ahora">1 · Tu pedido</span><span>2 · Tus mesas</span><span>3 · Tu stand</span></div>
 
   <div class="cabeza">
-    <h1>Tu sticker de reseñas</h1>
+    <h1>Tu stand de reseñas</h1>
     <span class="demo">Demo · este formulario no cobra ni envía nada</span>
   </div>
 
@@ -73,7 +75,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         <legend>1. Tu negocio</legend>
         <label>Búscalo como sale en Google Maps
           <input type="text" name="negocio" autocomplete="off" placeholder="Ej.: Panadería La Esquina, Ponce">
-          <small>Con esto programamos el sticker para que abra tu página de reseña.</small>
+          <small>Con esto programamos el stand para que abra tu página de reseña.</small>
         </label>
       </fieldset>
 
@@ -91,14 +93,14 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         </div>
       </fieldset>
 
-      <label class="bump" for="stand">
-        <input type="checkbox" id="stand" name="stand">
+      <label class="bump" for="sticker">
+        <input type="checkbox" id="sticker" name="sticker">
         <span>
           <span class="flecha">Opcional</span>
-          <span class="t">Sí, añade el stand de counter por <b>+$37</b></span>
-          <p>Un stand para el counter, con el mismo chip y además un código QR para los teléfonos que no leen con solo acercarlos. Llega en el mismo paquete y con el mismo enlace. Entra en la garantía de 14 días.</p>
+          <span class="t">Sí, añade un sticker para la puerta por <b>+$19</b></span>
+          <p>Un sticker con chip, la G de Google, de unos 3 cm. Para la puerta, la otra registradora o la barra. Abre la misma página de reseñas que tu stand, llega en el mismo paquete y entra en la garantía de 14 días.</p>
         </span>
-        <img src="img/stand-counter.webp" width="800" height="624" alt="El stand de counter, blanco con el logo de Google, junto a la registradora de una cafetería." loading="lazy">
+        <img class="redondo" src="img/sticker.webp" width="300" height="300" alt="El sticker: redondo, con la G de Google." loading="lazy">
       </label>
 
       <fieldset>
@@ -106,21 +108,21 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         <div class="tarjeta-falsa">Aquí va el formulario de tarjeta de HighLevel (Stripe). En este borrador no hay campos de tarjeta.</div>
       </fieldset>
 
-      <button class="boton ancho" type="submit" id="boton">Completar mi pedido · $27<small>Un solo pago. Envío incluido.</small></button>
+      <button class="boton ancho" type="submit" id="boton">Completar mi pedido · $37<small>Un solo pago. Envío incluido.</small></button>
       <p class="chico-gris" style="text-align:center">Si en 14 días desde que llega no te entra ni una reseña nueva, te devolvemos todo lo que pagaste en esta orden.</p>
     </form>
 
     <aside class="resumen" aria-label="Resumen del pedido">
       <div class="tarjeta">
         <div class="prod">
-          <div class="mini" aria-hidden="true"><img src="img/sticker.webp" alt="" width="300" height="300"></div>
-          <p><b>Sticker de Reseñas ReviewsPR</b>Redondo, de unos 3 cm, con la G de Google y chip. Programado con tu enlace.</p>
+          <div class="mini" aria-hidden="true"><img class="foto-stand" src="img/stand-cerca.webp" alt="" width="640" height="640"></div>
+          <p><b>Stand de Reseñas ReviewsPR</b>Para el counter, con chip y código QR. Programado con tu enlace.</p>
         </div>
         <div style="margin-top:1rem">
-          <div class="linea"><span>Sticker de reseñas</span><span>$27</span></div>
-          <div class="linea oculta" id="linea-stand"><span>Stand de counter</span><span>$37</span></div>
+          <div class="linea"><span>Stand de reseñas</span><span>$37</span></div>
+          <div class="linea oculta" id="linea-sticker"><span>Sticker para la puerta</span><span>$19</span></div>
           <div class="linea"><span>Envío a Puerto Rico</span><span>Incluido</span></div>
-          <div class="total"><span>Total <span class="chico-gris">(más IVU)</span></span><b id="total">$27</b></div>
+          <div class="total"><span>Total <span class="chico-gris">(más IVU)</span></span><b id="total">$37</b></div>
         </div>
       </div>
       <div class="sello">
@@ -133,10 +135,10 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 </div>
 
 <script>
-const casilla = document.getElementById('stand');
+const casilla = document.getElementById('sticker');
 casilla.addEventListener('change', () => {
-  const total = casilla.checked ? 64 : 27;
-  document.getElementById('linea-stand').classList.toggle('oculta', !casilla.checked);
+  const total = casilla.checked ? 56 : 37;
+  document.getElementById('linea-sticker').classList.toggle('oculta', !casilla.checked);
   document.getElementById('total').textContent = '$' + total;
   document.getElementById('boton').firstChild.textContent = 'Completar mi pedido · $' + total;
 });
