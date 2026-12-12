@@ -1,7 +1,7 @@
 import { FOTO_STICKER, FOTO_STAND, FOTO_STAND_CERCA } from './sticker-foto.js';
 // ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37, más el envío
 // ($8.95, lo que cobra Tap Tag a Puerto Rico); al pagar se puede añadir un sticker con chip ($19).
-// La portada no muestra precios ni envío: aparecen por primera vez en la página de pago. Ver docs/embudo-ghl.md, «Embudo B».
+// La portada muestra el precio una sola vez, arriba; el costo del envío y el total salen en la página de pago. Ver docs/embudo-ghl.md, «Embudo B».
 
 // Adónde va el botón: la página de orden del embudo B en HighLevel.
 // PENDIENTE: poner el enlace antes de publicar. Mientras, el botón baja al final y se marca como demo.
@@ -99,7 +99,6 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .portada h1 { font-size: clamp(3.1rem, 6.4vw, 6.1rem); margin-top: 1rem; }
 .portada h1 span { display: block; }
 .portada .bajada { margin-top: 1.6rem; }
-.entra .acciones { margin-top: 2.25rem; }
 .precio { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin: 2rem 0 1.6rem; }
 .precio b { font-size: clamp(3rem, 5.4vw, 4.4rem); font-weight: 800; font-stretch: 76%; letter-spacing: -.05em; line-height: .9; }
 .precio span { color: var(--gris); max-width: 14rem; line-height: 1.35; }
@@ -262,6 +261,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         <p class="mono">Stand de Reseñas ReviewsPR</p>
         <h1 id="h-portada"><span>Más reseñas</span><span>en Google,</span><span><em>desde el counter.</em></span></h1>
         <p class="bajada">Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y se abre tu página de reseñas en Google. Llega programado con tu negocio.</p>
+        <div class="precio"><b>$${PRECIO_STAND}</b><span>un solo pago, más envío</span></div>
         <div class="acciones">
           <a class="boton" href="${destino}">Quiero el stand <i aria-hidden="true">→</i></a>
           ${demo ? '<span class="demo">Demo · el botón todavía no lleva al pago</span>' : '<span class="sello-chico"><b>14</b>días de garantía</span>'}
