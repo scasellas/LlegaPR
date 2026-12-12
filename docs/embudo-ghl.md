@@ -107,7 +107,7 @@ Automation → Workflows → New "ReviewsPR · Pedido".
 
 ### The customer's account link (link replacement and tap counts)
 
-Each order's stand is programmed with `reviewspr.com/<negocio>/resena`, which forwards to Google, so every tap and scan is counted and the owner can change where it goes. The `/api/pedidos` response returns `cuenta`, the owner's private account link (`reviewspr.com/cuenta/<negocio>/<firma>`), and the shipping notice to `HIGHLEVEL_ENVIO_URL` carries it too. Put it in the shipping email ("Tu stand ya salió"): map `cuenta` to a contact custom field (for example **reviewspr__cuenta**) in the inbound webhook workflow and add it to the email. One-time setup:
+Each order's stand is programmed with `reviewspr.com/<negocio>/resena`, which forwards to Google, so every tap and scan is counted and the owner can change where it goes. The `/api/pedidos` response returns `cuenta`, the owner's private account link (`reviewspr.com/cuenta/<negocio>/<firma>`), and the shipping notice to `HIGHLEVEL_ENVIO_URL` carries it too. Map `cuenta` to a contact custom field, **reviewspr__cuenta** (to create), in the inbound webhook workflow. Four emails use it as `{cuenta}`: "Tu stand salió" (the first time the owner gets it), "Llegó tu stand", Entrega + 3 and Entrega + 7. It is not in the Day 0 receipt, because the link only exists once the Worker has made the order. One-time setup:
 
 ```
 npx wrangler secret put CUENTA_SECRETO

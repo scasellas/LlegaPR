@@ -130,6 +130,27 @@ async function enTrozos(p, nombre, alto = 2400) {
   }
   await p.context().close();
 }
+// 7. La cuenta del dueño (miembros): usos del stand. Números de muestra, marcados como ejemplo.
+{
+  const { paginaCuenta } = await import(path.join(RAIZ, 'cuenta.js'));
+  const destino = 'https://search.google.com/local/writereview?placeid=EJEMPLO';
+  const html = paginaCuenta({
+    slug: 'ejemplo', negocio: 'Café de ejemplo', destino, original: destino,
+    datos: { hoy: 3, dias7: 21, dias30: 74, total: 74, primero: null,
+      semanas: [0, 0, 0, 0, 9, 17, 27, 21].map((n, i) => ({ hace: 7 - i, n })) },
+  });
+  const p = await pagina(390, 844);
+  await p.setContent(html, { waitUntil: 'networkidle' });
+  await p.evaluate(() => {
+    const m = document.createElement('p');
+    m.textContent = 'Ejemplo · números de muestra, no de un negocio real';
+    m.style.cssText = 'margin:0;padding:.6rem 1rem;background:#FFC400;font:600 .85rem/1.3 system-ui;text-align:center';
+    document.body.prepend(m);
+  });
+  await p.waitForTimeout(300);
+  await enTrozos(p, 'cuenta');
+  await p.context().close();
+}
 await b.close(); portada.close(); embudo.close();
 fs.writeFileSync(path.join(OUT, 'datos.json'), JSON.stringify(datos, null, 1));
 console.log(JSON.stringify(datos, null, 1));

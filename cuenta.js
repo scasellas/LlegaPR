@@ -251,7 +251,7 @@ ${aviso === 'error' ? '<p class="aviso error" role="alert">No se cambió. Escoge
   </div>
   <p class="mono">Por semana · la negra es esta semana</p>
   <ol class="barras" aria-label="Usos por semana, de la más vieja a esta semana">${barras}</ol>
-  <p class="nota">Un uso es cada vez que alguien toca el chip o escanea el código y se abre la página. No cuenta si al final dejaron reseña: eso lo ves en Google. Los dos van al mismo enlace, así que no se pueden separar. La hora es la de Puerto Rico.</p>
+  <p class="nota">Un uso es cada vez que se abre tu enlace: alguien toca el chip, escanea el código o abre el mensaje que mandaste por WhatsApp. Todo va al mismo enlace, así que no se pueden separar. No cuenta si al final dejaron reseña: eso lo ves en Google. La hora es la de Puerto Rico.</p>
 </section>
 
 <section class="bloque" aria-labelledby="t-destino">

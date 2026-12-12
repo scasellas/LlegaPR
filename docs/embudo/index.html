@@ -60,7 +60,7 @@
     </div>
 
     <div class="atajo">
-      <p><b>Cómo funcionan los extras.</b> El pago y los extras van en el formulario de HighLevel (ya incluido en la cuenta Starter): una casilla en el formulario (el stand de counter, $37) y una oferta única con un clic (el letrero de puerta, $29), cobrada a la misma tarjeta. Cuando el comprador termina (o a los 30 minutos), HighLevel avisa a nuestro servidor. El servidor arma su enlace directo de Google (<code style="word-break:break-all">search.google.com/local/writereview?placeid=…</code>, con el Place ID que escogió en el buscador) y manda <b>una sola orden</b> a Tap Tag con el sticker (y el stand y el letrero si los compró), programados con ese enlace. El chip no pasa por nuestro sitio: si reviewspr.com se cae, todo sigue funcionando. Una orden = un solo envío de $8.95.</p>
+      <p><b>Cómo funcionan los extras.</b> El pago y los extras van en el formulario de HighLevel (ya incluido en la cuenta Starter): una casilla en el formulario (el stand de counter, $37) y una oferta única con un clic (el letrero de puerta, $29), cobrada a la misma tarjeta. Cuando el comprador termina (o a los 30 minutos), HighLevel avisa a nuestro servidor. El servidor le da su enlace (<code style="word-break:break-all">reviewspr.com/&lt;negocio&gt;/resena</code>), que reenvía a su página de reseñas de Google (sale del Place ID que escogió en el buscador), y manda <b>una sola orden</b> a Tap Tag con el stand (y el segundo stand y el letrero si los compró), programados con ese enlace. Como pasa por nuestro sitio, cada toque y cada escaneo se cuenta en la cuenta del dueño, y el dueño puede cambiar adónde lleva sin tocar el stand. Si reviewspr.com se cae, el stand deja de abrir: el Worker de Cloudflare tiene que estar arriba. Una orden = un solo envío de $8.95.</p>
     </div>
 
     <div class="dos">
@@ -92,7 +92,7 @@
         <tbody>
           <tr><td>Envío a Puerto Rico: $8.95 por orden, confirmado. Falta preguntarle a Tap Tag: ¿una orden por API puede mezclar stand y stickers? ¿El QR impreso del stand usa el enlace que mandamos? ¿En qué idioma viene el diseño del stand?</td><td class="pend">Correo listo en tus borradores de Gmail</td></tr>
           <tr><td>Cuenta de socio de Tap Tag en modo de prueba, y una orden real de un stand a tu dirección</td><td class="pend">Ver cómo se ve, cómo lee el chip y cuánto tarda en llegar a PR. Sacar fotos reales para la página (hoy es una ilustración)</td></tr>
-          <tr><td>Enlace de Google de cada comprador (directo, sin pasar por reviewspr.com; no se cuentan toques)</td><td class="ok">Sale del Place ID del buscador</td></tr>
+          <tr><td>Enlace de cada comprador (reviewspr.com/&lt;negocio&gt;/resena, que reenvía a Google) y su cuenta con los usos del stand (<code>cuenta.js</code>)</td><td class="ok">Hecho en el Worker. Falta poner el secreto <code>CUENTA_SECRETO</code> y el campo <code>reviewspr__cuenta</code> en HighLevel</td></tr>
           <tr><td>Páginas del embudo (este borrador)</td><td class="ok">Borrador listo</td></tr>
           <tr><td>Formulario de pago con el sticker ($27), el extra (stand de counter, $37) y la oferta única del letrero de puerta ($29) en HighLevel</td><td class="pend">Productos, precios y campos creados en HighLevel; falta crear el letrero de puerta ($29) y el campo «Letrero». Falta armar las páginas y el flujo a mano (guía en docs/embudo-ghl.md)</td></tr>
           <tr><td>Buscador de negocio en el formulario (escoge su negocio de Google, nos llega el Place ID)</td><td class="ok">Hecho en el servidor y en el borrador (/api/negocios). En HighLevel va como código propio en el formulario; falta la clave de Google</td></tr>
@@ -101,7 +101,7 @@
           <tr><td>Ruta del servidor que recibe el aviso de HighLevel, crea el enlace y manda la orden a Tap Tag</td><td class="pend">Por hacer (necesita la guía de la API de Tap Tag)</td></tr>
           
           <tr><td>Conteo interno de reseñas en Google, para revisar la garantía cuando alguien la pida (no se le manda al cliente)</td><td class="ok">Hecho en el servidor (resenasGoogle.js). Falta la clave de Google Places y marcar el día de llegada con el aviso de entrega de Tap Tag</td></tr>
-          <tr><td>Los 8 correos (4 antes de la entrega, 4 después) en HighLevel. El aviso de «entregado» ya está en el Worker (EasyPost, $0.03 por paquete); falta la cuenta de EasyPost</td><td class="pend">Por hacer en HighLevel</td></tr>
+          <tr><td>Los 9 correos (4 antes de la entrega, 5 después), cuatro con el enlace de la cuenta en HighLevel. El aviso de «entregado» ya está en el Worker (EasyPost, $0.03 por paquete); falta la cuenta de EasyPost</td><td class="pend">Por hacer en HighLevel</td></tr>
           <tr><td>Enlaces de afiliado (?r=) y pago de $15 tras la garantía</td><td class="pend">Por hacer: HighLevel o el Worker</td></tr>
           <tr><td>IVU: cobrar el 11.5% encima del precio en el formulario (y confirmar con tu contable cómo aplica a esta venta)</td><td class="pend">Antes de vender</td></tr>
           <tr><td>Historia de la portada (la razón: «Todo bien, gracias»)</td><td class="pend">Confirmar que es tu historia, en tus palabras</td></tr>
