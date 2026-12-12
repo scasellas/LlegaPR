@@ -172,7 +172,7 @@ The Worker (`pedidos.js`) accepts both: with `stands` it ships that many stands 
 
 ### Emails
 
-The 8 emails say «tu stand». For funnel B, copy them and say «tu pedido» or «tu sticker»: the receipt, the shipping notice («Tu sticker salió») and «Llegó». The guarantee line in funnel B is the one on the landing page: **all of the order is refunded** if no new Google review arrives in the 14 days after delivery; claims by replying within 30 days of delivery.
+The 9 emails say «tu stand». For funnel B, copy them and say «tu pedido» or «tu sticker»: the receipt, the shipping notice («Tu sticker salió») and «Llegó». The guarantee line in funnel B is the one on the landing page: **all of the order is refunded** if no new Google review arrives in the 14 days after delivery; claims by replying within 30 days of delivery.
 
 ## Before the first real sale
 
