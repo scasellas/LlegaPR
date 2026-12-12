@@ -23,9 +23,11 @@ Every number here comes from `scripts/economia.py` (run `python3 scripts/economi
 | Bump: second stand | 14% | **$29** | $20.97 | $0.94 | $7.09 | $0.99 |
 | Bump: door sticker | 15% | $19 | $11.87 | $0.61 | $6.52 | $0.98 |
 | Upsell: 3 stickers | 10% | $49 | $35.61 | $1.88 | $11.51 | $1.15 |
-| Downsell: 1 sticker | 9% | $19 | $11.87 | $0.91 | $6.22 | $0.56 |
-| Refunds (7% of $50.52 average products) | | | | | | −$3.54 |
-| **Net per buyer** | | | | | | **$14.42** |
+| Downsell: 2 stickers | 7% | $35 | $23.74 | $1.43 | $9.83 | $0.71 |
+| Refunds (7% of $51.33 average products) | | | | | | −$3.59 |
+| **Net per buyer** | | | | | | **$14.51** |
+
+The downsell is **2 stickers for $35**, not 1 for $19: a buyer who checked the door-sticker bump would be offered the same sticker again at the same price. 1 for $19, 2 for $35, 3 for $49 is a clean ladder.
 
 The stand itself makes almost all of it. Bumps and upsells together add about $3.70.
 
@@ -49,16 +51,16 @@ Checkout copy (in `docs/embudo/pago.html`): «Sí, añade un segundo stand por +
 
 ## Ads: the stop line is now about $14 a sale
 
-At $37 you keep $14.42 a buyer before ads. That is the most you can pay Meta or Google for a sale and break even. There is no monthly software bill on top: HighLevel costs us nothing.
+At $37 you keep $14.51 a buyer before ads. That is the most you can pay Meta or Google for a sale and break even. There is no monthly software bill on top: HighLevel costs us nothing.
 
 | Cost per sale | Per buyer | 30 sales/mo | 60 sales/mo | 100 sales/mo |
 |---|---|---|---|---|
-| $8 | $6.42 | +$193 | +$385 | +$642 |
-| $10 | $4.42 | +$133 | +$265 | +$442 |
-| $12 | $2.42 | +$73 | +$145 | +$242 |
-| $15 | −$0.58 | −$17 | −$35 | −$58 |
-| $20 | −$5.58 | −$167 | −$335 | −$558 |
-| $25 | −$10.58 | −$317 | −$635 | −$1,058 |
+| $8 | $6.51 | +$195 | +$391 | +$651 |
+| $10 | $4.51 | +$135 | +$271 | +$451 |
+| $12 | $2.51 | +$75 | +$151 | +$251 |
+| $15 | −$0.49 | −$15 | −$29 | −$49 |
+| $20 | −$5.49 | −$165 | −$329 | −$549 |
+| $25 | −$10.49 | −$315 | −$629 | −$1,049 |
 
 **This replaces the old $30 stop line, which was set when the stand was $57.** The new rules:
 
@@ -70,21 +72,21 @@ We don't know yet what a sale costs in Puerto Rico; the first $300–500 of ads 
 
 If ads come in above $14, these are the levers, biggest first:
 
-1. **Price.** At $47 the net is $23.39 a buyer, so ads can cost up to about $23. At $42 it is $18.91. Test it only once the $37 page has real numbers to compare against.
+1. **Price.** At $47 the net is $23.49 a buyer, so ads can cost up to about $23. At $42 it is $19.00. Test it only once the $37 page has real numbers to compare against.
 2. **Cost per stand.** Tap Tag is $20.97. Shipping our own stands (an earlier estimate: about $4 for stand and chip, plus postage) would roughly double the margin, but it means doing the packing ourselves. Worth it once the funnel works.
 3. **Affiliates.** You pay only after a sale has cleared the 14 days, so you never pay for clicks that don't buy. See below.
 
 ## Affiliates: pay what an ad would cost, never more
 
-A sale from an affiliate is worth the same $14.42 as any other, so a commission is just a cost per sale paid after the fact. The rule: **the commission is at most what you'd happily pay Meta for the same sale (about $10), and it is paid only on orders that pass the 14-day guarantee.** Then an affiliate sale is never worse than an ad sale, and a refunded order costs you nothing in commission.
+A sale from an affiliate is worth the same $14.51 as any other, so a commission is just a cost per sale paid after the fact. The rule: **the commission is at most what you'd happily pay Meta for the same sale (about $10), and it is paid only on orders that pass the 14-day guarantee.** Then an affiliate sale is never worse than an ad sale, and a refunded order costs you nothing in commission.
 
 | Commission | Paid per sale | Expected cost (7% refunded, not paid) | We keep per buyer |
 |---|---|---|---|
-| $8 flat | $8.00 | $7.44 | $6.98 |
-| $10 flat | $10.00 | $9.30 | $5.12 |
-| $12 flat | $12.00 | $11.16 | $3.26 |
-| 15% of products | $7.58 on an average order | $7.05 | $7.37 |
-| 20% of products | $10.10 on an average order | $9.40 | $5.02 |
+| $8 flat | $8.00 | $7.44 | $7.07 |
+| $10 flat | $10.00 | $9.30 | $5.21 |
+| $12 flat | $12.00 | $11.16 | $3.35 |
+| 15% of products | $7.70 on an average order | $7.16 | $7.35 |
+| 20% of products | $10.27 on an average order | $9.55 | $4.96 |
 
 ### The program (proposal)
 

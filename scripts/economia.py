@@ -8,7 +8,7 @@ REFUND=0.07   # share of buyers who use the guarantee (assumption, same as earli
 def fee(amount_products, ship=0.0, fixed=True):
     return FEE_P*(amount_products*(1+IVU)+ship) + (FEE_F if fixed else 0)
 
-def per_buyer(front=37, b2_price=29, b2_take=0.14, stk_take=0.15, oto_take=0.10, down_take=0.10, refund=REFUND, verbose=False):
+def per_buyer(front=37, b2_price=29, b2_take=0.14, stk_take=0.15, oto_take=0.10, down_take=0.08, refund=REFUND, verbose=False):
     rows=[]
     # front order: stand + shipping, one charge
     rev=front; cost=STAND; f=fee(front, SHIP)
@@ -22,8 +22,9 @@ def per_buyer(front=37, b2_price=29, b2_take=0.14, stk_take=0.15, oto_take=0.10,
     # one-click upsell: 3 stickers $49 (new charge, same Tap Tag order)
     fo=fee(49); mo=49-3*STICKER-fo
     rows.append(('Upsell: 3 stickers $49',oto_take,49,3*STICKER,round(fo,2),mo))
-    fd=fee(19); md=19-STICKER-fd
-    rows.append(('Downsell: 1 sticker $19',(1-oto_take)*down_take,19,STICKER,round(fd,2),md))
+    # downsell: 2 stickers $35 (not 1 for $19: that is the door-sticker bump again)
+    fd=fee(35); md=35-2*STICKER-fd
+    rows.append(('Downsell: 2 stickers $35',(1-oto_take)*down_take,35,2*STICKER,round(fd,2),md))
     contrib=sum(t*m for _,t,_,_,_,m in rows)
     products=sum(t*p for _,t,p,_,_,_ in rows)
     refunds=refund*products   # products refunded; Tap Tag cost and Stripe fees are lost

@@ -13,7 +13,7 @@ The GHL API has no endpoint for funnels, pages or order forms; those are read-on
 | Main | Stand ReviewsPR | `6b1c6f1039887f98c78dd2d7` | $57 "Stand ReviewsPR, envío incluido" | `6b1c6f1895ebbcdc7b24a5d9` |
 | Order bump | Segundo Stand ReviewsPR | `6b1c6f1139887f98c78dd2e3` | $37 → **change to $29** (2026-12-12, see `docs/economia-stand-37.md`) | `6b1c6f191be8c39b4e9e7cd0` |
 | One-click upsell | Paquete Mesas ReviewsPR (3 stickers) | `6b1c6f11d551d196f36efbbb` | $49 | `6b1c6f191657e50fa6c3cfec` |
-| Downsell | Sticker ReviewsPR (1) | `6b1c6f12d551d196f36efbd1` | $19 | `6b1c6f1af2b2572192957805` |
+| Downsell | Stickers ReviewsPR (2) · **to create** (was Sticker ReviewsPR (1), $19) | | $35 | |
 
 Statement descriptor on all four: `REVIEWSPR`. Not in the online store. No tax attached yet (see IVU below).
 
@@ -23,7 +23,7 @@ Statement descriptor on all four: `REVIEWSPR`. Not in the online store. No tax a
 |---|---|---|---|
 | ReviewsPR · Google Place ID | `contact.reviewspr__google_place_id` | Text | Filled by the business search on the order page |
 | ReviewsPR · Segundo stand | `contact.reviewspr__segundo_stand` | Radio `si` / `no` | Set by the workflow when the bump is bought |
-| ReviewsPR · Stickers | `contact.reviewspr__stickers` | Number | 0, 3 (upsell) or 1 (downsell) |
+| ReviewsPR · Stickers | `contact.reviewspr__stickers` | Number | 0, 3 (upsell) or 2 (downsell) |
 | Business Name (already existed) | `contact.business_name` | Text | Reused for the business name |
 
 Address, city, zip and phone use GHL's standard contact fields.
@@ -39,7 +39,7 @@ Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
    - In step 1 of the form, add the hidden custom field **ReviewsPR · Google Place ID** if your form version allows custom fields. Then, above the form, add a **Code (Custom JS/HTML)** element and paste all of `docs/embudo/ghl-buscador.html`. When the buyer picks a business, it fills that field and Business Name.
    - Near the button: «$57, envío incluido» and the guarantee line. Don't add a countdown or "quedan X".
 2. **Mesas** (one-click upsell): **Paquete Mesas (3 stickers) · $49**. Yes → Gracias. No → Sticker.
-3. **Sticker** (downsell): **Sticker ReviewsPR (1) · $19**. Yes or no → Gracias.
+3. **Stickers** (downsell): **Stickers ReviewsPR (2) · $35**. Yes or no → Gracias. Not 1 sticker for $19: that is the door-sticker bump, and a buyer who took it would be offered the same thing again.
 4. **Gracias**: paste the content of `docs/embudo/gracias.html`. That page reads `?placeid=&nombre=`. GHL won't add those itself, so add this code element at the top of the page:
 
 ```html
@@ -128,7 +128,7 @@ Decided 2026-12-11: run both funnels with the same ad budget and keep the one th
 | Sticker de Reseñas ReviewsPR | 6b1c8a4c153f0157c302f341 | $27 | 6b1c8a523612138dc34d3ec5 | Front end (Tap Tag Review Sticky Tag) |
 | Stand de Counter ReviewsPR (añadido) | 6b1c8a4cf2b25721929924e1 | $37 | 6b1c8a5378a77859e1010303 | Order bump (Tap Tag small Standup Sign) |
 | Paquete Mesas ReviewsPR (3 stickers) | 6b1c6f11d551d196f36efbbb | $49 | 6b1c6f191657e50fa6c3cfec | Upsell, same as funnel A |
-| Sticker ReviewsPR (1) | 6b1c6f12d551d196f36efbd1 | $19 | 6b1c6f1af2b2572192957805 | Downsell, same as funnel A |
+| Stickers ReviewsPR (2) | to create | $35 | | Downsell, same as funnel A |
 
 New contact field: `contact.reviewspr__stands` (NUMERICAL, id UWeTKiQ6Od0kb62rjPxh). Funnel B uses it instead of «Segundo stand».
 
@@ -147,7 +147,7 @@ Same as funnel A with three changes:
 1. **Trigger:** Order Submitted, filtered to the "ReviewsPR · Sticker" funnel, **first purchase only** (submission type = primary). The upsell is a separate purchase and must not start a second run, or Tap Tag gets two orders.
 2. **Wait** until the contact has the Gracias page view, at most 60 minutes, then set the fields from everything the contact bought in this order:
    - Stand de Counter bought → **Stands = 1**, else **0**.
-   - **Stickers** = 1 (the front-end sticker) + 3 if Paquete Mesas, or + 1 if the 1-sticker downsell.
+   - **Stickers** = 1 (the front-end sticker) + 3 if Paquete Mesas, or + 2 if the 2-sticker downsell.
 3. **Webhook body:** send `"stands"` instead of `"segundo_stand"`:
 
 ```json
