@@ -1,0 +1,5 @@
+[
+  { "check": "copy-headings", "target": "h2#momento-h", "reason": "Spanish line built on the customer's own words («qué bueno todo»); the section names the stand in its lead and rows, the checker reads heading nouns in English" },
+  { "check": "no-visual", "target": "section#preguntas", "reason": "the FAQ recipe has no visual; four questions and the 'no lo compres si' list are the content, a photo here would repeat one already used" },
+  { "check": "section-gaps", "target": "section.hero.hero--product / section#momento", "reason": "the dealt product hero runs its photograph edge to edge down to the fold, so the gap to the next section is only that section's own top padding" }
+]

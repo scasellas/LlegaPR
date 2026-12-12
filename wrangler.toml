@@ -27,3 +27,8 @@ TAPTAG_PRUEBA = "1"   # "1" = pedidos de prueba (no se cobran ni se envían). Po
 # Diseño estándar de Tap Tag (sin arte nuestro). Copia los SKUs de `node scripts/taptag.js catalogo`.
 SKU_STAND = ""        # Standup Sign pequeño, blanco
 SKU_STICKER = ""      # Review Sticky Tag
+
+# Archivos fijos de la portada (el kit de diseño en public/assets y las fotos en public/img).
+# Si la ruta es un archivo de public/, Cloudflare lo sirve; si no, corre worker.js.
+[assets]
+directory = "./public"

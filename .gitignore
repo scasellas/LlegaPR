@@ -2,3 +2,9 @@ node_modules/
 .wrangler/
 .dev.vars
 qr/
+
+# taste-skill: vista local, perfil de Chrome y capturas (se rehacen con scripts/vista-portada.mjs)
+.taste-skill/portada/
+.taste-skill/chrome-*/
+shots/
+.taste-skill/gate/

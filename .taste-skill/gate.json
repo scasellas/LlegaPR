@@ -1,0 +1,415 @@
+{
+ "start": "2026-12-12T03:50:16.182Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-12T04:14:01.822Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 11,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:18:09.279Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": ".taste-skill/portada/index.html",
+  "dir": "/home/user/LlegaPR",
+  "kind": "product",
+  "start": "2026-12-12T03:50:16.182Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": ".taste-skill/portada",
+  "category": "stand de reseñas de Google",
+  "primary": "Quiero el stand"
+ },
+ "manual": true,
+ "roundKey": "a34132f6722303ac:a6cb9749",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "c136e67302984bd7",
+ "page": ".taste-skill/portada/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#preguntas \"Preguntas antes de pedir\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#preguntas \"Preguntas antes de pedir\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#momento-h \"Te dicen «qué bueno todo» y se van.\"",
+    "msg": "\"Te dicen «qué bueno todo» y se van.\" names no product, part, place or section (11 headings like it; at most one brand line per page) (and 10 more like it: \"Ponlo al lado de la regi\", \"Dilo al cobrar\", \"El cliente acerca el cel\", \"La frase para decir al c\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#momento-h \"Te dicen «qué bueno todo» y se van.\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--product / section#momento",
+    "msg": "117px between these sections, -68% against the median 366px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--product / section#momento"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#frase > div.wrap > p.mo-wh__text \"«Si te gustó, acerca el celular aquí y d\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#programado > div.wrap.grid > figure.foto.develop",
+    "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#comparar / section#garantia",
+    "msg": "270px between these sections, -34% against the median 411px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#garantia / section#preguntas",
+    "msg": "uneven space at the edge of a band: 117px outside its edge, 309px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#preguntas / footer#pedir",
+    "msg": "uneven space at the edge of a band: 294px outside its edge, 117px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Quiero el stand\"",
+    "msg": "\"Quiero el stand\" goes to #pedir, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.hero-text.hero__in > div.hero__head > div.btn-row > a.btn.btn--primary \"Quiero el stand\"",
+    "msg": "\"Quiero el stand\" goes to #pedir, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.closing__cta.close--photo > div.section-head--split > div.btn-row > a.btn.btn--primary \"Quiero el stand\"",
+    "msg": "\"Quiero el stand\" goes to #pedir, the block it already sits in",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "nav.actionbar > a.btn.btn--primary \"Quiero el stand\"",
+    "msg": "\"Quiero el stand\" goes to #pedir, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "section#momento > div.wrap.grid > div.frame.frame--split > img.frame__img \"stand-google.webp\"",
+    "msg": "5 photographs in more than one look: lightness from 0.38 to 0.85; the odd one out is stand-google.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"Reviews PR\"",
+    "msg": "\"Reviews PR\" opens a section headed \"Stand de reseñas para tu counter\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-4:nth-of-type(1) \"Cómo se usa Un toque al pagar y se abre \"",
+    "msg": "\"Cómo se usa Un toque al pagar y se abre \" opens a section headed \"El stand en tu counter, en 3 pasos\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Comparación\"",
+    "msg": "\"Comparación\" opens a section headed \"El stand y el QR gratis de Google\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Quiero el stand\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav",
+    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"quiero el stand\"",
+    "msg": "\"quiero el stand\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#cuenta / section#comparar",
+    "msg": "485px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#cuenta \"Una cuenta para cambiar el enlace y ver \"",
+    "msg": "the content fills 51.4% of the section's height (463 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#garantia \"Garantía de 14 días Si en los 14 días de\"",
+    "msg": "the content fills 52.6% of the section's height (474 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#preguntas \"Preguntas antes de pedir No lo compres s\"",
+    "msg": "the content fills 54.2% of the section's height (489 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#comparar \"El stand y el QR gratis de Google\"",
+    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--product / section#momento",
+    "msg": "118px between these sections, -43% against the median 206px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#comparar > div.wrap > div.grid > figure.foto.span-6 \"Qué cambia QR impreso El stand Abre tu p\"",
+    "msg": "stacked at this width, the visual starts 17px under the text and buttons above it (\"Qué cambia QR impreso El stand\"): it reads glued to them",
+    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.wrap > div.grid > figure.foto.span-6:nth-of-type(2) > img \"stand-qr.webp\"",
+    "msg": "6 photographs in more than one look: saturation from 0.06 to 0.41; the odd one out is stand-qr.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 125,
+   "layout": 3
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "no-visual",
+   "where": "section#preguntas \"Preguntas antes de pedir\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#preguntas \"Preguntas antes de pedir\""
+   ],
+   "reason": "the FAQ recipe has no visual; four questions and the 'no lo compres si' list are the content, a photo here would repeat one already used"
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#momento-h \"Te dicen «qué bueno todo» y se van.\"",
+   "msg": "\"Te dicen «qué bueno todo» y se van.\" names no product, part, place or section (11 headings like it; at most one brand line per page) (and 10 more like it: \"Ponlo al lado de la regi\", \"Dilo al cobrar\", \"El cliente acerca el cel\", \"La frase para decir al c\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#momento-h \"Te dicen «qué bueno todo» y se van.\""
+   ],
+   "reason": "Spanish line built on the customer's own words («qué bueno todo»); the section names the stand in its lead and rows, the checker reads heading nouns in English"
+  },
+  {
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--product / section#momento",
+   "msg": "117px between these sections, -68% against the median 366px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--product / section#momento"
+   ],
+   "reason": "the dealt product hero runs its photograph edge to edge down to the fold, so the gap to the next section is only that section's own top padding"
+  }
+ ],
+ "warnCount": 25,
+ "at": "2026-12-12T04:18:09.280Z"
+}
