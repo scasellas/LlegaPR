@@ -93,6 +93,16 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         </div>
       </fieldset>
 
+      <label class="bump" for="segundo">
+        <input type="checkbox" id="segundo" name="segundo_stand">
+        <span>
+          <span class="flecha">Opcional</span>
+          <span class="t">Sí, añade un segundo stand por <b>+$29</b> (en vez de $37)</span>
+          <p>Para la otra registradora, la barra o la entrada. Mismo negocio y misma página de reseñas, llega en el mismo paquete sin más envío y entra en la garantía de 14 días.</p>
+        </span>
+        <img src="img/stand-counter.webp" width="640" height="800" alt="El stand de reseñas sobre un counter." loading="lazy">
+      </label>
+
       <label class="bump" for="sticker">
         <input type="checkbox" id="sticker" name="sticker">
         <span>
@@ -108,7 +118,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         <div class="tarjeta-falsa">Aquí va el formulario de tarjeta de HighLevel (Stripe). En este borrador no hay campos de tarjeta.</div>
       </fieldset>
 
-      <button class="boton ancho" type="submit" id="boton">Completar mi pedido · $45.95<small>Un solo pago. Incluye el envío de $8.95.</small></button>
+      <button class="boton ancho" type="submit" id="boton">Completar mi pedido · $45.95<small>Incluye el envío de $8.95.</small></button>
       <p class="chico-gris" style="text-align:center">Si en 14 días desde que llega no te entra ni una reseña nueva, te devolvemos lo que pagaste por los productos. El envío y el IVU no se devuelven.</p>
     </form>
 
@@ -120,6 +130,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         </div>
         <div style="margin-top:1rem">
           <div class="linea"><span>Stand de reseñas</span><span>$37</span></div>
+          <div class="linea oculta" id="linea-segundo"><span>Segundo stand</span><span>$29</span></div>
           <div class="linea oculta" id="linea-sticker"><span>Sticker para la puerta</span><span>$19</span></div>
           <div class="linea"><span>Envío a Puerto Rico</span><span>$8.95</span></div>
           <div class="total"><span>Total <span class="chico-gris">(más IVU)</span></span><b id="total">$45.95</b></div>
@@ -135,13 +146,20 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 </div>
 
 <script>
-const casilla = document.getElementById('sticker');
-casilla.addEventListener('change', () => {
-  const total = casilla.checked ? '64.95' : '45.95';
-  document.getElementById('linea-sticker').classList.toggle('oculta', !casilla.checked);
-  document.getElementById('total').textContent = '$' + total;
-  document.getElementById('boton').firstChild.textContent = 'Completar mi pedido · $' + total;
-});
+// El total del borrador: el stand y el envío, más los añadidos marcados (sin IVU, que se calcula en el pago).
+const BASE = 37 + 8.95, EXTRAS = { segundo: 29, sticker: 19 };
+const recalcular = () => {
+  let total = BASE;
+  for (const [id, precio] of Object.entries(EXTRAS)) {
+    const marcado = document.getElementById(id).checked;
+    document.getElementById('linea-' + id).classList.toggle('oculta', !marcado);
+    if (marcado) total += precio;
+  }
+  const t = total.toFixed(2);
+  document.getElementById('total').textContent = '$' + t;
+  document.getElementById('boton').firstChild.textContent = 'Completar mi pedido · $' + t;
+};
+Object.keys(EXTRAS).forEach((id) => document.getElementById(id).addEventListener('change', recalcular));
 </script>
 </body>
 </html>

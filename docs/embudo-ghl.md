@@ -11,7 +11,7 @@ The GHL API has no endpoint for funnels, pages or order forms; those are read-on
 | Role | Product | Product ID | Price | Price ID |
 |---|---|---|---|---|
 | Main | Stand ReviewsPR | `6b1c6f1039887f98c78dd2d7` | $57 "Stand ReviewsPR, envío incluido" | `6b1c6f1895ebbcdc7b24a5d9` |
-| Order bump | Segundo Stand ReviewsPR | `6b1c6f1139887f98c78dd2e3` | $37 | `6b1c6f191be8c39b4e9e7cd0` |
+| Order bump | Segundo Stand ReviewsPR | `6b1c6f1139887f98c78dd2e3` | $37 → **change to $29** (2026-12-12, see `docs/economia-stand-37.md`) | `6b1c6f191be8c39b4e9e7cd0` |
 | One-click upsell | Paquete Mesas ReviewsPR (3 stickers) | `6b1c6f11d551d196f36efbbb` | $49 | `6b1c6f191657e50fa6c3cfec` |
 | Downsell | Sticker ReviewsPR (1) | `6b1c6f12d551d196f36efbd1` | $19 | `6b1c6f1af2b2572192957805` |
 
@@ -35,7 +35,7 @@ Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
 1. **Pago** (order form page)
    - Add a **2-step order form**. Step 1 collects first and last name, email, phone, and the shipping address (turn on "Shipping address"). Step 2 is the card.
    - Products tab of this step: add **Stand ReviewsPR · $57**.
-   - Order bump: **Segundo Stand ReviewsPR · $37**. Bump text, unchecked by default: «Añade un segundo stand para el otro counter o la barra: $37. Mismo enlace, llega en el mismo paquete.»
+   - Order bump: **Segundo Stand ReviewsPR · $29** (was $37). Bump text, unchecked by default: «Sí, añade un segundo stand por +$29 (en vez de $37). Para la otra registradora, la barra o la entrada. Mismo negocio y misma página de reseñas, llega en el mismo paquete sin más envío y entra en la garantía de 14 días.» Second bump: the door sticker at $19, as in `docs/embudo/pago.html`.
    - In step 1 of the form, add the hidden custom field **ReviewsPR · Google Place ID** if your form version allows custom fields. Then, above the form, add a **Code (Custom JS/HTML)** element and paste all of `docs/embudo/ghl-buscador.html`. When the buyer picks a business, it fills that field and Business Name.
    - Near the button: «$57, envío incluido» and the guarantee line. Don't add a countdown or "quedan X".
 2. **Mesas** (one-click upsell): **Paquete Mesas (3 stickers) · $49**. Yes → Gracias. No → Sticker.

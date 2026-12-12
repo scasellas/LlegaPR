@@ -1,5 +1,6 @@
 // ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37, más el envío
-// ($8.95, a costo), que sale solo en el pago. Al pagar se puede añadir un sticker con chip ($19).
+// ($8.95, a costo), que sale solo en el pago. Al pagar se puede añadir un segundo stand ($29 en vez de $37) y un
+// sticker con chip ($19). Las cuentas: docs/economia-stand-37.md.
 // La portada es una página de venta (gancho, problema, cómo funciona, la oferta, la garantía, para quién,
 // preguntas, cierre con P.D.). El único precio es el del stand; el envío, el sticker añadido y las
 // ofertas después del pago salen solo en el embudo (pago, upsell), no aquí. Ver docs/embudo-ghl.md, «Embudo B».
@@ -33,14 +34,16 @@ const PREGUNTAS = [
 ];
 
 // Comparado con las otras maneras de conseguir un stand o un QR de reseñas. Solo lo que se puede comprobar:
-// Amazon y eBay revisados el 2026-12-11 y 2026-12-12 (docs/marca/competencia.md); sin marcas ni precios ajenos.
-const COLUMNAS = ['ReviewsPR', 'Amazon o eBay', 'El QR gratis de Google'];
+// Amazon y eBay revisados el 2026-12-11 y 2026-12-12 (docs/marca/competencia.md); los programas con mensualidad,
+// el 2026-12-12 (NiceJob publica $95 y $135 al mes; Podium, $399+ al mes con contrato anual, según terceros).
+// Sin marcas ni precios ajenos en la página: cambian y no los controlamos.
+const COLUMNAS = ['ReviewsPR', 'Amazon o eBay', 'El QR gratis de Google', 'Programas con mensualidad'];
 const COMPARA = [
-  ['Lo que pagas', ['$37. Sin mensualidad', 'Un pago, según el vendedor', 'Nada']],
-  ['Cómo lo pones a funcionar', ['Llega programado: escoges tu negocio al pedir', 'Depende del vendedor: unos llegan en blanco y los programas tú con una app; otros te piden tu enlace por mensaje', 'Lo buscas en tu perfil de Google, lo bajas y lo imprimes']],
-  ['Lo que ve el cliente en el counter', ['Un stand firme con chip y QR', 'Un stand o una tarjeta con chip y QR', 'Un papel con un QR, sin chip']],
-  ['Cambiar adónde lleva y ver cuántas veces lo usan', ['Desde tu cuenta, sin mensualidad', 'Depende del vendedor', 'No: siempre lleva a tu página y no cuenta los escaneos']],
-  ['Si no llegan reseñas', ['14 días de garantía: te devolvemos lo que pagaste', 'La política de devoluciones de la tienda', 'No pagaste nada']],
+  ['Lo que pagas', ['$37. Sin mensualidad', 'Un pago, según el vendedor', 'Nada', 'Cada mes, mientras lo uses']],
+  ['Cómo lo pones a funcionar', ['Llega programado: escoges tu negocio al pedir', 'Depende del vendedor: algunos llegan en blanco y los programas tú con una app', 'Lo buscas en tu perfil de Google, lo bajas y lo imprimes', 'Te registras y subes a tus clientes; por lo general piden la reseña por texto o email']],
+  ['Lo que ve el cliente en el counter', ['Un stand firme con chip y QR', 'Un stand o una tarjeta con chip y QR', 'Un papel con un QR, sin chip', 'Por lo general, nada: la petición le llega después al celular']],
+  ['Cambiar adónde lleva y ver cuántas veces lo usan', ['Desde tu cuenta, sin mensualidad', 'Depende del vendedor', 'No: siempre lleva a tu página y no cuenta los escaneos', 'Sí, en su plataforma']],
+  ['Si no llegan reseñas', ['14 días de garantía: te devolvemos lo que pagaste', 'La política de devoluciones de la tienda', 'No pagaste nada', 'Sigues pagando cada mes hasta que canceles']],
 ];
 
 // Lo que llega con la orden: cada parte quita un obstáculo entre el cliente contento y la reseña.
@@ -134,7 +137,8 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 .pd { max-width: 60ch; color: var(--p-inv-muted); }
 /* la comparación: filas en la rejilla, la columna de ReviewsPR en negrita */
 .compara { margin-top: var(--s-2); }
-.compara__fila { padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.compara__fila { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.compara__fila > * { grid-column: auto; }
 .compara__fila:last-child { border-bottom: 0; }
 .compara__cab { padding-block: 0 var(--s-2); font-weight: 600; border-bottom: 0; }
 .compara__cab .compara__q { color: var(--muted); font-weight: 500; }
@@ -258,11 +262,11 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 
   <section class="section" id="compara" aria-labelledby="compara-h">
     <div class="wrap">
-      <div class="section-head stack-4"><h2 id="compara-h">Comparado con Amazon, eBay y el QR gratis de Google</h2>
-        <p class="t-lead">Los tres te pueden llevar a la reseña. La diferencia está en quién lo deja listo y qué pasa si no funciona.</p></div>
+      <div class="section-head stack-4"><h2 id="compara-h">Comparado con Amazon, eBay, Google y los programas de reseñas</h2>
+        <p class="t-lead">Todos te pueden llevar a la reseña. La diferencia está en quién lo deja listo, cuánto pagas y qué pasa si no funciona.</p></div>
       <div class="compara" role="table" aria-labelledby="compara-h">
-        <div class="grid compara__fila compara__cab" role="row"><span class="span-3 compara__q" role="columnheader">Qué comparas</span>${COLUMNAS.map((c, i) => `<span class="span-3${i ? '' : ' compara__yo'}" role="columnheader">${c}</span>`).join('')}</div>
-        ${COMPARA.map(([q, v]) => `<div class="grid compara__fila" role="row"><span class="span-3 compara__q" role="rowheader">${q}</span>${v.map((t, i) => `<span class="compara__col${i ? '' : ' compara__yo'}" aria-hidden="true">${COLUMNAS[i]}</span><span class="span-3${i ? '' : ' compara__yo'}" role="cell">${t}</span>`).join('')}</div>`).join('\n        ')}
+        <div class="grid compara__fila compara__cab" role="row"><span class="compara__q" role="columnheader">Qué comparas</span>${COLUMNAS.map((c, i) => `<span class="${i ? '' : ' compara__yo'}" role="columnheader">${c}</span>`).join('')}</div>
+        ${COMPARA.map(([q, v]) => `<div class="grid compara__fila" role="row"><span class="compara__q" role="rowheader">${q}</span>${v.map((t, i) => `<span class="compara__col${i ? '' : ' compara__yo'}" aria-hidden="true">${COLUMNAS[i]}</span><span class="${i ? '' : 'compara__yo'}" role="cell">${t}</span>`).join('')}</div>`).join('\n        ')}
       </div>
     </div>
   </section>
@@ -394,6 +398,22 @@ q.addEventListener('input', () => {
   }, 250);
 });
 q.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+// Afiliados: ?am_id= (HighLevel) o ?r= se guarda 30 días y viaja al pago con el pedido.
+// Ver docs/economia-stand-37.md. Solo se guarda el código, nada del visitante.
+const AFIL = 'reviewspr_afiliado', DIAS30 = 30 * 864e5;
+try {
+  const u = new URLSearchParams(location.search);
+  const codigo = (u.get('am_id') || u.get('r') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+  if (codigo) localStorage.setItem(AFIL, JSON.stringify({ codigo, hasta: Date.now() + DIAS30 }));
+  const guardado = JSON.parse(localStorage.getItem(AFIL) || 'null');
+  if (guardado && guardado.hasta > Date.now()) {
+    for (const n of ['am_id', 'r']) {
+      const h = document.createElement('input');
+      h.type = 'hidden'; h.name = n; h.value = guardado.codigo;
+      form.append(h);
+    }
+  } else if (guardado) localStorage.removeItem(AFIL);
+} catch {}
 const nombre = document.getElementById('p-nombre');
 const partir = () => {
   const p = nombre.value.trim().split(/\\s+/);
