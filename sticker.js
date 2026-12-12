@@ -142,7 +142,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
-    <img class="hero__bg" src="/img/hero-registradora.webp" alt="El stand de reseñas, blanco con el logo de Google, el chip y el código QR, sobre el counter al lado de la registradora" width="2400" height="1695" style="--ly-pos: 30% 55%; --ly-pos-phone: 32% 50%" fetchpriority="high" data-source="client" data-subject="el stand">
+    <img class="hero__bg" src="/img/hero-registradora.webp" srcset="/img/hero-registradora-800.webp 800w, /img/hero-registradora.webp 2400w" sizes="100vw" alt="El stand de reseñas, blanco con el logo de Google, el chip y el código QR, sobre el counter al lado de la registradora" width="2400" height="1695" style="--ly-pos: 30% 55%; --ly-pos-phone: 32% 50%" fetchpriority="high" data-source="client" data-subject="el stand">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Tus clientes ya están contentos.</h1>
@@ -164,7 +164,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
         </ul>
       </div>
       <div class="frame frame--split frame--photo span-6 start-7">
-        <img class="frame__img" src="/img/stand-dos.webp" alt="El stand de reseñas de pie, con el logo de Google, el dibujo del celular y el código QR" width="900" height="1366" loading="lazy" data-source="client" data-subject="el stand de frente">
+        <img class="frame__img" src="/img/stand-dos.webp" srcset="/img/stand-dos-700.webp 700w, /img/stand-dos.webp 900w" sizes="(max-width: 639px) 100vw, 50vw" alt="El stand de reseñas de pie, con el logo de Google, el dibujo del celular y el código QR" width="900" height="1366" loading="lazy" data-source="client" data-subject="el stand de frente">
       </div>
     </div>
   </section>
@@ -174,17 +174,17 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
       <div class="mo-ph__head"><h2 id="como-h">La reseña se pide en el counter, no en la casa</h2><p>Tres pasos, y el único que haces tú es decir una frase.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="/img/stand-escritorio.webp" alt="Dos stands de reseñas sobre un mostrador, al lado de una computadora" width="1200" height="900" loading="lazy"></figure>
+          <figure class="mo-ph__pic"><img src="/img/stand-escritorio.webp" srcset="/img/stand-escritorio-700.webp 700w, /img/stand-escritorio.webp 1200w" sizes="(max-width: 639px) 100vw, 1280px" alt="Dos stands de reseñas sobre un mostrador, al lado de una computadora" width="1200" height="900" loading="lazy"></figure>
           <h3>Lo pones donde cobras</h3>
           <p>De frente al cliente, al lado de la registradora. Llega programado con tu negocio: no configuras nada.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="/img/paso-mesa.webp" alt="El stand de reseñas sobre una mesa de madera en la terraza de un restaurante" width="1400" height="924" loading="lazy"></figure>
+          <figure class="mo-ph__pic"><img src="/img/paso-mesa.webp" srcset="/img/paso-mesa-700.webp 700w, /img/paso-mesa.webp 1400w" sizes="(max-width: 639px) 100vw, 1280px" alt="El stand de reseñas sobre una mesa de madera en la terraza de un restaurante" width="1400" height="924" loading="lazy"></figure>
           <h3>Al cobrar, dices una frase</h3>
           <p>«Si te gustó, acerca el celular aquí y déjanos una reseña.» La dices tú o quien esté cobrando.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="/img/paso-toque.webp" alt="De cerca: el dibujo del celular sobre el chip, las palabras Tap or Scan y el código QR del stand" width="2000" height="1152" loading="lazy"></figure>
+          <figure class="mo-ph__pic"><img src="/img/paso-toque.webp" srcset="/img/paso-toque-700.webp 700w, /img/paso-toque.webp 2000w" sizes="(max-width: 639px) 100vw, 1280px" alt="De cerca: el dibujo del celular sobre el chip, las palabras Tap or Scan y el código QR del stand" width="2000" height="1152" loading="lazy"></figure>
           <h3>El cliente acerca el celular</h3>
           <p>Se abre tu página de reseñas al instante, sin app. Si su celular no tiene chip, escanea el QR.</p>
         </li>
@@ -205,7 +205,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
         </div>
         <p class="t-small confianza">Sin mensualidad · Sale el próximo día laborable</p>
       </div>
-      <figure class="foto develop span-6 start-7" data-moment="picture-develops"><img src="/img/stand-counter.webp" alt="El stand sobre el counter de granito de un restaurante" width="880" height="1086" loading="lazy" data-source="client" data-subject="el stand en un counter"></figure>
+      <figure class="foto develop span-6 start-7" data-moment="picture-develops"><img src="/img/stand-counter.webp" srcset="/img/stand-counter-700.webp 700w, /img/stand-counter.webp 880w" sizes="(max-width: 639px) 100vw, 50vw" alt="El stand sobre el counter de granito de un restaurante" width="880" height="1086" loading="lazy" data-source="client" data-subject="el stand en un counter"></figure>
     </div>
   </section>
 
@@ -219,7 +219,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
           <li><span class="rows__name">Miramos tu perfil de Google</span><p>Si en esos 14 días no llegó ni una reseña nueva, te hacemos el reembolso.</p></li>
         </ul>
       </div>
-      <figure class="foto span-6 start-7"><img src="/img/stand-esquina.webp" alt="De cerca: la esquina del stand con los círculos de colores y el símbolo del chip" width="960" height="720" loading="lazy" data-source="client" data-subject="la esquina del stand"></figure>
+      <figure class="foto span-6 start-7"><img src="/img/stand-esquina.webp" srcset="/img/stand-esquina-700.webp 700w, /img/stand-esquina.webp 960w" sizes="(max-width: 639px) 100vw, 50vw" alt="De cerca: la esquina del stand con los círculos de colores y el símbolo del chip" width="960" height="720" loading="lazy" data-source="client" data-subject="la esquina del stand"></figure>
     </div>
   </section>
 
@@ -232,7 +232,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
         </ul>
         <p>No es para ti si tu negocio no tiene perfil en Google, o si tus clientes nunca pasan por donde cobras.</p>
       </div>
-      <figure class="foto span-6 start-7"><img src="/img/stand-base.webp" alt="La base doblada del stand, de lado, sobre una mesa" width="900" height="540" loading="lazy" data-source="client" data-subject="la base del stand"></figure>
+      <figure class="foto span-6 start-7"><img src="/img/stand-base.webp" srcset="/img/stand-base-700.webp 700w, /img/stand-base.webp 900w" sizes="(max-width: 639px) 100vw, 50vw" alt="La base doblada del stand, de lado, sobre una mesa" width="900" height="540" loading="lazy" data-source="client" data-subject="la base del stand"></figure>
     </div>
   </section>
 
