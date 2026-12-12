@@ -41,7 +41,7 @@ export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false } = {})
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stand de Reseñas ReviewsPR: más reseñas en Google desde el counter</title>
+<title>Stand de Reseñas ReviewsPR: tus clientes contentos, en Google</title>
 <meta name="description" content="Un stand con chip y código QR para el lado de donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. Llega programado a cualquier pueblo de Puerto Rico.">
 ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta name="theme-color" content="#F4EFE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,7 +99,7 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 /* Portada */
 .portada { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
 .portada .envoltura { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: min(calc(100svh - 7.5rem), 52rem); }
-.portada h1 { font-size: clamp(3.1rem, 6.4vw, 6.1rem); margin-top: 1rem; }
+.portada h1 { font-size: clamp(2.9rem, 5.6vw, 5.4rem); margin-top: 1rem; }
 .portada h1 span { display: block; }
 .portada .bajada { margin-top: 1.6rem; }
 .precio { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin: 2rem 0 1.6rem; }
@@ -197,6 +197,7 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .cierre { background: var(--flamboyan); overflow: hidden; }
 .cierre .envoltura { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .cierre .titulo { font-size: clamp(3rem, 7.4vw, 6.6rem); }
+.pd { margin-top: 1.75rem; max-width: 34rem; font-size: 1.05rem; }
 .incluye { list-style: none; padding: 0; display: grid; gap: .1rem; margin: 2rem 0; font-weight: 700; font-size: 1.15rem; }
 .incluye li { display: flex; gap: .75rem; align-items: baseline; padding: .55rem 0; border-bottom: 1px solid rgba(20,17,15,.18); }
 .incluye li::before { content: "✓"; }
@@ -258,9 +259,9 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
   <section class="portada" aria-labelledby="h-portada">
     <div class="envoltura">
       <div class="entra">
-        <p class="mono">Stand de reseñas para el counter</p>
-        <h1 id="h-portada"><span>Más reseñas</span><span>en Google,</span><span><em>desde el counter.</em></span></h1>
-        <p class="bajada">Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y se abre tu página de reseñas en Google, lista para escribir. Llega programado con tu negocio.</p>
+        <p class="mono">La reseña al cobrar</p>
+        <h1 id="h-portada"><span>Tus clientes</span><span>ya están contentos.</span><span><em>Falta que lo digan en Google.</em></span></h1>
+        <p class="bajada">Un stand con chip y código QR al lado de donde cobras. Tu cliente lo toca con el celular o escanea, y ya está escribiendo tu reseña en Google. Llega programado con tu negocio.</p>
         <div class="precio"><b>$${PRECIO_STAND}</b><span>una sola vez, sin mensualidad</span></div>
         <div class="acciones">
           <a class="boton" href="${destino}">Quiero el stand <i aria-hidden="true">→</i></a>
@@ -289,8 +290,8 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
       <div class="pasos-cab">
         <h2 class="titulo" id="h-problema">Te dicen «¡qué bueno todo!» y se van.</h2>
         <div>
-          <p class="bajada">Les pides la reseña, te dicen que sí, y en la casa se les olvida. Buscar tu negocio en Google y encontrar dónde se escribe son pasos de más, y el momento ya pasó.</p>
-          <p class="bajada" style="margin-top:1rem">El stand pide la reseña en el único momento en que tu cliente todavía está ahí: cuando paga. Sirve en cafeterías, barberías, salones, colmados, talleres y en cualquier negocio donde la gente pasa por el counter.</p>
+          <p class="bajada">Les pides la reseña y te dicen que sí. Pero en la casa tienen que abrir Google, buscar tu negocio, encontrar las reseñas y tocar «Escribir reseña». Cuatro pasos, horas después, cuando el momento ya pasó. Ahí se queda en «después lo hago».</p>
+          <p class="bajada" style="margin-top:1rem">Y mientras, el que busca dónde comer o dónde recortarse compara estrellas, y ve las del negocio de al lado.</p>
         </div>
       </div>
     </div>
@@ -298,8 +299,8 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
   <section id="como" aria-labelledby="h-como">
     <div class="envoltura">
       <div class="pasos-cab">
-        <h2 class="titulo" id="h-como">Así funciona.</h2>
-        <p class="bajada">El stand hace la parte difícil: llevar a tu cliente directo a escribir la reseña. Tú pones la frase.</p>
+        <h2 class="titulo" id="h-como">La reseña al cobrar.</h2>
+        <p class="bajada">En el counter, tu cliente todavía está ahí y todavía está contento. Con el stand, los cuatro pasos se vuelven uno: un toque. Sirve en cafeterías, barberías, salones, colmados, talleres y en cualquier negocio donde la gente pasa por el counter.</p>
       </div>
       <ol class="pasos">
         <li><div class="dibujo" aria-hidden="true"><img class="d-foto" src="${FOTO_STAND_CERCA}" alt="" width="640" height="640" loading="lazy"></div><h3><span class="n">1</span>Lo pones donde cobras.</h3><p>Junto a la registradora o al lector de tarjetas, de frente al cliente.</p></li>
@@ -309,6 +310,27 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
     </div>
   </section>
 
+  <section class="reglas beneficios" aria-label="Lo que cambia">
+    <div class="envoltura">
+      <div class="col">
+        <h2>Lo que cambia en tu counter.</h2>
+        <ul>
+          <li>La reseña se escribe en el counter, no «después».</li>
+          <li>Sin app y sin buscar tu negocio: chip o código QR.</li>
+          <li>Si cambias de local o de página, cambias el enlace desde tu cuenta, sin tocar el stand.</li>
+          <li>Ves cuántas veces lo usan: hoy, en la semana y en el mes.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h2>Y funciona aunque…</h2>
+        <ul>
+          <li>…no tengas tiempo de explicar nada: es una frase al cobrar.</li>
+          <li>…tus clientes no sepan qué es NFC: el que no lo usa, escanea el código QR.</li>
+          <li>…no seas de tecnología: llega programado, lo sacas del paquete y lo pones.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
   <section class="frase" id="frase" aria-labelledby="h-frase">
     <div class="envoltura">
       <h2 class="mono" id="h-frase">La frase que dices al cobrar</h2>
@@ -373,6 +395,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
           <a class="boton" href="${demo ? '#pedir' : destino}">Quiero el stand <i aria-hidden="true">→</i></a>
           ${demo ? '<span class="demo">Demo · el botón todavía no lleva al pago</span>' : ''}
         </div>
+        <p class="pd"><b>P.D.</b> Lo peor que puede pasar: en 14 días no llega ni una reseña nueva, te devolvemos lo que pagaste por el stand y el stand te lo quedas.</p>
       </div>
       <div class="disco" aria-hidden="true"><b>14</b><span>días de garantía</span></div>
     </div>

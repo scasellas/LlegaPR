@@ -27,9 +27,9 @@ What competing stands on Amazon don't offer, and we do: it arrives already progr
 | Section | Copy |
 |---|---|
 | Header button | Pedir el stand |
-| Hero label | Stand de reseñas para el counter |
-| Headline | Más reseñas en Google, desde el counter. |
-| Subheadline | Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y se abre tu página de reseñas en Google, lista para escribir. Llega programado con tu negocio. |
+| Hero label | La reseña al cobrar |
+| Headline | Tus clientes ya están contentos. Falta que lo digan en Google. |
+| Subheadline | Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y ya está escribiendo tu reseña en Google. Llega programado con tu negocio. |
 | Price (the only one on the page) | $37 · una sola vez, sin mensualidad |
 | Button | Quiero el stand |
 | Facts row | Llega programado (con tu página de reseñas, no configuras nada) · Un solo pago (sin mensualidad; cambiar el enlace y ver los usos va incluido) · Garantía de 14 días (si no llega ni una reseña nueva, te devolvemos lo que pagaste por el stand) |
@@ -97,3 +97,11 @@ Te dicen «¡qué bueno todo!» y se van sin dejar la reseña. El Stand ReviewsP
 | Ships the next business day, arrives in 1 to 2 weeks | Tap Tag's estimate. [Confirm with the first real orders.] |
 | Works in "cafeterías, barberías, salones, colmados, talleres" | Who it's for, not a result claim. |
 | No result promises, no review counts, no testimonials | None used: there are no real ones yet. Add them only with the customer's permission. |
+
+## Rewrite of 2026-12-12: direct-response structure
+
+The owner chose headline 1 and a short-form direct-response page (no story, no proof yet).
+
+- **Big idea, "La reseña al cobrar":** the review is asked for at the one moment the customer is still at the counter. The mechanism, stated as checkable fact: without the stand the customer has to open Google, search the business, find the reviews and tap «Escribir reseña» (four steps, at home, later); with the stand it is one tap.
+- **Order on the page:** headline → mechanism (subheadline) → problem (four steps) → agitation (the competitor's stars) → the solution («La reseña al cobrar», three steps) → benefits and «Y funciona aunque…» → the line to say → guarantee → Google's rules / who it isn't for → questions → offer and button → P.D. with the guarantee.
+- **Left out on purpose:** urgency or scarcity (none is real), a "valued at" stack, digital bonuses, invented numbers or testimonials, hype words.
