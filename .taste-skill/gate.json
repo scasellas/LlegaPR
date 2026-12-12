@@ -1,55 +1,47 @@
 {
- "start": "2026-12-12T03:50:16.182Z",
+ "start": "2026-12-12T13:46:03.758Z",
  "round": 1,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-12T04:14:01.822Z",
+   "at": "2026-12-12T13:50:47.970Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 11,
+   "fails": 9,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-12T04:18:09.279Z",
+   "at": "2026-12-12T13:54:43.637Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
    "round": 1,
    "reused": false,
    "stopHookActive": false
-  },
-  {
-   "at": "2026-12-12T04:23:30.854Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": false
   }
  ],
  "max": 3,
  "marker": {
   "page": ".taste-skill/portada/index.html",
-  "dir": "/home/user/LlegaPR",
-  "kind": "product",
-  "start": "2026-12-12T03:50:16.182Z",
-  "by": "start.mjs",
   "url": null,
   "root": ".taste-skill/portada",
+  "kind": "product",
   "category": "stand de reseñas de Google",
-  "primary": "Quiero el stand"
+  "primary": "Quiero el stand",
+  "rounds": 3,
+  "start": "2026-12-12T13:46:03.758Z",
+  "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "a34132f6722303ac:a6cb9749",
+ "roundKey": "3873dc118f198820:a6cb9749",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "c136e67302984bd7",
+ "fp": "93730055e88d071c",
  "page": ".taste-skill/portada/index.html",
  "found": {
   "fails": [
@@ -71,9 +63,25 @@
     ]
    },
    {
+    "check": "copy-headline",
+    "where": "h1#hero-h \"Tus clientes ya están contentos.\"",
+    "msg": "\"Tus clientes ya están contentos.\" does not name what is sold (stand de resenas de google, stand, resenas, google, from flags); only the line under it does",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "h1#hero-h \"Tus clientes ya están contentos.\""
+    ]
+   },
+   {
     "check": "copy-headings",
-    "where": "h2#momento-h \"Te dicen «qué bueno todo» y se van.\"",
-    "msg": "\"Te dicen «qué bueno todo» y se van.\" names no product, part, place or section (11 headings like it; at most one brand line per page) (and 10 more like it: \"Ponlo al lado de la regi\", \"Dilo al cobrar\", \"El cliente acerca el cel\", \"La frase para decir al c\", ...)",
+    "where": "h2#para-ti-h \"Es para ti si tus clientes pasan por un \"",
+    "msg": "\"Es para ti si tus clientes pasan por un counter\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Preguntas antes de pedir\", \"¿Hay mensualidad?\", \"¿Qué necesito para que f\", \"¿Funciona con todos los \", ...)",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
@@ -83,41 +91,14 @@
      "copy-headings"
     ],
     "wheres": [
-     "h2#momento-h \"Te dicen «qué bueno todo» y se van.\""
-    ]
-   },
-   {
-    "check": "section-gaps",
-    "where": "main#top > section.hero.hero--product / section#momento",
-    "msg": "117px between these sections, -68% against the median 366px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-gaps"
-    ],
-    "wheres": [
-     "main#top > section.hero.hero--product / section#momento"
+     "h2#para-ti-h \"Es para ti si tus clientes pasan por un \""
     ]
    }
   ],
   "warns": [
    {
     "check": "scroll-reveal",
-    "where": "section#frase > div.wrap > p.mo-wh__text \"«Si te gustó, acerca el celular aquí y d\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "scroll-reveal",
-    "where": "section#programado > div.wrap.grid > figure.foto.develop",
+    "where": "section#oferta > div.wrap.grid > figure.foto.develop",
     "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
@@ -127,9 +108,52 @@
     "from": "consistency"
    },
    {
+    "check": "scroll-reveal",
+    "where": "section#como \"La reseña se pide en el counter, no en l\"",
+    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#como > div.wrap.mo-ph \"La reseña se pide en el counter, no en l\"",
+    "msg": "held on screen for 2 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#como \"La reseña se pide en el counter, no en l\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.wrap.grid > div.span-5.stack-5 > div.precio > span.precio__num \"$37\"",
+    "msg": "figures in 2 sizes, 46, 72px (\"4 pasos\" at 46.1px, \"$37\" at 72px)",
+    "fix": "set the page's figures (stats, measures, prices) in one or two sizes",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "section-gaps",
-    "where": "section#comparar / section#garantia",
-    "msg": "270px between these sections, -34% against the median 411px of gaps at a change of ground",
+    "where": "main#top > section.hero.hero--photo / section#problema",
+    "msg": "117px between these sections, -55% against the median 258px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -138,8 +162,8 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#garantia / section#preguntas",
-    "msg": "uneven space at the edge of a band: 117px outside its edge, 309px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "where": "section#problema / section#como",
+    "msg": "379px between these sections, +47% against the median 258px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -148,8 +172,29 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#preguntas / footer#pedir",
-    "msg": "uneven space at the edge of a band: 294px outside its edge, 117px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "where": "section#como / section#oferta",
+    "msg": "149px between these sections, -42% against the median 258px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#garantia / section#para-ti",
+    "msg": "409px between these sections, +43% against the median 287px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#para-ti / section#preguntas",
+    "msg": "367px between these sections, +42% against the median 258px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -168,7 +213,7 @@
    },
    {
     "check": "links",
-    "where": "div.hero-text.hero__in > div.hero__head > div.btn-row > a.btn.btn--primary \"Quiero el stand\"",
+    "where": "div.hero-text > div.hero__text > div.btn-row > a.btn.btn--primary \"Quiero el stand\"",
     "msg": "\"Quiero el stand\" goes to #pedir, in the footer",
     "fix": "point every link at a real section, page or file",
     "widths": [
@@ -178,7 +223,17 @@
    },
    {
     "check": "links",
-    "where": "div.closing__cta.close--photo > div.section-head--split > div.btn-row > a.btn.btn--primary \"Quiero el stand\"",
+    "where": "div.wrap.grid > div.span-5.stack-5 > div.precio > a.btn.btn--primary \"Quiero el stand\"",
+    "msg": "\"Quiero el stand\" goes to #pedir, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.closing__cta > div.section-head--split > div.btn-row > a.btn.btn--primary \"Quiero el stand\"",
     "msg": "\"Quiero el stand\" goes to #pedir, the block it already sits in",
     "fix": "point every link at a real section, page or file",
     "widths": [
@@ -197,39 +252,9 @@
     "from": "consistency"
    },
    {
-    "check": "photo-set",
-    "where": "section#momento > div.wrap.grid > div.frame.frame--split > img.frame__img \"stand-google.webp\"",
-    "msg": "5 photographs in more than one look: lightness from 0.38 to 0.85; the odd one out is stand-google.webp",
-    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "nav-labels",
     "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"Reviews PR\"",
-    "msg": "\"Reviews PR\" opens a section headed \"Stand de reseñas para tu counter\"",
-    "fix": "name each nav link after the heading of the section it opens",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav-labels",
-    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-4:nth-of-type(1) \"Cómo se usa Un toque al pagar y se abre \"",
-    "msg": "\"Cómo se usa Un toque al pagar y se abre \" opens a section headed \"El stand en tu counter, en 3 pasos\"",
-    "fix": "name each nav link after the heading of the section it opens",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav-labels",
-    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Comparación\"",
-    "msg": "\"Comparación\" opens a section headed \"El stand y el QR gratis de Google\"",
+    "msg": "\"Reviews PR\" opens a section headed \"Tus clientes ya están contentos.\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -247,10 +272,10 @@
     "from": "consistency"
    },
    {
-    "check": "nav-current",
-    "where": "header.nav",
-    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
-    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "check": "grounds",
+    "where": "main#top > section.hero.hero--photo \"Tus clientes ya están contentos. Falta q\"",
+    "msg": "4 flat grounds across the page (#1b1b1b section, #f4efe6 section x5, #ffc400 section, #14110f footer): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
     "widths": [
      1440
     ],
@@ -268,18 +293,8 @@
    },
    {
     "check": "section-air",
-    "where": "section#cuenta / section#comparar",
-    "msg": "485px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
-    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-air",
-    "where": "section#cuenta \"Una cuenta para cambiar el enlace y ver \"",
-    "msg": "the content fills 51.4% of the section's height (463 of 900px): 55% or more (40% WARN) (SR-3)",
+    "where": "section#garantia \"14 días. Si no llega ni una reseña nueva\"",
+    "msg": "the content fills 54.5% of the section's height (491 of 900px): 55% or more (40% WARN) (SR-3)",
     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
     "widths": [
      1440
@@ -287,40 +302,30 @@
     "from": "consistency"
    },
    {
-    "check": "section-air",
-    "where": "section#garantia \"Garantía de 14 días Si en los 14 días de\"",
-    "msg": "the content fills 52.6% of the section's height (474 of 900px): 55% or more (40% WARN) (SR-3)",
-    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "check": "one-heading",
+    "where": "h2#como-h \"La reseña se pide en el counter, no en l\"",
+    "msg": "headings of two sections show whole on one screen at 10 of 163 scroll positions (6.1%; at scroll 1150, 1200, 1250, 1300px), here with \"4 pasos\": at most 3% on a desktop (it is in a scroll scene: told as a WARN) (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
     "widths": [
      1440
     ],
     "from": "consistency"
    },
    {
-    "check": "section-air",
-    "where": "section#preguntas \"Preguntas antes de pedir No lo compres s\"",
-    "msg": "the content fills 54.2% of the section's height (489 of 900px): 55% or more (40% WARN) (SR-3)",
-    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav",
-    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
-    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
-    "fix": "start the nav's first item and end its last on the content's two edges",
+    "check": "button-styles",
+    "where": "div.wrap.grid > div.span-5.stack-5 > div.precio > a.btn.btn--primary \"Quiero el stand\"",
+    "msg": "on the phone 2 buttons run the full width of their column, but  \"Quiero el stand\" is 177px of 342px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "no-visual",
-    "where": "section#comparar \"El stand y el QR gratis de Google\"",
-    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "check": "cta",
+    "where": "section#preguntas \"Preguntas antes de pedir\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
     "widths": [
      390
     ],
@@ -328,8 +333,8 @@
    },
    {
     "check": "section-gaps",
-    "where": "main#top > section.hero.hero--product / section#momento",
-    "msg": "118px between these sections, -43% against the median 206px",
+    "where": "section#preguntas / footer#pedir",
+    "msg": "uneven space at the edge of a band: 505px outside its edge, 94px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -338,8 +343,8 @@
    },
    {
     "check": "proximity",
-    "where": "section#comparar > div.wrap > div.grid > figure.foto.span-6 \"Qué cambia QR impreso El stand Abre tu p\"",
-    "msg": "stacked at this width, the visual starts 17px under the text and buttons above it (\"Qué cambia QR impreso El stand\"): it reads glued to them",
+    "where": "section#oferta > div.wrap.grid > figure.foto.develop \"Esto es todo lo que te llega El stand de\"",
+    "msg": "stacked at this width, the visual starts 14px under the text and buttons above it (\"Esto es todo lo que te llega E\"): it reads glued to them (inside a held section or scroll scene, whose motion --quick does not check)",
     "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
     "widths": [
      390
@@ -347,10 +352,20 @@
     "from": "consistency"
    },
    {
-    "check": "photo-set",
-    "where": "div.wrap > div.grid > figure.foto.span-6:nth-of-type(2) > img \"stand-qr.webp\"",
-    "msg": "6 photographs in more than one look: saturation from 0.06 to 0.41; the odd one out is stand-qr.webp",
-    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "check": "proximity",
+    "where": "section#para-ti > div.wrap.grid > figure.foto.span-6 \"Es para ti si tus clientes pasan por un \"",
+    "msg": "stacked at this width, the visual starts 16px under the text and buttons above it (\"Es para ti si tus clientes pas\"): it reads glued to them",
+    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#pedir \"Pon el stand en tu counter esta semana\"",
+    "msg": "45% of the section is empty: 464px of empty rows between its content, 15% beside content that covers under half the container, in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
     ],
@@ -359,7 +374,7 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 125,
+   "consistency": 117,
    "layout": 3
   }
  },
@@ -381,12 +396,29 @@
    "wheres": [
     "section#preguntas \"Preguntas antes de pedir\""
    ],
-   "reason": "the FAQ recipe has no visual; four questions and the 'no lo compres si' list are the content, a photo here would repeat one already used"
+   "reason": "the FAQ recipe has no visual; seven questions are the content, and every photo of the stand is already used once above"
+  },
+  {
+   "check": "copy-headline",
+   "where": "h1#hero-h \"Tus clientes ya están contentos.\"",
+   "msg": "\"Tus clientes ya están contentos.\" does not name what is sold (stand de resenas de google, stand, resenas, google, from flags); only the line under it does",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "h1#hero-h \"Tus clientes ya están contentos.\""
+   ],
+   "reason": "the owner chose this headline («Tus clientes ya están contentos.») as the hook; the lead right under it names the stand and Google, and the photograph shows it"
   },
   {
    "check": "copy-headings",
-   "where": "h2#momento-h \"Te dicen «qué bueno todo» y se van.\"",
-   "msg": "\"Te dicen «qué bueno todo» y se van.\" names no product, part, place or section (11 headings like it; at most one brand line per page) (and 10 more like it: \"Ponlo al lado de la regi\", \"Dilo al cobrar\", \"El cliente acerca el cel\", \"La frase para decir al c\", ...)",
+   "where": "h2#para-ti-h \"Es para ti si tus clientes pasan por un \"",
+   "msg": "\"Es para ti si tus clientes pasan por un counter\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Preguntas antes de pedir\", \"¿Hay mensualidad?\", \"¿Qué necesito para que f\", \"¿Funciona con todos los \", ...)",
    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
    "widths": [
     1440
@@ -396,28 +428,11 @@
     "copy-headings"
    ],
    "wheres": [
-    "h2#momento-h \"Te dicen «qué bueno todo» y se van.\""
+    "h2#para-ti-h \"Es para ti si tus clientes pasan por un \""
    ],
-   "reason": "Spanish line built on the customer's own words («qué bueno todo»); the section names the stand in its lead and rows, the checker reads heading nouns in English"
-  },
-  {
-   "check": "section-gaps",
-   "where": "main#top > section.hero.hero--product / section#momento",
-   "msg": "117px between these sections, -68% against the median 366px",
-   "fix": "use one gap between sections (all within 25% of each other)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-gaps"
-   ],
-   "wheres": [
-    "main#top > section.hero.hero--product / section#momento"
-   ],
-   "reason": "the dealt product hero runs its photograph edge to edge down to the fold, so the gap to the next section is only that section's own top padding"
+   "reason": "Spanish headings that name the counter, the business and the order (counter, negocio, pedir); the checker's noun list is English"
   }
  ],
- "warnCount": 25,
- "at": "2026-12-12T04:18:09.280Z"
+ "warnCount": 27,
+ "at": "2026-12-12T13:54:43.637Z"
 }

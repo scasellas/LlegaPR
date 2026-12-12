@@ -1,11 +1,11 @@
 {
  "page": ".taste-skill/portada/index.html",
- "dir": "/home/user/LlegaPR",
- "kind": "product",
- "start": "2026-12-12T03:50:16.182Z",
- "by": "start.mjs",
  "url": null,
  "root": ".taste-skill/portada",
+ "kind": "product",
  "category": "stand de reseñas de Google",
- "primary": "Quiero el stand"
+ "primary": "Quiero el stand",
+ "rounds": 3,
+ "start": "2026-12-12T13:46:03.758Z",
+ "by": "gate.mjs --start"
 }

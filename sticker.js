@@ -37,8 +37,7 @@ const PREGUNTAS = [
 const OFERTA = [
   ['El stand de reseñas', 'Chip para acercar el celular y código QR, en una pieza firme que se para sola en el counter.'],
   ['Programado con tu negocio', 'Al pedir escoges tu negocio en la lista de Google. Lo sacas del paquete y ya funciona.'],
-  ['Tu cuenta, sin mensualidad', 'Cambia adónde lleva el stand cuando quieras: otro negocio de Google, Facebook, Yelp o Tripadvisor.'],
-  ['Cuántas veces lo usan', 'Hoy, en 7 días y en 30 días, en tu cuenta. Así ves si tu equipo está pidiendo la reseña.'],
+  ['Tu cuenta, sin mensualidad', 'Cambia adónde lleva el stand y mira cuántas veces lo usan: hoy, en 7 días y en 30 días.'],
   ['Garantía de 14 días', 'Si no llega ni una reseña nueva, te devolvemos lo que pagaste por el producto.'],
 ];
 
@@ -100,7 +99,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="/assets/moments/photo-chapters/moment.js">
 <link rel="modulepreload" href="/assets/moments/picture-develops/moment.js">
 <style>
 /* el logo: el pin y ReviewsPR, con PR en Instrument Serif */
@@ -113,26 +112,24 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 /* las fotos de las secciones */
 .foto { margin: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
 .foto > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-#como .foto { aspect-ratio: 16 / 9; }
 #oferta .develop { height: min(560px, var(--ly-fit, 560px)); }
 #garantia .foto, #para-ti .foto { aspect-ratio: 4 / 3; }
+#problema .frame { aspect-ratio: auto; }
+/* 4 pasos contra 1 toque, en la letra de la marca */
+.rows--grande .rows__value { font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1; align-self: center; }
+.rows--grande li:first-child .rows__value { color: var(--muted); text-decoration: line-through; text-decoration-thickness: .08em; }
 /* la oferta: cada parte con su marca, y el precio debajo */
-.oferta > li .rows__name::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--p-accent); margin-right: var(--s-3); vertical-align: .1em; }
 .precio { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
-.precio__num { font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1; }
+.precio__num { font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; }
 .pd { max-width: 60ch; color: var(--p-inv-muted); }
-#frase .btn-row { margin-top: var(--s-6); }
 @media (min-width: 1024px) { .faq--dos { columns: 2; column-gap: var(--gutter); } .faq--dos .faq__item { break-inside: avoid; } }
-@media (max-width: 639px) {
-  /* el hero cabe en la primera pantalla: la foto llena lo que queda */
-  .hero--product .hero__stage { aspect-ratio: auto; flex: 1 1 auto; min-height: 240px; }
-}
+
 </style>
 </head>
 <body>
 <!-- type: product (site-kind other). Página de venta: gancho, problema, cómo funciona, la oferta con
      el precio, la garantía, para quién es, preguntas y cierre con P.D. Un solo botón: Quiero el stand.
-     moments: word-highlight (#frase), picture-develops (#oferta) -->
+     deal: hero photo (data-calm right), moments photo-chapters (#como) y picture-develops (#oferta) -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Ir al contenido</a>
@@ -144,17 +141,14 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 </header>
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <h1 id="hero-h">Tus clientes ya están contentos. Falta que lo digan en Google.</h1>
-          <p class="hero__lead">El stand de reseñas para tu counter: al pagar, el cliente acerca el celular y se le abre tu página para dejarte la reseña. Sin app, sin buscarte, sin «después lo hago».</p>
-        </div>
-        <div class="btn-row"><a class="btn btn--primary" href="${destino}">Quiero el stand${FLECHA}</a><p class="t-small confianza">Llega programado con tu negocio · Garantía de 14 días</p></div>
-      </div>
-      <div class="hero__stage">
-        <img src="/img/stand-registradora.webp" alt="El stand de reseñas, blanco con el logo de Google, el chip y el código QR, junto a la registradora de una cafetería" width="2000" height="1060" style="--ly-pos: 30% 62%" fetchpriority="high" data-source="client" data-subject="el stand">
+  <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
+    <img class="hero__bg" src="/img/hero-registradora.webp" alt="El stand de reseñas, blanco con el logo de Google, el chip y el código QR, sobre el counter al lado de la registradora" width="2400" height="1695" style="--ly-pos: 30% 55%; --ly-pos-phone: 32% 50%" fetchpriority="high" data-source="client" data-subject="el stand">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Tus clientes ya están contentos.</h1>
+        <p class="hero__lead">Falta que lo digan en Google. El stand de reseñas para tu counter: al pagar, el cliente acerca el celular y se le abre tu página para dejarte la reseña. Sin app, sin buscarte, sin «después lo hago».</p>
+        <div class="btn-row"><a class="btn btn--primary" href="${destino}">Quiero el stand${FLECHA}</a></div>
+        <p class="t-small confianza">Llega programado con tu negocio · Garantía de 14 días</p>
       </div>
     </div></div>
   </section>
@@ -164,41 +158,41 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
       <div class="span-5 stack-5">
         <h2 id="problema-h">Te dicen «qué bueno todo»… y se van sin dejar la reseña.</h2>
         <p class="t-lead">No es que no quieran. Es que en la casa son cuatro pasos, y para entonces ya se les olvidó. Y cada reseña cuenta: según Google, más reseñas y buenas notas ayudan a que tu negocio salga más arriba cuando alguien busca cerca.</p>
-        <ul class="rows">
+        <ul class="rows rows--grande">
           <li><span class="rows__name">En la casa, más tarde</span><p>Abrir Google, buscar tu negocio, encontrar las reseñas y tocar «Escribir reseña»</p><span class="rows__value">4 pasos</span></li>
           <li><span class="rows__name">En el counter, al pagar</span><p>Acercar el celular al stand</p><span class="rows__value">1 toque</span></li>
         </ul>
       </div>
       <div class="frame frame--split frame--photo span-6 start-7">
-        <img class="frame__img" src="/img/stand-google.webp" alt="De cerca: Google Reviews y cinco estrellas en el stand, con la frase Please leave us a review" width="1200" height="900" loading="lazy" data-source="client" data-subject="el stand de cerca">
+        <img class="frame__img" src="/img/stand-dos.webp" alt="El stand de reseñas de pie, con el logo de Google, el dibujo del celular y el código QR" width="900" height="1366" loading="lazy" data-source="client" data-subject="el stand de frente">
       </div>
     </div>
   </section>
 
-  <section class="section" id="como" aria-labelledby="como-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="como-h">La reseña se pide en el counter, no en la casa</h2></div>
-      <ol class="grid pasos" style="list-style:none;padding:0;margin:0 0 var(--s-7)">
-        <li class="span-4 stack-2"><span class="step-num">1</span><h3 class="t-card">Pones el stand al lado de la registradora</h3><p>De frente al cliente, donde cobras. Llega programado: no configuras nada.</p></li>
-        <li class="span-4 stack-2"><span class="step-num">2</span><h3 class="t-card">Al cobrar, dices una frase</h3><p>«Si te gustó, acerca el celular aquí y déjanos una reseña.» La dices tú o quien esté cobrando.</p></li>
-        <li class="span-4 stack-2"><span class="step-num">3</span><h3 class="t-card">El cliente acerca el celular</h3><p>Se abre tu página de reseñas al instante, sin app. Si su celular no tiene chip, escanea el QR.</p></li>
+  <section class="section" id="como" data-moment="photo-chapters" aria-labelledby="como-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="como-h">La reseña se pide en el counter, no en la casa</h2><p>Tres pasos, y el único que haces tú es decir una frase.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="/img/stand-escritorio.webp" alt="Dos stands de reseñas sobre un mostrador, al lado de una computadora" width="1200" height="900" loading="lazy"></figure>
+          <h3>Lo pones donde cobras</h3>
+          <p>De frente al cliente, al lado de la registradora. Llega programado con tu negocio: no configuras nada.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="/img/paso-mesa.webp" alt="El stand de reseñas sobre una mesa de madera en la terraza de un restaurante" width="1400" height="924" loading="lazy"></figure>
+          <h3>Al cobrar, dices una frase</h3>
+          <p>«Si te gustó, acerca el celular aquí y déjanos una reseña.» La dices tú o quien esté cobrando.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="/img/paso-toque.webp" alt="De cerca: el dibujo del celular sobre el chip, las palabras Tap or Scan y el código QR del stand" width="2000" height="1152" loading="lazy"></figure>
+          <h3>El cliente acerca el celular</h3>
+          <p>Se abre tu página de reseñas al instante, sin app. Si su celular no tiene chip, escanea el QR.</p>
+        </li>
       </ol>
-      <div class="grid">
-        <figure class="foto span-6"><img src="/img/stand-toque.webp" alt="El dibujo de una mano con un celular sobre el chip, y las palabras Tap or Scan" width="960" height="720" loading="lazy" data-source="client" data-subject="el chip del stand"></figure>
-        <figure class="foto span-6"><img src="/img/stand-qr.webp" alt="El código QR impreso en la esquina de abajo del stand" width="960" height="720" loading="lazy" data-source="client" data-subject="el QR del stand"></figure>
-      </div>
     </div>
   </section>
 
-  <section class="section statement" id="frase" data-moment="word-highlight" aria-labelledby="frase-h">
-    <div class="wrap">
-      <h2 class="t-label" id="frase-h">Lo único que haces tú</h2>
-      <p class="mo-wh__text">«Si te gustó, acerca el celular aquí y déjanos una reseña.» Una frase al cobrar. El stand hace el resto y la reseña llega a <strong>Google</strong>.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="${destino}">Quiero el stand${FLECHA}</a></div>
-    </div>
-  </section>
-
-  <section class="section" id="oferta" aria-labelledby="oferta-h">
+  <section class="section" id="oferta" style="--hm: 2" aria-labelledby="oferta-h">
     <div class="wrap grid">
       <div class="span-5 stack-5">
         <h2 id="oferta-h">Esto es todo lo que te llega</h2>
@@ -236,13 +230,13 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
         <ul class="rows">
           ${NEGOCIOS.map(([n, d]) => `<li><span class="rows__name">${n}</span><p>${d}</p></li>`).join('\n          ')}
         </ul>
-        <p class="muted">No es para ti si tu negocio no tiene perfil en Google, o si tus clientes nunca pasan por donde cobras.</p>
+        <p>No es para ti si tu negocio no tiene perfil en Google, o si tus clientes nunca pasan por donde cobras.</p>
       </div>
       <figure class="foto span-6 start-7"><img src="/img/stand-base.webp" alt="La base doblada del stand, de lado, sobre una mesa" width="900" height="540" loading="lazy" data-source="client" data-subject="la base del stand"></figure>
     </div>
   </section>
 
-  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+  <section class="section" id="preguntas" style="--hm: 2" aria-labelledby="preguntas-h">
     <div class="wrap">
       <div class="section-head"><h2 id="preguntas-h">Preguntas antes de pedir</h2></div>
       <div class="faq faq--dos">
