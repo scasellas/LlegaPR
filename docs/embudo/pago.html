@@ -25,7 +25,10 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; align-items: start; }
 .tarjeta-falsa { border: 1px dashed #CFC6B8; border-radius: .7rem; padding: 1rem; color: var(--gris); font-size: .9rem; background: #FBF8F3; }
 
-.bump { border: 2px dashed var(--flamboyan); background: #FFF6F2; border-radius: 1.25rem; padding: 1.1rem 1.2rem; display: grid; grid-template-columns: auto 1fr; gap: .9rem; cursor: pointer; }
+.bump { border: 2px dashed var(--flamboyan); background: #FFF6F2; border-radius: 1.25rem; padding: 1.1rem 1.2rem; display: grid; grid-template-columns: auto minmax(0, 1fr) 9.5rem; gap: .9rem 1.1rem; cursor: pointer; align-items: start; }
+.bump img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 44% 55%; border-radius: .9rem; transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.bump:hover img { transform: scale(1.03); }
+@media (max-width: 520px) { .bump { grid-template-columns: auto minmax(0, 1fr); } .bump img { grid-column: 1 / -1; aspect-ratio: 16 / 10; } }
 .bump input { width: 1.5rem; height: 1.5rem; margin: .15rem 0 0; accent-color: var(--flamboyan); cursor: pointer; }
 .bump .t { display: block; font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; }
 .bump .t b { color: var(--flamboyan); }
@@ -94,6 +97,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
           <span class="t">Sí, añade el stand de counter por <b>+$37</b></span>
           <p>Un stand para el counter, con el mismo chip y además un código QR para los teléfonos que no leen con solo acercarlos. Llega en el mismo paquete y con el mismo enlace. Entra en la garantía de 14 días.</p>
         </span>
+        <img src="img/stand-counter.webp" width="800" height="624" alt="El stand de counter, blanco con el logo de Google, junto a la registradora de una cafetería." loading="lazy">
       </label>
 
       <fieldset>
