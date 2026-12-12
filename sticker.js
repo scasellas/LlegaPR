@@ -129,6 +129,11 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 .pedido__cab span { display: flex; justify-content: space-between; gap: var(--s-4); color: var(--muted); }
 .pedido__cab span b { color: var(--ink); }
 .pedido__nota { margin: 0; color: var(--muted); }
+.pedido__garantia { margin: 0; color: var(--ink); font-weight: 500; }
+.pedido .btn--ancho { width: 100%; justify-content: center; }
+.despues { margin-top: var(--s-2); }
+.despues .rows__name { color: var(--ink); font-weight: 600; }
+#form-pedido { scroll-margin-top: calc(var(--nav-h, 72px) + var(--s-4)); }
 .buscador { position: relative; }
 .buscador__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
 .buscador__lista[hidden] { display: none; }
@@ -151,7 +156,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
     <a class="skip-link" href="#top">Ir al contenido</a>
     <a class="nav__logo" href="#top" aria-label="ReviewsPR, inicio">${PIN}Reviews<em>PR</em></a>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#pedir">Quiero el stand</a>
+      <a class="btn btn--primary" href="#form-pedido">Quiero el stand</a>
     </div>
   </div>
 </header>
@@ -163,7 +168,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
       <div class="hero__text">
         <h1 id="hero-h">Tus clientes ya están contentos.</h1>
         <p class="hero__lead">Falta que lo digan en Google. Con este stand de reseñas en tu counter, el cliente acerca el celular al pagar y le sale tu página para dejarte la reseña. Sin app. Sin buscarte. Sin «después lo hago».</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#pedir">Quiero el stand${FLECHA}</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="#form-pedido">Quiero el stand${FLECHA}</a></div>
         <p class="t-small confianza">Llega programado · Garantía de 14 días · Sin mensualidad</p>
       </div>
     </div></div>
@@ -217,7 +222,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
         </ul>
         <div class="precio">
           <span class="precio__num">$${PRECIO_STAND}</span>
-          <a class="btn btn--primary" href="#pedir">Quiero el stand${FLECHA}</a>
+          <a class="btn btn--primary" href="#form-pedido">Quiero el stand${FLECHA}</a>
         </div>
         <p class="t-small confianza">Sin mensualidad · Sale el próximo día laborable</p>
       </div>
@@ -267,8 +272,13 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
     <div class="closing__cta">
       <div class="grid pago">
         <div class="span-6 stack-4"><h2 id="close-h">Ponlo en tu counter esta semana</h2><p class="t-lead">El stand programado, tu cuenta sin mensualidad y 14 días de garantía. Por $${PRECIO_STAND}.</p>
-          <p class="pd">P.D. Cada cliente que se va contento sin dejar la reseña es una reseña que no vuelve. Con el stand se la pides en el mejor momento: cuando acaba de pagar, contento. Y si en 14 días no llega ni una, te devolvemos lo que pagaste (no el envío ni el IVU).</p></div>
-        <!-- El pedido, paso 1: el negocio (buscado en Google por /api/negocios) y quién pide. «Seguir al pago» manda
+          <ol class="rows despues" aria-label="Lo que pasa cuando pides">
+            <li><span class="rows__name">Hoy</span><p>Escoges tu negocio y pagas. Te llega el recibo por email.</p></li>
+            <li><span class="rows__name">El próximo día laborable</span><p>Sale tu stand, ya programado con tu página de reseñas.</p></li>
+            <li><span class="rows__name">En 1 a 2 semanas</span><p>Llega por correo. Lo pones donde cobras y empiezas a pedir la reseña.</p></li>
+          </ol>
+          <p class="pd">P.D. Cada cliente contento que se va sin dejar la reseña es una reseña perdida. Y si en 14 días no llega ni una, te devolvemos lo que pagaste (no el envío ni el IVU).</p></div>
+        <!-- El pedido, paso 1: el negocio (buscado en Google por /api/negocios) y quién pide. «Pedir mi stand» manda
              estos datos en la URL a la página de pago de HighLevel (PEDIDO_STICKER), que trae la dirección y la tarjeta.
              Sin PEDIDO_STICKER es una demo: revisa los campos y no envía nada. -->
         <form class="form span-6 pedido" id="form-pedido" ${demo ? 'data-demo' : `action="${destino}"`} method="get" data-fix="Revisa {n} campos." novalidate aria-labelledby="pedido-t">
@@ -279,18 +289,17 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
             <ul class="buscador__lista" id="p-lista" role="listbox" aria-label="Negocios en Google" hidden></ul>
             <p class="t-small buscador__ok" id="p-negocio-ok" aria-live="polite"></p>
             <p class="field__error" id="p-negocio-err" hidden>Escribe el nombre de tu negocio.</p></div>
-          <div class="field"><label for="p-nombre">Nombre</label>
-            <input id="p-nombre" name="first_name" type="text" autocomplete="given-name" required aria-describedby="p-nombre-err">
-            <p class="field__error" id="p-nombre-err" hidden>Escribe tu nombre.</p></div>
-          <div class="field"><label for="p-apellido">Apellido</label>
-            <input id="p-apellido" name="last_name" type="text" autocomplete="family-name" required aria-describedby="p-apellido-err">
-            <p class="field__error" id="p-apellido-err" hidden>Escribe tu apellido.</p></div>
-          <div class="field field--full"><label for="p-email">Email</label>
+          <div class="field"><label for="p-nombre">Tu nombre y apellido</label>
+            <input id="p-nombre" type="text" autocomplete="name" required pattern=".*\\S\\s+\\S.*" aria-describedby="p-nombre-err">
+            <input type="hidden" name="first_name" id="p-first"><input type="hidden" name="last_name" id="p-last">
+            <p class="field__error" id="p-nombre-err" hidden>Escribe tu nombre y tu apellido.</p></div>
+          <div class="field"><label for="p-email">Email</label>
             <input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="p-email-err">
             <p class="field__error" id="p-email-err" hidden>Escribe un email con @, como tu@negocio.com.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Seguir al pago${FLECHA}</button>${avisoDemo}</div>
+          <div class="btn-row"><button class="btn btn--primary btn--ancho" type="submit">Pedir mi stand por $${PRECIO_STAND}${FLECHA}</button>${avisoDemo}</div>
+          <p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad · Sale el próximo día laborable</p>
           <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small pedido__nota">En el pago pones la dirección y la tarjeta; ahí se suman el envío y el IVU. Te escribimos por email sobre tu orden. Nada de textos.</p>
+          <p class="t-small pedido__nota">En el siguiente paso pones la dirección y la tarjeta; ahí se suman el envío y el IVU. Te escribimos por email sobre tu orden, nunca por texto.</p>
         </form>
       </div>
     </div>
@@ -304,7 +313,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 </footer>
 
 <nav class="actionbar" aria-label="Pedido">
-  <a class="btn btn--primary" href="#pedir">Quiero el stand</a>
+  <a class="btn btn--primary" href="#form-pedido">Pedir mi stand por $${PRECIO_STAND}</a>
 </nav>
 
 <script type="module" src="/assets/system.js"></script>
@@ -348,7 +357,18 @@ q.addEventListener('input', () => {
   }, 250);
 });
 q.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+const nombre = document.getElementById('p-nombre');
+const partir = () => {
+  const p = nombre.value.trim().split(/\\s+/);
+  document.getElementById('p-first').value = p.shift() || '';
+  document.getElementById('p-last').value = p.join(' ');
+};
+nombre.addEventListener('input', partir);
+document.querySelectorAll('a[href="#form-pedido"]').forEach((a) => a.addEventListener('click', () => {
+  setTimeout(() => q.focus({ preventScroll: true }), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600);
+}));
 form.addEventListener('submit', (e) => {
+  partir();
   if (e.defaultPrevented || !form.hasAttribute('data-demo')) return;
   e.preventDefault();
   form.querySelector('[data-form-status]').textContent = 'Demo: no se envió nada. Cuando el pago esté conectado, este botón te lleva a poner la dirección y la tarjeta.';
