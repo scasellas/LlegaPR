@@ -47,6 +47,10 @@
 .downsell { display: none; margin-top: 2rem; border: 2px dashed var(--flamboyan); background: #FFF6F2; border-radius: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
 .downsell.visible { display: grid; }
 .downsell b.p { font-size: 2.5rem; font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; }
+.tres { display: flex; gap: .9rem; margin-top: 1.5rem; }
+.tres img { width: clamp(4rem, 9vw, 5.5rem); height: auto; border-radius: 50%; box-shadow: 0 10px 20px -10px rgba(0,0,0,.6); transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.tres img:nth-child(2) { transform: rotate(14deg); } .tres img:nth-child(3) { transform: rotate(-10deg); }
+.tres:hover img { transform: translateY(-2px) rotate(0); }
 @media (max-width: 780px) { .antes, .oferta, .downsell { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -84,7 +88,8 @@
     <div>
       <span class="mono" style="color:var(--sol)">Oferta única · solo en esta página</span>
       <h2 style="margin-top:.75rem">Paquete Mesas: 3 stickers más <em class="s">en el mismo paquete.</em></h2>
-      <p class="gris" style="margin-top:1rem;font-size:1.0625rem">Tres stickers iguales al tuyo: redondos, de 3 cm, con chip y programados con tu mismo enlace.</p>
+      <p class="gris" style="margin-top:1rem;font-size:1.0625rem">Tres stickers iguales al tuyo: redondos, de unos 3 cm, con la G de Google y chip, programados con tu mismo enlace.</p>
+      <div class="tres" aria-hidden="true"><img src="img/sticker.webp" alt="" width="300" height="300"><img src="img/sticker.webp" alt="" width="300" height="300"><img src="img/sticker.webp" alt="" width="300" height="300"></div>
       <ul class="lista">
         <li>Uno en cada mesa, silla o lugar de espera que más se usa</li>
         <li>Se pegan solos; el cliente los toca sin levantarse</li>

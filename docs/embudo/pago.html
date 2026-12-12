@@ -43,6 +43,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 .total b { font-size: 2.6rem; font-weight: 800; font-stretch: 78%; letter-spacing: -.04em; }
 .prod { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: center; }
 .mini { width: 4.5rem; height: 4.5rem; border-radius: 1rem; background: var(--sol); display: grid; place-items: center; }
+.mini img { width: 72%; height: auto; border-radius: 50%; box-shadow: 0 2px 6px rgba(20,17,15,.25); }
 .mini i { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--papel); box-shadow: 0 2px 6px rgba(20,17,15,.2); display: grid; place-items: center; }
 .prod p { font-size: .9rem; color: var(--gris); }
 .prod b { display: block; font-size: 1.05rem; color: var(--tinta); }
@@ -112,8 +113,8 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
     <aside class="resumen" aria-label="Resumen del pedido">
       <div class="tarjeta">
         <div class="prod">
-          <div class="mini" aria-hidden="true"><i><svg viewBox="0 0 24 30" aria-hidden="true" style="width:42%;height:auto"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg></i></div>
-          <p><b>Sticker de Reseñas ReviewsPR</b>Redondo, 3 cm, con chip. Programado con tu enlace de Google.</p>
+          <div class="mini" aria-hidden="true"><img src="img/sticker.webp" alt="" width="300" height="300"></div>
+          <p><b>Sticker de Reseñas ReviewsPR</b>Redondo, de unos 3 cm, con la G de Google y chip. Programado con tu enlace.</p>
         </div>
         <div style="margin-top:1rem">
           <div class="linea"><span>Sticker de reseñas</span><span>$27</span></div>

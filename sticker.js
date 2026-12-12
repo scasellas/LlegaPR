@@ -1,3 +1,4 @@
+import { FOTO_STICKER } from './sticker-foto.js';
 // ReviewsPR: página del embudo B (reviewspr.com/sticker). La oferta de entrada es el
 // Sticker de Reseñas a $27 con envío incluido; al pagar se puede añadir el stand de counter ($37).
 // Es una prueba contra la portada (embudo A, stand a $57). Ver docs/embudo-ghl.md, «Embudo B».
@@ -12,6 +13,7 @@ export const PRECIO_STAND_ANADIDO = 37;
 const PREGUNTAS = [
   ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el sticker no tiene adónde llevar a tu cliente.'],
   ['¿Todos los celulares lo leen?', 'El sticker se lee acercando el celular: los iPhone desde el XR y casi todos los Android con NFC, sin app. Los celulares más viejos no lo leen. Si quieres que también lo escaneen con la cámara, al pagar puedes añadir el stand de counter, que trae código QR.'],
+  ['¿Qué dice el sticker?', 'Nada: es la G de Google, redonda y de unos 3 cm. Por eso lo señalas al cobrar con la frase, para que el cliente sepa que se toca con el celular.'],
   ['¿Dónde lo pego?', 'Al lado de donde cobras: junto a la registradora o al lector de tarjetas, de frente al cliente. Pega en superficies lisas. No lo pegues sobre metal: el metal no deja leer el chip.'],
   ['¿Cuándo llega?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
   ['¿Hay mensualidad?', `No. Son $${PRECIO_STICKER}, una sola vez, con envío incluido (más IVU).`],
@@ -116,10 +118,8 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .terminal .pant { background: #DDEFE3; border-radius: 2cqi; height: 17cqi; display: grid; place-items: center; font: 700 4.2cqi/1 var(--titular); color: #1F6B3E; letter-spacing: -.02em; }
 .terminal .teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqi; align-content: start; }
 .terminal .teclas i { aspect-ratio: 1.4; border-radius: 1.4cqi; background: #3B3530; }
-.sticker { position: absolute; left: 13cqi; top: 72cqi; width: 32cqi; aspect-ratio: 1; border-radius: 50%; background: var(--papel); box-shadow: 0 .6cqi 0 #E7E1D6, 0 3cqi 5cqi -2cqi rgba(20,17,15,.35); display: grid; place-items: center; align-content: center; gap: 1.2cqi; text-align: center; z-index: 1; }
-.sticker svg { width: 9cqi; height: auto; }
-.sticker span { font: 800 4.3cqi/1 var(--titular); font-stretch: 80%; letter-spacing: -.02em; }
-.sticker small { color: var(--flamboyan); font-size: 3.4cqi; letter-spacing: .1em; }
+.sticker { position: absolute; left: 13cqi; top: 72cqi; width: 32cqi; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 .6cqi 0 #DCD6CB, 0 3cqi 5cqi -2cqi rgba(20,17,15,.4); z-index: 1; }
+.sticker img, .d-sticker img { display: block; width: 100%; height: 100%; border-radius: 50%; }
 .onda { position: absolute; left: 29cqi; top: 88cqi; width: 32cqi; aspect-ratio: 1; margin: -16cqi 0 0 -16cqi; border-radius: 50%; border: .9cqi solid var(--flamboyan); opacity: 0; z-index: 1; }
 .tel { position: absolute; left: 50cqi; top: 22cqi; width: 40cqi; aspect-ratio: 9 / 18.5; background: var(--tinta); border-radius: 6.5cqi; padding: 1.8cqi; transform: translate(42cqi, 70cqi) rotate(24deg); box-shadow: -2cqi 5cqi 8cqi -2cqi rgba(20,17,15,.5); z-index: 3; }
 .tel .pantalla { position: relative; height: 100%; border-radius: 5cqi; background: #1E1A17; overflow: hidden; }
@@ -175,7 +175,7 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .pasos h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); display: flex; gap: .7rem; align-items: center; }
 .pasos p { color: var(--gris); max-width: 24rem; }
 .d-sticker { width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--papel); box-shadow: 0 0 0 1px var(--linea), 0 14px 24px -14px rgba(20,17,15,.5); display: grid; place-items: center; }
-.d-sticker svg { width: 34%; height: auto; }
+
 .d-mano { position: absolute; right: 16%; bottom: 14%; width: 22%; aspect-ratio: 1; border: 3px dashed var(--flamboyan); border-radius: 50%; }
 .d-globo { max-width: 78%; background: var(--sal); color: var(--tinta); font: 700 clamp(1rem, 1.6vw, 1.25rem)/1.2 var(--titular); letter-spacing: -.01em; padding: 1rem 1.2rem; border-radius: 1.2rem 1.2rem 1.2rem .25rem; }
 .d-tel { width: 30%; aspect-ratio: 9 / 17; background: var(--tinta); border-radius: 14% / 8%; padding: 4%; transform: rotate(-6deg); box-shadow: 0 18px 30px -16px rgba(20,17,15,.6); }
@@ -299,10 +299,10 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         </div>
       </div>
       <figure class="escena" id="escena" role="img" aria-label="Ilustración: un cliente acerca su celular al sticker en el counter y se abre la página para escribir una reseña.">
-        <span class="marca-ilus">Ilustración · el sticker real es blanco, de 3 cm, con el logo de Google</span>
+        <span class="marca-ilus">Ilustración · el sticker es la foto real, de unos 3 cm</span>
         <div class="terminal" aria-hidden="true"><div class="pant">Aprobado ✓</div><div class="teclas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <span class="onda" aria-hidden="true"></span><span class="onda dos" aria-hidden="true"></span>
-        <div class="sticker" aria-hidden="true">${PIN('#14110F', '#FF4A1C')}<span>Toca aquí</span><small>★★★★★</small></div>
+        <div class="sticker" aria-hidden="true"><img src="${FOTO_STICKER}" alt="" width="300" height="300"></div>
         <div class="tel" aria-hidden="true"><div class="pantalla"><span class="isla"></span>
           <div class="hoja">
             <div class="neg"><i></i><div><b>Tu negocio</b><span>Escribe una reseña</span></div></div>
@@ -334,7 +334,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         <p class="bajada">El sticker hace la parte difícil: llevar a tu cliente directo a escribir la reseña. Tú pones la frase.</p>
       </div>
       <ol class="pasos">
-        <li><div class="dibujo" aria-hidden="true"><div class="d-sticker">${PIN('#14110F', '#FF4A1C')}</div></div><h3><span class="n">1</span>Lo pegas donde cobras.</h3><p>Junto a la registradora o al lector de tarjetas, de frente al cliente.</p></li>
+        <li><div class="dibujo" aria-hidden="true"><div class="d-sticker"><img src="${FOTO_STICKER}" alt="" width="300" height="300" loading="lazy"></div></div><h3><span class="n">1</span>Lo pegas donde cobras.</h3><p>Junto a la registradora o al lector de tarjetas, de frente al cliente.</p></li>
         <li><div class="dibujo" aria-hidden="true"><div class="d-globo">«Si te gustó, acerca el celular aquí.»</div></div><h3><span class="n">2</span>Lo señalas al cobrar.</h3><p>Una frase, a todos por igual. Tú o quien cobre.</p></li>
         <li><div class="dibujo" aria-hidden="true"><div class="d-tel"><div><div class="estr"><i></i><i></i><i></i><i></i><i></i></div><b>Escribe una reseña</b></div></div></div><h3><span class="n">3</span>El cliente acerca el celular.</h3><p>Se abre tu página de reseñas en Google. Sin app, sin buscar tu negocio.</p></li>
       </ol>
