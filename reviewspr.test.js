@@ -113,8 +113,10 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   const portada = await inicio.text();
   // La portada es el embudo B (sticker $27) y se puede indexar; /sticker no.
   assert.match(portada, /Quiero el stand/);
-  // Un solo precio en la portada, arriba; el costo del envío sale en el pago.
-  assert.deepEqual(portada.match(/\$\d[\d.]*/g), ['$37']);
+  // El único precio en la portada es el del stand (puede repetirse en la oferta y el cierre);
+  // el envío y el sticker añadido salen en el pago.
+  const precios = portada.match(/\$\d+(?:\.\d+)?/g);
+  assert.ok(precios.length >= 1 && precios.every((p) => p === '$37'), precios.join(' '));
   assert.doesNotMatch(portada, /noindex/);
   assert.match(await (await visitar(DB, '/sticker')).text(), /noindex/);
   const stand = await visitar(DB, '/stand');
@@ -188,7 +190,8 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   const sticker = await visitar(DB, '/sticker');
   assert.equal(sticker.status, 200);
   const textoSticker = await sticker.text();
-  assert.deepEqual(textoSticker.match(/\$\d[\d.]*/g), ['$37']);
+  // /sticker es la misma página: solo el precio del stand, sin envío ni sticker añadido.
+  assert.ok(textoSticker.match(/\$\d+(?:\.\d+)?/g).every((p) => p === '$37'));
   assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
   assert.match(textoSticker, /el botón todavía no lleva al pago/);
   assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);

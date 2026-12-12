@@ -58,3 +58,26 @@ The full redesign and rewrite of `/` (`sticker.js`). It follows the design-taste
   - no-visual en #preguntas: la receta de preguntas no lleva foto, y otra foto repetiría una ya usada.
   - section-gaps entre el hero y #momento: la foto del hero llega hasta el borde de la pantalla, así que el espacio es solo el padding de arriba de la sección siguiente.
 - Cambios de esta ronda: #garantia en amarillo sol con foto de la esquina; la comparación en subgrid de 6 columnas con la foto de la base; las filas con el detalle en `<p>`; el hero sin botón secundario y con el aviso de demo solo en el cierre; en el celular la foto del hero llena lo que queda de la primera pantalla.
+
+## Versión página de venta (Brunson + Hormozi)
+
+Pedido del dueño: que sea una página de venta, sin complicarla, sin «$37, una sola vez» y sin
+líneas de «Google no permite…».
+
+- Orden (Brunson): gancho, problema, cómo funciona, la oferta con todo lo que llega, el precio,
+  la garantía, para quién es, preguntas, cierre con P.D. Un solo botón («Quiero el stand») repetido
+  en el header, el hero, a mitad de página, en la oferta, en el cierre y en la barra del celular.
+  Sin menú: solo el logo y el botón.
+- Oferta (Hormozi, ecuación de valor): resultado (reseñas en Google), confianza (garantía de 14 días
+  y «lo que te llegó, te lo quedas»), rapidez (sale el próximo día laborable, llega programado) y
+  esfuerzo (una frase al cobrar, un toque, sin app). Lista de lo que llega sin «valorado en»: no
+  inventamos precios de referencia.
+- Dato con fuente: «más reseñas y buenas notas ayudan a que tu negocio salga más arriba» viene de
+  la ayuda de Google Business Profile, «Tips to improve your local ranking on Google»
+  (support.google.com/business/answer/7091), que dice que más reseñas y notas positivas pueden
+  ayudar al ranking local.
+- El precio ($37) sale en la oferta y en el cierre; el envío y el sticker añadido siguen solo en el
+  pago. La prueba ahora pide que todo precio de la portada sea $37.
+- Fuera: la tabla de comparación (queda como pregunta), la sección de la cuenta (queda en la oferta),
+  las líneas sobre reglas de Google, «una sola vez».
+- La garantía mantiene la frase completa con lo que no se devuelve (envío e IVU).
