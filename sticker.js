@@ -20,6 +20,7 @@ const PREGUNTAS = [
   ['¿Y si no me llega ninguna reseña?', 'Contestas el email de tu orden antes de que pasen 30 días desde que te llegó. Miramos tu perfil de Google y, si en los 14 días no llegó ni una reseña nueva, te devolvemos lo que pagaste por los productos de esa orden. El envío y el IVU no se devuelven.'],
   ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el stand no tiene adónde llevar a tu cliente.'],
   ['¿Tengo que configurar algo?', 'No. Al pedir escoges tu negocio de la lista de Google, y el stand llega programado con tu página de reseñas. Lo sacas del paquete, lo pones y lo pruebas con tu celular.'],
+  ['Google ya me da un código QR gratis. ¿Para qué el stand?', 'Ese QR funciona: si lo imprimes y lo pegas en el counter, ya estás pidiendo reseñas. Lo que el stand añade es el chip, para el que prefiere acercar el celular; una pieza firme hecha para el counter, que llega programada; y tu cuenta, donde ves cuántas veces lo usan y cambias el enlace sin tocar el stand.'],
   ['¿En qué idioma está?', 'El diseño dice «Google Reviews · Please leave us a review · Tap or Scan», en inglés. Por eso lo señalas al cobrar con una frase en español.'],
   ['¿Dónde lo pongo?', 'Al lado de donde cobras: junto a la registradora o al lector de tarjetas, de frente al cliente. El metal puede tapar la señal del chip: si tu counter es de metal, pruébalo con tu celular antes de dejarlo fijo.'],
   ['¿Cuándo llega?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
@@ -250,7 +251,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
       <a href="#como">Cómo funciona</a>
       <a href="#garantia">Garantía</a>
       <a href="#preguntas">Preguntas</a>
-      <a class="pastilla" href="${destino}">Pedir el stand</a>
+      <a class="pastilla" href="${destino}">Quiero el stand</a>
     </nav>
   </div>
 </header>
@@ -280,7 +281,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
       <ul>
         <li><b>Llega programado</b><span>Con tu página de reseñas. No configuras nada.</span></li>
         <li><b>Un solo pago</b><span>Sin mensualidad. Cambiar el enlace y ver los usos va incluido.</span></li>
-        <li><b>Garantía de 14 días</b><span>Si no llega ni una reseña nueva, te devolvemos lo que pagaste por el stand.</span></li>
+        <li><b>Garantía de 14 días</b><span>Si no llega ni una reseña nueva, te devolvemos lo que pagaste por el stand (no el envío ni el IVU).</span></li>
       </ul>
     </div>
   </section>
@@ -395,7 +396,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
           <a class="boton" href="${demo ? '#pedir' : destino}">Quiero el stand <i aria-hidden="true">→</i></a>
           ${demo ? '<span class="demo">Demo · el botón todavía no lleva al pago</span>' : ''}
         </div>
-        <p class="pd"><b>P.D.</b> Lo peor que puede pasar: en 14 días no llega ni una reseña nueva, te devolvemos lo que pagaste por el stand y el stand te lo quedas.</p>
+        <p class="pd"><b>P.D.</b> Lo peor que puede pasar: en 14 días no llega ni una reseña nueva, te devolvemos lo que pagaste por el stand (no el envío ni el IVU) y el stand te lo quedas.</p>
       </div>
       <div class="disco" aria-hidden="true"><b>14</b><span>días de garantía</span></div>
     </div>
