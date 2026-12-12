@@ -20,7 +20,7 @@ database_id = "PEGAR-ID-AQUI"
 crons = ["13 10 * * *"]
 
 # Pedidos a Tap Tag (pedidos.js). Las claves van con `npx wrangler secret put`:
-# TAPTAG_KEY, TAPTAG_FIRMA, PEDIDOS_SECRETO, HIGHLEVEL_ENVIO_URL.
+# TAPTAG_KEY, TAPTAG_FIRMA, PEDIDOS_SECRETO, HIGHLEVEL_ENVIO_URL, CUENTA_SECRETO (cuenta.js).
 # Entregas (entregas.js): EASYPOST_KEY, EASYPOST_FIRMA, HIGHLEVEL_ENTREGA_URL.
 [vars]
 TAPTAG_PRUEBA = "1"   # "1" = pedidos de prueba (no se cobran ni se envían). Ponlo en "0" para vender.

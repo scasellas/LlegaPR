@@ -8,12 +8,14 @@
 //    manda el correo "Tu stand ya salió". Tap Tag nunca le escribe al comprador.
 //
 import { crearRastreo } from './entregas.js';
+import { asignarEnlace, enlaceDelStand, urlCuenta } from './cuenta.js';
 
 // Secretos (npx wrangler secret put, nunca en el código):
 //   TAPTAG_KEY            clave ttp_… de la página de socio ("Send orders from your own system")
 //   TAPTAG_FIRMA          secreto whsec_… del webhook que registramos en Tap Tag
 //   PEDIDOS_SECRETO       clave que HighLevel manda en X-ReviewsPR-Clave
 //   HIGHLEVEL_ENVIO_URL   webhook entrante del flujo de HighLevel que manda el correo de envío
+//   CUENTA_SECRETO        firma los enlaces de la cuenta del cliente (ver cuenta.js)
 // Variables (wrangler.toml → [vars]):
 //   TAPTAG_PRUEBA         "1" = pedidos de prueba (se revisan, no se cobran ni se envían)
 //   SKU_STAND, SKU_STICKER     SKUs de Tap Tag con su diseño estándar de Google (sin arte nuestro).
@@ -40,7 +42,9 @@ export function enlaceResena(placeId) {
 //   telefono, stickers (0 a 10) y los stands de una de dos formas:
 //     embudo A (stand $57): segundo_stand (true/false o «si»/«sí») → 1 o 2 stands
 //     embudo B (sticker $27): stands (0 o 1, el stand añadido); stickers ya incluye el del frente
-export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
+// enlace: lo que se programa en el chip y el QR. Con el embudo es reviewspr.com/<negocio>/resena
+// (cuenta los usos y se puede cambiar); sin él, el enlace de Google directo.
+export function armarPedido(d, { skuStand, skuSticker, prueba = false, enlace } = {}) {
   const problemas = [];
   const txt = (v) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
 
@@ -75,7 +79,7 @@ export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
   if (stickers > 0 && !skuSticker) problemas.push('SKU_STICKER: falta el SKU del sticker');
   if (problemas.length) return { problemas };
 
-  const review_link = enlaceResena(placeId);
+  const review_link = enlace || enlaceResena(placeId);
   const business = negocio || undefined;
   // Siempre con enlace: nunca "setup_on_arrival", que le enseña al comprador la app de Tap Tag.
   // Sin artwork_url: el diseño es el estándar de Tap Tag (la API rechaza arte en productos listos).
@@ -107,17 +111,29 @@ export function armarPedido(d, { skuStand, skuSticker, prueba = false } = {}) {
 
 // POST /api/pedidos
 export async function recibirPedido(request, env) {
-  if (!env.PEDIDOS_SECRETO || !env.TAPTAG_KEY) return json({ ok: false, error: 'Faltan secretos en el Worker.' }, 503);
+  if (!env.PEDIDOS_SECRETO || !env.TAPTAG_KEY || !env.CUENTA_SECRETO) return json({ ok: false, error: 'Faltan secretos en el Worker.' }, 503);
   if (!(await igualSeguro(request.headers.get('X-ReviewsPR-Clave') || '', env.PEDIDOS_SECRETO))) {
     return json({ ok: false, error: 'Clave incorrecta.' }, 401);
   }
   let datos;
   try { datos = await request.json(); } catch { return json({ ok: false, error: 'El cuerpo no es JSON.' }, 400); }
 
-  const { pedido, problemas } = armarPedido(datos, {
-    skuStand: env.SKU_STAND, skuSticker: env.SKU_STICKER, prueba: env.TAPTAG_PRUEBA === '1',
+  const opciones = { skuStand: env.SKU_STAND, skuSticker: env.SKU_STICKER, prueba: env.TAPTAG_PRUEBA === '1' };
+  const revisado = armarPedido(datos, opciones);
+  if (revisado.problemas) return json({ ok: false, error: 'Pedido incompleto.', problemas: revisado.problemas }, 400);
+
+  // El stand lleva nuestro enlace (reviewspr.com/<negocio>/resena), que reenvía a Google.
+  // Se crea antes de mandar el pedido: cuando Tap Tag lo programe, ya funciona.
+  const slug = await asignarEnlace(env.DB, {
+    orderId: revisado.pedido.order_id, negocio: datos.negocio || datos.nombre, placeId: String(datos.place_id).trim(),
   });
-  if (problemas) return json({ ok: false, error: 'Pedido incompleto.', problemas }, 400);
+  const { pedido } = armarPedido(datos, { ...opciones, enlace: enlaceDelStand(slug) });
+  const cuenta = await urlCuenta(env.CUENTA_SECRETO, slug);
+  // Guarda el nombre ya: si Tap Tag no contesta y HighLevel reintenta, se usa el mismo enlace.
+  await env.DB.prepare(
+    `INSERT INTO pedidos (order_id, place_id, etapa, slug) VALUES (?, ?, 'enviando', ?)
+     ON CONFLICT (order_id) DO UPDATE SET slug = COALESCE(pedidos.slug, excluded.slug)`
+  ).bind(pedido.order_id, String(datos.place_id).trim(), slug).run();
 
   // Reintentar es seguro: Tap Tag no crea dos pedidos con el mismo order_id.
   let res, cuerpo;
@@ -135,9 +151,10 @@ export async function recibirPedido(request, env) {
 
   const etapa = cuerpo.ok ? (cuerpo.stage || (res.status === 202 ? 'on_hold' : 'received')) : 'error';
   await env.DB.prepare(
-    `INSERT INTO pedidos (order_id, email, negocio, place_id, etapa, hub_order_id, costo, prueba, detalle)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT (order_id) DO UPDATE SET etapa = excluded.etapa, hub_order_id = COALESCE(excluded.hub_order_id, pedidos.hub_order_id),
+    `INSERT INTO pedidos (order_id, email, negocio, place_id, etapa, hub_order_id, costo, prueba, detalle, slug)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (order_id) DO UPDATE SET slug = COALESCE(pedidos.slug, excluded.slug),
+       email = COALESCE(excluded.email, pedidos.email), negocio = COALESCE(excluded.negocio, pedidos.negocio), etapa = excluded.etapa, hub_order_id = COALESCE(excluded.hub_order_id, pedidos.hub_order_id),
        costo = COALESCE(excluded.costo, pedidos.costo), detalle = excluded.detalle, actualizado = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`
   ).bind(
     pedido.order_id,
@@ -149,6 +166,7 @@ export async function recibirPedido(request, env) {
     cuerpo.wholesale_total ?? null,
     pedido.test ? 1 : 0,
     cuerpo.ok ? null : JSON.stringify({ status: res.status, error: cuerpo.error, problems: cuerpo.problems, code: cuerpo.code }),
+    slug,
   ).run();
 
   if (!cuerpo.ok) {
@@ -156,7 +174,8 @@ export async function recibirPedido(request, env) {
     console.error('Tap Tag rechazó el pedido', pedido.order_id, res.status, cuerpo);
     return json({ ok: false, error: cuerpo.error || 'Tap Tag rechazó el pedido.', problemas: cuerpo.problems, status_taptag: res.status }, 502);
   }
-  return json({ ok: true, order_id: pedido.order_id, etapa, costo: cuerpo.wholesale_total ?? null });
+  // HighLevel guarda «cuenta» en el contacto y la manda en el correo de confirmación.
+  return json({ ok: true, order_id: pedido.order_id, etapa, costo: cuerpo.wholesale_total ?? null, enlace: enlaceDelStand(slug), cuenta });
 }
 
 // POST /api/taptag
@@ -192,13 +211,15 @@ export async function recibirAvisoTapTag(request, env, ctx) {
   }
   // Y HighLevel manda el correo con el rastreo.
   if (aviso.type === 'order.shipped' && !aviso.test && env.HIGHLEVEL_ENVIO_URL) {
-    const fila = await env.DB.prepare('SELECT email, negocio FROM pedidos WHERE order_id = ?').bind(o.order_id).first();
+    const fila = await env.DB.prepare('SELECT email, negocio, slug FROM pedidos WHERE order_id = ?').bind(o.order_id).first();
+    const cuenta = fila?.slug && env.CUENTA_SECRETO ? await urlCuenta(env.CUENTA_SECRETO, fila.slug) : null;
     ctx.waitUntil(fetch(env.HIGHLEVEL_ENVIO_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         pedido: o.order_id, email: fila?.email ?? null, negocio: fila?.negocio ?? null,
         rastreo_empresa: t.company ?? null, rastreo_numero: t.number ?? null, rastreo_url: t.url ?? null, enviado: o.shipped_at ?? null,
+        cuenta,
       }),
     }).catch((e) => console.error('HighLevel no recibió el envío:', e)));
   }

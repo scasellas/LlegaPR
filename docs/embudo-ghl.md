@@ -104,6 +104,17 @@ Automation → Workflows → New "ReviewsPR · Pedido".
    Pick the order-ID merge field from the trigger's list in the editor; the names above are the usual ones, so check them against the picker. `pedido` must be unique per order, because Tap Tag uses it so a repeated call doesn't place a second order.
 5. Add tag **pedido-enviado-a-taptag**.
 
+### The customer's account link (link replacement and tap counts)
+
+Each order's stand is programmed with `reviewspr.com/<negocio>/resena`, which forwards to Google, so every tap and scan is counted and the owner can change where it goes. The `/api/pedidos` response returns `cuenta`, the owner's private account link (`reviewspr.com/cuenta/<negocio>/<firma>`), and the shipping notice to `HIGHLEVEL_ENVIO_URL` carries it too. Put it in the shipping email ("Tu stand ya salió"): map `cuenta` to a contact custom field (for example **reviewspr__cuenta**) in the inbound webhook workflow and add it to the email. One-time setup:
+
+```
+npx wrangler secret put CUENTA_SECRETO
+npx wrangler d1 execute reviewspr --remote --command "ALTER TABLE pedidos ADD COLUMN slug TEXT"
+```
+
+`CUENTA_SECRETO` is any long random text. Without it the Worker refuses orders (503), so no stand ships without an account. Changing it later breaks every account link already sent; the stands keep working. The `ALTER TABLE` is only for a database created before this change.
+
 The shipping and delivery notices come back on their own: the Worker posts to `HIGHLEVEL_ENVIO_URL` on shipping and to `HIGHLEVEL_ENTREGA_URL` on delivery. Create two "Inbound Webhook" workflows, put their URLs in those secrets, and have the delivery one add the **entregado** tag that starts the post-delivery emails.
 
 ## Embudo B: sticker $27 (prueba contra el stand a $57)

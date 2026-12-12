@@ -15,7 +15,9 @@ const PREGUNTAS = [
   ['¿En qué idioma está?', 'El diseño dice «Google Reviews · Please leave us a review · Tap or Scan», en inglés. Por eso lo señalas al cobrar con una frase en español.'],
   ['¿Dónde lo pongo?', 'Al lado de donde cobras: junto a la registradora o al lector de tarjetas, de frente al cliente. El metal puede tapar la señal del chip: si tu counter es de metal, pruébalo con tu celular antes de dejarlo fijo.'],
   ['¿Cuándo llega?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
-  ['¿Hay mensualidad?', `No. Son $${PRECIO_STAND}, una sola vez, con envío incluido (más IVU).`],
+  ['¿Hay mensualidad?', `No. Son $${PRECIO_STAND}, una sola vez, con envío incluido (más IVU). La cuenta para cambiar el enlace y ver los usos va incluida.`],
+  ['¿Y si cambio de negocio o de enlace?', 'Lo cambias tú, sin tocar el stand. Con tu pedido te llega por email el enlace de tu cuenta: ahí escoges otro negocio de Google o pegas tu enlace de reseñas de Facebook, Yelp o Tripadvisor, y desde ese momento el stand lleva ahí. El chip y el QR abren reviewspr.com, que pasa a tu cliente a esa página al instante.'],
+  ['¿Puedo ver cuántas veces lo usan?', 'Sí. En tu cuenta ves cuántas veces tocaron el chip o escanearon el código: hoy, en la semana, en el mes y por semana. Cuenta usos, no reseñas: las reseñas nuevas las ves en Google.'],
   ['¿Y si me dejan una reseña mala?', 'Le pides a todos igual, así que ves la foto real. Contéstala el mismo día, con calma: la gente que lee tus reseñas lee también cómo contestas.'],
   ['¿Cómo pido la garantía?', 'Contestas el email de tu orden antes de que pasen 30 días desde que te llegó. Miramos tu perfil de Google y, si en los 14 días no llegó ni una reseña nueva, te devolvemos todo lo que pagaste en esa orden.'],
 ];
@@ -273,7 +275,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
   <section class="datos" aria-label="Lo básico">
     <div class="envoltura">
       <ul>
-        <li><b>$${PRECIO_STAND}, una vez</b><span>Sin mensualidad, sin contrato.</span></li>
+        <li><b>$${PRECIO_STAND}, una vez</b><span>Sin mensualidad. Cambiar el enlace y ver los usos va incluido.</span></li>
         <li><b>Envío incluido</b><span>A cualquier pueblo de Puerto Rico, en 1 a 2 semanas.</span></li>
         <li><b>Garantía de 14 días</b><span>Si no llega ni una reseña nueva, te devolvemos el dinero.</span></li>
       </ul>
@@ -350,6 +352,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         <ul class="incluye">
           <li>El stand, con chip y QR programados con tu página de reseñas</li>
           <li>Envío incluido a cualquier pueblo de Puerto Rico</li>
+          <li>Tu cuenta: cambias el enlace cuando quieras y ves cuántas veces lo usan</li>
           <li>Garantía de 14 días</li>
           <li>Una sola vez: sin mensualidad</li>
         </ul>

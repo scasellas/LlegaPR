@@ -10,6 +10,7 @@ import { paginaSticker } from './sticker.js';
 import { buscarNegocios, origenPermitido } from './buscarNegocios.js';
 import { recibirPedido, recibirAvisoTapTag } from './pedidos.js';
 import { recibirAvisoEasyPost, revisarEntregas } from './entregas.js';
+import { rutaCuenta } from './cuenta.js';
 
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|skype|discord|embedly|curl|wget|python-requests|headless|lighthouse|monitor/i;
 const NO_EXISTE = 'Este enlace no existe o ya terminó.';
@@ -41,6 +42,9 @@ export default {
     if (url.pathname === '/api/taptag' && request.method === 'POST') return recibirAvisoTapTag(request, env, ctx);
     // Escaneos de USPS vía EasyPost: cuándo llegó el stand.
     if (url.pathname === '/api/easypost' && request.method === 'POST') return recibirAvisoEasyPost(request, env);
+    // Cuenta del cliente: usos del stand y cambio de enlace (ver cuenta.js).
+    const trozos = url.pathname.split('/').filter(Boolean);
+    if (trozos[0]?.toLowerCase() === 'cuenta' && trozos.length === 3) return rutaCuenta(request, env, trozos[1].toLowerCase(), trozos[2]);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Método no permitido', { status: 405, headers: { Allow: 'GET, HEAD' } });
     }

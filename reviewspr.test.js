@@ -10,6 +10,7 @@ import { paginaEntrar } from './entrar.js';
 import { paginaSticker } from './sticker.js';
 import { contarResenas, resenasNuevas, tocaContar } from './resenasGoogle.js';
 import { buscarNegocios } from './buscarNegocios.js';
+import { urlCuenta, usos, nombreCorto, nombreLibre, destinoPermitido } from './cuenta.js';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1';
 
@@ -332,7 +333,7 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     }
     return new Response('ok');
   };
-  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', SKU_STAND: SKUS.skuStand, SKU_STICKER: SKUS.skuSticker };
+  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', CUENTA_SECRETO: 'cuenta-x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', SKU_STAND: SKUS.skuStand, SKU_STICKER: SKUS.skuSticker };
   const pendientes = [];
   const ctx = { waitUntil: (p) => pendientes.push(p) };
   try {
@@ -346,7 +347,17 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     assert.equal(res.status, 200);
     assert.equal(llamadas[0].init.headers.Authorization, 'Bearer ttp_prueba');
     let fila = db.prepare('SELECT * FROM pedidos').get();
-    assert.deepEqual([fila.order_id, fila.email, fila.etapa, fila.costo], ['1042', 'ana@example.com', 'in_production', 61.37]);
+    assert.deepEqual([fila.order_id, fila.email, fila.etapa, fila.costo, fila.slug], ['1042', 'ana@example.com', 'in_production', 61.37, 'cafe-la-plaza']);
+    // El stand lleva nuestro enlace, que reenvía a Google; la respuesta trae la cuenta.
+    const enviado = JSON.parse(llamadas[0].init.body);
+    assert.ok(enviado.items.every((i) => i.review_link === 'https://reviewspr.com/cafe-la-plaza/resena'));
+    const respuesta = await res.json();
+    assert.match(respuesta.cuenta, /^https:\/\/reviewspr\.com\/cuenta\/cafe-la-plaza\/[0-9a-f]{32}$/);
+    assert.equal(db.prepare("SELECT destination FROM links WHERE business = 'cafe-la-plaza' AND use = 'resena'").get().destination,
+      'https://search.google.com/local/writereview?placeid=ChIJabc123XYZ_-');
+    // Reintentar el mismo pedido no crea otro enlace.
+    await worker.fetch(new Request('https://reviewspr.com/api/pedidos', { method: 'POST', headers: { 'X-ReviewsPR-Clave': 'clave-hl' }, body: JSON.stringify(COMPRA) }), env, ctx);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM links').get().n, 1);
 
     const cuerpo = JSON.stringify({ id: 'e1', type: 'order.shipped', test: false, data: { order: { order_id: '1042', stage: 'shipped', shipped_at: '2026-12-14T15:01:40Z', tracking: { company: 'USPS', number: '9400', url: 'https://tools.usps.com/x' } } } });
     const t = Math.floor(Date.now() / 1000);
@@ -359,6 +370,7 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     const hl = llamadas.filter((l) => l.url === 'https://hl.example/envio');
     assert.equal(hl.length, 1);
     assert.equal(JSON.parse(hl[0].init.body).email, 'ana@example.com');
+    assert.equal(JSON.parse(hl[0].init.body).cuenta, respuesta.cuenta);
 
     // La misma entrega repetida no manda otro correo.
     assert.deepEqual(await (await worker.fetch(aviso(), env, ctx)).json(), { ok: true, repetido: true });
@@ -477,4 +489,66 @@ test('la revisión diaria encuentra entregas perdidas y saca del conteo a quien 
     assert.deepEqual(pedidas, ['https://api.easypost.com/v2/trackers/trk_1']);
     assert.deepEqual(db.prepare('SELECT business FROM places ORDER BY business').all().map((r) => r.business), ['cafe', 'pedido-1042']);
   } finally { globalThis.fetch = fetchReal; }
+});
+
+test('la cuenta del cliente cuenta los usos y cambia el destino solo a páginas de reseñas', async () => {
+  const { db, DB } = nuevaBase();
+  const env = { DB, CUENTA_SECRETO: 'cuenta-x' };
+  db.prepare("INSERT INTO links (business, use, destination) VALUES ('cafe', 'resena', 'https://search.google.com/local/writereview?placeid=ChIJoriginal123')").run();
+  db.prepare("INSERT INTO pedidos (order_id, negocio, place_id, etapa, slug) VALUES ('1', 'Café', 'ChIJoriginal123', 'shipped', 'cafe')").run();
+  const cuenta = await urlCuenta('cuenta-x', 'cafe');
+  const ruta = new URL(cuenta).pathname;
+  const pedir = (r, init) => worker.fetch(new Request(`https://reviewspr.com${r}`, init), env, { waitUntil() {} });
+
+  // Usos: un toque hoy, uno hace 10 días, y uno de un bot que no cuenta.
+  await visitar(DB, '/cafe/resena');
+  await visitar(DB, '/cafe/resena', { ua: 'facebookexternalhit/1.1' });
+  db.prepare("INSERT INTO visits (business, use, ts, device, via) VALUES ('cafe', 'resena', strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-10 days'), 'iphone', 'escrito')").run();
+  const d = await usos(DB, 'cafe');
+  assert.deepEqual([d.total, d.hoy, d.dias7, d.dias30, d.semanas.length], [2, 1, 1, 2, 8]);
+
+  // Firma mala o sin secreto: no entra.
+  assert.equal((await pedir('/cuenta/cafe/' + '0'.repeat(32))).status, 404);
+  assert.equal((await worker.fetch(new Request(cuenta), { DB }, { waitUntil() {} })).status, 503);
+
+  const pagina = await pedir(ruta);
+  assert.equal(pagina.status, 200);
+  assert.equal(pagina.headers.get('Cache-Control'), 'no-store');
+  const texto = await pagina.text();
+  assert.match(texto, /noindex/);
+  assert.match(texto, /Usos del stand/);
+
+  const enviar = (campos, origen = 'https://reviewspr.com') => pedir(ruta, {
+    method: 'POST', headers: { Origin: origen, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(campos),
+  });
+  const destino = () => db.prepare("SELECT destination FROM links WHERE business = 'cafe' AND use = 'resena'").get().destination;
+
+  // Desde otro sitio, no.
+  assert.equal((await enviar({ tipo: 'enlace', url: 'https://g.page/r/abc/review' }, 'https://malo.example')).status, 403);
+  // Un sitio que no es de reseñas, no.
+  const malo = await enviar({ tipo: 'enlace', url: 'https://malo.example/login' });
+  assert.equal(malo.status, 303);
+  assert.match(malo.headers.get('Location'), /error=1/);
+  assert.match(destino(), /ChIJoriginal123/);
+  // Un enlace de Google, sí; y el stand ya lleva ahí.
+  assert.match((await enviar({ tipo: 'enlace', url: 'https://g.page/r/abc/review' })).headers.get('Location'), /listo=1/);
+  assert.equal(destino(), 'https://g.page/r/abc/review');
+  assert.equal((await visitar(DB, '/cafe/resena')).headers.get('Location'), 'https://g.page/r/abc/review');
+  // Otro negocio de Google por Place ID, y volver al original.
+  await enviar({ tipo: 'google', place_id: 'ChIJotro456789' });
+  assert.match(destino(), /placeid=ChIJotro456789$/);
+  await enviar({ tipo: 'original' });
+  assert.match(destino(), /placeid=ChIJoriginal123$/);
+});
+
+test('nombre corto del negocio: sin acentos, sin rutas reservadas y sin repetir', async () => {
+  const { db, DB } = nuevaBase();
+  assert.equal(nombreCorto('Café Del Pueblo #2'), 'cafe-del-pueblo-2');
+  assert.equal(nombreCorto('¡!'), 'negocio');
+  assert.equal(await nombreLibre(DB, 'Cuenta'), 'n-cuenta');
+  db.prepare("INSERT INTO links (business, use, destination) VALUES ('cafe', 'resena', 'https://g.page/x')").run();
+  assert.equal(await nombreLibre(DB, 'Café'), 'cafe-2');
+  assert.equal(destinoPermitido('http://g.page/x'), null);
+  assert.equal(destinoPermitido('https://evil.com/?q=yelp.com'), null);
+  assert.equal(destinoPermitido('https://www.yelp.com/writeareview/biz/abc'), 'https://www.yelp.com/writeareview/biz/abc');
 });
