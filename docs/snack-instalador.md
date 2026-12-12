@@ -1,5 +1,7 @@
 # Embudo C: Instalador de Reseñas en 15 Minutos ($17)
 
+> **Parked (2026-12-12):** sell the stand first (funnels A and B). Revisit only if 20–30 real sales show the stand can't pay for its ads. Draft workbook: `docs/instalador/manuscrito.md`.
+
 A digital front end that feeds the Stand ReviewsPR (proposed 2026-12-12, not built). It reverses the 2026-12-11 decision «physical products only» for this funnel only: funnels A ($57 stand) and B ($27 sticker) stay as they are. Run it as a third test with the same ad budget and the same stop rule (money per ad dollar after 20–30 sales).
 
 Why digital now: `docs/embudo-taptag.md` shows physical add-ons make $5–15 each, "only digital add-ons are nearly pure margin", and `docs/funnel-review.md` flagged the missing digital OTO. Here the low-cost thing is the entry point, and the stand becomes the upgrade for buyers who already use the system.
