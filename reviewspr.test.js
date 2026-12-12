@@ -195,7 +195,7 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
   assert.match(textoSticker, /el botón todavía no lleva al pago/);
   assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);
-  assert.match(paginaSticker({ pedido: 'https://pago.example/b' }), /href="https:\/\/pago\.example\/b"/);
+  assert.match(paginaSticker({ pedido: 'https://pago.example/b' }), /<form[^>]+action="https:\/\/pago\.example\/b"/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
 
