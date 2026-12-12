@@ -1,7 +1,8 @@
-import { FOTO_STICKER, FOTO_STAND, FOTO_STAND_CERCA } from './sticker-foto.js';
+import { FOTO_STAND, FOTO_STAND_CERCA } from './sticker-foto.js';
 // ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37, más el envío
 // ($8.95, lo que cobra Tap Tag a Puerto Rico); al pagar se puede añadir un sticker con chip ($19).
-// La portada muestra el precio una sola vez, arriba; el costo del envío y el total salen en la página de pago. Ver docs/embudo-ghl.md, «Embudo B».
+// La portada muestra el precio una sola vez, arriba. El envío, el sticker añadido y las ofertas
+// después del pago salen solo en el embudo (pago, upsell), no aquí. Ver docs/embudo-ghl.md, «Embudo B».
 
 // Adónde va el botón: la página de orden del embudo B en HighLevel.
 // PENDIENTE: poner el enlace antes de publicar. Mientras, el botón baja al final y se marca como demo.
@@ -118,8 +119,6 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--curva); }
 .foto:hover img { transform: scale(1.025); }
 .foto .marca-ilus { position: absolute; top: 1rem; left: 1rem; font: 500 .7rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: rgba(255,255,255,.85); padding: .4rem .6rem; border-radius: .5rem; }
-.foto .chip { position: absolute; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: .6rem; background: var(--sol); padding: .5rem .9rem .5rem .5rem; border-radius: 99px; font-weight: 700; font-size: .9rem; box-shadow: 0 10px 24px -12px rgba(20,17,15,.6); }
-.foto .chip img { width: 2.2rem; height: 2.2rem; border-radius: 50%; }
 
 /* Tres datos */
 .datos { border-block: 1px solid var(--linea); padding: 0; }
@@ -202,7 +201,6 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .cierre .boton { background: var(--tinta); color: var(--sal); box-shadow: 0 5px 0 #000; }
 .cierre .boton:hover { box-shadow: 0 3px 0 #000; }
 .cierre .boton i { background: var(--sol); color: var(--tinta); }
-.anadido { margin-top: 1.5rem; max-width: 36rem; font-size: 1rem; }
 .disco { justify-self: center; width: min(100%, 26rem); aspect-ratio: 1; border-radius: 50%; background: var(--papel); display: grid; place-items: center; align-content: center; gap: .3rem; box-shadow: 0 30px 60px -30px rgba(20,17,15,.55); transform: rotate(-8deg); transition: transform .6s var(--curva); }
 .disco:hover { transform: rotate(-4deg) scale(1.02); }
 .disco b { font: 800 clamp(5rem, 12vw, 9rem)/.85 var(--titular); font-stretch: 74%; letter-spacing: -.06em; }
@@ -261,7 +259,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         <p class="mono">Stand de Reseñas ReviewsPR</p>
         <h1 id="h-portada"><span>Más reseñas</span><span>en Google,</span><span><em>desde el counter.</em></span></h1>
         <p class="bajada">Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y se abre tu página de reseñas en Google. Llega programado con tu negocio.</p>
-        <div class="precio"><b>$${PRECIO_STAND}</b><span>un solo pago, más envío</span></div>
+        <div class="precio"><b>$${PRECIO_STAND}</b><span>una sola vez, sin mensualidad</span></div>
         <div class="acciones">
           <a class="boton" href="${destino}">Quiero el stand <i aria-hidden="true">→</i></a>
           ${demo ? '<span class="demo">Demo · el botón todavía no lleva al pago</span>' : '<span class="sello-chico"><b>14</b>días de garantía</span>'}
@@ -270,7 +268,6 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
       <figure class="foto">
         <img src="${FOTO_STAND}" alt="El stand de counter, blanco con el logo de Google, chip y código QR, junto a la registradora de una cafetería." width="900" height="1125" fetchpriority="high">
         <span class="marca-ilus">Foto del stand real</span>
-        <span class="chip"><img src="${FOTO_STICKER}" alt="" width="300" height="300">También: sticker para la puerta</span>
       </figure>
     </div>
   </section>
@@ -363,7 +360,6 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
           <a class="boton" href="${demo ? '#pedir' : destino}">Quiero el stand <i aria-hidden="true">→</i></a>
           ${demo ? '<span class="demo">Demo · el botón todavía no lleva al pago</span>' : ''}
         </div>
-        <p class="anadido">Al pagar puedes añadir un sticker con chip para la puerta o la otra registradora: es la G de Google, de unos 3 cm, con el mismo enlace y en el mismo paquete.</p>
       </div>
       <div class="disco" aria-hidden="true"><b>14</b><span>días de garantía</span></div>
     </div>
