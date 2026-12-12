@@ -108,7 +108,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         <div class="tarjeta-falsa">Aquí va el formulario de tarjeta de HighLevel (Stripe). En este borrador no hay campos de tarjeta.</div>
       </fieldset>
 
-      <button class="boton ancho" type="submit" id="boton">Completar mi pedido · $37<small>Un solo pago. Envío incluido.</small></button>
+      <button class="boton ancho" type="submit" id="boton">Completar mi pedido · $45.95<small>Un solo pago. Incluye el envío de $8.95.</small></button>
       <p class="chico-gris" style="text-align:center">Si en 14 días desde que llega no te entra ni una reseña nueva, te devolvemos todo lo que pagaste en esta orden.</p>
     </form>
 
@@ -121,8 +121,8 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         <div style="margin-top:1rem">
           <div class="linea"><span>Stand de reseñas</span><span>$37</span></div>
           <div class="linea oculta" id="linea-sticker"><span>Sticker para la puerta</span><span>$19</span></div>
-          <div class="linea"><span>Envío a Puerto Rico</span><span>Incluido</span></div>
-          <div class="total"><span>Total <span class="chico-gris">(más IVU)</span></span><b id="total">$37</b></div>
+          <div class="linea"><span>Envío a Puerto Rico</span><span>$8.95</span></div>
+          <div class="total"><span>Total <span class="chico-gris">(más IVU)</span></span><b id="total">$45.95</b></div>
         </div>
       </div>
       <div class="sello">
@@ -137,7 +137,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 <script>
 const casilla = document.getElementById('sticker');
 casilla.addEventListener('change', () => {
-  const total = casilla.checked ? 56 : 37;
+  const total = casilla.checked ? '64.95' : '45.95';
   document.getElementById('linea-sticker').classList.toggle('oculta', !casilla.checked);
   document.getElementById('total').textContent = '$' + total;
   document.getElementById('boton').firstChild.textContent = 'Completar mi pedido · $' + total;
