@@ -12,10 +12,11 @@ The GHL API has no endpoint for funnels, pages or order forms; those are read-on
 |---|---|---|---|---|
 | Main | Stand ReviewsPR | `6b1c6f1039887f98c78dd2d7` | $57 "Stand ReviewsPR, envío incluido" | `6b1c6f1895ebbcdc7b24a5d9` |
 | Order bump | Segundo Stand ReviewsPR | `6b1c6f1139887f98c78dd2e3` | $37 → **change to $29** (2026-12-12, see `docs/economia-stand-37.md`) | `6b1c6f191be8c39b4e9e7cd0` |
-| One-click upsell | Paquete Mesas ReviewsPR (3 stickers) | `6b1c6f11d551d196f36efbbb` | $49 | `6b1c6f191657e50fa6c3cfec` |
-| Downsell | Stickers ReviewsPR (2) · **to create** (was Sticker ReviewsPR (1), $19) | | $35 | |
+| One-click upsell | Letrero de Puerta ReviewsPR · **to create** (Tap Tag Window Review Sticker) | | $29 | |
 
-Statement descriptor on all four: `REVIEWSPR`. Not in the online store. No tax attached yet (see IVU below).
+No downsell and no sticker bump since 2026-12-12. The old products Paquete Mesas ($49, `6b1c6f11d551d196f36efbbb`) and Sticker ReviewsPR (1) ($19, `6b1c6f12d551d196f36efbd1`) are no longer in funnel A; leave them unpublished.
+
+Statement descriptor on all of them: `REVIEWSPR`. Not in the online store. No tax attached yet (see IVU below).
 
 ### Contact fields
 
@@ -23,7 +24,8 @@ Statement descriptor on all four: `REVIEWSPR`. Not in the online store. No tax a
 |---|---|---|---|
 | ReviewsPR · Google Place ID | `contact.reviewspr__google_place_id` | Text | Filled by the business search on the order page |
 | ReviewsPR · Segundo stand | `contact.reviewspr__segundo_stand` | Radio `si` / `no` | Set by the workflow when the bump is bought |
-| ReviewsPR · Stickers | `contact.reviewspr__stickers` | Number | 0, 3 (upsell) or 2 (downsell) |
+| ReviewsPR · Letrero | `contact.reviewspr__letrero` | Radio `si` / `no` | **To create.** Set by the workflow when the door sign is bought |
+| ReviewsPR · Stickers | `contact.reviewspr__stickers` | Number | Funnel B only (the front-end sticker); 0 in funnel A |
 | Business Name (already existed) | `contact.business_name` | Text | Reused for the business name |
 
 Address, city, zip and phone use GHL's standard contact fields.
@@ -35,12 +37,11 @@ Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
 1. **Pago** (order form page)
    - Add a **2-step order form**. Step 1 collects first and last name, email, phone, and the shipping address (turn on "Shipping address"). Step 2 is the card.
    - Products tab of this step: add **Stand ReviewsPR · $57**.
-   - Order bump: **Segundo Stand ReviewsPR · $29** (was $37). Bump text, unchecked by default: «Sí, añade un segundo stand por +$29 (en vez de $37). Para la otra registradora, la barra o la entrada. Mismo negocio y misma página de reseñas, llega en el mismo paquete sin más envío y entra en la garantía de 14 días.» Second bump: the door sticker at $19, as in `docs/embudo/pago.html`.
+   - Order bump: **Segundo Stand ReviewsPR · $29** (was $37). Bump text, unchecked by default: «Sí, añade un segundo stand por +$29 (en vez de $37). Para la otra registradora, la barra o la entrada. Mismo negocio y misma página de reseñas, llega en el mismo paquete sin más envío y entra en la garantía de 14 días.»
    - In step 1 of the form, add the hidden custom field **ReviewsPR · Google Place ID** if your form version allows custom fields. Then, above the form, add a **Code (Custom JS/HTML)** element and paste all of `docs/embudo/ghl-buscador.html`. When the buyer picks a business, it fills that field and Business Name.
    - Near the button: «$57, envío incluido» and the guarantee line. Don't add a countdown or "quedan X".
-2. **Mesas** (one-click upsell): **Paquete Mesas (3 stickers) · $49**. Yes → Gracias. No → Sticker.
-3. **Stickers** (downsell): **Stickers ReviewsPR (2) · $35**. Yes or no → Gracias. Not 1 sticker for $19: that is the door-sticker bump, and a buyer who took it would be offered the same thing again.
-4. **Gracias**: paste the content of `docs/embudo/gracias.html`. That page reads `?placeid=&nombre=`. GHL won't add those itself, so add this code element at the top of the page:
+2. **Letrero** (one-click upsell): **Letrero de Puerta ReviewsPR · $29**, copy in `docs/embudo/oto.html`. Yes or no → Gracias. No downsell.
+3. **Gracias**: paste the content of `docs/embudo/gracias.html`. That page reads `?placeid=&nombre=`. GHL won't add those itself, so add this code element at the top of the page:
 
 ```html
 <script>
@@ -74,9 +75,9 @@ Automation → Workflows → New "ReviewsPR · Pedido".
 1. **Trigger**: Order Submitted (or Payment Received), filtered to the "ReviewsPR · Stand" funnel.
 2. **If/else** on the purchased products:
    - Segundo Stand bought → Update contact field **Segundo stand = si**, else **no**.
-   - Paquete Mesas bought → **Stickers = 3**; else Sticker (1) bought → **Stickers = 1**; else **0**.
+   - Letrero de Puerta bought → Update contact field **Letrero = si**, else **no**.
 
-   The upsell and downsell are separate charges after the main order. Wait about 15 minutes (or until the buyer reaches Gracias) before sending, so one order goes to Tap Tag with everything in it.
+   The door sign is a separate charge after the main order. Wait about 15 minutes (or until the buyer reaches Gracias) before sending, so one order goes to Tap Tag with everything in it.
 3. **If Place ID is empty** → internal notification to you: "Pedido sin negocio: escoger el Place ID a mano". Stop here. The Worker refuses an order without it, so nothing ships wrong.
 4. **Webhook (custom)**:
    - POST `https://reviewspr.com/api/pedidos`
@@ -97,7 +98,7 @@ Automation → Workflows → New "ReviewsPR · Pedido".
   "ciudad": "{{contact.city}}",
   "zip": "{{contact.postal_code}}",
   "segundo_stand": "{{contact.reviewspr__segundo_stand}}",
-  "stickers": "{{contact.reviewspr__stickers}}"
+  "letrero": "{{contact.reviewspr__letrero}}"
 }
 ```
 
@@ -127,8 +128,7 @@ Decided 2026-12-11: run both funnels with the same ad budget and keep the one th
 |---|---|---|---|---|
 | Sticker de Reseñas ReviewsPR | 6b1c8a4c153f0157c302f341 | $27 | 6b1c8a523612138dc34d3ec5 | Front end (Tap Tag Review Sticky Tag) |
 | Stand de Counter ReviewsPR (añadido) | 6b1c8a4cf2b25721929924e1 | $37 | 6b1c8a5378a77859e1010303 | Order bump (Tap Tag small Standup Sign) |
-| Paquete Mesas ReviewsPR (3 stickers) | 6b1c6f11d551d196f36efbbb | $49 | 6b1c6f191657e50fa6c3cfec | Upsell, same as funnel A |
-| Stickers ReviewsPR (2) | to create | $35 | | Downsell, same as funnel A |
+| Letrero de Puerta ReviewsPR | to create | $29 | | Upsell, same as funnel A |
 
 New contact field: `contact.reviewspr__stands` (NUMERICAL, id UWeTKiQ6Od0kb62rjPxh). Funnel B uses it instead of «Segundo stand».
 
@@ -138,7 +138,7 @@ Per order before ads: sticker alone $27 − $11.87 − $8.95 shipping − $1.08 
 
 1. **Landing:** `reviewspr.com/sticker` (`sticker.js`). Shows the price. Put the order page URL in `PEDIDO_STICKER` before publishing; until then the button is marked demo.
 2. **Order page:** 2-step order form, product **Sticker de Reseñas** ($27), order bump **Stand de Counter (añadido)** ($37) with the text «Añade el stand de counter: se para solo, trae QR y llega en el mismo paquete». Same business-search snippet (`docs/embudo/ghl-buscador.html`) and hidden Place ID field as funnel A.
-3. **Upsell / downsell / Gracias:** the same pages as funnel A, copied into this funnel.
+3. **Upsell (door sign) / Gracias:** the same pages as funnel A, copied into this funnel.
 
 ### Workflow «ReviewsPR · Pedido B»
 
@@ -147,7 +147,7 @@ Same as funnel A with three changes:
 1. **Trigger:** Order Submitted, filtered to the "ReviewsPR · Sticker" funnel, **first purchase only** (submission type = primary). The upsell is a separate purchase and must not start a second run, or Tap Tag gets two orders.
 2. **Wait** until the contact has the Gracias page view, at most 60 minutes, then set the fields from everything the contact bought in this order:
    - Stand de Counter bought → **Stands = 1**, else **0**.
-   - **Stickers** = 1 (the front-end sticker) + 3 if Paquete Mesas, or + 2 if the 2-sticker downsell.
+   - **Stickers** = 1 (the front-end sticker). **Letrero** = si if the door sign was bought.
 3. **Webhook body:** send `"stands"` instead of `"segundo_stand"`:
 
 ```json
@@ -164,7 +164,8 @@ Same as funnel A with three changes:
   "ciudad": "{{contact.city}}",
   "zip": "{{contact.postal_code}}",
   "stands": "{{contact.reviewspr__stands}}",
-  "stickers": "{{contact.reviewspr__stickers}}"
+  "stickers": "{{contact.reviewspr__stickers}}",
+  "letrero": "{{contact.reviewspr__letrero}}"
 }
 ```
 
@@ -179,4 +180,4 @@ The 9 emails say «tu stand». For funnel B, copy them and say «tu pedido» or 
 - **IVU 11.5%**: create the tax in Payments → Settings → Taxes, attach it to the four products, and confirm with the accountant how it applies. It wasn't created by API because it's a money decision.
 - Payments: connect Stripe to this location, and use test mode for the first order.
 - Test order with `TAPTAG_PRUEBA = "1"` in `wrangler.toml`. It must reach Tap Tag marked as a test with the right Place ID, one stand or two, and the right number of stickers.
-- `SKU_STAND` and `SKU_STICKER` filled in (`node scripts/taptag.js catalogo`).
+- `SKU_STAND`, `SKU_STICKER` and `SKU_LETRERO` filled in (`node scripts/taptag.js catalogo`).

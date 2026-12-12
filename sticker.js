@@ -1,8 +1,8 @@
 // ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37, más el envío
-// ($8.95, a costo), que sale solo en el pago. Al pagar se puede añadir un segundo stand ($29 en vez de $37) y un
-// sticker con chip ($19). Las cuentas: docs/economia-stand-37.md.
+// ($8.95, a costo), que sale solo en el pago. Al pagar se puede añadir un segundo stand ($29 en vez de $37);
+// después del pago, una oferta de un clic: el letrero de puerta ($29). Las cuentas: docs/economia-stand-37.md.
 // La portada es una página de venta (gancho, problema, cómo funciona, la oferta, la garantía, para quién,
-// preguntas, cierre con P.D.). El único precio es el del stand; el envío, el sticker añadido y las
+// preguntas, cierre con P.D.). El único precio es el del stand; el envío, el segundo stand y las
 // ofertas después del pago salen solo en el embudo (pago, upsell), no aquí. Ver docs/embudo-ghl.md, «Embudo B».
 //
 // Diseño: el kit de la skill design-taste-frontend, servido desde public/assets (wrangler [assets]).

@@ -322,6 +322,17 @@ test('embudo B: el sticker solo no lleva stand; con el stand añadido lleva uno'
   assert.equal(armarPedido({ ...B, stands: 5, stickers: 1 }, SKUS).problemas[0], 'stands: número entero de 0 a 2');
 });
 
+test('el letrero de la puerta (la oferta después del pago) va en la misma caja', () => {
+  const skus = { ...SKUS, skuLetrero: 'TT-WINDOW' };
+  const items = (v) => armarPedido({ ...COMPRA, stickers: 0, letrero: v }, skus).pedido.items.map((i) => [i.sku, i.quantity]);
+  assert.deepEqual(items('sí'), [['TT-STAND-SM-WHT', 2], ['TT-WINDOW', 1]]);
+  assert.deepEqual(items(1), [['TT-STAND-SM-WHT', 2], ['TT-WINDOW', 1]]);
+  assert.deepEqual(items('no'), [['TT-STAND-SM-WHT', 2]]);
+  assert.deepEqual(items(undefined), [['TT-STAND-SM-WHT', 2]]);
+  assert.deepEqual(armarPedido({ ...COMPRA, stickers: 0, letrero: 'sí' }, SKUS).problemas, ['SKU_LETRERO: falta el SKU del letrero de la puerta']);
+  assert.equal(armarPedido({ ...COMPRA, letrero: 'tal vez' }, skus).problemas[0], 'letrero: número entero de 0 a 2');
+});
+
 test('rechaza un pedido incompleto sin llamar a Tap Tag', () => {
   const { problemas } = armarPedido({ ...COMPRA, place_id: '', zip: '10001', stickers: 99 }, {});
   assert.equal(problemas.length, 5);

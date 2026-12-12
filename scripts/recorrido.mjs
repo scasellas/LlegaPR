@@ -85,36 +85,34 @@ async function enTrozos(p, nombre, alto = 2400) {
   await enTrozos(m, 'venta');
   await m.context().close();
 }
-// 3. Pago con los dos bumps
+// 3. Pago con el bump
 {
   const p = await pagina(390, 844);
   await cargar(p, E + 'pago.html');
   await enTrozos(p, 'pago');
-  await p.check('#segundo'); await p.check('#sticker');
+  await p.check('#segundo');
   await p.locator('#segundo').evaluate(e => e.closest('label').scrollIntoView({ block: 'start' }));
-  const caja = await p.evaluate(() => { const a = document.querySelector('label[for=segundo]').getBoundingClientRect(), z = document.querySelector('label[for=sticker]').getBoundingClientRect(); return { y: a.top + scrollY - 12, h: z.bottom - a.top + 24 }; });
+  const caja = await p.evaluate(() => { const a = document.querySelector('label[for=segundo]').getBoundingClientRect(); return { y: a.top + scrollY - 12, h: a.height + 24 }; });
   await p.screenshot({ path: path.join(IMG, 'bumps-marcados.jpg'), type: 'jpeg', quality: 82, fullPage: true, clip: { x: 0, y: caja.y, width: 390, height: caja.h } });
   await p.locator('.resumen').screenshot({ path: path.join(IMG, 'resumen-marcado.jpg'), type: 'jpeg', quality: 82 });
   datos.total = await p.locator('#total').textContent();
   await p.context().close();
 }
-// 4. OTO y 5. downsell
+// 4. La oferta después del pago (letrero de puerta)
 {
   const p = await pagina(390, 844);
   await cargar(p, E + 'oto.html');
   await enTrozos(p, 'oto');
-  await p.click('#no'); await p.waitForTimeout(300);
-  await p.locator('#downsell').screenshot({ path: path.join(IMG, 'downsell.jpg'), type: 'jpeg', quality: 82 });
   await p.context().close();
 }
-// 6. Gracias
+// 5. Gracias
 {
   const p = await pagina(390, 844);
   await cargar(p, E + 'gracias.html');
   await enTrozos(p, 'gracias');
   await p.context().close();
 }
-// 7. Correos, uno por uno
+// 6. Correos, uno por uno
 {
   const p = await pagina(900, 900);
   await cargar(p, E + 'correos.html');

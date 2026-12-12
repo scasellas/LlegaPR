@@ -9,7 +9,7 @@ Every number here comes from `scripts/economia.py` (run `python3 scripts/economi
 | Stand price | $37 | the homepage |
 | Shipping | $8.95, paid by the customer, paid by us to Tap Tag: nets to $0 | confirmed 2026-12-11 |
 | Tap Tag stand | $20.97 each (1–9 units) | `docs/embudo-taptag.md` |
-| Tap Tag sticker | $11.87 each | same |
+| Tap Tag door sign (Window Review Sticker) | $20.97 each (1–9 units) | `docs/oferta.md`, partner price list |
 | Stripe | 2.9% + $0.30 on everything charged, IVU included | Stripe's standard rate |
 | IVU | 11.5% on products, passed through (ask the accountant how it applies) | |
 | HighLevel | $0: the account costs us nothing | confirmed 2026-12-12 |
@@ -17,19 +17,19 @@ Every number here comes from `scripts/economia.py` (run `python3 scripts/economi
 
 ## Per buyer, before ads
 
+The offer (changed 2026-12-12): the stand, **one** bump at checkout (a second stand), and **one** offer after paying (a door sign). No sticker bump, no sticker pack, no downsell.
+
 | Item | Takes it (guess) | Price | Cost | Stripe | Margin each | Per buyer |
 |---|---|---|---|---|---|---|
 | Stand | 100% | $37 | $20.97 | $1.76 | $14.27 | $14.27 |
 | Bump: second stand | 14% | **$29** | $20.97 | $0.94 | $7.09 | $0.99 |
-| Bump: door sticker | 15% | $19 | $11.87 | $0.61 | $6.52 | $0.98 |
-| Upsell: 3 stickers | 10% | $49 | $35.61 | $1.88 | $11.51 | $1.15 |
-| Downsell: 2 stickers | 7% | $35 | $23.74 | $1.43 | $9.83 | $0.71 |
-| Refunds (7% of $51.33 average products) | | | | | | −$3.59 |
-| **Net per buyer** | | | | | | **$14.51** |
+| One-time offer: door sign | 15% | **$29** | $20.97 | $1.24 | $6.79 | $1.02 |
+| Refunds (7% of $45.41 average products) | | | | | | −$3.18 |
+| **Net per buyer** | | | | | | **$13.11** |
 
-The downsell is **2 stickers for $35**, not 1 for $19: a buyer who checked the door-sticker bump would be offered the same sticker again at the same price. 1 for $19, 2 for $35, 3 for $49 is a clean ladder.
+The stand itself makes almost all of it. The two extras add about $2. The earlier stack (door sticker bump $19, 3 stickers $49, downsell 2 for $35) made $14.51 a buyer; the simpler offer gives up about $1.40 a buyer at these guessed take rates in exchange for two fewer steps and one product that fits the door.
 
-The stand itself makes almost all of it. Bumps and upsells together add about $3.70.
+**The door sign** is Tap Tag's Window Review Sticker: chip and QR, Google design, for the glass of the door or the shop window. It costs the same $20.97 as the stand. Before selling it: check its size and whether the printed text comes in Spanish, order one in test mode to see that it taps well through the glass, and get a real photo (the offer page has none until then).
 
 ## The second stand: $29
 
@@ -49,51 +49,51 @@ Checkout copy (in `docs/embudo/pago.html`): «Sí, añade un segundo stand por +
 
 **In HighLevel (you do this; I don't touch GHL):** on the product «Segundo Stand ReviewsPR» (`6b1c6f1139887f98c78dd2e3`), change the price from $37 to $29, or add a $29 price and use it in the order bump. Paste the copy above as the bump text, unchecked. The workflow already sends `segundo_stand` and the Worker orders 2 stands (`pedidos.js`).
 
-## Ads: the stop line is now about $14 a sale
+## Ads: the stop line is now about $13 a sale
 
-At $37 you keep $14.51 a buyer before ads. That is the most you can pay Meta or Google for a sale and break even. There is no monthly software bill on top: HighLevel costs us nothing.
+At $37 you keep $13.11 a buyer before ads. That is the most you can pay Meta or Google for a sale and break even. There is no monthly software bill on top: HighLevel costs us nothing.
 
 | Cost per sale | Per buyer | 30 sales/mo | 60 sales/mo | 100 sales/mo |
 |---|---|---|---|---|
-| $8 | $6.51 | +$195 | +$391 | +$651 |
-| $10 | $4.51 | +$135 | +$271 | +$451 |
-| $12 | $2.51 | +$75 | +$151 | +$251 |
-| $15 | −$0.49 | −$15 | −$29 | −$49 |
-| $20 | −$5.49 | −$165 | −$329 | −$549 |
-| $25 | −$10.49 | −$315 | −$629 | −$1,049 |
+| $8 | $5.11 | +$153 | +$306 | +$511 |
+| $10 | $3.11 | +$93 | +$186 | +$311 |
+| $12 | $1.11 | +$33 | +$66 | +$111 |
+| $15 | −$1.89 | −$57 | −$114 | −$189 |
+| $20 | −$6.89 | −$207 | −$414 | −$689 |
+| $25 | −$11.89 | −$357 | −$714 | −$1,189 |
 
 **This replaces the old $30 stop line, which was set when the stand was $57.** The new rules:
 
 - **Under $10 a sale:** profitable, scale slowly.
-- **$10–14:** thin, about $0–4 a buyer.
-- **Over $14 after 30 sales:** stop and fix the ad or the offer.
+- **$10–13:** thin, about $0–3 a buyer.
+- **Over $13 after 30 sales:** stop and fix the ad or the offer.
 
 We don't know yet what a sale costs in Puerto Rico; the first $300–500 of ads answers that.
 
-If ads come in above $14, these are the levers, biggest first:
+If ads come in above $13, these are the levers, biggest first:
 
-1. **Price.** At $47 the net is $23.49 a buyer, so ads can cost up to about $23. At $42 it is $19.00. Test it only once the $37 page has real numbers to compare against.
+1. **Price.** At $47 the net is $22.08 a buyer, so ads can cost up to about $22. At $42 it is $17.60. Test it only once the $37 page has real numbers to compare against.
 2. **Cost per stand.** Tap Tag is $20.97. Shipping our own stands (an earlier estimate: about $4 for stand and chip, plus postage) would roughly double the margin, but it means doing the packing ourselves. Worth it once the funnel works.
 3. **Affiliates.** You pay only after a sale has cleared the 14 days, so you never pay for clicks that don't buy. See below.
 
 ## Affiliates: pay what an ad would cost, never more
 
-A sale from an affiliate is worth the same $14.51 as any other, so a commission is just a cost per sale paid after the fact. The rule: **the commission is at most what you'd happily pay Meta for the same sale (about $10), and it is paid only on orders that pass the 14-day guarantee.** Then an affiliate sale is never worse than an ad sale, and a refunded order costs you nothing in commission.
+A sale from an affiliate is worth the same $13.11 as any other, so a commission is just a cost per sale paid after the fact. The rule: **the commission is at most what you'd happily pay Meta for the same sale (about $10), and it is paid only on orders that pass the 14-day guarantee.** Then an affiliate sale is never worse than an ad sale, and a refunded order costs you nothing in commission.
 
 | Commission | Paid per sale | Expected cost (7% refunded, not paid) | We keep per buyer |
 |---|---|---|---|
-| $8 flat | $8.00 | $7.44 | $7.07 |
-| $10 flat | $10.00 | $9.30 | $5.21 |
-| $12 flat | $12.00 | $11.16 | $3.35 |
-| 15% of products | $7.70 on an average order | $7.16 | $7.35 |
-| 20% of products | $10.27 on an average order | $9.55 | $4.96 |
+| $8 flat | $8.00 | $7.44 | $5.67 |
+| $10 flat | $10.00 | $9.30 | $3.81 |
+| $12 flat | $12.00 | $11.16 | $1.95 |
+| 15% of products | $6.81 on an average order | $6.33 | $6.77 |
+| 20% of products | $9.08 on an average order | $8.45 | $4.66 |
 
 ### The program (proposal)
 
 **Two kinds of affiliate:**
 
 1. **Clientes (stand owners) — $8 per sale.** Every buyer gets their own link in the day-15 email, as already planned in PROJECT.md. **Lower the planned $15 to $8:** $15 was set when the stand was $57, and at $37 it would lose about $1 on every referred sale. Owners talk to owners (the barber next door), so this is the cheapest channel there is.
-2. **Socios — 20% of the order's products** (about $10 on an average order, more when they bring buyers who take the bumps). Socios are people who already serve many small businesses in Puerto Rico: registradora/POS installers, accountants, web designers and social-media managers, and merchants' associations. A percentage rewards them for sending owners who buy a second stand or the stickers.
+2. **Socios — 20% of the order's products** (about $9 on an average order, more when they bring buyers who take the second stand or the door sign). Socios are people who already serve many small businesses in Puerto Rico: registradora/POS installers, accountants, web designers and social-media managers, and merchants' associations. A percentage rewards them for sending owners who buy a second stand or the door sign.
 
 **The rules for both:**
 
