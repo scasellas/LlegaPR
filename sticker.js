@@ -1,6 +1,6 @@
 import { FOTO_STICKER, FOTO_STAND, FOTO_STAND_CERCA } from './sticker-foto.js';
-// ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37 con envío
-// incluido; al pagar se puede añadir un sticker con chip ($19). Ver docs/embudo-ghl.md, «Embudo B».
+// ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37 más envío
+// ($8.95); al pagar se puede añadir un sticker con chip ($19). Ver docs/embudo-ghl.md, «Embudo B».
 
 // Adónde va el botón: la página de orden del embudo B en HighLevel.
 // PENDIENTE: poner el enlace antes de publicar. Mientras, el botón baja al final y se marca como demo.
@@ -8,6 +8,7 @@ export const PEDIDO_STICKER = '';
 
 export const PRECIO_STAND = 37;
 export const PRECIO_STICKER_ANADIDO = 19;
+export const ENVIO = '8.95'; // envío a Puerto Rico, se cobra aparte (lo que cobra Tap Tag)
 
 const PREGUNTAS = [
   ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google (Google Business Profile), el que sale en Maps con tus reseñas. Si todavía no tienes, Google te deja crearlo gratis. Sin perfil, el stand no tiene adónde llevar a tu cliente.'],
@@ -15,7 +16,7 @@ const PREGUNTAS = [
   ['¿En qué idioma está?', 'El diseño dice «Google Reviews · Please leave us a review · Tap or Scan», en inglés. Por eso lo señalas al cobrar con una frase en español.'],
   ['¿Dónde lo pongo?', 'Al lado de donde cobras: junto a la registradora o al lector de tarjetas, de frente al cliente. El metal puede tapar la señal del chip: si tu counter es de metal, pruébalo con tu celular antes de dejarlo fijo.'],
   ['¿Cuándo llega?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
-  ['¿Hay mensualidad?', `No. Son $${PRECIO_STAND}, una sola vez, con envío incluido (más IVU). La cuenta para cambiar el enlace y ver los usos va incluida.`],
+  ['¿Hay mensualidad?', `No. Son $${PRECIO_STAND}, una sola vez, más $${ENVIO} de envío y el IVU. La cuenta para cambiar el enlace y ver los usos va incluida.`],
   ['¿Y si cambio de negocio o de enlace?', 'Lo cambias tú, sin tocar el stand. Con tu pedido te llega por email el enlace de tu cuenta: ahí escoges otro negocio de Google o pegas tu enlace de reseñas de Facebook, Yelp o Tripadvisor, y desde ese momento el stand lleva ahí. El chip y el QR abren reviewspr.com, que pasa a tu cliente a esa página al instante.'],
   ['¿Puedo ver cuántas veces lo usan?', 'Sí. En tu cuenta ves cuántas veces tocaron el chip o escanearon el código: hoy, en la semana, en el mes y por semana. Cuenta usos, no reseñas: las reseñas nuevas las ves en Google.'],
   ['¿Y si me dejan una reseña mala?', 'Le pides a todos igual, así que ves la foto real. Contéstala el mismo día, con calma: la gente que lee tus reseñas lee también cómo contestas.'],
@@ -36,8 +37,8 @@ export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false } = {})
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stand de Reseñas ReviewsPR: $${PRECIO_STAND}, envío incluido</title>
-<meta name="description" content="Un stand con chip y código QR para el lado de donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. $${PRECIO_STAND} con envío incluido a cualquier pueblo de Puerto Rico.">
+<title>Stand de Reseñas ReviewsPR: $${PRECIO_STAND}</title>
+<meta name="description" content="Un stand con chip y código QR para el lado de donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. $${PRECIO_STAND} más envío, a cualquier pueblo de Puerto Rico.">
 ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta name="theme-color" content="#F4EFE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,7 +259,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         <p class="mono">Stand de Reseñas ReviewsPR</p>
         <h1 id="h-portada"><span>Más reseñas</span><span>en Google,</span><span><em>desde el counter.</em></span></h1>
         <p class="bajada">Un stand con chip y código QR al lado de donde cobras. Tu cliente acerca el celular o escanea, y se abre tu página de reseñas en Google. Llega programado con tu negocio.</p>
-        <div class="precio"><b>$${PRECIO_STAND}</b><span>una sola vez, envío incluido (más IVU)</span></div>
+        <div class="precio"><b>$${PRECIO_STAND}</b><span>una sola vez, más envío ($${ENVIO}) e IVU</span></div>
         <div class="acciones">
           <a class="boton" href="${destino}">Quiero el stand <i aria-hidden="true">→</i></a>
           ${demo ? '<span class="demo">Demo · el botón todavía no lleva al pago</span>' : '<span class="sello-chico"><b>14</b>días de garantía</span>'}
@@ -276,7 +277,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
     <div class="envoltura">
       <ul>
         <li><b>$${PRECIO_STAND}, una vez</b><span>Sin mensualidad. Cambiar el enlace y ver los usos va incluido.</span></li>
-        <li><b>Envío incluido</b><span>A cualquier pueblo de Puerto Rico, en 1 a 2 semanas.</span></li>
+        <li><b>Envío: $${ENVIO}</b><span>A cualquier pueblo de Puerto Rico, en 1 a 2 semanas.</span></li>
         <li><b>Garantía de 14 días</b><span>Si no llega ni una reseña nueva, te devolvemos el dinero.</span></li>
       </ul>
     </div>
@@ -351,7 +352,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         <h2 class="titulo" id="h-pedir">Pide tu stand.</h2>
         <ul class="incluye">
           <li>El stand, con chip y QR programados con tu página de reseñas</li>
-          <li>Envío incluido a cualquier pueblo de Puerto Rico</li>
+          <li>Envío a cualquier pueblo de Puerto Rico por $${ENVIO}</li>
           <li>Tu cuenta: cambias el enlace cuando quieras y ves cuántas veces lo usan</li>
           <li>Garantía de 14 días</li>
           <li>Una sola vez: sin mensualidad</li>
@@ -362,7 +363,7 @@ footer .envoltura { display: flex; justify-content: space-between; gap: 1rem; fl
         </div>
         <p class="anadido">Al pagar puedes añadir un sticker con chip por $${PRECIO_STICKER_ANADIDO}, para la puerta o la otra registradora: es la G de Google, de unos 3 cm, con el mismo enlace y en el mismo paquete.</p>
       </div>
-      <div class="disco" aria-hidden="true"><b>$${PRECIO_STAND}</b><span>envío incluido a todo Puerto Rico</span></div>
+      <div class="disco" aria-hidden="true"><b>$${PRECIO_STAND}</b><span>más $${ENVIO} de envío</span></div>
     </div>
   </section>
 </main>

@@ -119,6 +119,8 @@ The shipping and delivery notices come back on their own: the Worker posts to `H
 
 ## Embudo B: sticker $27 (prueba contra el stand a $57)
 
+> **Update 2026-12-12:** the live home page (`sticker.js`) now sells the **Stand de Counter at $37 + $8.95 shipping** (not included), with the **$19 sticker as the bump**. In the order form, charge $8.95 shipping once per order (a shipping rate for Puerto Rico in the payment settings, or a $8.95 "Envío a Puerto Rico" line), never again on the upsell or downsell. The product table below predates this change.
+
 Decided 2026-12-11: run both funnels with the same ad budget and keep the one that leaves more money per ad dollar after 20–30 sales each.
 
 ### Created through the API (2026-12-11)
