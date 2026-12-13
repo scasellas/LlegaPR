@@ -111,22 +111,22 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   const inicio = await visitar(DB, '/');
   assert.equal(inicio.status, 200);
   const portada = await inicio.text();
-  // La portada es el embudo B (sticker $27) y se puede indexar; /sticker no.
+  // La portada es la página de venta del stand y se puede indexar.
   assert.match(portada, /Quiero el stand/);
   // El único precio en la portada es el del stand (puede repetirse en la oferta y el cierre);
   // el envío y el sticker añadido salen en el pago.
   const precios = portada.match(/\$\d+(?:\.\d+)?/g);
   assert.ok(precios.length >= 1 && precios.every((p) => p === '$37'), precios.join(' '));
   assert.doesNotMatch(portada, /noindex/);
-  assert.match(await (await visitar(DB, '/sticker')).text(), /noindex/);
-  const stand = await visitar(DB, '/stand');
-  assert.equal(stand.status, 200);
-  const html = await stand.text();
-  assert.match(html, /más reseñas en Google/i);
-  assert.match(html, /Quiero mi stand/);
-  assert.match(html, /id="vitrina"/);
-  assert.match(html, /Hecho por Estable Studio/);
-  assert.doesNotMatch(html, /Este enlace no existe/);
+  // /stand y /sticker fueron otras versiones de la página y ya no existen: llevan a la portada.
+  for (const vieja of ['/stand', '/sticker']) {
+    const res = await visitar(DB, vieja);
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.get('Location'), '/');
+  }
+  // El crédito de Estable, el mismo componente de los sitios de clientes (public/esensee-credit.js).
+  assert.match(portada, /<esensee-credit lang="es"><a href="https:\/\/estable\.studio\/">Built by Estable Studio<\/a><\/esensee-credit>/);
+  assert.doesNotMatch(portada, /Este enlace no existe/);
 
   for (const ruta of ['/nadie', '/nadie/resena', '/a/b/c']) {
     const res = await visitar(DB, ruta);
@@ -187,15 +187,18 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   assert.match(textoEntrar, /el panel todavía no está abierto/);
   assert.match(paginaEntrar({ entrar: 'https://app.reviewspr.com' }), /href="https:\/\/app\.reviewspr\.com">Entrar</);
   assert.equal((await visitar(DB, '/panel/cafe')).status, 404);
-  const sticker = await visitar(DB, '/sticker');
+  const sticker = await visitar(DB, '/');
   assert.equal(sticker.status, 200);
   const textoSticker = await sticker.text();
-  // /sticker es la misma página: solo el precio del stand, sin envío ni sticker añadido.
+  // La portada (sticker.js): solo el precio del stand, sin envío ni sticker añadido.
   assert.ok(textoSticker.match(/\$\d+(?:\.\d+)?/g).every((p) => p === '$37'));
   assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
-  assert.match(textoSticker, /el botón todavía no lleva al pago/);
+  // El formulario de pedido está apagado por ahora (CON_FORMULARIO): la página avisa y los botones bajan al cierre.
+  assert.match(textoSticker, /Los pedidos abren pronto/);
+  assert.doesNotMatch(textoSticker, /<form|<a[^>]+href="#form-pedido"/);
   assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);
-  assert.match(paginaSticker({ pedido: 'https://pago.example/b' }), /<form[^>]+action="https:\/\/pago\.example\/b"/);
+  assert.match(paginaSticker({ formulario: true }), /el botón todavía no lleva al pago/);
+  assert.match(paginaSticker({ pedido: 'https://pago.example/b', formulario: true }), /<form[^>]+action="https:\/\/pago\.example\/b"/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
 
@@ -533,6 +536,36 @@ test('la cuenta del cliente cuenta los usos y cambia el destino solo a páginas 
   const texto = await pagina.text();
   assert.match(texto, /noindex/);
   assert.match(texto, /Usos del stand/);
+
+  // Los números al detalle: mismos permisos que la cuenta, solo los de este negocio, y solo se leen.
+  db.prepare("INSERT INTO visits (business, use, city, device, via) VALUES ('otro', 'resena', 'Mayagüez', 'android', 'escrito')").run();
+  assert.match(texto, new RegExp(`href="${ruta}/metricas"`));
+  const metricas = await pedir(`${ruta}/metricas`);
+  assert.equal(metricas.status, 200);
+  assert.equal(metricas.headers.get('Cache-Control'), 'no-store');
+  const textoMetricas = await metricas.text();
+  assert.match(textoMetricas, /Usos de tu stand · últimos 30 días/);
+  assert.match(textoMetricas, new RegExp(`href="${ruta}">← Tu cuenta`));
+  assert.match(textoMetricas, /"ejemplo":false/);
+  assert.match(textoMetricas, /"ciudades":\[\{"nombre":"Ponce","total":1\},\{"nombre":"Desconocida","total":1\}\]/);
+  assert.doesNotMatch(textoMetricas, /Mayagüez|Datos de ejemplo|class="pestanas"/);
+  assert.equal((await pedir('/cuenta/cafe/' + '0'.repeat(32) + '/metricas')).status, 404);
+  assert.equal((await pedir(`${ruta}/otra`)).status, 404);
+  assert.equal((await pedir(`${ruta}/metricas`, { method: 'POST', headers: { Origin: 'https://reviewspr.com' } })).status, 405);
+  assert.equal((await pedir(`${ruta}/metricas/mas`)).status, 404);
+
+  // Los mismos números en JSON para el portal del cliente en HighLevel: misma firma, otro dominio los puede leer.
+  const datos = await pedir(`${ruta}/metricas.json`);
+  assert.equal(datos.status, 200);
+  assert.match(datos.headers.get('Content-Type'), /^application\/json/);
+  assert.equal(datos.headers.get('Access-Control-Allow-Origin'), '*');
+  assert.equal(datos.headers.get('Cache-Control'), 'no-store');
+  const j = await datos.json();
+  assert.deepEqual([j.negocio, j.hoy, j.dias7, j.dias30, j.total, j.semanas.length, j.dias.length, j.porDia.length, j.horas.length], ['Café', 1, 1, 2, 2, 8, 30, 30, 7]);
+  assert.deepEqual(j.pueblos, [{ nombre: 'Ponce', total: 1 }, { nombre: 'Desconocida', total: 1 }]);
+  assert.doesNotMatch(JSON.stringify(j), /Mayagüez|rese|estrella/i);
+  assert.equal((await pedir('/cuenta/cafe/' + '0'.repeat(32) + '/metricas.json')).status, 404);
+  assert.equal((await pedir(`${ruta}/metricas.json`, { method: 'POST', headers: { Origin: 'https://reviewspr.com' } })).status, 405);
 
   const enviar = (campos, origen = 'https://reviewspr.com') => pedir(ruta, {
     method: 'POST', headers: { Origin: origen, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(campos),

@@ -14,9 +14,8 @@ This repo is the link service behind it: `reviewspr.com/<business>/<use>` looks 
 | File | What it does |
 |---|---|
 | `worker.js` | Cloudflare Worker: looks up the link, records the visit, forwards with campaign tags. |
-| `home.js` | The home page, built around the 3D stand. `PEDIDO` at the top sets where the "Quiero mi stand" button goes. |
-| `vitrina.js` | The 3D stand used by the home page. |
-| `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `reviewspr.com/panel/demo`. |
+| `sticker.js` | The home page: the sales page for the stand. `PEDIDO_STICKER` at the top sets where the order form sends people; `CON_FORMULARIO` turns the order form on. The Worker also shows it, with a notice on top, for links that do not exist. |
+| `panel.js` | The owner's scans page (meant for a HighLevel menu link). Demo with sample data at `reviewspr.com/panel/demo`. Each client's real numbers: `reviewspr.com/cuenta/<negocio>/<firma>/metricas` (see `cuenta.js`). To see it locally: `npx wrangler dev --var CUENTA_SECRETO:solo-local`. |
 | `resenas.js` | The owner's reviews page: star rating, new reviews per month, AI replies waiting for the owner's OK, recent reviews with their replies. Demo with sample data at `reviewspr.com/panel/demo/resenas`. |
 | `schema.sql` | Cloudflare D1 tables: `links`, `visits`, `places` and `review_counts`. |
 | `buscarNegocios.js` | `/api/negocios?q=`: business search for the order form (Google Places Autocomplete, Puerto Rico only). The buyer picks their business and we get its exact Place ID. The Google key stays on the server. |
@@ -31,7 +30,7 @@ This repo is the link service behind it: `reviewspr.com/<business>/<use>` looks 
 Needs Node 22.5 or newer.
 
 1. Free Cloudflare account; add reviewspr.com; change the nameservers at the registrar.
-2. Set `PEDIDO` at the top of `home.js` to the checkout link. Until then the button only scrolls to the bottom of the page.
+2. Set `PEDIDO_STICKER` at the top of `sticker.js` to the checkout link and `CON_FORMULARIO` to `true`. Until then the page says orders open soon.
 3. Install and create the database:
 
    ```bash

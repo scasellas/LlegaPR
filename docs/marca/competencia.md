@@ -124,6 +124,11 @@ Visually they are interchangeable: white page, one accent color, a plain sans-se
 - No website, no price, phone contact only, very small audience.
 - **The only local, Spanish-language competitor found.** Worth watching. It confirms local setup is a selling point, but nobody owns it with a real brand yet.
 - **Name clash (2026-12-11):** we renamed to ReviewsPR, so our handle @reviewspr sits one prefix away from theirs. Ways to stay distinct: always show the pin logo, claim @reviewspr everywhere before they do, and lean on what they lack (a website, a price at checkout, the guarantee). Never mention them in our copy.
+- **Price, from an Instagram DM reply (2026-12-13):** stand **$30**; promo second stand **$20**, **$50 for both**. "La programación e instalación están incluidas." They reply in about 2 hours, by name, and end by asking which business it's for. Profile then: 61 followers, 26 posts, "Entregas en todo PR". Shipping and IVU were not mentioned.
+  - **Against us (as of 2026-12-13):** one stand $37 + $8.95 shipping + IVU, about $50 at checkout; two stands $37 + $29 + $8.95 + IVU, about $83. They are cheaper on both, and they install.
+  - **Don't match the price.** Tap Tag charges us about $20.97 a stand plus $8.95 shipping, and we keep about $13 a buyer at $37 (`docs/economia-stand-37.md`). $30 with shipping included loses money before ads. They likely make and hand-deliver their own.
+  - **Where we win:** the 14-day guarantee, the account page with stand uses, the door sign, and buying online at any hour instead of waiting on a DM.
+  - **To consider (owner's call):** one price with shipping included (e.g. "$45, envío incluido") so checkout doesn't jump from $37; and a line like "Llega programado, lo pones en 1 minuto" to answer the installation they offer.
 
 ---
 

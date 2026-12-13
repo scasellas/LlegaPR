@@ -1,5 +1,4 @@
 // ReviewsPR: reviewspr.com/<negocio>[/<uso>] busca el enlace, anota la visita y reenvía.
-import { paginaPrincipal } from './home.js';
 import { datosDeEjemplo, paginaPanel } from './panel.js';
 import { paginaResenas, resenasDeEjemplo } from './resenas.js';
 import { contarResenas } from './resenasGoogle.js';
@@ -44,47 +43,49 @@ export default {
     if (url.pathname === '/api/easypost' && request.method === 'POST') return recibirAvisoEasyPost(request, env);
     // Cuenta del cliente: usos del stand y cambio de enlace (ver cuenta.js).
     const trozos = url.pathname.split('/').filter(Boolean);
-    if (trozos[0]?.toLowerCase() === 'cuenta' && trozos.length === 3) return rutaCuenta(request, env, trozos[1].toLowerCase(), trozos[2]);
+    // Con un cuarto trozo, la página de números al detalle: /cuenta/<negocio>/<firma>/metricas.
+    if (trozos[0]?.toLowerCase() === 'cuenta' && (trozos.length === 3 || trozos.length === 4)) {
+      return rutaCuenta(request, env, trozos[1].toLowerCase(), trozos[2], (trozos[3] || '').toLowerCase());
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Método no permitido', { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
 
     const partes = url.pathname.toLowerCase().split('/').filter(Boolean);
-    // Portada = embudo B (sticker $27). La página del stand queda en /stand.
+    // Portada: la página de venta del stand. /stand y /sticker fueron otras versiones de la página
+    // y ya no existen: llevan a la portada.
     if (partes.length === 0) return html(paginaSticker({ indexar: true }));
-    if (partes.length === 1 && partes[0] === 'stand') return html(paginaPrincipal());
+    if (partes.length === 1 && (partes[0] === 'stand' || partes[0] === 'sticker')) return reenviar('/');
     if (url.pathname === '/robots.txt') {
       // Los buscadores indexan solo la página principal.
       return new Response('User-agent: *\nAllow: /$\nDisallow: /\n', {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
       });
     }
-    // Embudo B: el sticker a $27 (prueba contra la portada). No es un negocio.
-    if (partes.length === 1 && partes[0] === 'sticker') return html(paginaSticker());
     if (partes[0] === 'panel') {
       // Suscribirse al panel ($29 al mes), fuera del embudo. La enlaza el correo de la primera semana.
       if (partes.length === 1) return html(paginaSuscribir());
       // Entrar al panel: lleva a la subcuenta de HighLevel de cada dueño (con nuestra marca).
       if (partes.length === 2 && partes[1] === 'entrar') return html(paginaEntrar());
-      // Por ahora solo la demostración. El panel real de cada negocio necesita
-      // un enlace firmado para que nadie vea los números de otro.
+      // Aquí solo la demostración. Los números reales de cada negocio están en
+      // /cuenta/<negocio>/<firma>/metricas, detrás del enlace firmado de su cuenta.
       if (partes.length === 2 && partes[1] === 'demo') return html(paginaPanel(datosDeEjemplo()));
       if (partes.length === 3 && partes[1] === 'demo' && partes[2] === 'resenas') return html(paginaResenas(resenasDeEjemplo()));
       // Crear el panel después de pagar la suscripción ($29 al mes, aparte del stand). Demostración: todavía no crea cuentas.
       if (partes.length === 2 && partes[1] === 'registro') return html(paginaRegistro());
-      return html(paginaPrincipal(NO_EXISTE), 404);
+      return html(paginaSticker({ aviso: NO_EXISTE }), 404);
     }
-    if (partes.length > 2) return html(paginaPrincipal(NO_EXISTE), 404);
+    if (partes.length > 2) return html(paginaSticker({ aviso: NO_EXISTE }), 404);
 
     const [business, use = ''] = partes;
     const link = await env.DB.prepare(
       'SELECT destination, utm_source, utm_medium, utm_campaign, expires_at, fallback FROM links WHERE business = ? AND use = ?'
     ).bind(business, use).first();
 
-    if (!link) return html(paginaPrincipal(NO_EXISTE), 404);
+    if (!link) return html(paginaSticker({ aviso: NO_EXISTE }), 404);
 
     if (link.expires_at && new Date(link.expires_at) <= new Date()) {
-      return link.fallback ? reenviar(link.fallback) : html(paginaPrincipal(NO_EXISTE), 410);
+      return link.fallback ? reenviar(link.fallback) : html(paginaSticker({ aviso: NO_EXISTE }), 410);
     }
 
     const ua = request.headers.get('User-Agent') || '';

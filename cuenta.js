@@ -13,6 +13,15 @@
 // Secreto (npx wrangler secret put CUENTA_SECRETO): cualquier texto largo al azar.
 // Si se cambia, todos los enlaces de cuenta dejan de servir (los stands siguen funcionando).
 import { enlaceResena, hmacHex } from './pedidos.js';
+import { datosDesdeD1, paginaPanel } from './panel.js';
+
+// Segunda página de la cuenta: reviewspr.com/cuenta/<negocio>/<firma>/metricas (los números al detalle).
+export const SECCION_METRICAS = 'metricas';
+// Los mismos números en JSON, para el portal del cliente en HighLevel (Client Apps):
+// reviewspr.com/cuenta/<negocio>/<firma>/metricas.json. El portal corre en otro dominio y los pide
+// desde el navegador, por eso lleva CORS abierto: no hay cookies ni sesión, la llave es la firma
+// del enlace, y quien no la tenga no puede pedir nada.
+export const SECCION_DATOS = 'metricas.json';
 
 export const SITIO = 'https://reviewspr.com';
 export const USO_RESENA = 'resena';
@@ -80,14 +89,25 @@ export function destinoPermitido(texto) {
   return u.toString();
 }
 
-// GET y POST /cuenta/<slug>/<firma>
-export async function rutaCuenta(request, env, slug, firma) {
+// GET y POST /cuenta/<slug>/<firma>, y GET /cuenta/<slug>/<firma>/metricas
+export async function rutaCuenta(request, env, slug, firma, seccion = '') {
   if (!env.CUENTA_SECRETO) return pagina(sinCuenta('Las cuentas no están activas todavía.'), 503);
   const esperada = await firmaCuenta(env.CUENTA_SECRETO, slug);
   if (!(await igualSeguro(esperada, firma || ''))) return pagina(sinCuenta(NO_EXISTE), 404);
   const link = await env.DB.prepare('SELECT destination FROM links WHERE business = ? AND use = ?').bind(slug, USO_RESENA).first();
   if (!link) return pagina(sinCuenta(NO_EXISTE), 404);
   const aqui = new URL(request.url);
+  const base = `/cuenta/${slug}/${esperada}`;
+
+  // Los números al detalle: por día, por hora, pueblos y teléfono. Solo se lee.
+  if (seccion) {
+    if (seccion !== SECCION_METRICAS && seccion !== SECCION_DATOS) return pagina(sinCuenta(NO_EXISTE), 404);
+    if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+    const p = await env.DB.prepare('SELECT negocio FROM pedidos WHERE slug = ? ORDER BY creado LIMIT 1').bind(slug).first();
+    const datos = await datosDesdeD1(env.DB, slug, p?.negocio || slug);
+    if (seccion === SECCION_DATOS) return json(datosDelPortal(await usos(env.DB, slug), datos));
+    return pagina(paginaPanel({ ...datos, cuenta: base }));
+  }
 
   if (request.method === 'POST') {
     // Solo desde esta misma página: un formulario de otro sitio no puede cambiar el destino.
@@ -117,6 +137,7 @@ export async function rutaCuenta(request, env, slug, firma) {
     destino: link.destination,
     original: fila?.place_id ? enlaceResena(fila.place_id) : null,
     datos,
+    metricas: `${base}/${SECCION_METRICAS}`,
     aviso: aqui.searchParams.has('listo') ? 'listo' : aqui.searchParams.has('error') ? 'error' : '',
   }));
 }
@@ -143,6 +164,30 @@ export async function usos(DB, slug, hoy = new Date()) {
   return { total: r?.total ?? 0, hoy: r?.hoy ?? 0, dias7: r?.dias7 ?? 0, dias30: r?.dias30 ?? 0, primero: r?.primero ?? null, semanas };
 }
 
+// Lo que ve el portal del cliente: solo usos del stand. Nada de reseñas ni estrellas.
+export function datosDelPortal(u, d) {
+  return {
+    negocio: d.negocio,
+    hoy: u.hoy, dias7: u.dias7, dias30: u.dias30, total: u.total, primero: u.primero,
+    semanas: u.semanas,
+    dias: d.dias, porDia: d.total, anterior: d.anterior,
+    pueblos: d.ciudades.slice(0, 8), telefonos: d.dispositivos, horas: d.horas,
+  };
+}
+
+function json(datos) {
+  return new Response(JSON.stringify(datos), {
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': '*',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'same-origin',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  });
+}
+
 function describirDestino(url) {
   try {
     const u = new URL(url);
@@ -158,7 +203,7 @@ function describirDestino(url) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = (n) => Number(n || 0).toLocaleString('es-PR');
 
-export function paginaCuenta({ slug, negocio, destino, original, datos, aviso = '' }) {
+export function paginaCuenta({ slug, negocio, destino, original, datos, metricas = '', aviso = '' }) {
   const max = Math.max(1, ...datos.semanas.map((s) => s.n));
   const barras = datos.semanas.map((s) => {
     const etiqueta = s.hace === 0 ? 'Esta semana' : s.hace === 1 ? 'Semana pasada' : `Hace ${s.hace} semanas`;
@@ -213,6 +258,9 @@ h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); margin: 1.5rem 0 .6rem; }
 .barras li:last-child .barra-v { background: var(--tinta); }
 .barras small { font: 500 .7rem var(--mono); color: var(--gris); white-space: nowrap; }
 .nota { font-size: .92rem; color: var(--gris); margin: 1rem 0 0; }
+.mas { margin: 1.25rem 0 0; }
+.mas a { font-weight: 800; color: var(--flamboyan-tx); text-underline-offset: .2em; }
+.mas span { color: var(--gris); font-size: .92rem; }
 .destino { font: 500 .85rem/1.4 var(--mono); word-break: break-all; background: var(--sal); border-radius: 10px; padding: .7rem .9rem; margin: .5rem 0 1rem; }
 form { margin: 1.25rem 0 0; }
 label { display: block; font-weight: 700; margin: 0 0 .4rem; }
@@ -251,6 +299,7 @@ ${aviso === 'error' ? '<p class="aviso error" role="alert">No se cambió. Escoge
   </div>
   <p class="mono">Por semana · la negra es esta semana</p>
   <ol class="barras" aria-label="Usos por semana, de la más vieja a esta semana">${barras}</ol>
+  ${metricas ? `<p class="mas"><a href="${esc(metricas)}">Ver todos mis números</a> <span>por día, por hora y por pueblo</span></p>` : ''}
   <p class="nota">Un uso es cada vez que se abre tu enlace: alguien toca el chip, escanea el código o abre el mensaje que mandaste por WhatsApp. Todo va al mismo enlace, así que no se pueden separar. No cuenta si al final dejaron reseña: eso lo ves en Google. La hora es la de Puerto Rico.</p>
 </section>
 

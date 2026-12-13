@@ -10,11 +10,11 @@ The GHL API has no endpoint for funnels, pages or order forms; those are read-on
 
 | Role | Product | Product ID | Price | Price ID |
 |---|---|---|---|---|
-| Main | Stand ReviewsPR | `6b1c6f1039887f98c78dd2d7` | $57 "Stand ReviewsPR, envío incluido" | `6b1c6f1895ebbcdc7b24a5d9` |
-| Order bump | Segundo Stand ReviewsPR | `6b1c6f1139887f98c78dd2e3` | $37 → **change to $29** (2026-12-12, see `docs/economia-stand-37.md`) | `6b1c6f191be8c39b4e9e7cd0` |
-| One-click upsell | Letrero de Puerta ReviewsPR · **to create** (Tap Tag Window Review Sticker) | | $29 | |
+| Main | Stand ReviewsPR | `6b1c6f1039887f98c78dd2d7` | $37 (changed from $57 on 2026-12-12; the price is now named «Stand ReviewsPR», without «envío incluido»). Shipping $8.95 is charged apart, as in `docs/embudo/pago.html`; the product description in GHL still says «Envío incluido» | `6b1c6f1895ebbcdc7b24a5d9` |
+| Order bump | Segundo Stand ReviewsPR | `6b1c6f1139887f98c78dd2e3` | $29, compare-at $37 (changed 2026-12-12) | `6b1c6f191be8c39b4e9e7cd0` |
+| One-click upsell | Letrero de Puerta ReviewsPR (Tap Tag Window Review Sticker), created 2026-12-12 | `6b1d983d7b88d81e531a0405` | $29 | `6b1d9846e35ff8f5912740ee` |
 
-No downsell and no sticker bump since 2026-12-12. The old products Paquete Mesas ($49, `6b1c6f11d551d196f36efbbb`) and Sticker ReviewsPR (1) ($19, `6b1c6f12d551d196f36efbd1`) are no longer in funnel A; leave them unpublished.
+No downsell and no sticker bump since 2026-12-12. The old products Paquete Mesas ($49, `6b1c6f11d551d196f36efbbb`) and Sticker ReviewsPR (1) ($19, `6b1c6f12d551d196f36efbd1`) were deleted from HighLevel on 2026-12-12, together with the two funnel B products (see «Embudo B»). HighLevel now holds three ReviewsPR products (the table above) and the nine Estable Studio ones.
 
 Statement descriptor on all of them: `REVIEWSPR`. Not in the online store. No tax attached yet (see IVU below).
 
@@ -24,7 +24,8 @@ Statement descriptor on all of them: `REVIEWSPR`. Not in the online store. No ta
 |---|---|---|---|
 | ReviewsPR · Google Place ID | `contact.reviewspr__google_place_id` | Text | Filled by the business search on the order page |
 | ReviewsPR · Segundo stand | `contact.reviewspr__segundo_stand` | Radio `si` / `no` | Set by the workflow when the bump is bought |
-| ReviewsPR · Letrero | `contact.reviewspr__letrero` | Radio `si` / `no` | **To create.** Set by the workflow when the door sign is bought |
+| ReviewsPR · Letrero | `contact.reviewspr__letrero` | Radio `si` / `no` | Created 2026-12-12 (id `IakOCW1mkwFngntOzKQ7`). Set by the workflow when the door sign is bought |
+| ReviewsPR · Cuenta | `contact.reviewspr__cuenta` | Text | Created 2026-12-12 (id `ZeeaQnyIQhMnl6Fymv7W`). The owner's account link from `/api/pedidos` |
 | ReviewsPR · Stickers | `contact.reviewspr__stickers` | Number | Funnel B only (the front-end sticker); 0 in funnel A |
 | Business Name (already existed) | `contact.business_name` | Text | Reused for the business name |
 
@@ -36,10 +37,10 @@ Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
 
 1. **Pago** (order form page)
    - Add a **2-step order form**. Step 1 collects first and last name, email, phone, and the shipping address (turn on "Shipping address"). Step 2 is the card.
-   - Products tab of this step: add **Stand ReviewsPR · $57**.
+   - Products tab of this step: add **Stand ReviewsPR · $37**. Shipping is $8.95 on top: no shipping zone or rate exists in GHL yet (checked 2026-12-12).
    - Order bump: **Segundo Stand ReviewsPR · $29** (was $37). Bump text, unchecked by default: «Sí, añade un segundo stand por +$29 (en vez de $37). Para la otra registradora, la barra o la entrada. Mismo negocio y misma página de reseñas, llega en el mismo paquete sin más envío y entra en la garantía de 14 días.»
    - In step 1 of the form, add the hidden custom field **ReviewsPR · Google Place ID** if your form version allows custom fields. Then, above the form, add a **Code (Custom JS/HTML)** element and paste all of `docs/embudo/ghl-buscador.html`. When the buyer picks a business, it fills that field and Business Name.
-   - Near the button: «$57, envío incluido» and the guarantee line. Don't add a countdown or "quedan X".
+   - Near the button: «Incluye el envío de $8.95» and the guarantee line from `docs/embudo/pago.html`. Don't add a countdown or "quedan X".
 2. **Letrero** (one-click upsell): **Letrero de Puerta ReviewsPR · $29**, copy in `docs/embudo/oto.html`. Yes or no → Gracias. No downsell.
 3. **Gracias**: paste the content of `docs/embudo/gracias.html`. That page reads `?placeid=&nombre=`. GHL won't add those itself, so add this code element at the top of the page:
 
@@ -60,13 +61,13 @@ Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
 </script>
 ```
 
-Then give the funnel its domain (for example `pedir.reviewspr.com`) and add that exact origin to the Worker:
+Then give the funnel its domain (`pedidos.reviewspr.com`) and add that exact origin to the Worker:
 
 ```bash
 npx wrangler secret put ORIGENES_PERMITIDOS
 ```
 
-Value: `https://pedir.reviewspr.com`, comma-separated if there is more than one. Without it, the browser blocks the business search.
+Value: `https://pedidos.reviewspr.com,https://links.estable.studio` (the second one is only for testing in HighLevel preview). Without it, the browser blocks the business search.
 
 ## Workflow: order → Tap Tag
 
@@ -118,9 +119,31 @@ npx wrangler d1 execute reviewspr --remote --command "ALTER TABLE pedidos ADD CO
 
 The shipping and delivery notices come back on their own: the Worker posts to `HIGHLEVEL_ENVIO_URL` on shipping and to `HIGHLEVEL_ENTREGA_URL` on delivery. Create two "Inbound Webhook" workflows, put their URLs in those secrets, and have the delivery one add the **entregado** tag that starts the post-delivery emails.
 
+### Drafts created by API (2026-12-12)
+
+Made through HighLevel's own MCP server (`leadconnector`), all in **draft**, in the workflow folder **ReviewsPR**. Nothing sends until each is published.
+
+| Workflow | ID | What it does |
+|---|---|---|
+| ReviewsPR · Pedido | `713c1938-7cf9-4d2b-b6ef-a29aac5a29f7` | Order with Stand ReviewsPR → wait 15 min → if Place ID → POST `/api/pedidos` → tag → set Segundo stand and Letrero back to `no`. No Place ID → internal notification. |
+| ReviewsPR · Pedido: extras | `1de51d16-877d-4173-ba00-4411d7af049d` | Order with Segundo Stand → field `si`; order with Letrero de Puerta → field `si`. Runs during the 15-minute wait. |
+| ReviewsPR · Envío | `0c005f1a-3ba8-4016-be46-dae651189e6f` | Inbound webhook → find contact by email → save `cuenta` and `rastreo_url` → "Portal: crear el Stand del cliente" (added later the same day by the Client Apps work, workflow version 2) → tag `enviado` → email "Tu stand salió". |
+| ReviewsPR · Entrega | `5e9b1055-4872-4f3c-aead-9b170f748770` | Inbound webhook → find contact by email → tag `entregado` → "Llegó tu stand" → 3 days → "Entrega + 3" → 4 days → "Entrega + 7". |
+
+Email templates (HTML): Tu stand salió `6b1dfc99893918d8329f8484`, Llegó tu stand `6b1dfc9a3c50bae04fb81b08`, Entrega + 3 `6b1dfc9b46d98dfa5a3cf109`, Entrega + 7 `6b1dfc9c91c1d9b06d27456b`. New contact field **ReviewsPR · Rastreo** (`contact.reviewspr__rastreo`, id `562ITmY9U2CwsFnFNqPi`).
+
+Left to do by hand before publishing:
+
+1. **Pedido**: in the webhook step, replace `PEGAR_AQUI_PEDIDOS_SECRETO` with the `PEDIDOS_SECRETO` value. Check `{{order.id}}` against the merge-field picker, and open the "¿Tiene Place ID?" condition and the webhook body to confirm the builder shows them as intended (their shape was accepted by the API but not seen in the builder).
+2. **Envío and Entrega**: the inbound webhook trigger has no mapped request, and the builder will not publish until one is mapped. Open the trigger, copy its URL into `HIGHLEVEL_ENVIO_URL` / `HIGHLEVEL_ENTREGA_URL`, send one sample request and pick it as the mapping reference.
+3. The two marketing emails use `{{email.unsubscribe_link}}`; confirm it in a test send.
+4. Not built yet: Day 0, Day 4, Day 10, Entrega + 15 and Entrega + 45.
+
 ## Embudo B: sticker $27 (prueba contra el stand a $57)
 
 Decided 2026-12-11: run both funnels with the same ad budget and keep the one that leaves more money per ad dollar after 20–30 sales each.
+
+**Products deleted 2026-12-12.** «Sticker de Reseñas ReviewsPR» and «Stand de Counter ReviewsPR (añadido)» no longer exist in HighLevel, so the IDs in the table below are dead. To run this test, create both products again first.
 
 ### Created through the API (2026-12-11)
 
@@ -136,7 +159,7 @@ Per order before ads: sticker alone $27 − $11.87 − $8.95 shipping − $1.08 
 
 ### Pages
 
-1. **Landing:** `reviewspr.com/sticker` (`sticker.js`). Shows the price. Put the order page URL in `PEDIDO_STICKER` before publishing; until then the button is marked demo.
+1. **Landing:** `reviewspr.com` (`sticker.js`; the `/sticker` address was removed on 2026-12-12 and forwards to the home page). Shows the price. Put the order page URL in `PEDIDO_STICKER` before publishing; until then the button is marked demo.
 2. **Order page:** 2-step order form, product **Sticker de Reseñas** ($27), order bump **Stand de Counter (añadido)** ($37) with the text «Añade el stand de counter: se para solo, trae QR y llega en el mismo paquete». Same business-search snippet (`docs/embudo/ghl-buscador.html`) and hidden Place ID field as funnel A.
 3. **Upsell (door sign) / Gracias:** the same pages as funnel A, copied into this funnel.
 

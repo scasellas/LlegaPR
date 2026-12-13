@@ -11,7 +11,7 @@ routes = [
 binding = "DB"
 database_name = "reviewspr"
 # Pega aquí el id que devuelve `npx wrangler d1 create reviewspr`.
-database_id = "PEGAR-ID-AQUI"
+database_id = "d6529dc6-3952-4ca9-8f3c-8a0cb766d39e"
 
 # Cada día a las 6:13 a. m. de PR (10:13 UTC): revisa entregas pendientes (respaldo de EasyPost)
 # y cuenta las reseñas de Google.

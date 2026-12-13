@@ -1,5 +1,8 @@
-// ReviewsPR: panel de escaneos de un negocio. Se abre dentro de HighLevel como
-// enlace del menú, o en reviewspr.com/panel/demo con datos de ejemplo.
+// ReviewsPR: panel de escaneos de un negocio. Tres puertas:
+//   - reviewspr.com/cuenta/<negocio>/<firma>/metricas: los números reales de cada cliente,
+//     detrás del enlace firmado de su cuenta (ver cuenta.js). Ahí se llaman «usos».
+//   - dentro de HighLevel, como enlace del menú;
+//   - reviewspr.com/panel/demo, con datos de ejemplo.
 
 const DIAS = 30;
 const PR = '-4 hours'; // Puerto Rico es UTC-4 todo el año.
@@ -199,6 +202,8 @@ td.total { font-weight: 700; font-size: 1.0625rem; }
 .pestanas a { text-decoration: none; font-weight: 600; font-size: .875rem; padding: .4rem 1rem; border-radius: 99px; color: var(--gris); }
 .pestanas a[aria-current] { background: var(--tinta); color: var(--sal); }
 .pestanas a:not([aria-current]):hover { color: var(--tinta); }
+.volver { display: inline-block; margin-bottom: .9rem; font-weight: 600; font-size: .875rem; color: var(--gris); text-decoration: none; padding: .4rem 1rem; background: var(--papel); border: 1px solid var(--linea); border-radius: 99px; }
+.volver:hover { color: var(--tinta); }
 :focus-visible { outline: 3px solid var(--flamboyan); outline-offset: 2px; }
 `;
 
@@ -223,15 +228,19 @@ export function pestanas(actual, enlaces = { resenas: 'resenas', escaneos: '.' }
 
 const escapar = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// `datos.cuenta` (la ruta de la cuenta del cliente) cambia la página a la versión del cliente:
+// habla de «usos», no separa escaneado de escrito (el stand lleva un solo enlace) y vuelve a su cuenta.
 export function paginaPanel(datos) {
-  const json = JSON.stringify(datos).replace(/</g, '\\u003c');
+  const cuenta = datos.cuenta || '';
+  const U = cuenta ? 'Usos' : 'Visitas', u = U.toLowerCase();
+  const json = JSON.stringify({ ...datos, cuenta: Boolean(cuenta), u, U }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Escaneos de ${escapar(datos.negocio)}</title>
+<meta name="robots" content="noindex, nofollow">
+<title>${cuenta ? 'Tus números' : 'Escaneos'} · ${escapar(datos.negocio)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -243,8 +252,8 @@ ${ESTILOS}
 <div class="envoltura">
   <header class="cabeza">
     <div>
-      ${pestanas('escaneos', datos.enlacesPanel)}
-      <span class="mono">Escaneos · últimos 30 días</span>
+      ${cuenta ? `<a class="volver" href="${escapar(cuenta)}">← Tu cuenta</a><br>` : pestanas('escaneos', datos.enlacesPanel)}
+      <span class="mono">${cuenta ? 'Usos de tu stand' : 'Escaneos'} · últimos 30 días</span>
       <h1>${escapar(datos.negocio)}</h1>
     </div>
     ${datos.ejemplo ? '<span class="pastilla ejemplo">Datos de ejemplo</span>' : ''}
@@ -252,21 +261,21 @@ ${ESTILOS}
   <div class="cifras" id="cifras"></div>
   <div class="fila">
     <div class="tarjeta">
-      <div class="titulo"><div><h2>Visitas por día</h2><p class="sub">Escaneos del QR o toques de la postal, más visitas escribiendo el enlace</p></div></div>
+      <div class="titulo"><div><h2>${U} por día</h2><p class="sub">${cuenta ? 'Cada vez que alguien toca el chip, escanea el código o abre tu enlace' : 'Escaneos del QR o toques de la postal, más visitas escribiendo el enlace'}</p></div></div>
       <div class="grafica" id="dias"></div>
     </div>
     <div class="tarjeta">
-      <div class="titulo"><div><h2>Ciudades</h2><p class="sub">Desde dónde abren tus enlaces</p></div></div>
+      <div class="titulo"><div><h2>${cuenta ? 'Pueblos' : 'Ciudades'}</h2><p class="sub">${cuenta ? 'Dónde está el celular cuando lo usan. Es aproximado: sale de la conexión.' : 'Desde dónde abren tus enlaces'}</p></div></div>
       <div class="lista" id="ciudades"></div>
     </div>
   </div>
   <div class="tarjeta">
-    <div class="titulo"><div><h2>Tus enlaces</h2><p class="sub">Cada rótulo, tarjeta o anuncio tiene su propio enlace</p></div></div>
+    <div class="titulo"><div><h2>Tus enlaces</h2><p class="sub">${cuenta ? 'El stand y todo lo que venga en el mismo pedido usan el mismo enlace' : 'Cada rótulo, tarjeta o anuncio tiene su propio enlace'}</p></div></div>
     <div style="overflow-x:auto"><table id="enlaces"></table></div>
   </div>
   <div class="fila">
     <div class="tarjeta">
-      <div class="titulo"><div><h2>Cuándo escanean</h2><p class="sub">Visitas por día de la semana y hora, en hora de Puerto Rico</p></div></div>
+      <div class="titulo"><div><h2>${cuenta ? 'Cuándo lo usan' : 'Cuándo escanean'}</h2><p class="sub">${U} por día de la semana y hora, en hora de Puerto Rico</p></div></div>
       <div class="calor" id="calor"></div>
       <div class="escala" id="escala"></div>
     </div>
@@ -275,7 +284,9 @@ ${ESTILOS}
       <div class="lista" id="dispositivos"></div>
     </div>
   </div>
-  <p class="pie">Las reseñas, las estrellas y las respuestas están en <b>Reseñas</b>, en el menú. · ReviewsPR no guarda nombres ni direcciones IP de quien escanea.</p>
+  <p class="pie">${cuenta
+    ? 'Un uso no es una reseña: cuenta cada vez que se abre tu enlace. Las reseñas y las estrellas las ves en Google. · ReviewsPR no guarda nombres ni direcciones IP de quien usa el stand.'
+    : 'Las reseñas, las estrellas y las respuestas están en <b>Reseñas</b>, en el menú. · ReviewsPR no guarda nombres ni direcciones IP de quien escanea.'}</p>
 </div>
 <div class="globo" id="globo" role="status"></div>
 
@@ -304,14 +315,16 @@ ${GLOBO_JS}
   D.horas.forEach(function (fila, d) { fila.forEach(function (v, h) { if (v > mejor.v) mejor = { v: v, d: d, h: h }; }); });
   var ciudad = D.ciudades[0];
   var diaPico = D.total.indexOf(Math.max.apply(null, D.total));
+  var hoy = D.total[D.total.length - 1], dias7 = sum(D.total.slice(-7));
   document.getElementById('cifras').innerHTML = [
-    '<div class="tarjeta cifra"><span class="mono">Visitas</span><div class="valor num">' + fmt.format(total) + '</div><p class="nota">' +
+    '<div class="tarjeta cifra"><span class="mono">' + D.U + '</span><div class="valor num">' + fmt.format(total) + '</div><p class="nota">' +
       (cambio === null ? 'Primer mes con datos' : '<span class="delta ' + (cambio >= 0 ? 'sube">▲ ' : 'baja">▼ ') + Math.abs(cambio) + '%</span> vs. los 30 días anteriores') + '</p></div>',
+    D.cuenta ? '<div class="tarjeta cifra"><span class="mono">Hoy</span><div class="valor num">' + fmt.format(hoy) + '</div><p class="nota">' + fmt.format(dias7) + ' en los últimos 7 días</p></div>' :
     '<div class="tarjeta cifra"><span class="mono">Escaneadas o tocadas</span><div class="valor num">' + pct(qr, total) + '<small>%</small></div>' +
       '<div class="partes" aria-hidden="true"><i style="flex:' + qr + ';background:var(--flamboyan)"></i><i style="flex:' + (total - qr) + ';background:var(--resto)"></i></div>' +
       '<p class="nota">' + fmt.format(qr) + ' con el QR o la postal · ' + fmt.format(total - qr) + ' escribiendo</p></div>',
-    '<div class="tarjeta cifra"><span class="mono">Hora más activa</span><div class="valor">' + (mejor.v > 0 ? SEMANA[mejor.d] + ' <small>' + hora(mejor.h) + '</small>' : '–') + '</div><p class="nota">El día con más visitas fue el ' + (total ? fecha(D.dias[diaPico], true) : '–') + '</p></div>',
-    '<div class="tarjeta cifra"><span class="mono">Ciudad principal</span><div class="valor">' + (ciudad ? esc(ciudad.nombre) : '–') + '</div><p class="nota">' + (ciudad ? pct(ciudad.total, total) + '% de las visitas' : 'Sin visitas todavía') + '</p></div>',
+    '<div class="tarjeta cifra"><span class="mono">Hora más activa</span><div class="valor">' + (mejor.v > 0 ? SEMANA[mejor.d] + ' <small>' + hora(mejor.h) + '</small>' : '–') + '</div><p class="nota">El día con más ' + D.u + ' fue el ' + (total ? fecha(D.dias[diaPico], true) : '–') + '</p></div>',
+    '<div class="tarjeta cifra"><span class="mono">' + (D.cuenta ? 'Pueblo principal' : 'Ciudad principal') + '</span><div class="valor">' + (ciudad ? esc(ciudad.nombre) : '–') + '</div><p class="nota">' + (ciudad ? pct(ciudad.total, total) + (D.cuenta ? '% de los usos' : '% de las visitas') : 'Sin ' + D.u + ' todavía') + '</p></div>',
   ].join('');
 
   // Visitas por día: área y línea, con cruz y globo.
@@ -324,7 +337,7 @@ ${GLOBO_JS}
     var techo = tope * 3;
     var x = function (i) { return m.l + i * (W - m.l - m.r) / (D.dias.length - 1); };
     var y = function (v) { return H - m.b - v / techo * (H - m.t - m.b); };
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Visitas por día, últimos 30 días' }, caja);
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': D.U + ' por día, últimos 30 días' }, caja);
     for (var k = 0; k <= 3; k++) {
       el('line', { x1: m.l, x2: W - m.r, y1: y(k * tope), y2: y(k * tope), class: 'rejilla' }, svg);
       el('text', { x: m.l - 8, y: y(k * tope) + 4, 'text-anchor': 'end', class: 'eje' }, svg).textContent = fmt.format(k * tope);
@@ -346,7 +359,7 @@ ${GLOBO_JS}
       var i = Math.max(0, Math.min(ultimo, Math.round((px - m.l) / (W - m.l - m.r) * ultimo)));
       cruz.setAttribute('x1', x(i)); cruz.setAttribute('x2', x(i)); cruz.setAttribute('opacity', .25);
       punto.setAttribute('cx', x(i)); punto.setAttribute('cy', y(D.total[i])); punto.setAttribute('opacity', 1);
-      mostrar('<span class="mono">' + fecha(D.dias[i], true) + '</span><b>' + fmt.format(D.total[i]) + ' visitas</b><br>' + fmt.format(D.qr[i]) + ' con el QR o la postal', e.clientX, e.clientY);
+      mostrar('<span class="mono">' + fecha(D.dias[i], true) + '</span><b>' + fmt.format(D.total[i]) + ' ' + D.u + '</b>' + (D.cuenta ? '' : '<br>' + fmt.format(D.qr[i]) + ' con el QR o la postal'), e.clientX, e.clientY);
     });
     zona.addEventListener('pointerleave', function () { cruz.setAttribute('opacity', 0); punto.setAttribute('opacity', 0); ocultar(); });
   })();
@@ -356,16 +369,16 @@ ${GLOBO_JS}
     var max = Math.max.apply(null, filas.map(function (f) { return f.total; }).concat([1]));
     document.getElementById(id).innerHTML = filas.map(function (f) {
       var n = nombre(f.nombre);
-      return '<div class="item' + (/^(Otras|Otro|Desconocida)$/.test(n) ? ' otro' : '') + '" data-globo="<b>' + esc(n) + '</b><br>' + fmt.format(f.total) + ' visitas · ' + pct(f.total, total) + '%">' +
+      return '<div class="item' + (/^(Otras|Otro|Desconocida)$/.test(n) ? ' otro' : '') + '" data-globo="<b>' + esc(n) + '</b><br>' + fmt.format(f.total) + ' ' + D.u + ' · ' + pct(f.total, total) + '%">' +
         '<span>' + esc(n) + '</span><div class="barra"><i style="width:' + (f.total / max * 100) + '%"></i></div><b class="num">' + fmt.format(f.total) + '</b></div>';
-    }).join('') || '<p class="sub">Sin visitas todavía.</p>';
+    }).join('') || '<p class="sub">Sin ' + D.u + ' todavía.</p>';
   }
   lista('ciudades', D.ciudades.slice(0, 7), function (n) { return n; });
   lista('dispositivos', D.dispositivos, function (n) { return DISP[n] || n; });
 
   // Tabla de enlaces con una mini gráfica por fila.
   var filas = D.enlaces.map(function (e) { return { e: e, t: sum(e.serie) }; }).sort(function (a, b) { return b.t - a.t; });
-  document.getElementById('enlaces').innerHTML = '<thead><tr><th>Enlace</th><th>Parte<span class="largo"> del total</span></th><th class="chispa-th">Últimos 30 días</th><th>Visitas</th></tr></thead><tbody>' +
+  document.getElementById('enlaces').innerHTML = '<thead><tr><th>Enlace</th><th>Parte<span class="largo"> del total</span></th><th class="chispa-th">Últimos 30 días</th><th>' + D.U + '</th></tr></thead><tbody>' +
     filas.map(function (f) {
       var s = f.e.serie, mx = Math.max.apply(null, s.concat([1]));
       var pts = s.map(function (v, i) { return (i / (s.length - 1) * 100).toFixed(1) + ',' + (24 - v / mx * 21).toFixed(1); }).join(' ');
@@ -385,7 +398,7 @@ ${GLOBO_JS}
     calor += '<span class="d">' + SEMANA[d] + '</span>';
     for (var h = 0; h < 24; h++) {
       var v = D.horas[d][h];
-      calor += '<span class="c" style="background:' + color(v) + '" data-globo="<span class=&quot;mono&quot;>' + SEMANA_LARGA[d] + ' · ' + hora(h) + '</span><b>' + fmt.format(v) + ' visitas</b>"></span>';
+      calor += '<span class="c" style="background:' + color(v) + '" data-globo="<span class=&quot;mono&quot;>' + SEMANA_LARGA[d] + ' · ' + hora(h) + '</span><b>' + fmt.format(v) + ' ' + D.u + '</b>"></span>';
     }
   });
   calor += '<span class="h" style="grid-column:1"></span>';
