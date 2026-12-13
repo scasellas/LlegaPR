@@ -1,0 +1,87 @@
+# social.config.yaml — written by SETUP, read by every RUN and by the site's build (channels.<c>.chars).
+# Plain values only, no secrets. Everything is in Spanish (es); there is no second language.
+
+config_version: 1
+changelog:
+  - "<YYYY-MM-DD>: initial setup"
+
+# Brand, audience, voice, positioning, compliance and style from the blog pipeline, so the two
+# never drift apart. Keys set below override the inherited ones, except compliance, which can be
+# added to and never loosened.
+inherit:
+  from: ../pipeline.config.yaml
+  keys: [brand, audience, voice, positioning, compliance, style, languages]
+
+paused: false                               # true: runs publish nothing and report "paused"
+
+pipeline:
+  slug: reviewspr-social
+  posts_per_run: 1                          # one idea a day, one version per channel
+  schedule: "Every day, 8:30 Puerto Rico time"   # informational; the Routine owns the real time
+  timezone: America/Puerto_Rico
+
+channels:
+  instagram:
+    account: <the Instagram business account>
+    languages: { plan: fixed, start: es }
+    chars: [200, 600]
+    hashtags: { es: ["#PuertoRico"] }
+    image: portrait                         # also render a 1080 x 1350 image
+    link_in_bio: https://reviewspr.com/blog/
+    feed: https://reviewspr.com/social/instagram.xml
+    formats:
+      rotation: [carousel, photo, reel]
+      carousel: { slides: [4, 7] }
+      reel:
+        beats: [4, 6]
+        seconds: [15, 35]
+        render: brand/render-reel.mjs
+        captions: true
+        pace: fast                          # fast | steady
+        # voice:                            # ElevenLabs; the key is the cloud environment's network secret, never written here
+        #   provider: elevenlabs
+        #   voice_id: <id>
+        #   model: <model>
+        #   language: es
+        #   settings: { stability: 0.5, similarity_boost: 0.8 }
+        #   words_per_second: 2.6
+  facebook:
+    account: <the Facebook Page>
+    languages: { plan: fixed, start: es }
+    chars: [250, 700]
+    hashtags: { es: [] }
+    feed: https://reviewspr.com/social/facebook.xml
+
+mix:
+  only: [blog]                              # remove to add tips and myths on days without a new blog post
+  blog_share_within_days: 14                # a blog post newer than this, not yet shared, goes next
+  weights: { tip: 3, myth: 2 }
+  topic_cooldown_days: 30                   # the same idea topic at most this often
+
+facts:
+  check_domains: []                         # official help pages to confirm platform facts against
+
+ideas:
+  file: ideas.yaml
+  min_ready: { tip: 6, myth: 4 }
+  watch_threshold: 3                        # report when a kind has fewer ideas left
+  invent_when_empty: false
+
+publish:
+  method: feed                              # one Make scenario posts from /social/all.xml
+  automation: make
+  automation_check: "Every day, 12:00 and 15:00 Puerto Rico time"
+  branch: main
+  auto_merge: false                         # true = the run merges its own pull request once "Checks" is green
+  approval: each                            # each | none
+  stale_after_days: 3
+
+review:
+  adversarial: ../review/adversarial.md
+  editor: ../review/editor.md
+  spanish: ../review/spanish.md
+  approval: ../review/approval.md
+  feedback: ../feedback.md
+
+research:
+  audience_file: ../audience-research.md    # shared with the blog

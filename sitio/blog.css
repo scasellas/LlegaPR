@@ -1,0 +1,102 @@
+/* El blog de ReviewsPR: las páginas de /blog/. Se sirve como /blog/blog.css, después del CSS de la
+   barra y el pie que la construcción copia de la portada (sticker.js), para que un artículo se vea
+   como el mismo sitio. No depende del kit de la portada (public/assets): trae lo suyo. */
+:root {
+  --sal: #f4efe6; --tinta: #14110f; --suave: #5e574f; --flamboyan: #ff4a1c; --flamboyan-tx: #b8300f;
+  --blanco: #ffffff; --linea: rgba(20, 17, 15, .14); --sol: #ffc400;
+  --borde: clamp(1.25rem, 4vw, 3.5rem);
+  --titulo: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --curva: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--sal); color: var(--tinta); font-family: var(--texto); font-size: 1.125rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--flamboyan-tx); outline-offset: 3px; border-radius: 4px; }
+.skip-link { position: absolute; left: var(--borde); top: -4rem; z-index: 50; padding: .6rem 1rem; background: var(--tinta); color: var(--sal); border-radius: 0 0 8px 8px; font-weight: 600; }
+.skip-link:focus { top: 0; }
+.barra nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+.hoja { width: min(100% - 2 * var(--borde), 44rem); margin-inline: auto; }
+.hoja--ancha { width: min(100% - 2 * var(--borde), 68rem); }
+
+/* ---------- La cabecera de un artículo y del índice ---------- */
+.cabeza { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
+.migas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.25rem; padding: 0; list-style: none; font-size: .9375rem; font-weight: 600; color: var(--suave); }
+.migas li + li::before { content: "/"; margin-right: .5rem; color: var(--linea); }
+.migas a { text-decoration: none; }
+.migas a:hover { text-decoration: underline; text-underline-offset: .2em; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 800; font-stretch: 82%; letter-spacing: -.028em; line-height: 1.04; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.25rem, 5.2vw + .9rem, 4rem); letter-spacing: -.035em; }
+.entrada { margin: 1.25rem 0 0; font-size: clamp(1.1875rem, .6vw + 1.05rem, 1.375rem); line-height: 1.5; color: var(--suave); text-wrap: pretty; }
+.firma { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--linea); font-size: .9375rem; color: var(--suave); }
+.firma b { color: var(--tinta); font-weight: 600; }
+.firma .pin { height: 1.3em; width: auto; color: var(--tinta); flex: none; }
+
+/* ---------- El artículo ---------- */
+.prosa { padding-bottom: clamp(3rem, 8vw, 5rem); overflow-wrap: break-word; }
+.prosa > * { margin-block: 0; }
+.prosa > * + * { margin-top: 1.25em; }
+.prosa h2 { font-size: clamp(1.625rem, 1.6vw + 1.2rem, 2.125rem); margin-top: 2.2em; scroll-margin-top: 5rem; }
+.prosa h3 { font-size: 1.375rem; letter-spacing: -.025em; margin-top: 1.8em; }
+.prosa h2 + *, .prosa h3 + * { margin-top: .7em; }
+.prosa a { text-decoration: underline; text-decoration-color: var(--flamboyan); text-decoration-thickness: .1em; text-underline-offset: .2em; font-weight: 500; }
+.prosa a:hover { text-decoration-thickness: .16em; }
+.prosa ul, .prosa ol { padding-left: 1.3em; }
+.prosa li + li { margin-top: .45em; }
+.prosa li::marker { color: var(--flamboyan-tx); font-weight: 600; }
+.prosa strong { font-weight: 600; }
+.prosa hr { border: 0; border-top: 1px solid var(--linea); margin-block: 2.5em; }
+.prosa code { font-size: .92em; background: rgba(20, 17, 15, .07); padding: .1em .35em; border-radius: 4px; }
+/* La caja de consejo: una cita cuya primera línea en negrita es su título. */
+.prosa blockquote { margin-inline: 0; padding: 1.15rem 1.35rem; background: var(--blanco); border-left: 5px solid var(--flamboyan); border-radius: 4px 14px 14px 4px; font-size: 1.0625rem; line-height: 1.6; }
+.prosa blockquote > * { margin-block: 0; }
+.prosa blockquote > * + * { margin-top: .7em; }
+.prosa blockquote > p:first-child > strong:first-child { display: block; margin-bottom: .2em; font-family: var(--titulo); font-weight: 800; font-stretch: 85%; font-size: 1.1875rem; letter-spacing: -.02em; line-height: 1.2; }
+/* La respuesta corta, arriba del artículo. */
+.respuesta { margin: 0 0 2rem; padding: 1.25rem 1.4rem 1.35rem; background: var(--tinta); color: var(--sal); border-radius: 14px; font-size: 1.0625rem; line-height: 1.6; }
+.respuesta p { margin: 0; }
+.respuesta__t { margin-bottom: .4rem !important; font-family: var(--titulo); font-weight: 800; font-stretch: 85%; font-size: .9375rem; letter-spacing: .02em; text-transform: uppercase; color: var(--sol); }
+/* Una tabla ancha se desliza de lado en su propia caja. */
+.tabla { overflow-x: auto; border: 1px solid var(--linea); border-radius: 12px; background: var(--blanco); -webkit-overflow-scrolling: touch; }
+.tabla table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+.tabla th, .tabla td { padding: .75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+.tabla th { font-weight: 600; background: rgba(20, 17, 15, .04); }
+.tabla tr:last-child td { border-bottom: 0; }
+
+/* ---------- Las listas de artículos (el índice y «Sigue leyendo») ---------- */
+.lista { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--linea); }
+.lista li { border-top: 1px solid var(--linea); }
+.tarjeta { display: grid; gap: .45rem; padding: 1.6rem 0 1.75rem; text-decoration: none; }
+.tarjeta time { font-size: .9375rem; font-weight: 500; color: var(--suave); }
+.tarjeta h2, .tarjeta h3 { font-size: clamp(1.5rem, 1.4vw + 1.15rem, 2rem); letter-spacing: -.035em; transition: color .15s; }
+.tarjeta p { margin: 0; max-width: 60ch; color: var(--suave); font-size: 1.0625rem; line-height: 1.55; }
+.tarjeta .mas { margin-top: .3rem; font-weight: 600; font-size: 1rem; }
+.tarjeta .mas::after { content: "→"; display: inline-block; margin-left: .35rem; transition: transform .2s var(--curva); }
+.tarjeta:hover h2, .tarjeta:hover h3 { color: var(--flamboyan-tx); }
+.tarjeta:hover .mas::after { transform: translateX(.25rem); }
+.indice { padding-bottom: clamp(3rem, 8vw, 6rem); }
+.vacio { margin: 0; padding: 2rem 0; border-top: 1px solid var(--linea); color: var(--suave); }
+.serie { padding: clamp(2.5rem, 6vw, 4rem) 0; background: rgba(20, 17, 15, .045); }
+.serie > .hoja > h2 { font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: 1rem; }
+.serie .tarjeta h3 { font-size: clamp(1.3125rem, 1vw + 1.05rem, 1.625rem); }
+.serie .todos { display: inline-block; margin-top: 1.5rem; font-weight: 600; text-underline-offset: .2em; text-decoration-color: var(--flamboyan); text-decoration-thickness: .1em; }
+
+/* ---------- El cierre: lleva a la portada ---------- */
+.cierre { background: var(--tinta); color: var(--sal); padding: clamp(3.5rem, 9vw, 6.5rem) 0; }
+.cierre h2 { font-size: clamp(2rem, 4.2vw + .9rem, 3.5rem); letter-spacing: -.035em; max-width: 16ch; }
+.cierre p { margin: 1.1rem 0 0; max-width: 46ch; color: #c9c2b8; font-size: 1.1875rem; line-height: 1.5; }
+.boton { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; padding: .95rem 1.6rem; background: var(--flamboyan); color: #111; border-radius: 99px; font-family: var(--titulo); font-weight: 800; font-stretch: 88%; font-size: 1.1875rem; letter-spacing: -.02em; text-decoration: none; transition: background .15s, transform .15s var(--curva); }
+.boton::after { content: "→"; transition: transform .2s var(--curva); }
+.boton:hover { background: var(--sal); }
+.boton:hover::after { transform: translateX(.25rem); }
+.boton:active { transform: scale(.97); }
+.cierre :focus-visible { outline-color: var(--sol); }
+
+@media (max-width: 30rem) {
+  body { font-size: 1.0625rem; line-height: 1.65; }
+  .prosa blockquote, .respuesta { padding-inline: 1.05rem; }
+}

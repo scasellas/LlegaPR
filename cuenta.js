@@ -29,7 +29,7 @@ const PR = '-4 hours'; // Puerto Rico es UTC-4 todo el año.
 const NO_EXISTE = 'Este enlace de cuenta no existe. Búscalo en el correo de tu pedido.';
 
 // Rutas del propio sitio: no pueden ser nombre de negocio (lo mismo en scripts/nuevo.js).
-export const RESERVADOS = new Set(['api', 'panel', 'sticker', 'stand', 'cuenta', 'robots.txt']);
+export const RESERVADOS = new Set(['api', 'panel', 'sticker', 'stand', 'cuenta', 'robots.txt', 'blog', 'social', 'sitemap.xml']);
 
 // Páginas de reseñas a las que puede llevar un stand. Solo https y solo estos dominios.
 export const DESTINOS_PERMITIDOS = new Set([

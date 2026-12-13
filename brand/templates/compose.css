@@ -1,0 +1,1366 @@
+/* The compositions ReviewsPR's social cards and Reels are built from (brand/templates/compose.js):
+   a headline that says the thing, and one device, a recognizable scene from an owner's phone, drawn
+   large. Used by social-post.html (a still card) and reel.html (the same cards in motion).
+   Colours and type are reviewspr.com's (sticker.js, docs/marca): flamboyán, tinta, sal and sol;
+   Bricolage Grotesque at 800 and 82% wide for headlines, Instrument Serif Italic for a headline's
+   turn (the face of the "PR" in the logo), Figtree for everything else. Status is a mark and a word. */
+:root {
+  --flamboyan: #ff4a1c;
+  --flamboyan-tx: #e03c0e; /* the accent as text on sal */
+  --flamboyan-dk: #b8300f; /* the accent as text on sol */
+  --tinta: #14110f;
+  --tinta-2: #201d1b;
+  --sal: #f4efe6;
+  --sol: #ffc400;
+  --muted: #5e574f;
+  --line: #ddd5c7;
+  --mist: #e9e2d6;
+  --map: #efe9dd;
+  --good: #2f5d12;
+  --good-bg: #e3f3c8;
+  --fix: #7a4a00;
+  --fix-bg: #ffe9a6;
+  --missing: #b42318;
+  --missing-bg: #fde4df;
+  --display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Figtree', system-ui, sans-serif;
+}
+.cx {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 1080px;
+  height: var(--h, 1350px);
+  padding: var(--pt, 72px) 84px 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--sans);
+}
+.cx * {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Grounds */
+.g-night {
+  background: var(--tinta);
+  color: var(--sal);
+  --em: var(--flamboyan);
+  --soft: rgb(244 239 230 / 0.8);
+  --rule: rgb(244 239 230 / 0.18);
+  --wave: rgb(244 239 230 / 0.055);
+  --hl: rgb(255 196 0 / 0.3);
+  --bubble: var(--sal);
+  --bubble-ink: var(--tinta);
+  --btn: var(--flamboyan);
+  --btn-ink: var(--tinta);
+  --btn-dot: var(--tinta);
+  --btn-arrow: var(--sol);
+}
+.g-flamboyan {
+  background: var(--flamboyan);
+  color: var(--tinta);
+  --em: #fff8ec;
+  --soft: rgb(20 17 15 / 0.86);
+  --rule: rgb(20 17 15 / 0.22);
+  --wave: rgb(20 17 15 / 0.07);
+  --hl: rgb(20 17 15 / 0.22);
+  --bubble: var(--tinta);
+  --bubble-ink: var(--sal);
+  --btn: var(--tinta);
+  --btn-ink: var(--sal);
+  --btn-dot: var(--sol);
+  --btn-arrow: var(--tinta);
+}
+.g-sol {
+  background: var(--sol);
+  color: var(--tinta);
+  --em: var(--flamboyan-dk);
+  --soft: rgb(20 17 15 / 0.84);
+  --rule: rgb(20 17 15 / 0.2);
+  --wave: rgb(20 17 15 / 0.06);
+  --hl: rgb(255 74 28 / 0.3);
+  --bubble: var(--tinta);
+  --bubble-ink: var(--sal);
+  --btn: var(--tinta);
+  --btn-ink: var(--sal);
+  --btn-dot: var(--flamboyan);
+  --btn-arrow: var(--tinta);
+}
+.g-paper,
+.g-map,
+.g-chat {
+  background: var(--sal);
+  color: var(--tinta);
+  --em: var(--flamboyan-tx);
+  --soft: var(--muted);
+  --rule: var(--line);
+  --wave: rgb(20 17 15 / 0.045);
+  --hl: rgb(255 196 0 / 0.6);
+  --bubble: var(--tinta);
+  --bubble-ink: var(--sal);
+  --btn: var(--tinta);
+  --btn-ink: var(--sal);
+  --btn-dot: var(--sol);
+  --btn-arrow: var(--tinta);
+}
+/* The street grid of a map, in the paper's own tone. */
+.g-map {
+  background-color: var(--map);
+  background-image: linear-gradient(#e2dacb 2px, transparent 2px), linear-gradient(90deg, #e2dacb 2px, transparent 2px);
+  background-size: 108px 108px;
+}
+/* A chat app's wallpaper, for words that are sent in a chat. Only the bubble takes the app's
+   colours: the logo and the headline's turn stay the brand's. */
+.g-chat {
+  background: #efe7dd;
+  --soft: #54656f;
+  --rule: #d9cfc2;
+}
+
+/* The tap waves from the logo's pin, large in a corner of a card that has no device. */
+.cx .waves {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 900px;
+  height: 900px;
+  color: var(--wave);
+  pointer-events: none;
+  transform-origin: 100% 100%;
+}
+
+/* Chrome: the logo, whole (pin and wordmark); a carousel's counter */
+.cx .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  flex: none;
+}
+.cx .brand {
+  display: flex;
+  align-items: center;
+}
+.cx .brand .logo {
+  display: block;
+  height: 66px;
+  width: auto;
+}
+.cx .counter {
+  font: 600 27px/1 var(--sans);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cx .counter.hint::after {
+  content: '';
+  width: 44px;
+  height: 18px;
+  background: currentColor;
+  clip-path: polygon(0 40%, 74% 40%, 74% 0, 100% 50%, 74% 100%, 74% 60%, 0 60%);
+}
+
+/* The headline: the subject itself, never a label above it */
+.cx .say {
+  margin-top: 54px;
+  flex: none;
+}
+.cx .h {
+  font: 800 100px/0.98 var(--display);
+  font-stretch: 82%;
+  letter-spacing: -0.01em;
+}
+.cx .h > span,
+.cx .h em {
+  display: block;
+  text-wrap: balance;
+}
+.cx .h.inline > span,
+.cx .h.inline em {
+  display: inline;
+}
+/* The turn: the serif italic of the logo's "PR". It runs small for its size, so it is set larger. */
+.cx .h em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  font-size: 1.07em;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--em);
+  padding-bottom: 0.06em;
+}
+.cx .lede {
+  margin-top: 30px;
+  font: 400 38px/1.38 var(--sans);
+  color: var(--soft);
+  max-width: 880px;
+  text-wrap: pretty;
+}
+
+/* The stage: where the device stands, bleeding off the bottom edge */
+.cx .stage {
+  position: relative;
+  flex: 1;
+  margin-top: 60px;
+  min-height: 0;
+}
+.cx .stage > .dv-phone {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-left: -430px;
+}
+.cx .stage > .dv-paperwrap {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-left: -330px;
+}
+
+/* ---------- Devices ---------- */
+.dv-phone {
+  width: 860px;
+  height: 1500px;
+  border-radius: 96px;
+  background: var(--tinta);
+  padding: 18px;
+  box-shadow: 0 50px 110px rgb(20 17 15 / 0.24);
+}
+.g-night .dv-phone {
+  background: #2b2622;
+  box-shadow: 0 0 0 3px rgb(244 239 230 / 0.14);
+}
+.g-flamboyan .dv-phone {
+  box-shadow: 0 50px 110px rgb(120 28 4 / 0.45);
+}
+.g-sol .dv-phone {
+  box-shadow: 0 50px 110px rgb(122 84 0 / 0.4);
+}
+.dv-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 80px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--tinta);
+  display: flex;
+  flex-direction: column;
+}
+.dv-bar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  height: 96px;
+  padding: 30px 54px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 32px/1 var(--sans);
+}
+.dv-bar.on-dark {
+  color: #fff;
+}
+.dv-island {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 210px;
+  height: 56px;
+  margin-left: -105px;
+  border-radius: 999px;
+  background: var(--tinta);
+}
+.dv-bar svg {
+  height: 28px;
+}
+/* Stars are drawn, never typed: five of them, some full. */
+.dv-stars {
+  display: inline-flex;
+  gap: 0.1em;
+  vertical-align: -0.12em;
+}
+.dv-stars svg {
+  width: 1em;
+  height: 1em;
+  color: #dad3c6;
+}
+.dv-stars svg.on {
+  color: #f5b100;
+}
+
+/* A call coming in: the banner an unlocked phone shows, and what the recording says */
+.dv-screen.call {
+  background: linear-gradient(180deg, #4a3229 0%, #241c18 46%, #0c0a09 100%);
+  color: #fff;
+}
+.call-banner {
+  margin: 30px 28px 0;
+  background: #1c1c1e;
+  border-radius: 56px;
+  padding: 30px 30px 30px 34px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+.call-banner .av {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #5b5b66;
+  color: #d7d7de;
+  display: grid;
+  place-items: center;
+}
+.call-banner .av svg {
+  width: 64px;
+}
+.call-banner .who {
+  flex: 1;
+  min-width: 0;
+}
+.call-banner .who small {
+  display: block;
+  font: 400 26px/1.2 var(--sans);
+  color: #a9a9b4;
+}
+.call-banner .who b {
+  display: block;
+  margin-top: 4px;
+  font: 600 40px/1.15 var(--sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.call-banner .cb {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.call-banner .cb svg {
+  width: 52px;
+}
+.call-banner .no {
+  background: #eb4e3d;
+}
+.call-banner .no svg {
+  transform: rotate(135deg);
+}
+.call-banner .yes {
+  background: #30d158;
+}
+.call-says {
+  margin: 44px 28px 0;
+  background: rgb(255 255 255 / 0.12);
+  border-radius: 44px;
+  padding: 38px 42px 44px;
+  font: 400 50px/1.28 var(--sans);
+  text-wrap: balance;
+}
+.call-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 170px);
+  justify-content: center;
+  gap: 36px 70px;
+  margin-top: 60px;
+}
+.call-keys span {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.13);
+  display: grid;
+  place-items: center;
+  font: 400 76px/1 var(--sans);
+  color: #fff;
+}
+.call-keys .hit {
+  box-shadow: 0 0 0 8px #ff7b6e;
+}
+.call-keys .hit i {
+  position: absolute;
+  right: -26px;
+  top: -26px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--missing-bg);
+  color: var(--missing);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.3);
+}
+.call-keys .hit i svg {
+  width: 44px;
+  height: 44px;
+}
+.call-says small {
+  display: block;
+  margin-bottom: 14px;
+  font: 600 23px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.62);
+}
+
+/* A chat: a real message thread */
+.dv-screen.chat {
+  background: #efe7dd;
+}
+.dv-screen.chat .dv-bar {
+  background: #0b5e54;
+}
+.chat-head {
+  flex: none;
+  background: #0b5e54;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 40px 26px;
+}
+.chat-head .av {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #cfe9e3;
+  color: #0b5e54;
+  display: grid;
+  place-items: center;
+  font: 700 32px/1 var(--sans);
+}
+.chat-head b {
+  display: block;
+  font: 600 38px/1.15 var(--sans);
+}
+.chat-head small {
+  display: block;
+  font: 400 26px/1.2 var(--sans);
+  opacity: 0.82;
+}
+.chat-msgs {
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.dv-msg {
+  max-width: 86%;
+  padding: 22px 28px 16px;
+  border-radius: 28px;
+  font: 400 40px/1.3 var(--sans);
+  color: #111b21;
+  box-shadow: 0 2px 2px rgb(0 0 0 / 0.08);
+}
+.dv-msg.me {
+  align-self: flex-end;
+  background: #d9fdd3;
+  border-top-right-radius: 8px;
+  transform-origin: 100% 100%;
+}
+.dv-msg.them {
+  align-self: flex-start;
+  background: #fff;
+  border-top-left-radius: 8px;
+  transform-origin: 0 100%;
+}
+.dv-msg u {
+  color: #027eb5;
+}
+.dv-msg time {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font: 400 23px/1 var(--sans);
+  color: #667781;
+}
+.dv-msg time svg {
+  width: 34px;
+  height: 20px;
+  color: #53bdeb;
+}
+/* A day's label between a chat's messages */
+.dv-day {
+  align-self: center;
+  margin: 8px 0;
+  padding: 10px 26px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.92);
+  color: #54656f;
+  font: 500 27px/1 var(--sans);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.06);
+}
+
+/* A notice that takes over the screen */
+.dv-screen.notice {
+  background: #fff;
+  text-align: center;
+}
+.notice-in {
+  padding: 70px 60px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.notice-in .ico {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--missing-bg);
+  color: var(--missing);
+  display: grid;
+  place-items: center;
+}
+.notice-in .ico svg {
+  width: 84px;
+  height: 84px;
+}
+.notice-in h3 {
+  margin-top: 44px;
+  font: 700 50px/1.18 var(--sans);
+  text-wrap: balance;
+}
+.notice-in p {
+  margin-top: 24px;
+  font: 400 34px/1.38 var(--sans);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.notice-in .nb {
+  margin-top: 50px;
+  background: var(--tinta);
+  color: #fff;
+  font: 600 38px/1 var(--sans);
+  padding: 32px 58px;
+  border-radius: 999px;
+}
+
+/* Reviews: the list a Customer reads before choosing */
+.dv-screen.reviews {
+  background: #fff;
+}
+.rev-head {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 20px 44px 26px;
+  border-bottom: 2px solid #ece6da;
+}
+.rev-head b {
+  font: 700 54px/1 var(--sans);
+}
+.rev-head small {
+  font: 400 28px/1 var(--sans);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dv-rev {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: 6px 26px;
+  padding: 30px 44px;
+  border-bottom: 2px solid #ece6da;
+  align-items: center;
+}
+.dv-rev .av {
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 36px/1 var(--sans);
+  color: #fff;
+}
+.dv-rev b {
+  font: 700 38px/1.15 var(--sans);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dv-rev time {
+  font: 400 26px/1 var(--sans);
+  color: var(--muted);
+}
+.dv-rev .dv-stars {
+  grid-column: 2 / 4;
+  font-size: 34px;
+}
+.dv-rev .txt {
+  grid-column: 2 / 4;
+  margin-top: 4px;
+  font: 400 34px/1.3 var(--sans);
+  text-wrap: pretty;
+}
+.dv-rev .st {
+  grid-column: 2 / 4;
+  justify-self: start;
+  margin-top: 10px;
+}
+.dv-rev.flag {
+  background: #fbf8f2;
+}
+
+/* A review being written: the box that opens when the stand is tapped */
+.dv-screen.write {
+  background: #fff;
+}
+.write-in {
+  padding: 22px 48px 0;
+  display: flex;
+  flex-direction: column;
+}
+.write-in .biz {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid #ece6da;
+}
+.write-in .biz .av {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  background: var(--sal);
+  color: var(--tinta);
+  display: grid;
+  place-items: center;
+  font: 700 38px/1 var(--sans);
+}
+.write-in .biz b {
+  display: block;
+  font: 700 46px/1.1 var(--sans);
+}
+.write-in .biz small {
+  display: block;
+  margin-top: 6px;
+  font: 400 28px/1.2 var(--sans);
+  color: var(--muted);
+}
+.write-in .starrow {
+  align-self: center;
+  margin-top: 44px;
+  line-height: 0;
+}
+.write-in .dv-stars {
+  font-size: 104px;
+  gap: 0.16em;
+}
+.write-in .dv-stars svg {
+  color: #e2dbcf;
+}
+.write-in .box {
+  margin-top: 44px;
+  min-height: 250px;
+  border: 3px solid #cfc7b9;
+  border-radius: 28px;
+  padding: 30px 34px;
+  font: 400 42px/1.32 var(--sans);
+  text-wrap: pretty;
+}
+.write-in .box.empty {
+  color: #9a9288;
+}
+.write-in .box .caret {
+  display: inline-block;
+  width: 4px;
+  height: 1.05em;
+  margin-left: 4px;
+  vertical-align: -0.16em;
+  background: #1a73e8;
+}
+.write-in .pub {
+  align-self: flex-end;
+  margin-top: 34px;
+  background: #1a73e8;
+  color: #fff;
+  font: 600 38px/1 var(--sans);
+  padding: 30px 58px;
+  border-radius: 999px;
+}
+.write-in .pub.off {
+  background: #e8e3da;
+  color: #9a9288;
+}
+
+/* A place on the map: the listing a Customer sees */
+.dv-screen.place {
+  background: var(--map);
+}
+.dv-map {
+  position: relative;
+  flex: none;
+  height: 300px;
+  margin-top: -96px;
+  background-color: var(--map);
+  background-image: linear-gradient(#e0d8c9 2px, transparent 2px), linear-gradient(90deg, #e0d8c9 2px, transparent 2px);
+  background-size: 74px 74px;
+  overflow: hidden;
+}
+.dv-map .rd {
+  position: absolute;
+  background: #fff;
+  height: 44px;
+  left: -10%;
+  width: 120%;
+}
+.dv-map .r1 {
+  top: 150px;
+  transform: rotate(-9deg);
+}
+.dv-map .r2 {
+  top: 60px;
+  transform: rotate(31deg);
+}
+.dv-map .pin {
+  position: absolute;
+  left: 60%;
+  top: 44px;
+  width: 92px;
+  filter: drop-shadow(0 10px 10px rgb(20 17 15 / 0.25));
+}
+.dv-map .pin svg {
+  display: block;
+  width: 100%;
+}
+.dv-sheet {
+  position: relative;
+  flex: 1;
+  background: #fff;
+  border-radius: 48px 48px 0 0;
+  padding: 26px 44px 0;
+  box-shadow: 0 -14px 40px rgb(20 17 15 / 0.1);
+}
+.dv-sheet::before {
+  content: '';
+  display: block;
+  width: 90px;
+  height: 9px;
+  border-radius: 9px;
+  background: #dadce0;
+  margin: 0 auto 30px;
+}
+.dv-sheet h3 {
+  font: 700 54px/1.1 var(--sans);
+}
+.dv-sheet .rate {
+  margin-top: 14px;
+  font: 400 34px/1.2 var(--sans);
+  color: #5f6368;
+}
+.dv-sheet .rate b {
+  color: #202124;
+  font-weight: 600;
+}
+.dv-sheet .cat {
+  margin-top: 8px;
+  font: 400 32px/1.2 var(--sans);
+  color: #5f6368;
+}
+.dv-sheet .open {
+  margin-top: 22px;
+  font: 400 40px/1.2 var(--sans);
+  color: #202124;
+}
+.dv-sheet .open b {
+  color: #188038;
+  font-weight: 600;
+}
+.dv-sheet .open.closed b {
+  color: #d93025;
+}
+.dv-sheet .acts {
+  margin-top: 34px;
+  display: flex;
+  gap: 16px;
+}
+.dv-sheet .acts span {
+  padding: 22px 34px;
+  border-radius: 999px;
+  font: 600 30px/1 var(--sans);
+  background: #e8f0fe;
+  color: #1967d2;
+  white-space: nowrap;
+}
+.dv-sheet .acts span:first-child {
+  background: #1a73e8;
+  color: #fff;
+}
+
+/* The sign on the door, hung over the listing */
+.dv-sign {
+  position: absolute;
+  right: 0;
+  top: 196px;
+  width: 420px;
+  padding: 44px 20px 46px;
+  background: var(--missing);
+  color: #fff;
+  border-radius: 26px;
+  text-align: center;
+  transform: rotate(7deg);
+  transform-origin: 50% -90px;
+  box-shadow: 0 40px 70px rgb(20 17 15 / 0.34);
+  z-index: 4;
+}
+.dv-sign::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -92px;
+  width: 230px;
+  height: 96px;
+  margin-left: -115px;
+  clip-path: polygon(50% 0, 100% 100%, 96% 100%, 50% 8%, 4% 100%, 0 100%);
+  background: var(--sign-cord, var(--tinta));
+}
+.g-night .dv-sign {
+  --sign-cord: var(--sal);
+}
+.dv-sign b {
+  display: block;
+  font: 800 74px/1 var(--display);
+  font-stretch: 82%;
+  letter-spacing: -0.01em;
+}
+.dv-sign span {
+  display: block;
+  margin-top: 14px;
+  font: 400 29px/1.2 var(--sans);
+  opacity: 0.92;
+}
+
+/* A quote on paper, torn off the pad */
+.dv-paperwrap {
+  width: 660px;
+  transform: rotate(-3deg);
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 40px 60px rgb(20 17 15 / 0.3));
+}
+.dv-receipt {
+  background: #fffdf7;
+  color: var(--tinta);
+  padding: 56px 52px 96px;
+  font-family: var(--sans);
+}
+.dv-receipt h3 {
+  text-align: center;
+  font: 800 46px/1 var(--display);
+  font-stretch: 82%;
+  letter-spacing: -0.02em;
+}
+.dv-receipt .sub {
+  margin-top: 14px;
+  text-align: center;
+  font: 400 27px/1.1 var(--sans);
+  color: var(--muted);
+  padding-bottom: 30px;
+  border-bottom: 3px dashed #d4ccbd;
+}
+.dv-receipt .row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 0;
+  border-bottom: 2px dashed #e0d8ca;
+  font: 500 33px/1.1 var(--sans);
+}
+.dv-receipt .row > i {
+  flex: 1;
+  align-self: flex-end;
+  border-bottom: 3px dotted #d4ccbd;
+  margin-bottom: 8px;
+}
+.dv-receipt .row b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dv-receipt .total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  font: 800 42px/1 var(--display);
+  font-stretch: 82%;
+  letter-spacing: -0.02em;
+}
+
+/* Status: a mark and a word (the mark is the first signal, colour the third) */
+.st {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 30px 14px 22px;
+  border-radius: 999px;
+  font: 700 34px/1 var(--sans);
+  white-space: nowrap;
+}
+.st i,
+.mk {
+  display: grid;
+  place-items: center;
+}
+.st i svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+.st.sm {
+  font-size: 27px;
+  padding: 10px 22px 10px 16px;
+  gap: 10px;
+}
+.st.good {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.st.fix {
+  background: var(--fix-bg);
+  color: var(--fix);
+}
+.st.missing {
+  background: var(--missing-bg);
+  color: var(--missing);
+}
+.st.unknown {
+  background: var(--mist);
+  color: var(--muted);
+}
+.cx .stamp {
+  position: absolute;
+  z-index: 5;
+  right: 6px;
+  top: -22px;
+  transform: rotate(-7deg);
+}
+.cx .stamp .st {
+  font-size: 46px;
+  padding: 22px 44px 22px 32px;
+  box-shadow:
+    0 0 0 8px var(--stamp-ring, #fff),
+    0 30px 50px rgb(20 17 15 / 0.3);
+}
+
+/* ---------- Layouts without a device (a carousel's inner slides, a Reel's beats) ---------- */
+.cx .mid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 110px;
+}
+.cx .mid .say {
+  margin-top: 0;
+}
+/* message: the words to say, as the bubble they'd be sent in */
+.l-message .h,
+.l-rows .h,
+.l-verdict.has-badge .h {
+  font-size: 96px;
+}
+.cx .bubblewrap {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+}
+.cx .bubblewrap .dv-msg {
+  max-width: 100%;
+  align-self: stretch;
+  font-size: 58px;
+  line-height: 1.26;
+  padding: 50px 54px 40px;
+  border-radius: 52px;
+  border-top-right-radius: 14px;
+  box-shadow: 0 30px 60px rgb(20 17 15 / 0.14);
+  text-wrap: pretty;
+}
+.cx .bubblewrap .dv-msg time {
+  font-size: 30px;
+  margin-top: 16px;
+}
+/* Off a chat ground the words are in the brand's colours: a reply to a review or the line said at
+   the counter is not a chat message, so it doesn't dress as one. */
+.cx:not(.g-chat) .bubblewrap .dv-msg {
+  background: var(--bubble);
+  color: var(--bubble-ink);
+  box-shadow: 0 30px 60px rgb(20 17 15 / 0.22);
+}
+.cx:not(.g-chat) .bubblewrap .dv-msg u {
+  color: inherit;
+}
+.cx:not(.g-chat) .bubblewrap .dv-msg time {
+  color: inherit;
+  opacity: 0.7;
+}
+.cx:not(.g-chat) .bubblewrap .dv-msg time svg {
+  display: none;
+}
+.cx .note {
+  margin-top: 36px;
+  font: 400 36px/1.35 var(--sans);
+  color: var(--soft);
+}
+/* rows: a short list, each with its mark */
+.cx .rows {
+  margin-top: 56px;
+  border-bottom: 2px solid var(--rule);
+}
+.cx .rows .r {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  padding: 42px 0;
+  border-top: 2px solid var(--rule);
+  font: 500 54px/1.18 var(--sans);
+  text-wrap: balance;
+}
+.cx .rows .mk {
+  flex: none;
+  width: 80px;
+  height: 80px;
+  margin-top: -8px;
+  border-radius: 50%;
+}
+.cx .rows .mk svg {
+  width: 40px;
+  height: 40px;
+}
+.cx .mk.good {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.cx .mk.fix {
+  background: var(--fix-bg);
+  color: var(--fix);
+}
+.cx .mk.missing {
+  background: var(--missing-bg);
+  color: var(--missing);
+}
+.cx .mk.unknown {
+  background: var(--mist);
+  color: var(--muted);
+}
+/* verdict: one line, as big as it goes; with a status badge it's a finding */
+.l-verdict .h {
+  font-size: 156px;
+  line-height: 0.94;
+}
+.l-verdict .lede {
+  margin-top: 44px;
+  font-size: 46px;
+}
+.l-verdict .vbadge {
+  margin-bottom: 48px;
+}
+.l-verdict .vbadge .st {
+  font-size: 44px;
+  padding: 20px 40px 20px 30px;
+  gap: 18px;
+}
+/* A still verdict with a one-word line can go just as big. */
+.l-verdict .h.short > span {
+  font-size: 1.35em;
+}
+/* close: the way forward. The button is the site's: a pill with its arrow in a dot. */
+.l-close .h {
+  font-size: 118px;
+}
+.l-close .lede {
+  font-size: 42px;
+}
+.cx .cta-btn {
+  align-self: flex-start;
+  margin-top: 60px;
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  font: 700 50px/1 var(--sans);
+  color: var(--btn-ink);
+  background: var(--btn);
+  padding: 22px 24px 22px 60px;
+  border-radius: 999px;
+  box-shadow: 0 22px 48px rgb(20 17 15 / 0.24);
+  transform-origin: 30% 50%;
+}
+.cx .cta-btn i {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--btn-dot);
+  color: var(--btn-arrow);
+  display: grid;
+  place-items: center;
+}
+.cx .cta-btn i svg {
+  width: 44px;
+  height: 44px;
+}
+.cx .sig {
+  margin-top: 54px;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  color: var(--soft);
+}
+.cx .sig .lema {
+  font: italic 400 50px/1 var(--serif);
+  color: inherit;
+}
+.cx .sig .addr {
+  font: 600 30px/1 var(--sans);
+  letter-spacing: 0.01em;
+}
+.cx .sig .addr::before {
+  content: '·';
+  margin-right: 22px;
+}
+/* In a Reel the close carries the logo itself, with the tagline: a Reel has no corner for it. */
+.cx .closelogo {
+  display: none;
+}
+
+/* ---------- A Reel's frame: 1080 × 1920, Instagram's safe zone ---------- */
+/* Nothing to read in the top 270 px, the bottom 420 px, or under the icons on the right (150 px). */
+.cx.reel {
+  --h: 1920px;
+  --pt: 270px;
+  padding-right: 150px;
+}
+.cx.reel .top {
+  display: none;
+}
+.cx.reel .say {
+  margin-top: 30px;
+}
+.cx.reel .stage > .dv-phone {
+  left: 0;
+  margin-left: 0;
+  width: 846px;
+}
+.cx.reel .stage > .dv-paperwrap {
+  left: 60px;
+  margin-left: 0;
+}
+.cx.reel .dv-sign {
+  right: -70px;
+}
+/* In a Reel the stamp stays inside the safe zone: the apps' buttons cover what hangs past it. */
+.cx.reel .stamp {
+  right: 26px;
+  top: -6px;
+}
+.cx.reel .stamp .st {
+  font-size: 44px;
+  padding: 20px 38px 20px 28px;
+}
+.cx.reel .mid {
+  justify-content: center;
+  padding: 0 0 420px;
+}
+.cx.reel .mid .say {
+  margin-top: 0;
+}
+.cx.reel .waves {
+  width: 1180px;
+  height: 1180px;
+}
+.cx.reel.l-rows .h,
+.cx.reel.l-message .h {
+  font-size: 108px;
+}
+.cx.reel .rows {
+  border-bottom: 0;
+  margin-top: 64px;
+}
+.cx.reel .rows .r {
+  font-size: 62px;
+  padding: 46px 0;
+  gap: 34px;
+}
+.cx.reel .rows .mk {
+  width: 92px;
+  height: 92px;
+}
+.cx.reel .rows .mk svg {
+  width: 46px;
+  height: 46px;
+}
+.cx.reel.l-verdict .h {
+  font-size: 132px;
+}
+.cx.reel.l-verdict .h.short > span {
+  font-size: 1.9em;
+  line-height: 0.92;
+  margin-bottom: 0.1em;
+}
+.cx.reel.l-verdict .lede {
+  font-size: 50px;
+}
+.cx.reel.l-close .h {
+  font-size: 124px;
+}
+.cx.reel .cta-btn {
+  font-size: 58px;
+  padding: 24px 26px 24px 68px;
+}
+.cx.reel .cta-btn i {
+  width: 100px;
+  height: 100px;
+}
+.cx.reel .closelogo {
+  display: block;
+  margin-bottom: 70px;
+}
+.cx.reel .closelogo .logo {
+  display: block;
+  height: 150px;
+  width: auto;
+}
+.cx.reel .sig {
+  display: none;
+}
+/* A Reel's headline arrives word by word (reel.html moves each one). */
+.cx.reel .h .w {
+  display: inline-block;
+  font-style: inherit;
+  transform-origin: 50% 100%;
+}
+/* With captions on, the cards keep clear of the band the captions use (reel.html, #caps), and a
+   device starts a little higher and packs its lines closer, so they are read above it. */
+.cx.reel.has-cap .mid {
+  padding-bottom: 650px;
+}
+.cx.reel.has-cap .say {
+  margin-top: 8px;
+}
+.cx.reel.has-cap .stage {
+  margin-top: 44px;
+}
+.cx.reel.has-cap .chat-msgs {
+  padding-top: 22px;
+  gap: 12px;
+}
+.cx.reel.has-cap .call-banner {
+  margin-top: 18px;
+}
+.cx.reel.has-cap .call-says {
+  margin-top: 28px;
+  padding: 30px 38px 34px;
+}
+.cx.reel.has-cap .call-keys {
+  margin-top: 36px;
+}
+.cx.reel.has-cap .write-in .starrow {
+  margin-top: 26px;
+}
+.cx.reel.has-cap .write-in .dv-stars {
+  font-size: 92px;
+}
+.cx.reel.has-cap .write-in .box {
+  margin-top: 26px;
+  min-height: 0;
+}
+.cx.reel.has-cap .dv-rev {
+  padding-block: 22px;
+}
+.cx.reel.has-cap .mid .say {
+  margin-top: 0;
+}
+.cx.reel.has-cap .closelogo {
+  margin-bottom: 44px;
+}
+.cx.reel.has-cap .closelogo .logo {
+  height: 120px;
+}
+/* A verdict gives up a little size so its three parts clear the captions. */
+.cx.reel.has-cap.l-verdict .h {
+  font-size: 120px;
+}
+.cx.reel.has-cap.l-verdict .h.short > span {
+  font-size: 1.7em;
+}
+.cx.reel.has-cap.l-verdict .lede {
+  font-size: 46px;
+  margin-top: 24px;
+}
+.cx.reel.has-cap.l-close .h {
+  font-size: 110px;
+}
+.cx.reel.has-cap .cta-btn {
+  margin-top: 44px;
+}
+
+/* ---------- A cover: the headline, its turn under it, and one flat picture (art.js) ---------- */
+.l-cover {
+  padding-inline: 76px;
+}
+.l-cover .say {
+  margin-top: 50px;
+}
+.l-cover .h {
+  font-size: 120px;
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+}
+.l-cover .h span {
+  text-wrap: wrap;
+}
+.l-cover .h em {
+  font-size: 0.8em;
+  line-height: 1;
+  margin-top: 0.12em;
+  letter-spacing: -0.02em;
+}
+.l-cover .stage {
+  margin: 36px -20px 0;
+  padding-bottom: 60px;
+  display: flex;
+}
+.l-cover .art {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.l-cover .art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* A picture whose phone runs off the card stands on the bottom edge. */
+.l-cover .stage:has(svg.bleed) {
+  padding-bottom: 0;
+}
+.cx.reel.l-cover .stage {
+  margin-inline: 0;
+  padding-bottom: 440px;
+}
+.cx.reel.l-cover .stage:has(svg.bleed) {
+  padding-bottom: 0;
+}
+.write-in .dv-stars svg.on {
+  color: #f5b100;
+}

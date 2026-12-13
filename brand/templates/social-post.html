@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Social post image (source)</title>
+<!-- One ReviewsPR social post image, 1080 × 1080 (or 1080 × 1350 for Instagram), drawn from the
+     `card:` in a post file, or one slide of a carousel (`cards:`).
+     brand/render-post.mjs opens this page with the card as JSON in the address (#...) and
+     screenshots #card. Layouts: scene, cover, message, rows, verdict and close (compose.js: a
+     headline and one device, or one picture from art.js), and the two plain ones, tip and myth. -->
+<link href="fonts.css" rel="stylesheet" />
+<link href="compose.css" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #888; padding: 40px; font-family: var(--sans); }
+  #card { position: relative; overflow: hidden; width: 1080px; height: var(--h, 1080px); padding: 84px; display: flex; flex-direction: column; }
+  #card.cxwrap { padding: 0; display: block; }
+  .sq.l-scene .lede { display: none; }
+
+  /* tip and myth: words on sal, no device */
+  .plain { background: var(--sal); color: var(--tinta); }
+  .plain .logo { display: block; align-self: flex-start; height: 66px; width: auto; }
+  .plain .kind { margin-top: 44px; align-self: flex-start; font: 700 28px/1 var(--sans); background: var(--sol); color: var(--tinta); padding: 14px 24px; border-radius: 999px; }
+  /* The label at the top, the address at the bottom, the message centred in between. */
+  .plain .main { position: relative; margin-block: auto; padding-block: 40px; }
+  .plain h1 { font: 800 112px/0.96 var(--display); font-stretch: 82%; letter-spacing: -0.02em; text-wrap: balance; }
+  .plain h1 em { display: block; font: italic 400 1.07em/0.98 var(--serif); letter-spacing: -0.02em; color: var(--flamboyan-tx); padding-bottom: 0.06em; }
+  .plain .body { margin-top: 36px; font-size: 38px; line-height: 1.42; max-width: 850px; color: var(--muted); text-wrap: pretty; }
+  .plain .foot { display: flex; align-items: baseline; justify-content: space-between; color: var(--muted); }
+  .plain .foot i { font: italic 400 44px/1 var(--serif); }
+  .plain .foot span { font: 600 28px/1 var(--sans); }
+  .myth-row { display: grid; gap: 18px; }
+  .myth-row small { justify-self: start; font: 700 27px/1 var(--sans); padding: 12px 22px; border-radius: 999px; }
+  .myth-row p { font: 800 78px/1 var(--display); font-stretch: 82%; letter-spacing: -0.02em; text-wrap: balance; }
+  .myth .myth-row:first-of-type small { background: var(--missing-bg); color: var(--missing); }
+  .myth .myth-row:first-of-type p { color: var(--muted); text-decoration: line-through; text-decoration-color: rgb(180 35 24 / .6); text-decoration-thickness: 5px; }
+  .myth .myth-row + .myth-row { margin-top: 52px; padding-top: 48px; border-top: 2px solid var(--line); }
+  .myth .myth-row + .myth-row small { background: var(--good-bg); color: var(--good); }
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script src="logo.js"></script>
+<script src="art.js"></script>
+<script src="compose.js"></script>
+<script>
+  // The card, as JSON after the #. Fields: layout, then compose.js's (scene, cover, message, rows,
+  // verdict, close), or eyebrow, title, title_em, body (tip), myth, reality, labels (myth), footer.
+  const c = JSON.parse(decodeURIComponent(location.hash.slice(1) || '{}'));
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const card = document.getElementById('card');
+  if (c.height) card.style.setProperty('--h', `${c.height}px`);
+  const layout = c.layout;
+  const head = `${BrandLogo.draw('light')}${c.eyebrow ? `<p class="kind">${esc(c.eyebrow)}</p>` : ''}`;
+  const foot = `<div class="foot"><i>Que Google lo sepa.</i><span>${esc(c.footer || 'reviewspr.com')}</span></div>`;
+  const main = (html) => `<div class="main">${html}</div>`;
+  if (window.Compose && Compose.LAYOUTS.includes(layout)) {
+    // A headline and one device (compose.js). brand/render-post.mjs fits the headline, then asks
+    // window.fitProblems() what doesn't fit.
+    card.className = 'cxwrap';
+    try {
+      card.innerHTML = Compose.card({ ...c, height: c.height || 1080 });
+      window.fitProblems = () => Compose.fitProblems(card);
+    } catch (e) {
+      card.className = '';
+      card.textContent = e.message;
+    }
+  } else if (layout === 'tip') {
+    card.className = 'plain';
+    card.innerHTML = head + main(`<h1>${esc(c.title)}${c.title_em ? ` <em>${esc(c.title_em)}</em>` : ''}</h1>${c.body ? `<p class="body">${esc(c.body)}</p>` : ''}`) + foot;
+  } else if (layout === 'myth') {
+    const [a, b] = c.labels || ['Mito', 'Realidad'];
+    card.className = 'plain myth';
+    card.innerHTML = head + main(`<div class="myth-row"><small>${esc(a)}</small><p>${esc(c.myth)}</p></div><div class="myth-row"><small>${esc(b)}</small><p>${esc(c.reality)}</p></div>`) + foot;
+  } else {
+    card.textContent = `Unknown layout "${layout}" (use scene, cover, message, rows, verdict, close, tip or myth)`;
+  }
+</script>
+</body>
+</html>

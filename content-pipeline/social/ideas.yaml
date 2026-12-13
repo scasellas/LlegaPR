@@ -1,0 +1,19 @@
+# Social ideas: tips and myths waiting to be posted. NOT USED while mix.only is [blog] in
+# social.config.yaml (runs share blog posts only, and need no ideas). Empty on purpose: the
+# research Routine fills it only after Salvador removes `only` from the mix.
+#
+# Each idea:
+#   - id: tip-enlace-en-el-recibo        # kind, then a few words
+#     kind: tip | myth
+#     topic: enlace-de-resenas           # for cooldowns (the same topic at most every 30 days)
+#     angle: "The post's point, one line."
+#     link: blog:<file name in content/blog>   # or: home. The only pages the site has
+#     priority: 1                        # 1 = first
+#     status: idea                       # idea | used (with used: <date>, post: <file name>)
+#     added: <YYYY-MM-DD>
+#
+# Every idea passes pipeline.config.yaml's compliance rules before it is added: nothing in
+# exchange for a review, the same ask for every customer, no promised stars, rankings or number
+# of reviews, no price, never asking for Yelp reviews.
+
+ideas: []

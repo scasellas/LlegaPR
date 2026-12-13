@@ -1,0 +1,24 @@
+# Checks every pull request (and main) before it can go live: the tests, the blog and social post
+# rules (including the no-double-posting checks), a full build, and that every post made it into
+# the built site (its page, the sitemap, the blog index, its pillar; every social item in its feeds
+# with its media files). The blog and social Routines merge only when this is green.
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check:posts
+      - run: npm run check:social
+      - run: npm run build
+      - run: npm run check:site

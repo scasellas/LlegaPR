@@ -57,10 +57,15 @@ export default {
     if (partes.length === 0) return html(paginaSticker({ indexar: true }));
     if (partes.length === 1 && (partes[0] === 'stand' || partes[0] === 'sticker')) return reenviar('/');
     if (url.pathname === '/robots.txt') {
-      // Los buscadores indexan solo la página principal.
-      return new Response('User-agent: *\nAllow: /$\nDisallow: /\n', {
+      // Los buscadores indexan solo la página principal y el blog.
+      return new Response('User-agent: *\nAllow: /$\nAllow: /blog/\nDisallow: /\n\nSitemap: https://reviewspr.com/sitemap.xml\n', {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
       });
+    }
+    // El blog, lo de redes y el mapa del sitio son archivos fijos de dist/ (los hace `npm run build`).
+    // Si la ruta llegó hasta aquí es que ese archivo no existe: un 404 simple, sin buscar un negocio.
+    if (partes[0] === 'blog' || partes[0] === 'social' || partes[0] === 'sitemap.xml') {
+      return new Response('No existe.\n', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
     if (partes[0] === 'panel') {
       // Suscribirse al panel ($29 al mes), fuera del embudo. La enlaza el correo de la primera semana.

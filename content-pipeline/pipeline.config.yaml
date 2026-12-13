@@ -1,0 +1,388 @@
+# pipeline.config.yaml — ReviewsPR blog (reviewspr.com/blog/). Read by every run of the
+# daily-article-publisher skill (.claude/skills/daily-article-publisher). No secrets here.
+# This site stores posts as files (database.provider: git); see the skill's
+# references/git-storage.md for how that changes the run. Spanish only.
+#
+# This file is also where the product's facts live: there is no facts file in the site code.
+# A run states only what brand.product_truth, brand.guarantee and compliance say.
+
+config_version: 1
+changelog:
+  - "2026-12-13: initial config for ReviewsPR, written from PROJECT.md, docs/marca/voz.md, docs/marca/mensajes.md, docs/marca/competencia.md and docs/copy-stand.md. Spanish only; the home page is the only page a post links to besides other posts; approval: each and auto_merge: false for the first supervised runs. To let every Routine merge its own pull request once the \"Checks\" GitHub check is green: set publish.approval: none and publish.auto_merge: true here and in social/social.config.yaml, in one commit (ROUTINES.md, \"Switching to automatic merging\")"
+
+pipeline:
+  slug: reviewspr-blog
+  articles_per_run: 1
+  schedule: "Monday, Wednesday and Friday, 6:51 Puerto Rico time"   # informational; the Routine owns the real time. The social Routine shares the post on Instagram and Facebook once it's merged (every day, 8:30)
+  timezone: America/Puerto_Rico
+  runs_locally: false               # runs as a scheduled cloud session; no computer needs to be on
+  secrets_file: secrets.env         # not needed and not present: no database, no image key
+
+brand:
+  name: ReviewsPR
+  legal_line: "ReviewsPR, Puerto Rico"   # the business's legal name is Esensee LLC; posts sign as ReviewsPR
+  owner: Salvador                    # approves posts; his notes become rules in feedback.md
+  site_url: https://reviewspr.com
+  repository: scasellas/LlegaPR      # the repository keeps its old name
+  worker: reviewspr                  # the Cloudflare Worker that serves the site
+  tagline: "Que Google lo sepa."
+  routes:
+    primary: "/blog/{slug}/"         # Spanish, the only language
+    translations: {}
+    home: "/"                        # the home page is the sales page; the only page a post links to besides other posts
+    blog_index: "/blog/"
+  product_truth: >
+    ReviewsPR sells the Stand ReviewsPR to small businesses in Puerto Rico: a small stand for the
+    counter, beside where customers pay, with a chip (the customer holds their phone near it) and
+    a QR code (the customer scans it with the phone's camera, no app). Either one opens the
+    business's Google review page, ready to write, so the customer doesn't have to search for the
+    business. It arrives already programmed with that business: the owner takes it out of the
+    package and puts it on the counter, with no app and nothing to set up. It is one payment, with
+    no monthly fee and no contract. The owner's review link works from the day of the order, so
+    it can be sent by message while the stand is on its way. The buyer gets an account page that
+    shows how many times the stand's link was opened (uses, not reviews) and lets them change
+    where the stand leads. ReviewsPR is sold and supported in Spanish, for businesses in Puerto
+    Rico. The stand asks every customer the same way; ReviewsPR never offers or suggests anything
+    in exchange for a review. Not true, never say it: that the stand is made in Puerto Rico; that
+    its printed text is in Spanish; that it gets a number of reviews, stars or a ranking; that any
+    business has results from it (there are none yet); that it reads, filters or answers reviews.
+    The home page may not be taking orders yet: a post invites the reader to see the stand at /,
+    and never says "pídelo hoy", a delivery time or that shipping is included.
+  guarantee:                          # the only wording allowed; never shortened into a promise of reviews
+    name: "la garantía de 14 días"     # written like this, in lowercase, as a description. docs/marca/voz.md also calls it «Garantía Primera Reseña»; don't use that name until Salvador says which one stands
+    short: "Si en 14 días no llega ni una reseña nueva, te devolvemos tu dinero y te quedas el stand."
+    full: "Si en los 14 días después de que te llegue no llega ni una reseña nueva a tu perfil de Google, te devolvemos lo que pagaste por los productos de esa orden. El envío y el IVU no se devuelven. Lo que te llegó, te lo quedas."
+    use: "the short line in a closing sentence; the full one whenever a post explains the guarantee or a reader could ask what exactly comes back"
+  proof_points:                       # facts about the product; the only proof there is until real customers exist
+    - "Un solo pago. Sin mensualidad, sin contrato."
+    - "Se toca con el celular (chip) o se escanea (QR). El QR se lee con la cámara, sin bajar nada."
+    - "Abre tu página de reseñas de Google, lista para escribir."
+    - "Llega programado con tu negocio. Lo sacas del paquete y lo pones en el counter."
+    - "Tu enlace de reseñas funciona desde el día que pides."
+    - "A todos se les pide igual; nunca regalos por reseñas."
+    - "Te atendemos en español, y es para negocios de Puerto Rico."
+
+audience:
+  who: >
+    Owners of small businesses in Puerto Rico where the customer passes a counter: cafeterías,
+    restaurantes, barberías, salones, colmados, talleres, tiendas. They run the business
+    themselves, are busy and not technical, and read on their phone between customers. They have
+    a Google profile (or know they should) and see a competitor with more reviews. Their
+    customers leave happy and say so out loud, and nobody asks them for the review; when the
+    owner does ask, it feels awkward, and the customer forgets by the time they get home. They
+    worry about a bad review, about breaking Google's rules without knowing it, and about paying
+    one more monthly fee. Spanish first; many read English too.
+  never_do:
+    - make them feel behind or foolish for having few reviews
+    - use fear or shame ("estás perdiendo clientes todos los días")
+    - talk down, or use a technical word without saying what it is in theirs
+    - promise stars, a number of reviews, a place on Google Maps, customers or sales
+    - blame their staff or their customers
+
+voice:
+  summary: "a neighbor who runs a business on the same street: direct, warm and honest, with a quick line when it helps"
+  principles:
+    - "say the point in the first line; owners skim between customers"
+    - "short sentences, most under 15 words; one idea per paragraph; a short punch, then one plain explanation"
+    - "always tú, never usted; write the way the owner talks to a regular customer"
+    - "the owner's terms (clientes, counter, caja, sábados), never ours (NFC, Place ID, conversión)"
+    - "say what to do, step by step, even if they never buy anything from us"
+    - "honest: every number is real and sourced, or it isn't there; say what Google's rules are out loud"
+    - "local scenes (un sábado con el negocio lleno, una cafetería en Caguas, una barbería en Bayamón), always as examples, never real named businesses"
+    - "one sharp turn of phrase per post, usually the headline; the body stays plain. Humor is dry and aimed at the problem, never at the customer, the staff or anyone by name"
+    - "ReviewsPR speaks as nosotros; never yo, never 'el equipo' or 'la empresa'"
+    - "blame the forgetting and the extra steps, never the reader"
+  cta: "One closing sentence that says what the Stand ReviewsPR does (it asks every customer, at the counter) and links to the home page (/), with «un solo pago» and the guarantee's short line if they fit. No price, no urgency, no 'pídelo hoy'."
+  trust_signals:
+    - "un solo pago, sin mensualidad"
+    - "llega programado, no configuras nada"
+    - "la garantía de 14 días, en sus palabras exactas (brand.guarantee)"
+    - "a todos se les pide igual, como lo pide Google"
+    - "en español, para negocios de Puerto Rico"
+  invent_trust_signals: false
+  vocabulary:                        # docs/marca/voz.md, "Words we use"
+    use: ["reseña", "reseñas reales", "pedir", "te pidan solos", "cliente", "tu gente", "tu equipo", "counter", "caja", "mesa", "barra", "toque", "lo tocan o lo escanean", "tu enlace", "tu página de reseñas", "chavos (for money back)", "tu dinero", "hoy", "sin apps", "sin mensualidad", "sin contrato", "a todos igual", "negocio (never empresa)"]
+    names: ["Stand ReviewsPR (always capitalized, always 'el Stand ReviewsPR')", "ReviewsPR"]
+    people: "customers are 'tu cliente / tus clientes'; the reader is 'tú', or 'el dueño / la dueña'; never 'usuario'"
+
+positioning:
+  rules:
+    - "the anchor is asking: good businesses don't lack happy customers, they lack the ask"
+    - "the post helps first: the owner can do everything in it with Google's free link or QR and no stand"
+    - "the honest answer to 'Google gives the link and a QR free' is yes, and here is how to get them; the stand is the counter, the tap, arriving programmed and the guarantee"
+    - "compliance is a point of pride, not fine print: a todos igual, nunca regalos por reseñas, así lo pide Google"
+    - "more reviews is what asking gets; what the reviews say and what Google does with them is not ours to promise"
+    - "the stand is for Google reviews; Facebook recommendations may be mentioned as something else an owner has, never as what the stand collects"
+  competitors: never_name            # stand sellers, review software, marketplaces' brands, the local seller, and our own supplier
+  never_name_also: ["the supplier that makes the stand", "the owner's other businesses", "any real business as an example"]
+  citation_domains:
+    - support.google.com             # Business Profile help, Maps user-contributed content policy
+    - business.google.com
+    - developers.google.com
+    - www.ftc.gov                    # the 2024 rule on consumer reviews and testimonials, and its guidance
+    - www.ecfr.gov                   # the rule's text (16 CFR Part 465)
+    - www.federalregister.gov
+    - www.yelp-support.com           # only to state Yelp's own position on asking for reviews
+    - www.facebook.com               # Meta's own help pages on recommendations
+    - support.apple.com              # how an iPhone reads a QR or a chip
+    - www.brightlocal.com            # only its own consumer review survey, for a statistic, with the year
+  citation_notes: "Prefer Google's own help and policy pages. Open every cited page the day you write and say only what it says that day. A statistic only from the organization that measured it, on its own page, opened that day, with the year; otherwise no number. Never cite a competitor, a marketing blog or a news story about a rule when the rule's own page exists."
+
+compliance:
+  regulated: false                   # not a regulated industry, but reviews are governed by Google's policy and the FTC's 2024 rule, and every rule below is hard
+  rules:
+    - "PRICE: never name a price, for the stand or anything else ReviewsPR sells, and no dollar amount of any kind in a post. The words are «un solo pago» and «sin mensualidad»; the price shows only at checkout. Never say shipping is included, free or how much it is. No other company's price either"
+    - "RESULTS: never promise or imply stars, a star average, a number of reviews, a ranking or a place on Google or Google Maps, more customers or more sales. Not «más estrellas», «sube tu puntuación», «aparece primero», «reseñas de 5 estrellas», «reseñas positivas» as a goal"
+    - "PROOF: no invented results, numbers, customer counts, testimonials, quotes or before-and-afters. There are no customer results yet: every proof point is a fact about the product or the guarantee (brand.proof_points). A made-up business in an example is said to be an example"
+    - "INCENTIVES: never suggest a reward, discount, gift, raffle, free item or staff bonus or quota in exchange for reviews. When a post covers the question, the answer is that Google's policy and the FTC's rule don't allow it, from their own pages"
+    - "SAME ASK: never suggest asking only happy customers, asking how it went before deciding whether to ask, or steering unhappy customers to a private form or anywhere else (review gating). No «si te gustó», «si quedaste contento», «tus clientes satisfechos» as who to ask. Everyone gets the same ask"
+    - "YELP: never tell a business to ask for Yelp reviews. A post may state Yelp's own position from Yelp's page"
+    - "FAKE: never suggest writing, buying, trading or moving reviews, reviewing your own business, or having staff or family review it"
+    - "REMOVAL: never promise a review can be removed, and never suggest paying anyone to remove one. Say what Google's page says can be reported, and that Google decides"
+    - "THE STAND: do not promise Spanish text printed on the stand; never say it is made in Puerto Rico; never say it works with every phone (say most phones, and that the QR covers the rest)"
+    - "STATISTICS: only from a primary source opened that day, linked, with the year (positioning.citation_notes). No percentages or multipliers from memory, from a search snippet or from another blog"
+    - "GUARANTEE: only in the words of brand.guarantee: 14 days after it arrives, not one new review on the Google profile, the money for the products back, and the owner keeps what arrived. Never «garantizado», never a guarantee of reviews"
+    - "URGENCY: no countdowns, «últimas unidades», «solo hoy», crossed-out or 'valued at' prices, bonuses or freebies"
+    - "LAW: no legal advice beyond saying what Google's and the FTC's own pages say and linking them"
+  banned_topics:
+    - "how to get around Google's review rules, or gray-area tricks"
+    - "review-gating tools or 'filtering' features, except to say they break the rules"
+    - "how to get Yelp reviews"
+    - "ranking tricks for Google Maps, or anything that promises a position"
+    - "comparisons or rankings of stand sellers or review software by name"
+    - "politics and elections; hurricane or outage fear marketing"
+  internal_stat_footnote: ""
+  site_injects_disclaimer: true      # nothing to paste; posts carry no disclaimer
+
+style:
+  banned_words:                      # docs/marca/voz.md, "Words we avoid" and "Things we never say"
+    - solución
+    - plataforma
+    - herramienta digital
+    - optimizar
+    - optimiza
+    - potenciar
+    - potencia tu
+    - maximizar
+    - impulsar
+    - impulsa tu
+    - presencia digital
+    - reputación online
+    - engagement
+    - revolucionario
+    - innovador
+    - de clase mundial
+    - el mejor de Puerto Rico
+    - garantizado
+    - garantizamos
+    - 5 estrellas
+    - cinco estrellas
+    - reseñas positivas
+    - clientes satisfechos
+    - clientes felices
+    - oferta por tiempo limitado
+    - últimas unidades
+    - solo hoy
+    - valorado en
+    - precio regular
+    - estimado cliente
+    - usuario
+    - NFC
+    - Place ID
+    - API
+    - si te gustó
+    - si quedaste contento
+    - hecho en Puerto Rico
+    - en la era digital
+    - en el mundo digital de hoy
+    - llevar tu negocio al siguiente nivel
+    - sin complicaciones
+    - de manera fácil y rápida
+    - reviews                        # in running Spanish: always «reseñas»; the brand name is the only English word
+  banned_word_exceptions:
+    - "ReviewsPR and Stand ReviewsPR (the name)"
+    - "«gratis» only in the line «Si no funciona, es gratis» next to the guarantee; never «reseñas gratis» or a free item"
+    - "«si te gustó», «5 estrellas», «clientes contentos», «descuento», «regalo» when the post quotes them as what NOT to say or do, with the rule beside them"
+    - "«estrellas» when describing what a customer picks on Google's screen, never as a result"
+  banned_constructions:
+    - em dashes and en dashes (use a period or a colon)
+    - ellipses
+    - more than one exclamation mark in a post; never two together
+    - all caps for emphasis
+    - "not X, not Y, just Z"
+    - fake urgency or scarcity
+    - inline-header bullet lists (bold label, colon, sentence)
+    - rhetorical questions stacked back to back
+    - Title Case in headings (Spanish capitalizes only the first word and names)
+  banned_frames: ["fácil/rápido/simple as the promise", "tú te mereces", "lleva tu negocio al siguiente nivel", "en el mundo de hoy", "convierte a tus clientes felices en reseñas", "más reseñas, más confianza, más clientes"]
+  punctuation: "opening ¿ and ¡ always; «comillas latinas» for words people say out loud; sentence case everywhere; numerals for days and counts"
+  humanize: true
+
+article:
+  words: [900, 1400]                # an owner reading on a phone: useful and short beats long
+  format: markdown
+  faq_questions: [3, 5]             # as a "## Preguntas" section with ### per question
+  sources: [1, 4]
+  prefer_sources_from_year: 2025
+  limits:                           # the build enforces the real ones (content/blog/README.md wins if they differ)
+    title: 90
+    seo_title: 60
+    excerpt: 240
+    summary: 420
+    content: 200000
+    meta_description: 160
+  slug_pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+  author_id: null                   # every post is signed ReviewsPR, never a person
+  seo:                              # where a post uses its brief's target keyword (git-storage.md Step 3, "Keyword and links")
+    keyword_in: [seo_title, description, first_paragraph, one_h2]   # seo_title: keyword first, max 60 with " | ReviewsPR" when it fits
+    title_suffix: " | ReviewsPR"
+    natural_first: true             # a keyword that reads badly in a heading is reworded to read well; never stuffed
+    home_link:                      # exactly one link to the home page per post, in the body
+      href: "/"                     # or one of its sections (/#como, /#garantia) when the sentence is about it
+      count: 1
+      place: "the last third of the body, usually the closing section; never the first paragraph, never inside the questions' answers"
+      anchors:                      # what is on that page; rotate, never the anchor the last two posts used
+        - "stand de reseñas de Google"
+        - "stand para pedir reseñas en Google"
+        - "el Stand ReviewsPR"
+        - "stand con chip y código QR para reseñas"
+        - "stand de reseñas para el counter"
+      anchor_pool_tag: "page:home"  # saved OpenSEO keywords with this tag may be used as the anchor instead, for variety
+      never: ["aquí", "haz clic", "esta página", "reviewspr.com as the anchor", "a price", "pídelo hoy"]
+      sentence: "true and useful without the link: it says what the stand does (asks every customer at the counter), not what the owner will get"
+      reserved_intents: "searches by someone who wants to buy a review stand, card, plate or sticker (stand de reseñas, placa de reseñas google, tarjeta nfc reseñas, comprar stand reseñas) belong to the home page: never a post's target keyword, only link anchors"
+    page_link: {}                   # no other pages exist; a brief's `links` lists other posts as blog:<key>
+
+categories:                         # the brief's `category` in briefs.yaml
+  weighted:
+    - { slug: pedir-resenas, weight: 3 }
+    - { slug: reglas-de-google, weight: 2 }
+    - { slug: responder-resenas, weight: 2 }
+  reserved:
+    days: []
+    slugs: []
+  scope_notes:
+    pedir-resenas: "how, when and where to ask for a Google review; the review link and Google's free QR; what the staff says; how many reviews matter (without promising a number)"
+    reglas-de-google: "what Google's policy and the FTC's 2024 rule allow and forbid when asking: incentives, asking only some customers, fake reviews, why reviews disappear; always from their own pages"
+    responder-resenas: "replying to reviews, good and bad; what to do with an unfair or fake one; what can be reported and what can't be removed"
+  overlap_window_days: 30
+  backlog_watch_threshold: 3
+  clusters_hint: [pedir-resenas, reglas-de-resenas, responder-resenas]
+
+# Hub-and-spoke plan. One cluster per category to start; each has one pillar (pillar: true in its
+# brief) and its spokes. Research may add a cluster once these have min_spokes published.
+clusters:
+  pedir-resenas:
+    category: pedir-resenas
+    pillar: como-conseguir-mas-resenas-en-google
+    head_term: "cómo conseguir más reseñas en Google"
+    spokes: "pedir sin que sea incómodo; cuándo y dónde pedirla; cómo sacar tu enlace de reseñas; el QR gratis de Google y cuándo hace falta un stand; cuántas reseñas importan; qué dice tu equipo"
+  reglas-de-resenas:
+    category: reglas-de-google
+    pillar: reglas-de-google-para-pedir-resenas
+    head_term: "reglas de Google para pedir reseñas"
+    spokes: "ofrecer algo por una reseña; pedirle solo a los clientes contentos; por qué desaparecen las reseñas; reseñas compradas o de familiares"
+  responder-resenas:
+    category: responder-resenas
+    pillar: como-responder-resenas-de-google
+    head_term: "cómo responder reseñas de Google"
+    spokes: "qué hacer con una reseña mala; si se puede borrar una reseña; una reseña de alguien que no fue cliente; responder las buenas"
+
+languages:
+  primary: es                       # the only language
+  primary_locale: es-PR
+  primary_rules:
+    voice: "Puerto Rican Spanish with tú, the way an owner here talks across the counter; not Spain Spanish, not textbook, not a translated US app"
+    keep_verbatim: [ReviewsPR, Stand ReviewsPR, Google, Google Maps, WhatsApp, Instagram, Facebook, Yelp, iPhone, Android, QR]
+    preferred:
+      reseña: "never review or reviews in running text"
+      celular: "not móvil or teléfono móvil"
+      counter: "or caja, mesa, barra; not mostrador as the only word"
+      negocio: "not empresa, for a corner café"
+      perfil de Google: "say «tu perfil de Google»; name «Perfil de Negocio de Google» once when the post needs the official name"
+      enlace: "tu enlace de reseñas; link is fine in passing"
+      chavos: "only for money coming back, casually; otherwise dinero"
+      email: "not correo electrónico, except once to explain it"
+      chip: "what the customer taps; never NFC"
+      código QR: "or el QR"
+    forbidden: [ordenador, móvil, vosotros, coger, usted, "ustedes (for one owner)", "review, reviews"]   # signs of Spain Spanish, a stiff translation or the wrong register
+    banned_words: [potenciar, optimizar, "llevar tu negocio al siguiente nivel", "soluciones integrales", "en la era digital", "sin complicaciones", "de manera fácil y rápida", "impulsa tu negocio", "presencia digital", "reputación online"]
+  translations: []                  # none: there is no second language, no translation step and no second address
+
+database:
+  provider: git                     # posts are files in content/blog/; see references/git-storage.md
+  project_ref: null
+  tables: {}
+  completeness_trigger: false       # the build's post checks do this job
+  body_chunk_kb: null
+
+images:
+  enabled: false                    # no covers
+  provider: null
+  allowed_host: null
+
+publish:
+  auto_merge: false                 # true = the run merges its own pull request once "Checks" is green
+  approval: each                    # each = Salvador merges every post | none = runs merge their own (review/approval.md, "Switching modes")
+  stale_after_days: 3               # only used with approval: each
+  checks:
+    github: "Checks"                       # tests, post checks, build, site checks
+    cloudflare: "Workers Builds: reviewspr"   # the pull request's is a preview; main's is what publishes
+  revalidate:
+    enabled: false                  # the Worker's build of main publishes; nothing to call
+  serves_from_db_on_request: false
+  verify_live_routes: true
+
+review:
+  editor: review/editor.md          # independent review of every post before approval
+  spanish: review/spanish.md        # line-by-line Puerto Rican Spanish review
+  approval: review/approval.md
+  feedback: feedback.md             # rules learned from Salvador's reviews, read by every run
+
+backlog:
+  file: briefs.yaml
+  headline_csv: ""
+  invent_when_empty: true
+
+hub_spoke:
+  enabled: true
+  pillar_words: [1600, 2400]
+  min_spokes: 3
+  spokes_per_hub: [4, 8]
+  publish_hub_first: true           # the blog starts empty, so each cluster starts with its broad guide
+  max_open_hubs: 2
+  sibling_links: [1, 2]
+  max_link_edits_per_run: 0         # links between posts are generated by the site; never edit old posts
+
+research:
+  audience_file: audience-research.md
+  refresh_every_days: 14            # the research Routine runs every Sunday and acts only when 10+ days have passed (git-storage.md, RESEARCH step 0)
+  backlog_target: 12                # keep at least this many briefs ready (3 posts a week use ~6 in two weeks)
+  last_research: null               # never run; audience-research.md and briefs.yaml are starters until the first run sets this date
+  per_article_serp_check: true
+  tools: [firecrawl, openseo]       # each only when its connector is attached to the research Routine; else web search and free signals
+  sources: [operator_notes, reddit, forums, google_help_community, category_reviews, people_also_ask, autocomplete]
+  notes_dir: notes                  # content-pipeline/notes/: call notes and questions Salvador hears; read first
+  regulator_complaints: ""
+  priority_formula: "demand x business_value x winnability x pain_intensity (each 1-5)"
+  locale_for_serp: es-PR
+  openseo:                          # only when the OpenSEO connector is attached to the research Routine
+    project_id: "1e9f3c9c-6f70-4e48-8e9a-29c244f44816"   # the ReviewsPR project in OpenSEO (reviewspr.com, Puerto Rico, Spanish), created 2026-12-13
+    location_code: 2630             # Puerto Rico
+    language: es
+    max_credits_per_run: 800        # stop paid OpenSEO calls once a run's estimated spend would pass this; free signals take over
+    reserved_tags: ["page:", "intent:buy"]   # saved keywords with these tags belong to the home page: never a blog post's target keyword, only link anchors
+  ranking_check:                    # git-storage.md, RESEARCH step 3B; reads Search Console through OpenSEO (free)
+    every_days: 28
+    last_run: null                  # set by the research run that did it
+    window: last_3_months
+    position: [8, 30]               # page 1 bottom to page 3
+    min_impressions: 10             # per page, summed over its matching queries
+    min_age_days: 28                # leave newer posts alone: Google is still placing them
+    max_posts: 3                    # per pass
+    leave_retuned_days: 60          # a post retuned in the last 60 days is only measured, not retuned again
+    log: seo-retunes.md
+
+security:
+  rls_check: false                  # no database
+  expected_anon_select: []

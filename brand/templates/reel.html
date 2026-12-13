@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Reel</title>
+<!--
+  A ReviewsPR post as a Reel: 1080 × 1920, 30 fps, drawn as a pure function of time: window.render(t)
+  sets every element for second t. A Reel is a run of beats, and each beat is a card (compose.js:
+  scene, cover, rows, message, verdict, close), the same ones a carousel uses, cut for a feed that
+  moves fast (Instagram and TikTok):
+  - nothing sits still: every card drifts on a slow zoom over the logo's tap waves, which spread
+    from its bottom corner, and its pieces arrive in turn (the headline word by word, with a marker
+    stroke under its turn; the phone rising, bubbles popping, rows sliding in, a stamp slamming down
+    hard enough to shake the card). Sparks fly where a mark, a stamp or the button lands.
+    `fx: ring` makes the phone shake like it's ringing;
+  - the camera goes to what the voice is on: in close on the message it quotes, onto each row as
+    it is named, then back out to the whole card;
+  - cards change with a push from the right, a ripple (three discs, sol, flamboyán and the next
+    card's contrast, that spread from under the frame like a tap and close above it), or a
+    punch-in with a flash for a verdict;
+  - `pace: steady` (in the script) keeps the pushes and the captions and drops the camera moves,
+    the ripples, the spreading waves and the sparks;
+  - with a voice, captions follow it a few words at a time, the word being said marked in sol,
+    and a list's rows land as the voice reaches them (`cap` and `sync` per beat, from
+    brand/render-reel.mjs).
+  The script comes in the URL hash as JSON (fields in brand/render-reel.mjs). Text stays inside
+  the safe zone both apps leave (compose.css, .cx.reel). window.CUES lists the moments the
+  soundtrack marks (brand/reel-audio.mjs).
+-->
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="compose.css" />
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #14110F; }
+  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .beat { position: absolute; inset: 0; visibility: hidden; }
+  /* The camera: render() moves and scales each card from its top left corner. */
+  .beat > .cx { transform-origin: 0 0; }
+  /* Sparks: short strokes flying out from where something landed. */
+  .sparks { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 5; pointer-events: none; overflow: visible; }
+  /* A marker stroke under the headline's turn. */
+  .cx.reel .h em .hl { display: inline; font-size: inherit; background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 88% / 0% 0.26em; }
+  /* The ripple: three discs that spread from under the frame between two cards, the way the
+     stand's tap waves do, and close above it. */
+  #wipe { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
+  #wipe i { position: absolute; left: -1760px; top: -200px; width: 4600px; height: 4600px; border-radius: 50%; transform: scale(0); }
+  #progress { position: absolute; left: 0; top: 0; height: 10px; width: 0; background: #FFC400; z-index: 9; }
+  #flash { position: absolute; inset: 0; background: #F4EFE6; opacity: 0; z-index: 7; pointer-events: none; }
+  /* Captions: a band above the apps' own captions (the safe zone ends at 1500). */
+  #caps { position: absolute; left: 60px; top: 0; width: 870px; height: 1484px; z-index: 8; pointer-events: none; }
+  .cap {
+    position: absolute; left: 50%; bottom: 0; visibility: hidden; width: max-content; max-width: 870px; box-sizing: border-box;
+    padding: 16px 24px 18px; border-radius: 30px; text-align: center; text-wrap: balance;
+    font: 700 74px/1.18 'Figtree', system-ui, sans-serif; letter-spacing: -0.015em;
+    transform-origin: 50% 100%; box-shadow: 0 14px 34px rgb(20 17 15 / 0.3);
+  }
+  .cap.on-dark { background: #F4EFE6; color: #14110F; }
+  .cap.on-light { background: #14110F; color: #F4EFE6; }
+  .cap i { display: inline-block; font-style: normal; padding: 0 0.14em; border-radius: 0.2em; }
+</style>
+</head>
+<body>
+<div id="v"></div><div id="wipe"><i></i><i></i><i></i></div><div id="flash"></div><div id="caps"></div><div id="progress"></div>
+<script src="logo.js"></script>
+<script src="art.js"></script>
+<script src="compose.js"></script>
+<script>
+  const S = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  const DEFAULT = S.beat || 3.5;
+  const PUSH = 0.36; // seconds a push between two cards takes
+  const FAST = S.pace !== 'steady'; // the camera moves, the wipes, the spreading waves and the sparks
+  const FOCUS = { x: 495, y: 840 }; // where the camera puts what it looks at: the middle of the safe zone, above the captions
+  const SVG = 'http://www.w3.org/2000/svg';
+  let CAMERA = true; // off while checkFit measures the settled cards
+  const v = document.getElementById('v');
+  const capsEl = document.getElementById('caps');
+  const LIST = ['r', 'dv-msg', 'dv-rev', 'row'];
+  const isList = (p) => LIST.some((c) => p.classList.contains(c));
+  window.ERRORS = [];
+  let clockT = 0;
+  const caps = [];
+  const beats = (S.beats || []).map((b, k) => {
+    const el = document.createElement('div');
+    el.className = 'beat';
+    try { el.innerHTML = Compose.card(b, { reel: true }); } catch (e) { window.ERRORS.push(e.message); }
+    v.appendChild(el);
+    const cx = el.querySelector('.cx');
+    const ground = (cx && (/g-([a-z]+)/.exec(cx.className) || [])[1]) || 'night';
+    const dark = ground === 'night';
+    const beat = {
+      el, cx, dark, ground, start: clockT, dur: Number(b.dur) || DEFAULT, layout: b.layout,
+      pieces: [...el.querySelectorAll('[data-in]')], loop: el.querySelector('[data-loop]'),
+    };
+    // The hook is there from the first frame, headline and device: nobody waits for it to build.
+    if (k === 0) beat.pieces.forEach((p) => { if (p.dataset.fx === 'word' || p.dataset.fx === 'rise') p.dataset.in = '-1'; });
+    const items = beat.pieces.filter(isList);
+    // With a voice, `sync` is the second each of its sentences starts in this beat.
+    beat.sync = Array.isArray(b.sync) ? b.sync : [];
+    // The close's button is there from the start, and jumps when the voice names it.
+    const btn = el.querySelector('.cta-btn');
+    if (btn && beat.sync.length > 1) btn.dataset.pulse = String(beat.sync[beat.sync.length - 1]);
+    // A stamp is the punchline: it lands as the voice starts the beat's last sentence.
+    const stamp = el.querySelector('.stamp');
+    if (stamp && beat.sync.length > 1) stamp.dataset.stamp = String(beat.sync[beat.sync.length - 1]);
+    // A call that opens the Reel is already ringing: its banner is there, the recording's words
+    // come at once, and the key is struck as the voice gets to it.
+    if (k === 0 && el.querySelector('.call-banner')) {
+      el.querySelector('.call-banner').dataset.in = '-1';
+      const says = el.querySelector('.call-says'), keys = el.querySelector('.call-keys'), hit = el.querySelector('.call-keys .hit i');
+      if (says) says.dataset.in = '0.12';
+      if (keys) keys.dataset.in = '0.5';
+      if (hit) hit.dataset.in = (beat.sync.length > 2 ? beat.sync[1] + 0.15 : 1.3).toFixed(2);
+      beat.ringAt = 0.1;
+    }
+    // `land`: the second each row lands, matched to the sentence that names it (render-reel.mjs).
+    const when = Array.isArray(b.land) && b.land.length === items.length ? b.land : beat.sync.length >= items.length ? beat.sync : null;
+    if (items.length && when) {
+      // With a voice: each row or message lands as the voice starts the sentence that names it,
+      // and a day's label in a chat just before its message.
+      items.forEach((p, i) => {
+        p.dataset.in = Math.max(0.1, when[i] - 0.12).toFixed(2);
+        const before = p.previousElementSibling;
+        if (before && before.classList.contains('dv-day')) before.dataset.in = Math.max(0.05, when[i] - 0.4).toFixed(2);
+      });
+    } else {
+      // Without one: a list arrives across the beat, not all at its start.
+      for (const cls of LIST) {
+        const same = beat.pieces.filter((p) => p.classList.contains(cls));
+        if (same.length < 2) continue;
+        const first = Number(same[0].dataset.in);
+        const gap = Math.min(2.4, Math.max(0.45, (beat.dur - first - 1.1) / same.length));
+        same.forEach((p, i) => (p.dataset.in = (first + i * gap).toFixed(2)));
+      }
+    }
+    beat.items = items;
+    // Captions: one chip per few words, the word being said marked.
+    if (Array.isArray(b.cap) && b.cap.length) {
+      if (cx) cx.classList.add('has-cap');
+      beat.cap = true;
+      for (const c of b.cap) {
+        const chip = document.createElement('div');
+        chip.className = `cap ${dark ? 'on-dark' : 'on-light'}`;
+        const words = c.words.map((w, i) => {
+          const s = document.createElement('i');
+          s.textContent = w.text;
+          chip.appendChild(s);
+          if (i < c.words.length - 1) chip.appendChild(document.createTextNode(' '));
+          return { el: s, start: w.start, end: w.end };
+        });
+        capsEl.appendChild(chip);
+        caps.push({ el: chip, k, n: caps.length, t0: c.t0, t1: c.t1, words });
+      }
+    }
+    clockT += beat.dur;
+    return beat;
+  });
+  // A stamp lands just ahead of the voice's last sentence, and early enough to be read before the card goes.
+  beats.forEach((b) => b.el.querySelectorAll('[data-stamp]').forEach((p) => (p.dataset.in = Math.max(0.4, Math.min(Number(p.dataset.stamp) - 0.25, b.dur - 1.5)).toFixed(2))));
+  // How each card comes in: the hook is simply there; a verdict punches in; the close arrives
+  // behind a wipe; the others take turns between a push and a wipe. Never the same way twice running.
+  let turn = 0;
+  beats.forEach((b, k) => {
+    if (k === 0) return (b.enter = 'open');
+    const before = beats[k - 1].enter;
+    const wish = b.layout === 'verdict' ? 'punch' : !FAST ? (b.layout === 'close' ? 'punch' : 'push') : b.layout === 'close' ? 'wipe' : turn++ % 2 ? 'wipe' : 'push';
+    b.enter = wish !== before || !FAST ? wish : ['push', 'wipe', 'punch'].find((w) => w !== before);
+  });
+  /** What needs the settled layout, once the fonts are in and the headlines are fitted: where the
+   *  camera goes, where sparks fly from, the waves on the ground. */
+  function stage() {
+    beats.forEach((b) => {
+      b.keys = [];
+      b.bursts = [];
+      if (!b.cx || !FAST) return;
+      const box = (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
+      // The camera: in on each message of a chat, closer each time; onto each row, then back out.
+      const msgs = b.items.filter((p) => p.classList.contains('dv-msg') || p.classList.contains('dv-rev'));
+      const rows = b.items.filter((p) => p.classList.contains('r'));
+      msgs.forEach((p, i) => {
+        const m = box(p);
+        const s = Math.min(msgs.length > 1 ? 1.14 + (0.18 * i) / (msgs.length - 1) : 1.2, 830 / m.w);
+        b.keys.push({ t: Number(p.dataset.in) - 0.05, s, x: m.x, y: m.y });
+      });
+      rows.forEach((p) => b.keys.push({ t: Number(p.dataset.in) - 0.05, s: 1.1, x: FOCUS.x, y: box(p).y }));
+      if (rows.length) b.keys.push({ t: b.dur - 0.8, s: 1, x: FOCUS.x, y: FOCUS.y });
+      // A verdict: once the headline has landed, in on the line under it while the voice explains, then back.
+      const lede = b.layout === 'verdict' && b.el.querySelector('.lede');
+      if (lede && b.dur > 3.4) {
+        const range = document.createRange();
+        range.selectNodeContents(lede);
+        const m = box(range);
+        b.keys.push({ t: Math.max(1.3, Number(lede.dataset.in) + 0.7), s: Math.min(1.22, 850 / m.w), x: m.x, y: m.y - 60 });
+        b.keys.push({ t: b.dur - 0.75, s: 1, x: FOCUS.x, y: FOCUS.y });
+      }
+      // A close-up of the device lets the headline go, so it isn't left half cut at the top.
+      if (msgs.length) b.say = b.el.querySelector('.say');
+      // Sparks where a row's mark lands, around the button when the voice names it, and under a stamp.
+      const layer = document.createElementNS(SVG, 'svg');
+      layer.setAttribute('class', 'sparks');
+      layer.setAttribute('viewBox', '0 0 1080 1920');
+      b.cx.appendChild(layer);
+      const burst = (t, at, { rx = 46, ry = rx, n = 8, color = b.ground === 'night' || b.ground === 'flamboyan' ? '#FFC400' : '#FF4A1C', len = 30 } = {}) => {
+        const g = document.createElementNS(SVG, 'g');
+        g.setAttribute('stroke', color);
+        g.setAttribute('stroke-width', '9');
+        g.setAttribute('stroke-linecap', 'round');
+        g.style.opacity = '0';
+        const lines = [];
+        for (let i = 0; i < n; i++) { const l = document.createElementNS(SVG, 'line'); g.appendChild(l); lines.push(l); }
+        layer.appendChild(g);
+        b.bursts.push({ t, g, lines, x: at.x, y: at.y, rx, ry, len });
+      };
+      rows.forEach((p) => { const mk = p.querySelector('.mk'); if (mk) burst(Number(p.dataset.in) + 0.3, box(mk), { rx: 50, n: 7, len: 24 }); });
+      b.el.querySelectorAll('[data-pulse]').forEach((p) => { const m = box(p); burst(Number(p.dataset.pulse) + 0.05, m, { rx: m.w / 2 + 26, ry: m.h / 2 + 26, n: 12, len: 34 }); });
+      b.pieces.filter((p) => p.dataset.fx === 'slam').forEach((p) => { const m = box(p); burst(Number(p.dataset.in) + 0.2, m, { rx: m.w / 2 + 20, ry: m.h / 2 + 20, n: 12, len: 40 }); });
+      // The tap waves on the ground: a card with a device gets them too, and they spread while it is up.
+      if (!b.cx.querySelector('.waves')) b.cx.insertAdjacentHTML('afterbegin', Compose.waves());
+      b.waves = b.cx.querySelector('.waves');
+      // The marker stroke waits for the last word of the turn.
+      const hl = b.el.querySelector('.h em .hl');
+      if (hl) { const last = [...hl.querySelectorAll('.w')].pop(); b.hl = { el: hl, t: (last ? Number(last.dataset.in) : 0) + 0.22 }; }
+    });
+  }
+  /** Where the camera is at second `local` of a beat: a zoom and the point of the card it holds at FOCUS. */
+  function camera(b, local) {
+    let c = { s: 1, x: FOCUS.x, y: FOCUS.y };
+    if (!CAMERA) return c;
+    for (const k of b.keys) {
+      const x = inout(clamp((local - k.t) / 0.5));
+      if (x <= 0) break;
+      c = { s: c.s + (k.s - c.s) * x, x: c.x + (k.x - c.x) * x, y: c.y + (k.y - c.y) * x };
+    }
+    return c;
+  }
+  window.TOTAL = clockT;
+  window.BEATS = beats.map((b) => ({ start: b.start, dur: b.dur }));
+  // The moments the soundtrack marks: each change of card, a ringing phone, a stamp landing, a row or bubble arriving.
+  window.CUES = beats.flatMap((b) => [
+    ...(b.enter === 'push' ? [{ t: b.start - 0.06, type: 'whoosh' }]
+      : b.enter === 'wipe' ? [{ t: b.start - 0.26, type: 'whoosh' }, { t: b.start, type: 'whoosh' }]
+      : b.enter === 'punch' ? [{ t: b.start - 0.5, type: 'riser' }, { t: b.start, type: 'hit' }]
+      : [{ t: b.start, type: 'cut' }]),
+    ...(b.loop ? [{ t: b.start + (b.ringAt ?? 0.7), type: 'ring', dur: Math.max(0.5, b.dur - 0.2 - (b.ringAt ?? 0.7)) }] : []),
+    ...b.pieces.flatMap((p) => {
+      const t = b.start + Number(p.dataset.in);
+      if (p.dataset.fx === 'slam') return [{ t: t + 0.2, type: 'thud' }];
+      if (p.classList.contains('dv-msg') && p.classList.contains('them')) return [{ t, type: 'ding' }];
+      if (isList(p)) return [{ t, type: 'tick' }];
+      if (p.dataset.pulse) return [{ t: b.start + Number(p.dataset.pulse), type: 'tick' }];
+      return [];
+    }),
+  ]);
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const out = (x) => 1 - Math.pow(1 - x, 3);
+  const inout = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const back = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+  /** How one piece looks `tau` seconds after its moment. */
+  function place(p, tau, ring) {
+    const fx = p.dataset.fx, base = p.dataset.base || '';
+    let opacity = 1, tf = '';
+    if (fx === 'up') { const x = clamp(tau / 0.4); opacity = x; tf = `translateY(${((1 - out(x)) * 46).toFixed(1)}px)`; }
+    else if (fx === 'word') { const x = clamp(tau / 0.24), k = FAST ? 1.7 : 1; opacity = clamp(x * 3); tf = `translateY(${((1 - back(x)) * 0.42 * k).toFixed(3)}em) scale(${(1 + (1 - out(x)) * 0.22 * k).toFixed(3)}) rotate(${((1 - out(x)) * -5 * k).toFixed(2)}deg)`; }
+    else if (fx === 'side') {
+      const x = clamp(tau / 0.4); opacity = clamp(x * 2.5); tf = `translateX(${((1 - back(x)) * -150).toFixed(1)}px)`;
+      // The row's mark lands a beat after the row, with a spin.
+      const mk = p.querySelector('.mk');
+      if (mk) { const y = clamp((tau - 0.14) / 0.32); mk.style.transform = `scale(${(tau > 0.14 ? back(y) : 0).toFixed(3)}) rotate(${((1 - out(y)) * -90).toFixed(1)}deg)`; }
+    }
+    else if (fx === 'rise') { const x = clamp(tau / 0.5); opacity = clamp(x * 1.6); tf = `translateY(${((1 - back(x)) * 300).toFixed(1)}px)`; }
+    else if (fx === 'pop') { const x = clamp(tau / 0.36); opacity = clamp(x * 2.5); tf = `scale(${back(x).toFixed(3)})`; }
+    else if (fx === 'drop') { const x = clamp(tau / 0.42); opacity = clamp(x * 2); tf = `translateY(${(-(1 - out(x)) * 220).toFixed(1)}px)`; }
+    else if (fx === 'slam') { const x = clamp(tau / 0.22); opacity = tau > 0 ? 1 : 0; tf = `scale(${(1 + (1 - out(x)) * 1.9).toFixed(3)})`; }
+    else if (fx === 'swing') { opacity = clamp(tau / 0.15); const a = tau > 0 ? 18 * Math.exp(-2.6 * tau) * Math.cos(7.5 * tau) : 18; p.style.transform = `rotate(${(7 + a).toFixed(2)}deg)`; return opacity; }
+    p.style.transform = `${ring || ''} ${tf} ${base}`.trim();
+    return opacity;
+  }
+  /** Draws second `t`. `bare` leaves the captions off: the poster is the hook alone. */
+  window.render = function (t, bare) {
+    document.getElementById('progress').style.width = `${(clamp(t / window.TOTAL) * 1080).toFixed(1)}px`;
+    let flash = 0;
+    // The wipe: the panels come in one after another before the cut, and leave in reverse after it.
+    const panels = [...document.querySelectorAll('#wipe i')];
+    panels.forEach((p) => (p.style.transform = 'scale(0)'));
+    // The progress line, in a colour the card under it doesn't have.
+    const now = beats.reduce((at, b) => (t >= b.start ? b : at), beats[0]);
+    document.getElementById('progress').style.background = !now || now.ground === 'night' ? '#FFC400' : now.ground === 'flamboyan' || now.ground === 'sol' ? '#14110F' : '#FF4A1C';
+    beats.forEach((b) => {
+      if (b.enter !== 'wipe' || bare) return;
+      const d = t - b.start;
+      if (d < -0.32 || d > 0.4) return;
+      // The last disc is the one the new card comes out from under: pale before a dark card, dark
+      // before a pale one. The two before it are sol and flamboyán, or sal where the new card is one of those.
+      panels[0].style.background = b.ground === 'sol' ? '#F4EFE6' : '#FFC400';
+      panels[1].style.background = b.ground === 'flamboyan' ? '#F4EFE6' : '#FF4A1C';
+      panels[2].style.background = b.dark ? '#F4EFE6' : '#14110F';
+      panels.forEach((p, j) => {
+        // Before the cut the discs spread from under the frame, one behind the other, and the last
+        // covers the frame for the cut itself and no longer; after it they close above the frame,
+        // the last one first, so the other two trail it as rings.
+        const s = d < 0 ? out(clamp((d + 0.3 - 0.06 * j) / 0.18)) : 1 - inout(clamp((d - 0.05 * (2 - j)) / 0.26));
+        p.style.top = d < 0 ? '-200px' : '-2480px';
+        p.style.transform = `scale(${s.toFixed(4)})`;
+      });
+    });
+    beats.forEach((b, k) => {
+      const local = t - b.start;
+      const next = beats[k + 1];
+      // A card stays while the next one pushes it out.
+      const leaving = next && next.enter === 'push' ? PUSH : 0;
+      const on = local >= 0 && (local < b.dur + leaving || k === beats.length - 1);
+      b.el.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) return;
+      let slide = 0, blur = 0, scale = 1 + 0.035 * clamp(local / b.dur), shake = '';
+      if (b.enter === 'push' && local < PUSH) { const x = inout(local / PUSH); slide = 1080 * (1 - x); blur = 9 * Math.sin(Math.PI * clamp(local / PUSH)); }
+      if (leaving && local >= b.dur) { const x = inout(clamp((local - b.dur) / PUSH)); slide = -1080 * x; blur = 9 * Math.sin(Math.PI * clamp((local - b.dur) / PUSH)); }
+      if (b.enter === 'punch') { scale *= 1 + 0.2 * (1 - back(clamp(local / 0.42))); flash = Math.max(flash, 0.55 * (1 - clamp(local / 0.2))); }
+      if (b.enter === 'open') scale *= 1 + 0.07 * (1 - out(clamp(local / 0.6)));
+      // Each new sentence of the voice gets a small punch-in that settles right back.
+      b.sync.slice(1).forEach((s) => { const since = local - s; if (since > 0) scale *= 1 + 0.03 * Math.exp(-7 * since) * clamp(since / 0.06); });
+      // A ringing phone: it shakes in bursts once it has arrived.
+      const tau = local - (b.ringAt ?? 0.7);
+      const ring = b.loop && tau > 0 && tau % 1.25 < 0.72 ? `translateX(${(Math.sin(2 * Math.PI * 15 * tau) * 9).toFixed(1)}px) rotate(${(Math.sin(2 * Math.PI * 15 * tau + 1) * 0.5).toFixed(2)}deg)` : '';
+      // A message coming in buzzes the phone, the way one does in a pocket.
+      let buzz = '';
+      b.items.forEach((p) => {
+        const s = local - Number(p.dataset.in);
+        if (p.classList.contains('them') && s > 0 && s < 0.34) buzz = `translateX(${(Math.sin(2 * Math.PI * 24 * s) * 8 * Math.exp(-6 * s)).toFixed(1)}px) rotate(${(Math.sin(2 * Math.PI * 24 * s + 1) * 0.4 * Math.exp(-6 * s)).toFixed(2)}deg)`;
+      });
+      const current = b.items.reduce((at, p, i) => (local >= Number(p.dataset.in) ? i : at), -1);
+      b.pieces.forEach((p) => {
+        const since = local - Number(p.dataset.in);
+        let opacity = place(p, since, p === b.loop ? ring : p.classList.contains('dv-phone') ? buzz : '');
+        // A stamp that lands shakes the whole card for a moment.
+        if (p.dataset.fx === 'slam' && since > 0.2 && since < 0.6) { const s = since - 0.2; shake = `translate(${(Math.sin(2 * Math.PI * 19 * s) * 14 * Math.exp(-9 * s)).toFixed(1)}px, ${(Math.cos(2 * Math.PI * 23 * s) * 9 * Math.exp(-9 * s)).toFixed(1)}px)`; }
+        // In a list of rows, the one the voice is on stays bright; the ones before it step back until the end.
+        const i = p.classList.contains('r') ? b.items.indexOf(p) : -1;
+        if (i >= 0 && i < current) {
+          const nextIn = Number(b.items[i + 1].dataset.in);
+          const dim = clamp((local - nextIn) / 0.3) * (1 - clamp((local - (b.dur - 0.7)) / 0.3));
+          opacity *= 1 - 0.5 * dim;
+        }
+        p.style.opacity = String(opacity);
+        if (p.dataset.pulse) { const s = local - Number(p.dataset.pulse); if (s > 0 && s < 0.9) p.style.transform += ` scale(${(1 + 0.16 * Math.sin((Math.PI * s) / 0.3) ** 2 * Math.exp(-2.5 * s)).toFixed(3)})`; }
+      });
+      b.el.style.transform = slide ? `translateX(${slide.toFixed(1)}px)` : '';
+      b.el.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : '';
+      if (b.cx) {
+        // The camera holds a point of the card at FOCUS; the card always covers the frame.
+        const c = camera(b, local);
+        const s = c.s * scale;
+        const tx = Math.min(0, Math.max(1080 * (1 - s), FOCUS.x - s * c.x));
+        const ty = Math.min(0, Math.max(1920 * (1 - s), FOCUS.y - s * c.y));
+        b.cx.style.transform = `${shake} translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`.trim();
+        if (b.say) b.say.style.opacity = (1 - clamp((c.s - 1.17) / 0.09)).toFixed(3);
+      }
+      if (b.waves) b.waves.style.transform = `scale(${(0.8 + 0.05 * local).toFixed(4)})`;
+      if (b.hl) b.hl.el.style.backgroundSize = `${(out(clamp((local - b.hl.t) / 0.45)) * 100).toFixed(1)}% 0.26em`;
+      (b.bursts || []).forEach((u) => {
+        const x = clamp((local - u.t) / 0.42);
+        const live = local >= u.t && x < 1;
+        u.g.style.opacity = live ? (1 - x * x).toFixed(3) : '0';
+        if (!live) return;
+        u.lines.forEach((l, i) => {
+          const a = (2 * Math.PI * (i + 0.5)) / u.lines.length;
+          const r0 = 1 + 0.75 * out(x), r1 = r0 + (u.len * (1 - x)) / Math.max(u.rx, u.ry);
+          l.setAttribute('x1', (u.x + Math.cos(a) * u.rx * r0).toFixed(1));
+          l.setAttribute('y1', (u.y + Math.sin(a) * u.ry * r0).toFixed(1));
+          l.setAttribute('x2', (u.x + Math.cos(a) * u.rx * r1).toFixed(1));
+          l.setAttribute('y2', (u.y + Math.sin(a) * u.ry * r1).toFixed(1));
+        });
+      });
+    });
+    document.getElementById('flash').style.opacity = flash.toFixed(3);
+    caps.forEach((c) => {
+      const local = t - beats[c.k].start;
+      // One chip at a time: it leaves the frame the next one arrives.
+      const on = !bare && local >= c.t0 - 0.04 && local < c.t1 - 0.04;
+      c.el.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) return;
+      const x = clamp((local - (c.t0 - 0.04)) / 0.16);
+      c.el.style.opacity = String(clamp(x * 3));
+      c.el.style.transform = `translateX(-50%) rotate(${FAST ? (c.n % 2 ? 1.4 : -1.4) : 0}deg) scale(${(0.7 + 0.3 * back(x)).toFixed(3)})`;
+      c.words.forEach((w, i) => {
+        const until = c.words[i + 1] ? c.words[i + 1].start : Infinity;
+        const active = local >= w.start - 0.04 && local < until - 0.04;
+        const said = local >= until - 0.04;
+        w.el.style.background = active ? '#FFC400' : 'transparent';
+        w.el.style.color = active ? '#14110F' : '';
+        w.el.style.opacity = active || said ? '1' : '0.4';
+        w.el.style.transform = active ? `scale(${(1.05 + 0.14 * (1 - clamp((local - (w.start - 0.04)) / 0.2))).toFixed(3)})` : '';
+      });
+    });
+  };
+  // Everything the viewer reads must sit inside the safe zone once it has settled, and above the
+  // captions when the beat has them.
+  window.checkFit = function () {
+    const problems = [...window.ERRORS];
+    CAMERA = false;
+    beats.forEach((b, k) => {
+      window.render(b.start + b.dur - 0.02);
+      const name = `beat ${k + 1}`;
+      const floor = b.cap ? 1296 : 1500;
+      b.el.querySelectorAll('.h, .lede, .rows, .bubblewrap, .cta-btn, .closelogo .logo, .vbadge, .note, .stamp .st').forEach((e) => {
+        const r = e.getBoundingClientRect();
+        // Say which side, so the fix is clear: narrower words, or fewer lines.
+        const side = r.right > 950 ? `runs ${Math.round(r.right - 930)} px past the right of the safe zone` : r.left < 56 ? 'starts left of the safe zone' : r.top < 244 ? `starts ${Math.round(270 - r.top)} px above the safe zone (the card is too tall)` : r.bottom > floor ? (b.cap && r.bottom <= 1500 ? `runs ${Math.round(r.bottom - floor)} px into the band the captions use` : `runs ${Math.round(r.bottom - floor)} px below the safe zone`) : '';
+        if (side) problems.push(`${name}: "${e.textContent.trim().slice(0, 40)}" ${side}; shorten it`);
+      });
+      // What a device shows has to be read above the captions too.
+      if (b.cap) b.el.querySelectorAll('.dv-msg, .dv-rev, .call-says, .call-keys .hit, .dv-sheet .open, .notice-in .nb, .write-in .box').forEach((e) => {
+        const over = Math.round(e.getBoundingClientRect().bottom - 1362);
+        if (over > 0) problems.push(`${name}: "${e.textContent.trim().slice(0, 40)}" sits ${over} px under the captions; give the device fewer or shorter lines, or shorten the headline`);
+      });
+      const stage = b.el.querySelector('.stage');
+      if (stage && stage.getBoundingClientRect().top > (b.cap ? 720 : 1060)) problems.push(`${name}: the headline leaves too little of the device above the captions; shorten it`);
+    });
+    caps.forEach((c) => {
+      window.render(beats[c.k].start + c.t0 + Math.min(0.3, (c.t1 - c.t0) * 0.7));
+      const r = c.el.getBoundingClientRect();
+      if (r.height > 236 || r.left < 44 || r.right > 956) problems.push(`beat ${c.k + 1}: the caption "${c.el.textContent.slice(0, 40)}" doesn't fit on two lines; a word in the voice line is too long`);
+    });
+    CAMERA = true;
+    return problems;
+  };
+  window.ready = Promise.all([document.fonts.ready, ...['800 120px "Bricolage Grotesque"', 'italic 400 120px "Instrument Serif"', '700 52px Figtree', '400 40px Figtree'].map((f) => document.fonts.load(f))]).then(() => {
+    // With captions, a device needs its lines above their band: the headline gives it more of the card.
+    beats.forEach((b) => { b.el.style.visibility = 'visible'; Compose.fit(b.el, b.cap ? 0.64 : 0.46); b.el.style.visibility = 'hidden'; });
+    stage();
+  });
+</script>
+</body>
+</html>

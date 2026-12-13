@@ -8,6 +8,8 @@
 // Diseño: el kit de la skill design-taste-frontend, servido desde public/assets (wrangler [assets]).
 // Las fotos (public/img) son fotos reales del stand. Plan y reparto en docs/sales-page-engine/redisenio.md.
 
+// El enlace «Blog» del pie sale solo cuando el blog tiene artículos (lo decide la construcción).
+import { HAY_BLOG } from './blog-estado.js';
 // Adónde va el botón: la página de orden del embudo B en HighLevel.
 // PENDIENTE: poner el enlace antes de publicar. Mientras, el botón baja al cierre y se marca como demo.
 export const PEDIDO_STICKER = '';
@@ -66,7 +68,7 @@ const NEGOCIOS = [
 ];
 
 // aviso: una línea encima de la barra (la usa el Worker para «Este enlace no existe o ya terminó.»).
-export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false, formulario = CON_FORMULARIO, aviso = '' } = {}) {
+export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false, formulario = CON_FORMULARIO, aviso = '', blog = HAY_BLOG } = {}) {
   const demo = !pedido;
   const destino = demo ? '#pedir' : escapar(pedido);
   const ancla = formulario ? '#form-pedido' : '#pedir';
@@ -406,7 +408,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
   <div class="fila">
     <span>ReviewsPR.com · Que Google lo sepa.</span>
     <span>&copy; 2026 ReviewsPR. No estamos afiliados con Google; Google es marca de Google LLC.</span>
-    <span><a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a></span>
+    <span>${blog ? '<a href="/blog/">Blog</a> · ' : ''}<a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a></span>
     <!-- El crédito de Estable (public/esensee-credit.js, el mismo de los sitios de clientes). Sin el script queda el enlace. -->
     <esensee-credit lang="es"><a href="https://estable.studio/">Built by Estable Studio</a></esensee-credit>
   </div>
