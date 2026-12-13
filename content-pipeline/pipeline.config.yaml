@@ -358,7 +358,7 @@ research:
   audience_file: audience-research.md
   refresh_every_days: 14            # the research Routine runs every Sunday and acts only when 10+ days have passed (git-storage.md, RESEARCH step 0)
   backlog_target: 12                # keep at least this many briefs ready (3 posts a week use ~6 in two weeks)
-  last_research: null               # never run; audience-research.md and briefs.yaml are starters until the first run sets this date
+  last_research: 2026-12-13          # first research run; the next is due 10+ days after this (RESEARCH step 0)
   per_article_serp_check: true
   tools: [firecrawl, openseo]       # each only when its connector is attached to the research Routine; else web search and free signals
   sources: [operator_notes, reddit, forums, google_help_community, category_reviews, people_also_ask, autocomplete]
