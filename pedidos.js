@@ -118,7 +118,7 @@ export function armarPedido(d, { skuStand, skuSticker, skuLetrero, prueba = fals
 }
 
 // POST /api/pedidos
-export async function recibirPedido(request, env) {
+export async function recibirPedido(request, env, ctx) {
   if (!env.PEDIDOS_SECRETO || !env.TAPTAG_KEY || !env.CUENTA_SECRETO) return json({ ok: false, error: 'Faltan secretos en el Worker.' }, 503);
   if (!(await igualSeguro(request.headers.get('X-ReviewsPR-Clave') || '', env.PEDIDOS_SECRETO))) {
     return json({ ok: false, error: 'Clave incorrecta.' }, 401);
@@ -142,6 +142,9 @@ export async function recibirPedido(request, env) {
     `INSERT INTO pedidos (order_id, place_id, etapa, slug) VALUES (?, ?, 'enviando', ?)
      ON CONFLICT (order_id) DO UPDATE SET slug = COALESCE(pedidos.slug, excluded.slug)`
   ).bind(pedido.order_id, String(datos.place_id).trim(), slug).run();
+  // Si Tap Tag ya lo había aceptado (HighLevel reintentó), no se repite el correo del enlace.
+  const previo = await env.DB.prepare('SELECT etapa FROM pedidos WHERE order_id = ?').bind(pedido.order_id).first();
+  const yaAceptado = previo && !['enviando', 'error'].includes(previo.etapa);
 
   // Reintentar es seguro: Tap Tag no crea dos pedidos con el mismo order_id.
   let res, cuerpo;
@@ -162,7 +165,7 @@ export async function recibirPedido(request, env) {
     `INSERT INTO pedidos (order_id, email, negocio, place_id, etapa, hub_order_id, costo, prueba, detalle, slug)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (order_id) DO UPDATE SET slug = COALESCE(pedidos.slug, excluded.slug),
-       email = COALESCE(excluded.email, pedidos.email), negocio = COALESCE(excluded.negocio, pedidos.negocio), etapa = excluded.etapa, hub_order_id = COALESCE(excluded.hub_order_id, pedidos.hub_order_id),
+       email = COALESCE(excluded.email, pedidos.email), negocio = COALESCE(excluded.negocio, pedidos.negocio), etapa = excluded.etapa, prueba = excluded.prueba, hub_order_id = COALESCE(excluded.hub_order_id, pedidos.hub_order_id),
        costo = COALESCE(excluded.costo, pedidos.costo), detalle = excluded.detalle, actualizado = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`
   ).bind(
     pedido.order_id,
@@ -182,8 +185,23 @@ export async function recibirPedido(request, env) {
     console.error('Tap Tag rechazó el pedido', pedido.order_id, res.status, cuerpo);
     return json({ ok: false, error: cuerpo.error || 'Tap Tag rechazó el pedido.', problemas: cuerpo.problems, status_taptag: res.status }, 502);
   }
-  // HighLevel guarda «cuenta» en el contacto y la manda en el correo de confirmación.
-  return json({ ok: true, order_id: pedido.order_id, etapa, costo: cuerpo.wholesale_total ?? null, enlace: enlaceDelStand(slug), cuenta });
+  // Y HighLevel manda el correo «Tu enlace de reseñas está listo» (flujo ReviewsPR · Enlace listo),
+  // que guarda el enlace y la cuenta en el contacto. Un fallo aquí no tumba el pedido.
+  const enlace = enlaceDelStand(slug);
+  if (env.HIGHLEVEL_ENLACE_URL && !yaAceptado) {
+    const aviso = fetch(env.HIGHLEVEL_ENLACE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        pedido: pedido.order_id,
+        email: typeof datos.email === 'string' ? datos.email.trim().toLowerCase() || null : null,
+        negocio: datos.negocio || datos.nombre || null,
+        enlace, cuenta,
+      }),
+    }).catch((e) => console.error('HighLevel no recibió el enlace:', e));
+    if (ctx?.waitUntil) ctx.waitUntil(aviso); else await aviso;
+  }
+  return json({ ok: true, order_id: pedido.order_id, etapa, costo: cuerpo.wholesale_total ?? null, enlace, cuenta });
 }
 
 // POST /api/taptag

@@ -352,7 +352,7 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     }
     return new Response('ok');
   };
-  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', CUENTA_SECRETO: 'cuenta-x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', SKU_STAND: SKUS.skuStand, SKU_STICKER: SKUS.skuSticker };
+  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', CUENTA_SECRETO: 'cuenta-x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', HIGHLEVEL_ENLACE_URL: 'https://hl.example/enlace', TAPTAG_PRUEBA: '1', SKU_STAND: SKUS.skuStand, SKU_STICKER: SKUS.skuSticker };
   const pendientes = [];
   const ctx = { waitUntil: (p) => pendientes.push(p) };
   try {
@@ -374,9 +374,20 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     assert.match(respuesta.cuenta, /^https:\/\/reviewspr\.com\/cuenta\/cafe-la-plaza\/[0-9a-f]{32}$/);
     assert.equal(db.prepare("SELECT destination FROM links WHERE business = 'cafe-la-plaza' AND use = 'resena'").get().destination,
       'https://search.google.com/local/writereview?placeid=ChIJabc123XYZ_-');
+    // En modo prueba el pedido va marcado a Tap Tag y queda marcado en la base.
+    assert.equal(enviado.test, true);
+    assert.equal(fila.prueba, 1);
+    // HighLevel recibe el enlace para el correo «Tu enlace de reseñas está listo».
+    await Promise.all(pendientes);
+    const enlaceHl = llamadas.filter((l) => l.url === 'https://hl.example/enlace');
+    assert.equal(enlaceHl.length, 1);
+    assert.deepEqual(JSON.parse(enlaceHl[0].init.body), { pedido: '1042', email: 'ana@example.com', negocio: COMPRA.negocio, enlace: 'https://reviewspr.com/cafe-la-plaza/resena', cuenta: respuesta.cuenta });
     // Reintentar el mismo pedido no crea otro enlace.
     await worker.fetch(new Request('https://reviewspr.com/api/pedidos', { method: 'POST', headers: { 'X-ReviewsPR-Clave': 'clave-hl' }, body: JSON.stringify(COMPRA) }), env, ctx);
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM links').get().n, 1);
+    // Y no repite el correo del enlace.
+    await Promise.all(pendientes);
+    assert.equal(llamadas.filter((l) => l.url === 'https://hl.example/enlace').length, 1);
 
     const cuerpo = JSON.stringify({ id: 'e1', type: 'order.shipped', test: false, data: { order: { order_id: '1042', stage: 'shipped', shipped_at: '2026-12-14T15:01:40Z', tracking: { company: 'USPS', number: '9400', url: 'https://tools.usps.com/x' } } } });
     const t = Math.floor(Date.now() / 1000);
