@@ -32,7 +32,9 @@
 briefs:
   # ---- Cluster: pedir-resenas (category pedir-resenas) ----
   - key: como-conseguir-mas-resenas-en-google
-    status: briefed
+    status: published
+    post: como-conseguir-mas-resenas-en-google
+    published: 2026-12-14
     category: pedir-resenas
     cluster: pedir-resenas
     pillar: true
@@ -49,7 +51,7 @@ briefs:
     pain_point: "Customers leave happy and say so out loud, and nobody asks them for the review. From the brand's notes on what owners say (English forums, 2026-12): happy customers \"walk out and never leave a Google review\"; \"I just ask customers in person but only about 5% actually do it\" (one owner's own count, not a statistic to repeat)."
     questions: ["¿Cómo consigo más reseñas en Google?", "¿Puedo pedirle reseñas a mis clientes?", "¿Cuál es la mejor forma de pedir una reseña?", "¿Qué no se puede hacer para conseguir reseñas?", "¿Tengo que contestar las reseñas?"]
     angle: "The whole picture in one place, and the honest one: a business doesn't lack happy customers, it lacks the ask. Ask everyone, the same way, at the moment they're still at the counter, and make it one step instead of four (open Google, find the business, find the reviews, tap write). Everything in it can be done with Google's free link and QR. Say plainly what isn't allowed (anything in exchange, asking only some customers), from Google's own page, and that nobody can promise stars or a number."
-    serp_notes: "2026-12-13 es-PR (OpenSEO): AI overview first, then People also ask. Top 10: a machine-translated Reddit thread, Spain and Latin America blogs (one says «haz que dejar una reseña sea de un solo toque»), Google's own help page at 9, a «21 maneras» listicle. Format: long how-to guide. Nobody writes for Puerto Rico or for a counter business; nobody answers \"they say they'll do it later\" or \"the review didn't show\". Winnability 3."
+    serp_notes: "2026-12-14 es-PR (Firecrawl web search): Google's own «Sugerencias para obtener más opiniones» page is now first; then Spain and Latin America marketing blogs and review-tool sellers (listicles: «5 trucos», «9 consejos», «10 ideas»), several recommending asking «clientes satisfechos» or selling NFC. Format: numbered how-to list. Gap: none quotes Google's policy that the business must not require or pressure customers to review while on the premises, or that staff must not be given review quotas; none writes for Puerto Rico. 2026-12-13 es-PR (OpenSEO): AI overview first, then People also ask. Top 10: a machine-translated Reddit thread, Spain and Latin America blogs (one says «haz que dejar una reseña sea de un solo toque»), Google's own help page at 9, a «21 maneras» listicle. Format: long how-to guide. Nobody writes for Puerto Rico or for a counter business; nobody answers \"they say they'll do it later\" or \"the review didn't show\". Winnability 3."
     notes: "HUB OUTLINE: por qué los clientes contentos no dejan reseña (los pasos de más); pedírsela a todos, igual; cuándo y dónde pedirla; tu enlace de reseñas y el QR de Google; qué dice tu equipo; qué no permite Google; cuántas reseñas hacen falta; contestar las que llegan. Scored 2026-12-13: demand 2 (OpenSEO: no Puerto Rico volume for the head term; US Spanish 10/mo for «como conseguir reseñas en google»; autocomplete for Puerto Rico suggests it) x value 5 x winnability 3 x pain 5 = 150. The four steps are the brand's own description of Google's screens: check them on a phone the day of writing. The stand appears once, at the end. Research 2026-12-13: add a short section on «la dejo luego» (one follow-up message with the same link, the same for everyone) and link the WhatsApp spoke. Verbatim (US forums, 2026): \"Happy customers just walk out.\"; \"It wasn't because customers were unhappy. Nobody had ever asked them.\""
     researched: true
     researched_at: 2026-12-13
