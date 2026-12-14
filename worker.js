@@ -58,7 +58,7 @@ export default {
     if (partes.length === 1 && (partes[0] === 'stand' || partes[0] === 'sticker')) return reenviar('/');
     if (url.pathname === '/robots.txt') {
       // Los buscadores indexan solo la página principal y el blog.
-      return new Response('User-agent: *\nAllow: /$\nAllow: /blog/\nDisallow: /\n\nSitemap: https://reviewspr.com/sitemap.xml\n', {
+      return new Response('User-agent: *\nAllow: /$\nAllow: /blog/\nAllow: /sitemap.xml\nDisallow: /\n\nSitemap: https://reviewspr.com/sitemap.xml\n', {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
       });
     }

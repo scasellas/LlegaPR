@@ -133,7 +133,7 @@ test('página principal, enlace desconocido y robots.txt', async () => {
     assert.equal(res.status, 404);
     assert.match(await res.text(), /Este enlace no existe o ya terminó\./);
   }
-  assert.equal(await (await visitar(DB, '/robots.txt')).text(), 'User-agent: *\nAllow: /$\nAllow: /blog/\nDisallow: /\n\nSitemap: https://reviewspr.com/sitemap.xml\n');
+  assert.equal(await (await visitar(DB, '/robots.txt')).text(), 'User-agent: *\nAllow: /$\nAllow: /blog/\nAllow: /sitemap.xml\nDisallow: /\n\nSitemap: https://reviewspr.com/sitemap.xml\n');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM visits').get().n, 0);
 
   // Las consultas del reporte corren contra el esquema.
