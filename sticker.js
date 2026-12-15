@@ -74,6 +74,15 @@ const NEGOCIOS = [
   ['Talleres, clínicas y oficinas', 'Donde cobras o entregas, ahí va el stand.'],
 ];
 
+// Pixel de Meta (el mismo dataset que pedidos.reviewspr.com): manda PageView en la portada, para que
+// Meta cuente las visitas que llegan de los anuncios. Solo en la portada (indexar), no en los avisos 404.
+const PIXEL_ID = '1198455562622207';
+const PIXEL_META = `<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','${PIXEL_ID}');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1"></noscript>`;
+
 // aviso: una línea encima de la barra (la usa el Worker para «Este enlace no existe o ya terminó.»).
 export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false, formulario = CON_FORMULARIO, aviso = '' } = {}) {
   const demo = !pedido;
@@ -248,6 +257,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 .pie.vivo.visto .gigante > * { transform: none; }
 
 </style>
+${indexar ? PIXEL_META : ''}
 </head>
 <body>
 <!-- type: product (site-kind other). Página de venta: gancho, problema, cómo funciona, la oferta con
