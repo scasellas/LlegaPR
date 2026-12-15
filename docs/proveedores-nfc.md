@@ -68,3 +68,45 @@ Alibaba, custom NFC review stands and cards (listings change often; message 2–
 - Custom printed PVC review card: https://www.alibaba.com/product-detail/Custom-Printed-PVC-RFID-Review-Tag213_1601396106951.html
 - Blank PVC NFC review stand, L style, custom QR and logo: https://www.alibaba.com/product-detail/GSC-Blank-White-Pvc-Nfc-Google_1601408347758.html
 - Search: https://www.alibaba.com/trade/search?SearchText=custom+nfc+google+review+stand
+
+---
+
+## Update 2026-12-15: getting the buyer's total under $51
+
+**Why it's $51:** $37 stand + $8.95 shipping = $45.95, plus 11.5% IVU = **$51.23**. Most of it is Tap Tag: $20.97 a stand (1–9 tier) + $8.95 shipping = **$29.92 per order** before we earn anything. Tap Tag counts volume tiers per product per order, so one stand per order is always the worst price.
+
+**Price the buyer pays if we keep today's $14.27 margin a stand** (Stripe 2.9% + 30¢ on the total with IVU; same model as `docs/economia-stand-37.md`):
+
+| Source | Our cost, delivered in PR | Price + shipping | With IVU |
+|---|---|---|---|
+| Tap Tag, 1 stand per order (today) | $29.92 | $45.98 | **$51.26** |
+| Tap Tag, 10+ in one order to us in PR, we mail each one | ~$23.50 ($14.98 + ~$2 freight share + ~$6 USPS + $0.50 mailer) | ~$39 | **~$44** |
+| ABC RFID $5 stand, or an Alibaba sample batch; we mail | ~$13 | ~$28.50 | **~$32** |
+| Alibaba 100+ custom stand (~$1–4.30), we mail | ~$9.50 | ~$25 | **~$28** |
+
+USPS from PR to PR is domestic; ~$6 is an estimate from 2026 commercial Ground Advantage zone 1 rates (EasyPost lists ~$6.03 for the smallest cubic tier). Check the real rate on Pirate Ship with a packed stand.
+
+**The catch with every cheaper option:** we stop being "Tap Tag programs and ships each order". Someone in PR has to hold stock and mail stands. Each unit also needs its own link: the **serial route** above (`reviewspr.com/s/0001`, linked to the business when sold). It needs a `/s/<serial>` route in `worker.js`. The stand already depends on reviewspr.com for the account page uses (decision 2026-12-12), so this changes nothing new.
+
+### Suppliers checked 2026-12-15
+
+| Supplier | Fits? | Price | Notes |
+|---|---|---|---|
+| **Tap Tag white label** | Today's supplier | 30% to 70% off retail by volume | Blind-ships, programs each unit, NTAG213. Tiers are per product per order: a 10+ batch to us gets the lower price. Ask whether they will program serial links (0001…0010) in one order. |
+| **ABC RFID** | Best first test | Card $1, small or big stand $5, plate $4 | China factory store, can buy 1. Programs a link given at checkout. Ask for blank chips or our serial URLs, not their dynamic QR. |
+| **Alibaba factories** | Cheapest at volume | Acrylic NFC stand $1.00–3.50 (MOQ 100, logo from 100); $2.00–4.30 (logo from 500) | Needs a sample, a freight quote to PR, and variable (serial) QR + chip. |
+| **One Tap Only** | Only at 300+ | Agency price by quote; custom design 500+ | Ships anywhere. The buyer sets the link by verifying an email: extra step for the owner. |
+| **Pocket Factory** (NYC) | No stands | Cards: $19 for 1, $10.90 each at 10 | White label, ships each order to the client. Cards only. |
+| **Smartap** | Cards, bulk | $12 at 10, $5.70 at 100, $3.90 at 500; free tracked shipping | Buyer writes the chip with their app. |
+| **Review Highway** | Maybe | Partner prices not published, from 10 units | Ships to the agency by default. Ask for a quote. |
+| **Reviews Card** (UK) | No | Stand $48 retail; reseller price by email | Ships from the UK. |
+| **Tap2Review** | No | Charges $20 CAD to reveal its supplier | Skip. |
+
+### Recommendation
+
+1. **This week, no new supplier:** ask Tap Tag for a 10-stand order shipped to us in PR, each chip and QR with its own serial link, at the 10+ price. If yes, the buyer's total drops to about **$44** (for example $34 + $5.95 shipping + IVU) with the same margin, and stands arrive in PR in 1–2 days instead of a week.
+2. **In parallel:** order one ABC RFID $5 stand and 2–3 Alibaba samples (acrylic, NTAG213, serial QR + chip, freight to PR). If the quality holds up, a total of about **$27–32** works ("$24.95, envío incluido"), with the same $14 a stand.
+3. **Before either:** add `/s/<serial>` to `worker.js`, and a way to link a serial to a business when an order comes in (today `pedidos.js` sends the link to Tap Tag instead).
+4. Ask the accountant whether the price can include IVU ("$29.99 todo incluido"). That's the number the buyer remembers.
+
+Sources: [Tap Tag white label](https://taptag.shop/pages/white-label-nfc-items-digital-business-cards), [ABC RFID review products](https://www.abcrfid.com/product-category/google-review-cards/), [One Tap Only resellers](https://onetaponly.com/pages/resellers), [Pocket Factory agency guide](https://getpocketfactory.com/blogs/news/best-nfc-google-review-card-suppliers-for-agencies), [Smartap enterprise](https://smartap.me/pages/enterprise-solutions), [Review Highway white label](https://reviewhighway.com/white-label-google-review-cards/), [Reviews Card resellers](https://www.reviewscard.com/pages/affiliates-resellers), [Alibaba acrylic NFC stand](https://www.alibaba.com/product-introduction/Custom-Acrylic-Google-review-NFC-table_1601016366987.html), [Alibaba NFC stand, $2.00–4.30](https://www.alibaba.com/product-introduction/Custom-Nfc-Review-Stand-Nfc-Google_1601002505318.html), [EasyPost USPS rates](https://www.easypost.com/usps-rate-chart/).
