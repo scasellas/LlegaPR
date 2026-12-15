@@ -193,11 +193,14 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   // La portada (sticker.js): solo el precio del stand, sin envío ni sticker añadido.
   assert.ok(textoSticker.match(/\$\d+(?:\.\d+)?/g).every((p) => p === '$37'));
   assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
-  // El formulario de pedido está apagado por ahora (CON_FORMULARIO): la página avisa y los botones bajan al cierre.
-  assert.match(textoSticker, /Los pedidos abren pronto/);
+  // Pedidos en vivo (2026-12-15): sin formulario, todos los botones van directo a la página de pago.
+  assert.doesNotMatch(textoSticker, /Los pedidos abren pronto|href="#pedir"/);
+  assert.equal((textoSticker.match(/href="https:\/\/pedidos\.reviewspr\.com\/" data-pedido/g) || []).length, 5);
+  // Sin enlace de pago es una demo: los botones bajan al cierre, que avisa.
+  assert.match(paginaSticker({ pedido: '' }), /Los pedidos abren pronto/);
   assert.doesNotMatch(textoSticker, /<form|<a[^>]+href="#form-pedido"/);
   assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);
-  assert.match(paginaSticker({ formulario: true }), /el botón todavía no lleva al pago/);
+  assert.match(paginaSticker({ pedido: '', formulario: true }), /el botón todavía no lleva al pago/);
   assert.match(paginaSticker({ pedido: 'https://pago.example/b', formulario: true }), /<form[^>]+action="https:\/\/pago\.example\/b"/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
@@ -352,7 +355,7 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     }
     return new Response('ok');
   };
-  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', CUENTA_SECRETO: 'cuenta-x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', SKU_STAND: SKUS.skuStand, SKU_STICKER: SKUS.skuSticker };
+  const env = { DB, TAPTAG_KEY: 'ttp_prueba', PEDIDOS_SECRETO: 'clave-hl', TAPTAG_FIRMA: 'whsec_x', CUENTA_SECRETO: 'cuenta-x', HIGHLEVEL_ENVIO_URL: 'https://hl.example/envio', HIGHLEVEL_ENLACE_URL: 'https://hl.example/enlace', TAPTAG_PRUEBA: '1', SKU_STAND: SKUS.skuStand, SKU_STICKER: SKUS.skuSticker };
   const pendientes = [];
   const ctx = { waitUntil: (p) => pendientes.push(p) };
   try {
@@ -374,9 +377,20 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     assert.match(respuesta.cuenta, /^https:\/\/reviewspr\.com\/cuenta\/cafe-la-plaza\/[0-9a-f]{32}$/);
     assert.equal(db.prepare("SELECT destination FROM links WHERE business = 'cafe-la-plaza' AND use = 'resena'").get().destination,
       'https://search.google.com/local/writereview?placeid=ChIJabc123XYZ_-');
+    // En modo prueba el pedido va marcado a Tap Tag y queda marcado en la base.
+    assert.equal(enviado.test, true);
+    assert.equal(fila.prueba, 1);
+    // HighLevel recibe el enlace para el correo «Tu enlace de reseñas está listo».
+    await Promise.all(pendientes);
+    const enlaceHl = llamadas.filter((l) => l.url === 'https://hl.example/enlace');
+    assert.equal(enlaceHl.length, 1);
+    assert.deepEqual(JSON.parse(enlaceHl[0].init.body), { pedido: '1042', email: 'ana@example.com', negocio: COMPRA.negocio, enlace: 'https://reviewspr.com/cafe-la-plaza/resena', cuenta: respuesta.cuenta });
     // Reintentar el mismo pedido no crea otro enlace.
     await worker.fetch(new Request('https://reviewspr.com/api/pedidos', { method: 'POST', headers: { 'X-ReviewsPR-Clave': 'clave-hl' }, body: JSON.stringify(COMPRA) }), env, ctx);
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM links').get().n, 1);
+    // Y no repite el correo del enlace.
+    await Promise.all(pendientes);
+    assert.equal(llamadas.filter((l) => l.url === 'https://hl.example/enlace').length, 1);
 
     const cuerpo = JSON.stringify({ id: 'e1', type: 'order.shipped', test: false, data: { order: { order_id: '1042', stage: 'shipped', shipped_at: '2026-12-14T15:01:40Z', tracking: { company: 'USPS', number: '9400', url: 'https://tools.usps.com/x' } } } });
     const t = Math.floor(Date.now() / 1000);

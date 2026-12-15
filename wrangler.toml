@@ -20,14 +20,14 @@ database_id = "d6529dc6-3952-4ca9-8f3c-8a0cb766d39e"
 crons = ["13 10 * * *"]
 
 # Pedidos a Tap Tag (pedidos.js). Las claves van con `npx wrangler secret put`:
-# TAPTAG_KEY, TAPTAG_FIRMA, PEDIDOS_SECRETO, HIGHLEVEL_ENVIO_URL, CUENTA_SECRETO (cuenta.js).
+# TAPTAG_KEY, TAPTAG_FIRMA, PEDIDOS_SECRETO, HIGHLEVEL_ENVIO_URL, HIGHLEVEL_ENLACE_URL, CUENTA_SECRETO (cuenta.js).
 # Entregas (entregas.js): EASYPOST_KEY, EASYPOST_FIRMA, HIGHLEVEL_ENTREGA_URL.
 [vars]
-TAPTAG_PRUEBA = "1"   # "1" = pedidos de prueba (no se cobran ni se envían). Ponlo en "0" para vender.
+TAPTAG_PRUEBA = "0"   # "0" = pedidos reales (desde 2026-12-15). "1" = pedidos de prueba (no se cobran ni se envían).
 # Diseño estándar de Tap Tag (sin arte nuestro). Copia los SKUs de `node scripts/taptag.js catalogo`.
-SKU_STAND = ""        # Standup Sign pequeño, blanco
-SKU_STICKER = ""      # Review Sticky Tag
-SKU_LETRERO = ""      # Window Review Sticker (el letrero de la puerta)
+SKU_STAND = "TT-STAND-SM-WHT"     # Standup Sign pequeño, blanco
+SKU_STICKER = "TT-STICKY-WHT"     # Review Sticky Tag
+SKU_LETRERO = "TT-WINDOW-STICKER" # Window Review Sticker (el letrero de la puerta)
 
 # Antes de `wrangler dev` y `wrangler deploy` se construye dist/ (scripts/construir.mjs): una copia de
 # public/ más el blog (/blog/), /sitemap.xml y lo de redes (/social/), hechos con content/.

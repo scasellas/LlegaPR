@@ -37,7 +37,7 @@ export default {
       if (request.method === 'GET') return buscarNegocios(request, env);
     }
     // Pedido terminado (flujo de HighLevel) → Tap Tag. Y los avisos de Tap Tag de vuelta.
-    if (url.pathname === '/api/pedidos' && request.method === 'POST') return recibirPedido(request, env);
+    if (url.pathname === '/api/pedidos' && request.method === 'POST') return recibirPedido(request, env, ctx);
     if (url.pathname === '/api/taptag' && request.method === 'POST') return recibirAvisoTapTag(request, env, ctx);
     // Escaneos de USPS vía EasyPost: cuándo llegó el stand.
     if (url.pathname === '/api/easypost' && request.method === 'POST') return recibirAvisoEasyPost(request, env);
