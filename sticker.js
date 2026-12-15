@@ -8,9 +8,9 @@
 // Diseño: el kit de la skill design-taste-frontend, servido desde public/assets (wrangler [assets]).
 // Las fotos (public/img) son fotos reales del stand. Plan y reparto en docs/sales-page-engine/redisenio.md.
 
-// Adónde va el botón: la página de orden del embudo B en HighLevel.
-// PENDIENTE: poner el enlace antes de publicar. Mientras, el botón baja al cierre y se marca como demo.
-export const PEDIDO_STICKER = '';
+// Adónde va el botón: la página de pago del embudo en HighLevel (en vivo desde 2026-12-15).
+// Vacío = demo: el botón baja al cierre, que avisa que los pedidos abren pronto.
+export const PEDIDO_STICKER = 'https://pedidos.reviewspr.com/';
 
 // El formulario de pedido al pie. Apagado por ahora: los botones bajan al cierre, que avisa que los pedidos
 // abren pronto. Para volver a ponerlo: true.
@@ -78,7 +78,7 @@ const NEGOCIOS = [
 export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false, formulario = CON_FORMULARIO, aviso = '' } = {}) {
   const demo = !pedido;
   const destino = demo ? '#pedir' : escapar(pedido);
-  const ancla = formulario ? '#form-pedido' : '#pedir';
+  const ancla = formulario ? '#form-pedido' : demo ? '#pedir' : destino;
   const avisoDemo = demo ? '<span class="t-small aviso-demo">Demo: el botón todavía no lleva al pago y no envía nada</span>' : '';
   const titulo = 'Stand de reseñas de Google para tu counter · ReviewsPR';
   const descripcion = 'Un stand con chip y código QR para donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. Llega programado a cualquier pueblo de Puerto Rico.';
@@ -264,7 +264,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
     <a href="#oferta">Qué recibes</a>
     <a href="#garantia">Garantía</a>
     <a href="#preguntas">Preguntas</a>
-    <a class="pastilla" href="${ancla}">Quiero el stand</a>
+    <a class="pastilla" href="${ancla}" data-pedido>Quiero el stand</a>
   </nav>
 </header>
 
@@ -275,7 +275,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
       <div class="hero__text">
         <h1 id="hero-h">Tus clientes ya están contentos.</h1>
         <p class="hero__lead">Falta que lo digan en Google. Con este stand de reseñas en tu counter, el cliente acerca el celular al pagar y le sale tu página para dejarte la reseña. Sin app. Sin buscarte. Sin «después lo hago».</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${ancla}">Quiero el stand${FLECHA}</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="${ancla}" data-pedido>Quiero el stand${FLECHA}</a></div>
         <p class="t-small confianza">Llega programado · Cuenta de usos incluida · Garantía de 14 días · Sin mensualidad</p>
       </div>
     </div></div>
@@ -361,7 +361,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
         </ul>
         <div class="precio">
           <span class="precio__num">$${PRECIO_STAND}</span>
-          <a class="btn btn--primary" href="${ancla}">Quiero el stand${FLECHA}</a>
+          <a class="btn btn--primary" href="${ancla}" data-pedido>Quiero el stand${FLECHA}</a>
         </div>
         <p class="t-small confianza">Sin mensualidad · Sale el próximo día laborable</p>
       </div>
@@ -452,7 +452,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
           <p class="t-small">Al pedir aceptas los <a href="/terminos">Términos y condiciones</a> y la <a href="/privacidad">Política de privacidad</a>.</p>
           <p class="form__status" role="status" data-form-status></p>
           <p class="t-small pedido__nota">En el siguiente paso pones la dirección y la tarjeta; ahí se suman el envío y el IVU. Te escribimos por email sobre tu orden, nunca por texto.</p>
-        </form>` : `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Los pedidos abren pronto</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>`}
+        </form>` : !demo ? `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Tu pedido</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="pedido__nota">Escoges tu negocio y pagas en la próxima página. El envío y el IVU se suman ahí.</p><a class="btn btn--primary btn--ancho" href="${destino}" data-pedido>Pedir mi stand${FLECHA}</a><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>` : `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Los pedidos abren pronto</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>`}
       </div>
     </div>
   </div>
@@ -470,7 +470,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
 </footer>
 
 <nav class="actionbar" aria-label="Pedido">
-  <a class="btn btn--primary" href="${ancla}">Pedir mi stand por $${PRECIO_STAND}</a>
+  <a class="btn btn--primary" href="${ancla}" data-pedido>Pedir mi stand por $${PRECIO_STAND}</a>
 </nav>
 
 <script type="module" src="/esensee-credit.js"></script>
@@ -554,6 +554,14 @@ try {
       if (form) form.append(h);
     }
   } else if (guardado) localStorage.removeItem(AFIL);
+  const pasar = new URLSearchParams();
+  for (const [k, v] of u) if (/^(utm_[a-z]+|fbclid|gclid)$/.test(k)) pasar.set(k, v.slice(0, 200));
+  if (guardado && guardado.hasta > Date.now()) { pasar.set('am_id', guardado.codigo); pasar.set('r', guardado.codigo); }
+  if ([...pasar].length) for (const a of document.querySelectorAll('a[data-pedido][href^="http"]')) {
+    const url = new URL(a.href);
+    for (const [k, v] of pasar) url.searchParams.set(k, v);
+    a.href = url.href;
+  }
 } catch {}
 </script>
 </body>

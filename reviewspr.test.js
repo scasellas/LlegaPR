@@ -193,11 +193,14 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   // La portada (sticker.js): solo el precio del stand, sin envío ni sticker añadido.
   assert.ok(textoSticker.match(/\$\d+(?:\.\d+)?/g).every((p) => p === '$37'));
   assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
-  // El formulario de pedido está apagado por ahora (CON_FORMULARIO): la página avisa y los botones bajan al cierre.
-  assert.match(textoSticker, /Los pedidos abren pronto/);
+  // Pedidos en vivo (2026-12-15): sin formulario, todos los botones van directo a la página de pago.
+  assert.doesNotMatch(textoSticker, /Los pedidos abren pronto|href="#pedir"/);
+  assert.equal((textoSticker.match(/href="https:\/\/pedidos\.reviewspr\.com\/" data-pedido/g) || []).length, 5);
+  // Sin enlace de pago es una demo: los botones bajan al cierre, que avisa.
+  assert.match(paginaSticker({ pedido: '' }), /Los pedidos abren pronto/);
   assert.doesNotMatch(textoSticker, /<form|<a[^>]+href="#form-pedido"/);
   assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);
-  assert.match(paginaSticker({ formulario: true }), /el botón todavía no lleva al pago/);
+  assert.match(paginaSticker({ pedido: '', formulario: true }), /el botón todavía no lleva al pago/);
   assert.match(paginaSticker({ pedido: 'https://pago.example/b', formulario: true }), /<form[^>]+action="https:\/\/pago\.example\/b"/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
