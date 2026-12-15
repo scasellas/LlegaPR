@@ -54,8 +54,17 @@ const COMPARA = [
 const OFERTA = [
   ['El stand', 'Chip y código QR en una pieza firme que se para sola en el counter.'],
   ['Programado con tu negocio', 'Lo escoges al pedir. No configuras nada.'],
-  ['Tu cuenta para ver los usos, incluida', 'Mira cuántas veces usan el stand: hoy, en 7 y en 30 días. Y cambia adónde lleva. Viene con el stand: no pagas más ni hay mensualidad.'],
+  ['Tu cuenta gratis', 'Mira cuántas veces usan el stand y cambia adónde lleva. Sin mensualidad.'],
   ['Garantía de 14 días', 'Si no llega ni una reseña nueva, te devolvemos lo que pagaste.'],
+];
+
+// La cuenta que viene con el stand (cuenta.js): usos, números al detalle y cambiar adónde lleva.
+// Solo lo que ya funciona. Sin conteo de reseñas: eso no se enseña.
+const CUENTA = [
+  ['Ve cuántas veces lo usan', 'Hoy, en 7 días, en 30 días y desde que lo pusiste. Y las últimas 8 semanas, para ver si va subiendo.'],
+  ['Mira cuándo y desde dónde', 'Qué días y a qué hora lo usan más, de qué pueblos y con qué celular. Así sabes cuándo recordarle a tu equipo que pida la reseña.'],
+  ['Cambia adónde lleva, sin comprar otro stand', '¿Te mudaste o quieres reseñas en Facebook, Yelp o TripAdvisor? Lo cambias tú en la cuenta y el mismo stand lleva al sitio nuevo.'],
+  ['Sin mensualidad', 'Viene con el stand. No pagas más, ni ahora ni después.'],
 ];
 
 const NEGOCIOS = [
@@ -157,6 +166,24 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
   .compara__fila > [role="cell"] { grid-column: 2; }
   .compara__col { display: block; grid-column: 1; font-size: var(--t-small); color: var(--muted); font-weight: 500; }
 }
+/* la cuenta de ejemplo: una tarjeta como la de cuenta.js, con números marcados de ejemplo */
+.cuenta__ceja { margin: 0; font-size: var(--t-small); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #E03C0E; }
+.cuenta-demo { margin: 0; display: grid; gap: var(--s-3); align-content: center; }
+.cuenta-demo figcaption { color: var(--muted); text-align: center; }
+.cuenta-demo__card { display: grid; gap: var(--s-4); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgba(20, 17, 15, .35); max-width: 30rem; width: 100%; justify-self: center; }
+.cuenta-demo__cab { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); margin: 0; padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+.cuenta-demo__cab span { color: var(--muted); }
+.cuenta-demo__nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); margin: 0; }
+.cuenta-demo__nums div { padding: var(--s-3); border-radius: var(--r-sm, 10px); background: var(--bg); }
+.cuenta-demo__nums dt { font-size: var(--t-small); color: var(--muted); }
+.cuenta-demo__nums dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
+.cuenta-demo__sub { margin: 0; font-size: var(--t-small); color: var(--muted); }
+.cuenta-demo__barras { display: flex; align-items: flex-end; gap: 6px; height: 88px; }
+.cuenta-demo__barras span { flex: 1; height: calc(var(--h) * 1%); min-height: 4px; border-radius: 4px 4px 0 0; background: #FFC400; }
+.cuenta-demo__barras span:last-child { background: #FF4A1C; }
+.cuenta-demo__destino { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); font-weight: 600; }
+.cuenta-demo__destino small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.cuenta-demo__btn { padding: .5rem 1rem; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: var(--t-small); }
 /* los tres pasos: foto, número, título y dos líneas; todos a la vista */
 .como { display: grid; gap: var(--s-8); }
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8) var(--gutter); }
@@ -207,7 +234,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 .barra .pastilla:hover { background: var(--b-flamboyan); color: var(--b-tinta); }
 .barra .pastilla:active { transform: scale(.96); }
 .barra :focus-visible { outline: 3px solid #B8300F; outline-offset: 4px; border-radius: 4px; }
-@media (max-width: 56rem) { .barra nav a:not(.pastilla) { display: none; } }
+@media (max-width: 64rem) { .barra nav a:not(.pastilla) { display: none; } }
 .pie { background: var(--b-tinta); color: var(--b-sal); padding: 2rem var(--b-borde) 0; overflow: clip; font-size: 1.0625rem; line-height: 1.55; }
 .pie .fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; color: #8F877C; border-top: 1px solid #3A342E; padding-top: 1.5rem; }
 .pie .gigante { display: flex; align-items: center; gap: .08em; margin: 2.5rem 0 -.12em; font-size: clamp(3rem, 17.8vw, 20rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.055em; line-height: .8; color: var(--b-flamboyan); white-space: nowrap; }
@@ -233,6 +260,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
   <a class="logo" href="#top" aria-label="ReviewsPR, inicio">${PIN}<span>Reviews<em>PR</em></span></a>
   <nav aria-label="Principal">
     <a href="#como">Cómo funciona</a>
+    <a href="#cuenta">Tu cuenta</a>
     <a href="#oferta">Qué recibes</a>
     <a href="#garantia">Garantía</a>
     <a href="#preguntas">Preguntas</a>
@@ -293,6 +321,34 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
           <p>Le sale tu página de reseñas. Sin app. ¿Su celular no tiene chip? Escanea el QR.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section" id="cuenta" aria-labelledby="cuenta-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-5">
+        <p class="cuenta__ceja">Incluida con tu stand</p>
+        <h2 id="cuenta-h">Tu cuenta gratis: mira cuántas veces lo usan y cambia adónde lleva</h2>
+        <p class="t-lead">Otros stands se venden y ya. El tuyo viene con una cuenta para ti, sin mensualidad. El enlace te llega por email cuando sale tu stand.</p>
+        <ul class="rows">
+          ${CUENTA.map(([n, d]) => `<li><span class="rows__name">${n}</span><p>${d}</p></li>`).join('\n          ')}
+        </ul>
+        <p class="t-small confianza">Un uso es cada vez que alguien abre tu enlace con el chip o el QR.</p>
+      </div>
+      <figure class="cuenta-demo span-6 start-7">
+        <div class="cuenta-demo__card" role="img" aria-label="Así se ve tu cuenta: usos de hoy, de 7 días y de 30 días, una gráfica de 8 semanas y el botón para cambiar adónde lleva el stand. Números de ejemplo.">
+          <p class="cuenta-demo__cab"><b>Tu cuenta</b><span>Tu negocio</span></p>
+          <dl class="cuenta-demo__nums">
+            <div><dt>Hoy</dt><dd>6</dd></div>
+            <div><dt>7 días</dt><dd>38</dd></div>
+            <div><dt>30 días</dt><dd>151</dd></div>
+          </dl>
+          <p class="cuenta-demo__sub">Usos por semana</p>
+          <div class="cuenta-demo__barras"><span style="--h:22"></span><span style="--h:30"></span><span style="--h:28"></span><span style="--h:41"></span><span style="--h:37"></span><span style="--h:45"></span><span style="--h:52"></span><span style="--h:38"></span></div>
+          <div class="cuenta-demo__destino"><span><small>Tu stand lleva a</small>Reseñas de Google</span><span class="cuenta-demo__btn">Cambiar</span></div>
+        </div>
+        <figcaption class="t-small">Números de ejemplo. Los de tu cuenta salen de tu stand.</figcaption>
+      </figure>
     </div>
   </section>
 
