@@ -125,7 +125,8 @@ Made through HighLevel's own MCP server (`leadconnector`), all in **draft**, in 
 
 | Workflow | ID | What it does |
 |---|---|---|
-| ReviewsPR · Pedido | `713c1938-7cf9-4d2b-b6ef-a29aac5a29f7` | Order with Stand ReviewsPR → wait 15 min → if Place ID → POST `/api/pedidos` → tag → set Segundo stand and Letrero back to `no`. No Place ID → internal notification. |
+| ReviewsPR · Pedido | `713c1938-7cf9-4d2b-b6ef-a29aac5a29f7` | Order with Stand ReviewsPR → wait 15 min → if Place ID → POST `/api/pedidos` → wait 5 min → if the contact has no **pedido-enviado-a-taptag** tag: internal notification "Pedido NO salió a Tap Tag" + tag **pedido-no-salio**. No Place ID → internal notification. (Since 2026-12-16 the tag and the reset of Segundo stand / Letrero happen in Enlace listo, which only runs when the Worker confirms the order. Before that, a failed webhook still got tagged as sent.) |
+| ReviewsPR · Enlace listo | `9de1e44f-fce5-4824-a46f-e9799c21976f` | Inbound webhook from the Worker after Tap Tag accepts an order → find contact → save enlace and cuenta → tag **pedido-enviado-a-taptag** → Segundo stand and Letrero back to `no` → email "Tu enlace está listo". |
 | ReviewsPR · Pedido: extras | `1de51d16-877d-4173-ba00-4411d7af049d` | Order with Segundo Stand → field `si`; order with Letrero de Puerta → field `si`. Runs during the 15-minute wait. |
 | ReviewsPR · Envío | `0c005f1a-3ba8-4016-be46-dae651189e6f` | Inbound webhook → find contact by email → save `cuenta` and `rastreo_url` → "Portal: crear el Stand del cliente" (added later the same day by the Client Apps work, workflow version 2) → tag `enviado` → email "Tu stand salió". |
 | ReviewsPR · Entrega | `5e9b1055-4872-4f3c-aead-9b170f748770` | Inbound webhook → find contact by email → tag `entregado` → "Llegó tu stand" → 3 days → "Entrega + 3" → 4 days → "Entrega + 7". |

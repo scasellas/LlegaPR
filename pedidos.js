@@ -77,8 +77,11 @@ export function armarPedido(d, { skuStand, skuSticker, skuLetrero, prueba = fals
     stands = segundo ? 2 : 1;
   }
   const sv = d?.letrero, letreroTxt = String(sv ?? '').trim().toLowerCase();
-  const letreros = sv === true || ['si', 'sí', 'yes', 'true'].includes(letreroTxt) ? 1 : letreroTxt === '' || ['no', 'false'].includes(letreroTxt) ? 0 : Number(letreroTxt);
-  if (!Number.isInteger(letreros) || letreros < 0 || letreros > MAX_LETREROS) problemas.push('letrero: número entero de 0 a 2');
+  // Igual que «segundo_stand»: solo cuenta si dice que sí o trae un número. Un campo vacío de
+  // HighLevel puede llegar como texto raro ("null", "[]"...): eso es que no compró el letrero
+  // (el workflow «extras» siempre escribe "si" cuando lo compra).
+  const letreros = sv === true || ['si', 'sí', 'yes', 'true'].includes(letreroTxt) ? 1 : /^-?\d+(\.\d+)?$/.test(letreroTxt) ? Number(letreroTxt) : 0;
+  if (!Number.isInteger(letreros) || letreros < 0 || letreros > MAX_LETREROS) problemas.push(`letrero: número entero de 0 a 2 (llegó «${String(sv ?? '')}»)`);
   if (stands === 0 && stickers === 0 && !letreros) problemas.push('pedido vacío: ni stands ni stickers');
 
   if (stands > 0 && !skuStand) problemas.push('SKU_STAND: falta el SKU del stand');

@@ -336,7 +336,9 @@ test('el letrero de la puerta (la oferta después del pago) va en la misma caja'
   assert.deepEqual(items('no'), [['TT-STAND-SM-WHT', 2]]);
   assert.deepEqual(items(undefined), [['TT-STAND-SM-WHT', 2]]);
   assert.deepEqual(armarPedido({ ...COMPRA, stickers: 0, letrero: 'sí' }, SKUS).problemas, ['SKU_LETRERO: falta el SKU del letrero de la puerta']);
-  assert.equal(armarPedido({ ...COMPRA, letrero: 'tal vez' }, skus).problemas[0], 'letrero: número entero de 0 a 2');
+  // Un campo vacío de HighLevel puede llegar como texto raro: es que no compró el letrero.
+  for (const raro of ['null', 'undefined', '[]', 'tal vez', '{{contact.reviewspr__letrero}}']) assert.deepEqual(items(raro), [['TT-STAND-SM-WHT', 2]], raro);
+  assert.equal(armarPedido({ ...COMPRA, letrero: 5 }, skus).problemas[0], 'letrero: número entero de 0 a 2 (llegó «5»)');
 });
 
 test('rechaza un pedido incompleto sin llamar a Tap Tag', () => {
