@@ -79,7 +79,9 @@ briefs:
     researched_at: 2026-12-13
 
   - key: como-conseguir-el-enlace-de-resenas-de-google
-    status: briefed
+    status: published
+    post: como-conseguir-el-enlace-de-resenas-de-google
+    published: 2026-12-16
     category: pedir-resenas
     cluster: pedir-resenas
     pillar: false
@@ -95,7 +97,7 @@ briefs:
     pain_point: "The link exists and is free, but it's buried in the profile's menus; owners send customers the Maps listing and hope they find where to write."
     questions: ["¿Dónde está el enlace de reseñas de mi negocio en Google?", "¿Se puede sacar desde el celular?", "¿El enlace es gratis?", "¿Por qué mi perfil no me deja pedir reseñas?", "¿Cómo se lo mando a un cliente?"]
     angle: "Step by step, from a phone and from a computer, with what each screen says the day of writing (Google's own help page for asking for reviews is the source; open it and follow it on a real profile if one is available, and say when a step may look different). Then three places to put it: a message after the visit, the receipt or bag, the counter. A ready message to copy, the same for every customer. HUB SECTION: tu enlace de reseñas y el QR de Google."
-    serp_notes: "2026-12-13 es-PR (OpenSEO): AI overview, People also ask. Top results are free link generators and a browser extension (they ask for a Place ID), a 2018 how-to, and step guides from Spain. Gap: Google's own way, from a phone, in plain words, without a generator. Winnability 4."
+    serp_notes: "2026-12-16 es-PR (Firecrawl web search): Google's own help page (es-419, «Crea un vínculo o un código QR para solicitar opiniones») is now first; the rest are free link generators asking for a Place ID, YouTube tutorials and Spain how-tos (one still describes the old Google My Business app). Format: short step list. Gap unchanged: no one explains what to do when the option doesn't show (account, verification, availability), or where to put the link in a counter business, without a generator. 2026-12-13 es-PR (OpenSEO): AI overview, People also ask. Top results are free link generators and a browser extension (they ask for a Place ID), a 2018 how-to, and step guides from Spain. Gap: Google's own way, from a phone, in plain words, without a generator. Winnability 4."
     notes: "Scored 2026-12-13: demand 3 (OpenSEO: no Puerto Rico volume; autocomplete for Puerto Rico has 8 variants: obtener, generar, crear, compartir, copiar, enviar) x value 5 x winnability 4 x pain 3 = 180. Source to open: Google Business Profile help on getting reviews (support.google.com). Menus change: write only the steps the page shows that day. A profile that isn't verified may not offer the link; say what the page says about that. Research 2026-12-13: say plainly that the button is Google's own and free (\"Google literally gives you a review link... a big button saying Get More Reviews\", US 2026). Name no generator."
     researched: true
     researched_at: 2026-12-13
