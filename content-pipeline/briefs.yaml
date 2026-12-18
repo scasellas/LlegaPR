@@ -170,7 +170,9 @@ briefs:
 
   # ---- Cluster: reglas-de-resenas (category reglas-de-google) ----
   - key: como-pedir-resenas-por-whatsapp
-    status: briefed
+    status: published
+    post: como-pedir-resenas-por-whatsapp
+    published: 2026-12-18
     category: pedir-resenas
     cluster: pedir-resenas
     pillar: false
@@ -186,7 +188,7 @@ briefs:
     pain_point: "The customer means yes at the counter and forgets at home. Verbatim (US forums, 2026): some people still say \"sure, I'll do it later\" and never do; \"They’re happy in the moment and then it evaporates.\" Owners in those threads answer it with one short follow-up message with the link, the next day."
     questions: ["¿Qué le escribo a un cliente para pedirle una reseña por WhatsApp?", "¿Cuándo lo mando?", "¿Le puedo mandar el mismo mensaje a todos?", "¿Y si no la deja, le escribo otra vez?", "¿Se ve mal mandar el enlace por mensaje?"]
     angle: "One ready message to copy, the same for every customer, with the review link from Google (how to get it is its own post). When: the same day or the next morning, while the visit is fresh. One message, at most one reminder, then let it go. What not to put: «si te gustó», anything in exchange, a request for stars, asking how it went first and sending the link only to some. If the business already talks with customers on WhatsApp, this fits that habit. The stand appears only at the end, as the version for the people still at the counter."
-    serp_notes: "2026-12-13 es-PR (OpenSEO): AI overview, a video, People also ask. Top: how-tos from Spain and Argentina («mandás a tus clientes el link»), one that recommends rewarding customers (don't), a GDPR consent guide (Spain), a machine-translated Reddit thread («me da vergüenza lo inconsistente que soy con pedirlas»). No Puerto Rico page. Winnability 4."
+    serp_notes: "2026-12-18 es-PR (Firecrawl web search): WhatsApp tool and e-commerce vendor blogs (Spain, Argentina, LatAm) and Instagram reels with copy-paste templates; several templates open with «si te gustó» or recommend asking «dos clientes contentos por día», one promotes an agency's «100 reseñas en una semana», one quotes unsourced WhatsApp conversion percentages. Format: short template list. Gap: none says the same message goes to everyone (Google's policy bans asking selectively), none says not to ask for specific content or a rating, none gives timing for a counter business; still no Puerto Rico page. 2026-12-13 es-PR (OpenSEO): AI overview, a video, People also ask. Top: how-tos from Spain and Argentina («mandás a tus clientes el link»), one that recommends rewarding customers (don't), a GDPR consent guide (Spain), a machine-translated Reddit thread («me da vergüenza lo inconsistente que soy con pedirlas»). No Puerto Rico page. Winnability 4."
     notes: "New brief from research 2026-12-13. demand 3 (OpenSEO: no Puerto Rico volume; autocomplete for Puerto Rico suggests «como pedir reseñas por whatsapp») x value 4 x winnability 4 x pain 4 = 192. Never suggest mass-sending, automating to a list, or WhatsApp Business features without checking Meta's own page the day of writing. Don't claim the message works better than asking in person: no numbers. Forum percentages (\"1 in 20\", \"35-40%\") are owners' guesses, never statistics. HUB SECTION: cuándo y dónde pedirla."
     researched: true
     researched_at: 2026-12-13
