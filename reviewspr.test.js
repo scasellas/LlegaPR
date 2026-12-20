@@ -113,10 +113,15 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   const portada = await inicio.text();
   // La portada es la página de venta del stand y se puede indexar.
   assert.match(portada, /Quiero el stand/);
-  // El único precio en la portada es el del stand (puede repetirse en la oferta y el cierre);
-  // el envío y el sticker añadido salen en el pago.
+  // Precios en la portada: el stand ($37) y el envío ($8.95), los dos desde la primera pantalla;
+  // el segundo stand y el letrero salen solo en el pago.
   const precios = portada.match(/\$\d+(?:\.\d+)?/g);
-  assert.ok(precios.length >= 1 && precios.every((p) => p === '$37'), precios.join(' '));
+  assert.ok(precios.length >= 1 && precios.every((p) => p === '$37' || p === '$8.95'), precios.join(' '));
+  const hero = portada.slice(portada.indexOf('id="hero-h"'), portada.indexOf('id="problema"'));
+  assert.match(hero, /Quiero el stand por \$37/);
+  assert.match(hero, /Un solo pago, sin mensualidad · \+ \$8\.95 de envío/);
+  // Meta: InitiateCheckout al tocar un botón que va al pago.
+  assert.match(portada, /fbq\('track', 'InitiateCheckout', \{ value: 37, currency: 'USD'/);
   assert.doesNotMatch(portada, /noindex/);
   // /stand y /sticker fueron otras versiones de la página y ya no existen: llevan a la portada.
   for (const vieja of ['/stand', '/sticker']) {
@@ -190,8 +195,8 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   const sticker = await visitar(DB, '/');
   assert.equal(sticker.status, 200);
   const textoSticker = await sticker.text();
-  // La portada (sticker.js): solo el precio del stand, sin envío ni sticker añadido.
-  assert.ok(textoSticker.match(/\$\d+(?:\.\d+)?/g).every((p) => p === '$37'));
+  // La portada (sticker.js): el precio del stand y el envío, sin el segundo stand ni el letrero.
+  assert.ok(textoSticker.match(/\$\d+(?:\.\d+)?/g).every((p) => p === '$37' || p === '$8.95'));
   assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
   // Pedidos en vivo (2026-12-15): sin formulario, todos los botones van directo a la página de pago.
   assert.doesNotMatch(textoSticker, /Los pedidos abren pronto|href="#pedir"/);

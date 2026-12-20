@@ -41,6 +41,7 @@ Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
    - Order bump: **Segundo Stand ReviewsPR · $29** (was $37). Bump text, unchecked by default: «Sí, añade un segundo stand por +$29 (en vez de $37). Para la otra registradora, la barra o la entrada. Mismo negocio y misma página de reseñas, llega en el mismo paquete sin más envío y entra en la garantía de 14 días.»
    - In step 1 of the form, add the hidden custom field **ReviewsPR · Google Place ID** if your form version allows custom fields. Then, above the form, add a **Code (Custom JS/HTML)** element and paste all of `docs/embudo/ghl-buscador.html`. When the buyer picks a business, it fills that field and Business Name.
    - Near the button: «Incluye el envío de $8.95» and the guarantee line from `docs/embudo/pago.html`. Don't add a countdown or "quedan X".
+   - Meta event (added 2026-12-19): paste `docs/embudo/ghl-pixel.html` in this step's Settings → Tracking code → Footer code. It sends AddPaymentInfo when «Continuar al pago» is tapped with step 1 filled. The homepage already sends InitiateCheckout when a button to this page is tapped (`sticker.js`).
 2. **Letrero** (one-click upsell): **Letrero de Puerta ReviewsPR · $29**, copy in `docs/embudo/oto.html`. Yes or no → Gracias. No downsell.
 3. **Gracias**: paste the content of `docs/embudo/gracias.html`. That page reads `?placeid=&nombre=`. GHL won't add those itself, so add this code element at the top of the page:
 

@@ -1,0 +1,30 @@
+<!--
+  Meta, en la página de pago de HighLevel (pedidos.reviewspr.com, paso «Pago»): AddPaymentInfo cuando el
+  comprador llena el paso 1 (envío) y toca «Continuar al pago». Así Ads Manager enseña el embudo completo:
+  PageView (portada) → InitiateCheckout (botón de la portada) → PageView (pago) → AddPaymentInfo → Purchase.
+
+  Dónde va: en el funnel «ReviewsPR · Stand», paso Pago → Settings → Tracking code → Footer code
+  (o un elemento «Code (Custom JS/HTML)» al pie de la página). El pixel ya lo carga HighLevel en esa página;
+  esto solo añade el evento. Se manda una sola vez por visita.
+  Hecho el 2026-12-19. Ver docs/embudo-ghl.md.
+-->
+<script>
+(function () {
+  var enviado = false;
+  document.addEventListener('click', function (e) {
+    if (enviado || typeof window.fbq !== 'function') return;
+    var b = e.target && e.target.closest ? e.target.closest('button, a, [role="button"], input[type="submit"]') : null;
+    if (!b) return;
+    var texto = (b.innerText || b.value || '').trim().toLowerCase();
+    if (texto.indexOf('continuar al pago') === -1) return;
+    // Solo si el paso 1 está completo: si falta un campo obligatorio, HighLevel no avanza.
+    var form = b.closest('form') || document;
+    var faltan = Array.prototype.some.call(form.querySelectorAll('input[required], select[required]'), function (i) {
+      return i.offsetParent !== null && !String(i.value || '').trim();
+    });
+    if (faltan) return;
+    enviado = true;
+    try { window.fbq('track', 'AddPaymentInfo', { value: 37, currency: 'USD', content_name: 'Stand ReviewsPR' }); } catch (err) {}
+  }, true);
+})();
+</script>

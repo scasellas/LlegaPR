@@ -1,9 +1,11 @@
 // ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37, más el envío
-// ($8.95, a costo), que sale solo en el pago. Al pagar se puede añadir un segundo stand ($29 en vez de $37);
+// ($8.95, a costo), que se cobra en el pago. Al pagar se puede añadir un segundo stand ($29 en vez de $37);
 // después del pago, una oferta de un clic: el letrero de puerta ($29). Las cuentas: docs/economia-stand-37.md.
 // La portada es una página de venta (gancho, problema, cómo funciona, la oferta, la garantía, para quién,
-// preguntas, cierre con P.D.). El único precio es el del stand; el envío, el segundo stand y las
-// ofertas después del pago salen solo en el embudo (pago, upsell), no aquí. Ver docs/embudo-ghl.md, «Embudo B».
+// preguntas, cierre con P.D.). Precios en la portada: el stand ($37) y el envío ($8.95), los dos a la vista
+// desde la primera pantalla (2026-12-19: el 93 % de las visitas de los anuncios se iba sin tocar el botón,
+// con el precio escondido más abajo). El segundo stand y las ofertas después del pago salen solo en el
+// embudo (pago, upsell), no aquí. Ver docs/embudo-ghl.md, «Embudo B».
 //
 // Diseño: el kit de la skill design-taste-frontend, servido desde public/assets (wrangler [assets]).
 // Las fotos (public/img) son fotos reales del stand. Plan y reparto en docs/sales-page-engine/redisenio.md.
@@ -20,7 +22,7 @@ export const CON_FORMULARIO = false;
 
 export const PRECIO_STAND = 37;
 export const PRECIO_STICKER_ANADIDO = 19;
-// Lo paga el cliente aparte, a costo. Sale solo en la página de pago.
+// Lo paga el cliente aparte, a costo. Se dice en la portada junto al precio, para que no sorprenda en el pago.
 export const ENVIO = '8.95';
 
 const escapar = (s) =>
@@ -77,7 +79,8 @@ const NEGOCIOS = [
 ];
 
 // Pixel de Meta (el mismo dataset que pedidos.reviewspr.com): manda PageView en la portada, para que
-// Meta cuente las visitas que llegan de los anuncios. Solo en la portada (indexar), no en los avisos 404.
+// Meta cuente las visitas que llegan de los anuncios, e InitiateCheckout cuando tocan un botón que va al
+// pago (el script al pie). Solo en la portada (indexar), no en los avisos 404.
 const PIXEL_ID = '1198455562622207';
 const PIXEL_META = `<script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -159,6 +162,11 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 /* la oferta: cada parte con su marca, y el precio debajo */
 .precio { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
 .precio__num { font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; }
+/* el precio en la primera pantalla: en el botón, y el envío justo debajo */
+.hero-precio { color: var(--ink); font-weight: 500; }
+/* En el celular, la barra de abajo («Pedir mi stand por $37») hace de botón fijo. El botón de la barra de
+   arriba se esconde ahí: si no, system.js lo ve siempre en pantalla y nunca enseña la de abajo. */
+@media (max-width: 639px) { .barra .pastilla { display: none; } }
 .pd { max-width: 60ch; color: var(--p-inv-muted); }
 /* la comparación: filas en la rejilla, la columna de ReviewsPR en negrita */
 .compara { margin-top: var(--s-2); }
@@ -287,8 +295,8 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
       <div class="hero__text">
         <h1 id="hero-h">Tus clientes ya están contentos.</h1>
         <p class="hero__lead">Falta que lo digan en Google. Con este stand de reseñas en tu counter, el cliente acerca el celular al pagar y le sale tu página para dejarte la reseña. Sin app. Sin buscarte. Sin «después lo hago».</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${ancla}" data-pedido>Quiero el stand${FLECHA}</a></div>
-        <p class="t-small confianza">Llega programado · Cuenta de usos incluida · Garantía de 14 días · Sin mensualidad</p>
+        <div class="btn-row"><a class="btn btn--primary" href="${ancla}" data-pedido>Quiero el stand por $${PRECIO_STAND}${FLECHA}</a></div>
+        <p class="t-small confianza hero-precio">Un solo pago, sin mensualidad · + $${ENVIO} de envío · Llega programado · Garantía de 14 días</p>
       </div>
     </div></div>
   </section>
@@ -375,7 +383,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
           <span class="precio__num">$${PRECIO_STAND}</span>
           <a class="btn btn--primary" href="${ancla}" data-pedido>Quiero el stand${FLECHA}</a>
         </div>
-        <p class="t-small confianza">Sin mensualidad · Sale el próximo día laborable</p>
+        <p class="t-small confianza">Sin mensualidad · + $${ENVIO} de envío a cualquier pueblo · Sale el próximo día laborable</p>
       </div>
       <figure class="foto develop span-6 start-7" data-moment="picture-develops"><img src="/img/stand-counter.webp" srcset="/img/stand-counter-700.webp 700w, /img/stand-counter.webp 880w" sizes="(max-width: 639px) 100vw, 50vw" alt="El stand sobre el counter de granito de un restaurante" width="880" height="1086" loading="lazy" data-source="client" data-subject="el stand en un counter"></figure>
     </div>
@@ -464,7 +472,7 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
           <p class="t-small">Al pedir aceptas los <a href="/terminos">Términos y condiciones</a> y la <a href="/privacidad">Política de privacidad</a>.</p>
           <p class="form__status" role="status" data-form-status></p>
           <p class="t-small pedido__nota">En el siguiente paso pones la dirección y la tarjeta; ahí se suman el envío y el IVU. Te escribimos por email sobre tu orden, nunca por texto.</p>
-        </form>` : !demo ? `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Tu pedido</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="pedido__nota">Escoges tu negocio y pagas en la próxima página. El envío y el IVU se suman ahí.</p><a class="btn btn--primary btn--ancho" href="${destino}" data-pedido>Pedir mi stand${FLECHA}</a><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>` : `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Los pedidos abren pronto</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>`}
+        </form>` : !demo ? `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Tu pedido</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="pedido__nota">Escoges tu negocio y pagas en la próxima página. Ahí se suman el envío ($${ENVIO}) y el IVU.</p><a class="btn btn--primary btn--ancho" href="${destino}" data-pedido>Pedir mi stand${FLECHA}</a><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>` : `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Los pedidos abren pronto</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>`}
       </div>
     </div>
   </div>
@@ -575,6 +583,18 @@ try {
     a.href = url.href;
   }
 } catch {}
+// Meta: InitiateCheckout cuando tocan un botón que va a la página de pago, para ver en Ads Manager
+// cuántos pasan de la portada al pago. Se espera un momento (máx. 300 ms) para que el evento salga
+// antes de cambiar de página. Con Ctrl/Cmd o clic del medio se abre aparte y no se detiene nada.
+for (const a of document.querySelectorAll('a[data-pedido][href^="http"]')) {
+  a.addEventListener('click', (e) => {
+    if (typeof window.fbq !== 'function') return;
+    try { window.fbq('track', 'InitiateCheckout', { value: ${PRECIO_STAND}, currency: 'USD', content_name: 'Stand ReviewsPR', num_items: 1 }); } catch { return; }
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+    e.preventDefault();
+    setTimeout(() => { location.href = a.href; }, 300);
+  });
+}
 </script>
 </body>
 </html>`;
