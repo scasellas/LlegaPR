@@ -137,6 +137,22 @@ Left to do by hand before publishing:
 3. The two marketing emails use `{{email.unsubscribe_link}}`; confirm it in a test send.
 4. Not built yet: Day 0, Day 4, Day 10, Entrega + 15 and Entrega + 45.
 
+## Bridge to Estable Studio (decided 2026-12-21, not built)
+
+ReviewsPR and Estable Studio stay separate brands with separate funnels. The one link between them: buyers who opt in at checkout get a single P.D. about Estable's Profile fix in the Delivery + 15 email. Nothing else from Estable reaches ReviewsPR buyers, and Estable's funnel doesn't sell stands. Changing the order form in HighLevel waits for the owner's yes.
+
+**Order form, under the details:**
+
+- Replace «Tus datos solo se usan para enviarte el pedido.» with «Usamos tus datos para enviarte el pedido y los avisos de tu stand.»
+- Add a checkbox, **unticked**, not required: «Quiero recibir ofertas de Estable Studio, el negocio de páginas web y perfiles de Google del mismo dueño de ReviewsPR. Me puedo dar de baja cuando quiera.»
+- It maps to a new contact field: **ReviewsPR · Ofertas Estable**, `contact.reviewspr__ofertas_estable`, checkbox.
+
+**Workflow:** in the Delivery + 15 email, show the P.D. only when `reviewspr__ofertas_estable` is checked (an if/else branch with two versions of the email). A reply of «perfil» goes to the owner by hand.
+
+**Past buyers:** orders placed before the new form is live never get the P.D., ticked or not. They bought under the old promise.
+
+**Check after 30–50 sales:** how many ticked the box, and how many of those bought a Profile fix or booked a call with Estable. If close to none, drop the P.D. and keep the brands fully apart.
+
 ## Embudo B: sticker $27 (prueba contra el stand a $57)
 
 Decided 2026-12-11: run both funnels with the same ad budget and keep the one that leaves more money per ad dollar after 20–30 sales each.
