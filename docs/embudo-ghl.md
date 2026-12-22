@@ -112,8 +112,24 @@ Automation → Workflows → New "ReviewsPR · Perfil al día". The order to Tap
 1. **Trigger:** Order Submitted / Payment Received with product **Perfil al día** (`6b2ac0bf5624e1557ef47b12`).
 2. Add tag **perfil-al-dia**.
 3. **Internal notification** to Estable: «Perfil al día: {{contact.business_name}}», with name, email, phone and `https://www.google.com/maps/place/?q=place_id:{{contact.reviewspr__google_place_id}}`.
-4. **Email to the buyer, the same hour**, from Estable Studio (reply-to Estable). Subject «Perfil al día: el único paso que te toca». Body:
-   «Hola {{contact.first_name}}: gracias por pedir Perfil al día. Lo hacemos nosotros, Estable Studio, del mismo dueño de ReviewsPR. En tu estado de cuenta sale como REVIEWSPR. Para empezar necesitamos acceso a tu perfil de Google: entra a business.google.com con la cuenta de tu negocio → Perfil → Configuración del perfil → Personas y acceso → Agregar → [email de Estable] como Administrador. Toma 2 minutos. Contéstanos también con las fotos que quieras que salgan primero. Lo dejamos al día en 5 días laborables desde que tengamos acceso. Si Google no te deja darnos acceso, contesta este correo y te devolvemos los $79 completos.»
+4. **Email to the buyer, the same hour**, from Estable Studio (reply-to Estable). Subject «Perfil al día: lo único que te toca». Preview: «2 minutos y empezamos.» Body:
+   > Hola {{contact.first_name}}:
+   >
+   > Gracias por pedir Perfil al día. Lo hacemos nosotros, Estable Studio, del mismo dueño de ReviewsPR. En tu estado de cuenta sale como REVIEWSPR.
+   >
+   > Lo único que te toca: darnos acceso a tu perfil de Google.
+   >
+   > 1. Entra a business.google.com con la cuenta de tu negocio.
+   > 2. Toca los tres puntos ⋮ → Configuración del perfil → Personas y acceso.
+   > 3. Toca Agregar, escribe [email de Estable] y escoge Administrador.
+   >
+   > Si quieres, contesta este email con las fotos que quieres que salgan primero.
+   >
+   > Desde que tengamos acceso, en 5 días laborables queda al día, y te mandamos la lista de lo que cambiamos. Después nos puedes quitar el acceso.
+   >
+   > Si Google no te deja darnos acceso, contesta este email y te devolvemos los $79.
+   >
+   > — Estable Studio
 5. **Wait 3 days** → if no tag **perfil-acceso**: one reminder email. Add the tag by hand when access arrives; tag **perfil-listo** when done.
 
 Capacity: Estable takes at most 5 a week. If a week fills up, turn off the upsell step in the funnel until there's room, so the 5-day promise holds.

@@ -14,6 +14,7 @@
 .cabeza .alerta { display: inline-block; background: var(--sol); font-weight: 800; padding: .45rem 1rem; border-radius: .7rem; transform: rotate(-2deg); }
 .cabeza h1 { margin: 1.25rem auto 0; max-width: 16ch; font-size: clamp(2.3rem, 6vw, 4.2rem); }
 .cabeza h1 em.s { color: var(--flamboyan); }
+.cabeza .arriba { margin-top: 1.75rem; display: grid; justify-items: center; gap: .5rem; }
 .cabeza p { margin: 1.25rem auto 0; max-width: 38rem; font-size: 1.15rem; color: #3B342F; }
 
 .antes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
@@ -38,11 +39,21 @@
 .lista { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: .65rem; }
 .lista li { padding-left: 1.75rem; position: relative; }
 .lista li::before { content: "★"; position: absolute; left: 0; color: var(--sol); }
-.caja-precio { align-self: start; background: var(--papel); color: var(--tinta); border-radius: 1.25rem; padding: 1.5rem; display: grid; gap: .9rem; align-content: start; }
+.caja-precio { align-self: start; position: sticky; top: 1.5rem; background: var(--papel); color: var(--tinta); border-radius: 1.25rem; padding: 1.5rem; display: grid; gap: .9rem; align-content: start; }
 .caja-precio .precio { display: flex; align-items: baseline; gap: .5rem; }
 .caja-precio .precio small { font-size: 1rem; color: var(--gris); }
 .caja-precio .precio b { font-size: 4.5rem; font-weight: 800; font-stretch: 76%; letter-spacing: -.05em; line-height: 1; }
-.caja-precio .nota { font-size: .875rem; color: var(--gris); }
+.oferta .claro { margin-top: 1rem; font-size: 1.0625rem; color: rgba(244,239,230,.82); }
+.oferta .claro.chico { margin-top: 1.5rem; font-size: .95rem; }
+.oferta .sub { display: block; margin-top: 1.75rem; color: rgba(244,239,230,.6); }
+.oferta .lista { margin-top: .75rem; }
+.pasos-perfil { margin: .75rem 0 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: .65rem; }
+.pasos-perfil li { counter-increment: p; padding-left: 2rem; position: relative; }
+.pasos-perfil li::before { content: counter(p); position: absolute; left: 0; top: .1rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--sol); color: var(--tinta); font: 700 .8rem/1.35rem var(--mono); text-align: center; }
+.pasos-perfil b { color: var(--sol); }
+.garantia { background: #DCF0E3; border-radius: .9rem; padding: .9rem 1rem; display: grid; gap: .3rem; font-size: .95rem; }
+.garantia span { color: var(--gris); font-size: .875rem; }
+.caja-precio .nota { text-align: center; font-size: .8125rem; color: var(--gris); }
 .caja-precio .nota b { color: var(--tinta); }
 
 @media (max-width: 780px) { .antes, .oferta { grid-template-columns: 1fr; } }
@@ -53,53 +64,70 @@
 
 <div class="envoltura">
   <div class="marca"><a href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a></div>
-  <div class="pasos" aria-label="Progreso"><span class="hecho">✓ Pago</span><span class="ahora">2 · Tu perfil</span><span>3 · Tu stand</span></div>
+  <div class="pasos" aria-label="Progreso"><span class="hecho">✓ Pago</span><span class="ahora">2 · Tu perfil</span><span>3 · Listo</span></div>
 
   <div class="cabeza">
-    <span class="alerta">¡Pago recibido! No cierres esta página.</span>
-    <h1>Tu stand va a traer reseñas. <em class="s">¿Adónde llegan?</em></h1>
-    <p>Llegan a tu perfil de Google. Si ahí el horario, las fotos o el teléfono están mal, la gente lee lo bueno y no te encuentra. Lo dejamos al día por $79.</p>
+    <span class="alerta">Pedido confirmado: tu stand sale el próximo día laborable.</span>
+    <h1>Primero leen tus reseñas. <em class="s">Después buscan tu horario.</em></h1>
+    <p>Tu stand va a traer reseñas, y todas caen en tu perfil de Google. Ahí la gente lee lo bueno y busca cómo llegar. Si el horario está viejo o el teléfono no contesta, llegan a una puerta cerrada.</p>
+    <div class="arriba">
+      <a class="boton" href="gracias.html?perfil=1">Sí, pon mi perfil al día<small>$79 + IVU, a la misma tarjeta</small></a>
+      <a class="enlace-no" href="gracias.html">No, gracias. Solo el stand.</a>
+    </div>
   </div>
 
   <div class="antes">
     <div class="perfil mal">
-      <div class="cab"><span class="nombre">Un perfil sin atender</span><span class="tag">Lo bueno se pierde</span></div>
+      <div class="cab"><span class="nombre">Si nadie lo ha tocado</span><span class="tag">Antes</span></div>
       <div class="fotos"><i></i><i></i><i></i><i></i></div>
-      <div class="dato"><span class="ic">✕</span><span>Horario viejo: llegan y está cerrado</span></div>
-      <div class="dato"><span class="ic">✕</span><span>Un teléfono que nadie contesta</span></div>
-      <div class="dato"><span class="ic">✕</span><span>Fotos de otros, o de hace años</span></div>
-      <div class="dato"><span class="ic">✕</span><span>Sin descripción ni servicios</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Dice «abierto» el domingo. Llegan y está cerrado.</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Llaman a un número que ya no usas.</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Las fotos son de un cliente, oscuras o de hace años.</span></div>
+      <div class="dato"><span class="ic">✕</span><span>No dice qué haces ni qué ofreces.</span></div>
     </div>
     <div class="perfil bien">
-      <div class="cab"><span class="nombre">Perfil al día</span><span class="tag">Lo encuentran</span></div>
+      <div class="cab"><span class="nombre">Tu perfil al día</span><span class="tag">Después</span></div>
       <div class="fotos"><i></i><i></i><i></i><i></i></div>
-      <div class="dato"><span class="ic">✓</span><span>Horario de hoy, feriados incluidos</span></div>
-      <div class="dato"><span class="ic">✓</span><span>Teléfono y dirección correctos</span></div>
-      <div class="dato"><span class="ic">✓</span><span>Tus fotos primero</span></div>
-      <div class="dato"><span class="ic">✓</span><span>Qué haces, dicho claro y en español</span></div>
+      <div class="dato"><span class="ic">✓</span><span>El horario de hoy, con los feriados.</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Tu teléfono y tu dirección, correctos.</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Tus fotos primero.</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Qué haces, dicho claro y en español.</span></div>
     </div>
   </div>
 
   <div class="oferta">
     <div>
-      <span class="mono" style="color:var(--sol)">Oferta única · solo en esta página</span>
-      <h2 style="margin-top:.75rem">Perfil al día <em class="s">· ReviewsPR × Estable Studio</em></h2>
-      <p class="gris" style="margin-top:1rem;font-size:1.0625rem">Lo hace Estable Studio, del mismo dueño de ReviewsPR. ReviewsPR te manda el stand; Estable te arregla el perfil.</p>
+      <span class="mono" style="color:var(--sol)">ReviewsPR × Estable Studio</span>
+      <h2 style="margin-top:.75rem">Perfil al día. <em class="s">Nosotros lo dejamos listo.</em></h2>
+      <p class="claro">Lo hace Estable Studio, del mismo dueño de ReviewsPR. ReviewsPR te manda el stand; Estable se encarga del perfil.</p>
+
+      <span class="mono sub">Qué hacemos</span>
       <ul class="lista">
-        <li>Horario, teléfono y dirección correctos, también los días feriados</li>
-        <li>Las categorías y los servicios que de verdad tienes</li>
-        <li>Una descripción en español que dice qué haces, sin inventos</li>
-        <li>Tus fotos ordenadas: las tuyas primero (nos mandas las que quieras)</li>
-        <li>Hoy te escribimos para que nos des acceso a tu perfil. Lo dejamos al día en 5 días laborables después</li>
+        <li>Corregimos el horario, el teléfono y la dirección, con los feriados.</li>
+        <li>Escogemos las categorías y los servicios que de verdad tienes.</li>
+        <li>Escribimos la descripción en español: qué haces y para quién. Sin inventos.</li>
+        <li>Ponemos tus fotos primero. Nos mandas las que quieras.</li>
       </ul>
-      <p class="gris" style="margin-top:1.25rem;font-size:.95rem">No prometemos que subas en Google: nadie puede. Lo que sí: que lo que la gente lea de tu negocio esté bien.</p>
+
+      <span class="mono sub">Cómo funciona</span>
+      <ol class="pasos-perfil">
+        <li><b>Hoy</b> te escribimos por email.</li>
+        <li><b>Nos das acceso</b> a tu perfil. Son 2 minutos y te decimos dónde tocar.</li>
+        <li><b>En 5 días laborables</b> queda al día, y te mandamos la lista de lo que cambiamos.</li>
+      </ol>
+
+      <p class="claro chico">No prometemos que subas en Google: nadie puede. Prometemos que lo que la gente lea de tu negocio sea verdad.</p>
     </div>
     <div class="caja-precio">
-      <span class="mono gris">Se añade a tu orden con un clic</span>
-      <div class="precio"><b>$79</b><small>+ IVU</small></div>
-      <p class="nota"><b>Tiene su propia garantía.</b> No entra en la de 14 días del stand: si Google no te da acceso a tu perfil, te devolvemos los $79 completos. En tu estado de cuenta sale como REVIEWSPR.</p>
-      <a class="boton ancho" href="gracias.html?perfil=1">Sí, pon mi perfil al día<small>Se cobra a la misma tarjeta</small></a>
-      <a class="enlace-no" href="gracias.html">No gracias, solo el stand</a>
+      <span class="mono gris">Se añade con un clic</span>
+      <div class="precio"><b>$79</b><small>+ IVU · un solo pago</small></div>
+      <div class="garantia">
+        <b>Si Google no te da acceso a tu perfil, te devolvemos los $79.</b>
+        <span>Esta garantía es aparte de la de tu stand.</span>
+      </div>
+      <a class="boton ancho" href="gracias.html?perfil=1">Sí, pon mi perfil al día<small>$79 + IVU, a la misma tarjeta</small></a>
+      <a class="enlace-no" href="gracias.html">No, gracias. Solo el stand.</a>
+      <p class="nota">En tu estado de cuenta sale como REVIEWSPR.</p>
     </div>
   </div>
 
