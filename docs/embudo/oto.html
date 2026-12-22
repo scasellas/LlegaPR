@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Espera: tu perfil de Google</title>
 <link rel="stylesheet" href="estilo.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
 <style>
 .pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
 .pasos span { padding: .35rem .8rem; border-radius: 999px; background: var(--papel); border: 1px solid var(--linea); color: var(--gris); }
@@ -57,13 +58,55 @@
 .caja-precio .nota b { color: var(--tinta); }
 
 @media (max-width: 780px) { .antes, .oferta { grid-template-columns: 1fr; } }
+
+/* Colores de Estable Studio (su DESIGN.md): cobalto, cobalto noche y el oro del punto. */
+:root { --cobalto: #2E27B5; --cobalto-noche: #1A1666; --oro: #E8A020; }
+/* La colaboración: dos marcas lado a lado, unidas por el ×. ReviewsPR es cálida (flamboyán, sol);
+   Estable es cobalto, con Fraunces y el oro solo en el punto del logo. */
+.collab { display: flex; justify-content: center; align-items: center; gap: clamp(.75rem, 3vw, 1.25rem); padding: 1.25rem 0 0; flex-wrap: wrap; }
+.collab a { display: inline-flex; align-items: center; gap: .5rem; color: var(--tinta); text-decoration: none; min-height: 44px; font-weight: 800; font-stretch: 85%; font-size: 1.35rem; letter-spacing: -.04em; }
+.collab .rpr svg { width: 1.05rem; height: auto; }
+.collab .rpr em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--flamboyan); }
+.collab .estable svg { width: 2rem; height: 2rem; padding: .3rem; background: var(--cobalto); color: #fff; border-radius: .45rem; }
+.collab .estable span { font-family: Fraunces, Georgia, serif; font-weight: 400; font-stretch: 100%; letter-spacing: -.01em; font-size: 1.3rem; color: var(--cobalto-noche); }
+.collab .por { font-size: 1.6rem; font-weight: 300; color: var(--flamboyan); line-height: 1; }
+.collab-nota { text-align: center; margin: .35rem 0 0; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+
+.dupla { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 2.5rem; border-radius: 1.75rem; overflow: hidden; border: 1px solid var(--tinta); }
+.lado { padding: clamp(1.5rem, 4vw, 2.25rem); display: grid; gap: .5rem; align-content: start; }
+.lado h3 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -.04em; line-height: 1; margin-top: .5rem; }
+.lado p { font-size: 1.0625rem; max-width: 26ch; }
+.firma { display: inline-flex; align-items: center; gap: .45rem; font: 500 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.firma svg { width: .95rem; height: .95rem; }
+.firma .est { width: 1.35rem; height: 1.35rem; padding: .2rem; background: var(--cobalto); border-radius: .3rem; }
+.lado-rpr { background: var(--flamboyan); color: var(--sal); }
+.lado-est { background: var(--cobalto-noche); color: #F6F5FC; text-align: right; justify-items: end; }
+.lado-est h3 { font-family: Fraunces, Georgia, serif; font-weight: 400; letter-spacing: -.02em; }
+.lado-est h3 em { font-style: italic; color: var(--oro); }
+.lado-est .firma svg { color: #fff; }
+.cruce { z-index: 1; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--sol); color: var(--tinta); border: 1px solid var(--tinta); display: grid; place-items: center; font-size: 2rem; font-weight: 300; line-height: 1; }
+
+.sello-collab { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .8rem; border: 1px solid rgba(244,239,230,.35); border-radius: 999px; font: 500 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sal); }
+.sello-collab svg { width: .85rem; height: .85rem; }
+.sello-collab .est { width: 1.15rem; height: 1.15rem; padding: .15rem; background: var(--cobalto); color: #fff; border-radius: .25rem; }
+.sello-collab b { color: var(--sol); font-weight: 400; font-size: 1rem; }
+@media (max-width: 780px) {
+  .dupla { grid-template-columns: 1fr; }
+  .lado-est { text-align: left; justify-items: start; }
+  .cruce { width: 3rem; height: 3rem; font-size: 1.6rem; }
+}
 </style>
 </head>
 <body>
 <div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Portada</a><a href="pago.html">Pago</a><b>3 Perfil al día</b><a href="oto-panel.html">4 Panel</a><a href="gracias.html">5 Gracias</a><a href="correos.html">6 Correos</a></div>
 
 <div class="envoltura">
-  <div class="marca"><a href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a></div>
+  <div class="collab" aria-label="ReviewsPR × Estable Studio">
+    <a class="rpr" href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a>
+    <span class="por" aria-hidden="true">×</span>
+    <a class="estable" href="https://estable.studio/" aria-label="Estable Studio"><svg class="est" viewBox="8 8 240 240" aria-hidden="true" fill="currentColor"><path d="M13 8H27A5 5 0 0 1 32 13V79A5 5 0 0 1 27 84H13A5 5 0 0 1 8 79V13A5 5 0 0 1 13 8ZM13 8H93.32A5 5 0 0 1 98.32 13V19A5 5 0 0 1 93.32 24H13A5 5 0 0 1 8 19V13A5 5 0 0 1 13 8ZM13 38H85.32A5 5 0 0 1 90.32 43V49A5 5 0 0 1 85.32 54H13A5 5 0 0 1 8 49V43A5 5 0 0 1 13 38ZM13 68H93.32A5 5 0 0 1 98.32 73V79A5 5 0 0 1 93.32 84H13A5 5 0 0 1 8 79V73A5 5 0 0 1 13 68ZM126.32 8H243A5 5 0 0 1 248 13V19A5 5 0 0 1 243 24H134.32A6 6 0 0 0 128.32 30V32A6 6 0 0 0 134.32 38H226A22 22 0 0 1 248 60V62A22 22 0 0 1 226 84H109.32A5 5 0 0 1 104.32 79V73A5 5 0 0 1 109.32 68H218A6 6 0 0 0 224 62V60A6 6 0 0 0 218 54H126.32A22 22 0 0 1 104.32 32V30A22 22 0 0 1 126.32 8Z"/><path d="M13 90H105.63A5 5 0 0 1 110.63 95V101A5 5 0 0 1 105.63 106H13A5 5 0 0 1 8 101V95A5 5 0 0 1 13 90ZM50.32 90H68.32A5 5 0 0 1 73.32 95V161A5 5 0 0 1 68.32 166H50.32A5 5 0 0 1 45.32 161V95A5 5 0 0 1 50.32 90Z"/><path fill-rule="evenodd" d="M116.63 161V130A40 40 0 0 1 156.63 90H208A40 40 0 0 1 248 130V161A5 5 0 0 1 243 166H229A5 5 0 0 1 224 161V144H140.63V161A5 5 0 0 1 135.63 166H121.63A5 5 0 0 1 116.63 161ZM151.63 106H213A11 11 0 0 1 224 117V128H140.63V117A11 11 0 0 1 151.63 106Z"/><path d="M13 172H27A5 5 0 0 1 32 177V243A5 5 0 0 1 27 248H13A5 5 0 0 1 8 243V177A5 5 0 0 1 13 172ZM93.81 172H107.81A5 5 0 0 1 112.81 177V243A5 5 0 0 1 107.81 248H93.81A5 5 0 0 1 88.81 243V177A5 5 0 0 1 93.81 172ZM93.81 232H136.19A5 5 0 0 1 141.19 237V243A5 5 0 0 1 136.19 248H93.81A5 5 0 0 1 88.81 243V237A5 5 0 0 1 93.81 232ZM152.19 172H166.19A5 5 0 0 1 171.19 177V243A5 5 0 0 1 166.19 248H152.19A5 5 0 0 1 147.19 243V177A5 5 0 0 1 152.19 172ZM152.19 172H217A5 5 0 0 1 222 177V183A5 5 0 0 1 217 188H152.19A5 5 0 0 1 147.19 183V177A5 5 0 0 1 152.19 172ZM152.19 202H209A5 5 0 0 1 214 207V213A5 5 0 0 1 209 218H152.19A5 5 0 0 1 147.19 213V207A5 5 0 0 1 152.19 202ZM152.19 232H217A5 5 0 0 1 222 237V243A5 5 0 0 1 217 248H152.19A5 5 0 0 1 147.19 243V237A5 5 0 0 1 152.19 232Z"/><path fill-rule="evenodd" d="M13 172H53.81A23 23 0 0 1 76.81 195V195A23 23 0 0 1 53.81 218H8V177A5 5 0 0 1 13 172ZM32 188H45.81A7 7 0 0 1 52.81 195V195A7 7 0 0 1 45.81 202H32V188Z"/><path fill-rule="evenodd" d="M8 202H59.81A23 23 0 0 1 82.81 225V225A23 23 0 0 1 59.81 248H13A5 5 0 0 1 8 243V202ZM32 218H51.81A7 7 0 0 1 58.81 225V225A7 7 0 0 1 51.81 232H32V218Z"/><rect x="228" y="228" width="20" height="20" rx="5" fill="#E8A020"/></svg><span>Estable Studio</span></a>
+  </div>
+  <p class="collab-nota mono">Una colaboración · Perfil al día</p>
   <div class="pasos" aria-label="Progreso"><span class="hecho">✓ Pago</span><span class="ahora">2 · Tu perfil</span><span>3 · Listo</span></div>
 
   <div class="cabeza">
@@ -95,9 +138,23 @@
     </div>
   </div>
 
+  <div class="dupla" aria-label="Quién hace qué">
+    <div class="lado lado-rpr">
+      <span class="firma"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="currentColor" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg>ReviewsPR</span>
+      <h3>El stand</h3>
+      <p>Pide la reseña en tu counter y la manda a tu perfil de Google.</p>
+    </div>
+    <span class="cruce" aria-hidden="true">×</span>
+    <div class="lado lado-est">
+      <span class="firma"><svg class="est" viewBox="8 8 240 240" aria-hidden="true" fill="currentColor"><path d="M13 8H27A5 5 0 0 1 32 13V79A5 5 0 0 1 27 84H13A5 5 0 0 1 8 79V13A5 5 0 0 1 13 8ZM13 8H93.32A5 5 0 0 1 98.32 13V19A5 5 0 0 1 93.32 24H13A5 5 0 0 1 8 19V13A5 5 0 0 1 13 8ZM13 38H85.32A5 5 0 0 1 90.32 43V49A5 5 0 0 1 85.32 54H13A5 5 0 0 1 8 49V43A5 5 0 0 1 13 38ZM13 68H93.32A5 5 0 0 1 98.32 73V79A5 5 0 0 1 93.32 84H13A5 5 0 0 1 8 79V73A5 5 0 0 1 13 68ZM126.32 8H243A5 5 0 0 1 248 13V19A5 5 0 0 1 243 24H134.32A6 6 0 0 0 128.32 30V32A6 6 0 0 0 134.32 38H226A22 22 0 0 1 248 60V62A22 22 0 0 1 226 84H109.32A5 5 0 0 1 104.32 79V73A5 5 0 0 1 109.32 68H218A6 6 0 0 0 224 62V60A6 6 0 0 0 218 54H126.32A22 22 0 0 1 104.32 32V30A22 22 0 0 1 126.32 8Z"/><path d="M13 90H105.63A5 5 0 0 1 110.63 95V101A5 5 0 0 1 105.63 106H13A5 5 0 0 1 8 101V95A5 5 0 0 1 13 90ZM50.32 90H68.32A5 5 0 0 1 73.32 95V161A5 5 0 0 1 68.32 166H50.32A5 5 0 0 1 45.32 161V95A5 5 0 0 1 50.32 90Z"/><path fill-rule="evenodd" d="M116.63 161V130A40 40 0 0 1 156.63 90H208A40 40 0 0 1 248 130V161A5 5 0 0 1 243 166H229A5 5 0 0 1 224 161V144H140.63V161A5 5 0 0 1 135.63 166H121.63A5 5 0 0 1 116.63 161ZM151.63 106H213A11 11 0 0 1 224 117V128H140.63V117A11 11 0 0 1 151.63 106Z"/><path d="M13 172H27A5 5 0 0 1 32 177V243A5 5 0 0 1 27 248H13A5 5 0 0 1 8 243V177A5 5 0 0 1 13 172ZM93.81 172H107.81A5 5 0 0 1 112.81 177V243A5 5 0 0 1 107.81 248H93.81A5 5 0 0 1 88.81 243V177A5 5 0 0 1 93.81 172ZM93.81 232H136.19A5 5 0 0 1 141.19 237V243A5 5 0 0 1 136.19 248H93.81A5 5 0 0 1 88.81 243V237A5 5 0 0 1 93.81 232ZM152.19 172H166.19A5 5 0 0 1 171.19 177V243A5 5 0 0 1 166.19 248H152.19A5 5 0 0 1 147.19 243V177A5 5 0 0 1 152.19 172ZM152.19 172H217A5 5 0 0 1 222 177V183A5 5 0 0 1 217 188H152.19A5 5 0 0 1 147.19 183V177A5 5 0 0 1 152.19 172ZM152.19 202H209A5 5 0 0 1 214 207V213A5 5 0 0 1 209 218H152.19A5 5 0 0 1 147.19 213V207A5 5 0 0 1 152.19 202ZM152.19 232H217A5 5 0 0 1 222 237V243A5 5 0 0 1 217 248H152.19A5 5 0 0 1 147.19 243V237A5 5 0 0 1 152.19 232Z"/><path fill-rule="evenodd" d="M13 172H53.81A23 23 0 0 1 76.81 195V195A23 23 0 0 1 53.81 218H8V177A5 5 0 0 1 13 172ZM32 188H45.81A7 7 0 0 1 52.81 195V195A7 7 0 0 1 45.81 202H32V188Z"/><path fill-rule="evenodd" d="M8 202H59.81A23 23 0 0 1 82.81 225V225A23 23 0 0 1 59.81 248H13A5 5 0 0 1 8 243V202ZM32 218H51.81A7 7 0 0 1 58.81 225V225A7 7 0 0 1 51.81 232H32V218Z"/><rect x="228" y="228" width="20" height="20" rx="5" fill="#E8A020"/></svg>Estable Studio</span>
+      <h3>El <em>perfil</em></h3>
+      <p>Lo deja al día, para que quien lea tus reseñas te encuentre abierto.</p>
+    </div>
+  </div>
+
   <div class="oferta">
     <div>
-      <span class="mono" style="color:var(--sol)">ReviewsPR × Estable Studio</span>
+      <span class="sello-collab"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="currentColor" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>ReviewsPR</span><b>×</b><svg class="est" viewBox="8 8 240 240" aria-hidden="true" fill="currentColor"><path d="M13 8H27A5 5 0 0 1 32 13V79A5 5 0 0 1 27 84H13A5 5 0 0 1 8 79V13A5 5 0 0 1 13 8ZM13 8H93.32A5 5 0 0 1 98.32 13V19A5 5 0 0 1 93.32 24H13A5 5 0 0 1 8 19V13A5 5 0 0 1 13 8ZM13 38H85.32A5 5 0 0 1 90.32 43V49A5 5 0 0 1 85.32 54H13A5 5 0 0 1 8 49V43A5 5 0 0 1 13 38ZM13 68H93.32A5 5 0 0 1 98.32 73V79A5 5 0 0 1 93.32 84H13A5 5 0 0 1 8 79V73A5 5 0 0 1 13 68ZM126.32 8H243A5 5 0 0 1 248 13V19A5 5 0 0 1 243 24H134.32A6 6 0 0 0 128.32 30V32A6 6 0 0 0 134.32 38H226A22 22 0 0 1 248 60V62A22 22 0 0 1 226 84H109.32A5 5 0 0 1 104.32 79V73A5 5 0 0 1 109.32 68H218A6 6 0 0 0 224 62V60A6 6 0 0 0 218 54H126.32A22 22 0 0 1 104.32 32V30A22 22 0 0 1 126.32 8Z"/><path d="M13 90H105.63A5 5 0 0 1 110.63 95V101A5 5 0 0 1 105.63 106H13A5 5 0 0 1 8 101V95A5 5 0 0 1 13 90ZM50.32 90H68.32A5 5 0 0 1 73.32 95V161A5 5 0 0 1 68.32 166H50.32A5 5 0 0 1 45.32 161V95A5 5 0 0 1 50.32 90Z"/><path fill-rule="evenodd" d="M116.63 161V130A40 40 0 0 1 156.63 90H208A40 40 0 0 1 248 130V161A5 5 0 0 1 243 166H229A5 5 0 0 1 224 161V144H140.63V161A5 5 0 0 1 135.63 166H121.63A5 5 0 0 1 116.63 161ZM151.63 106H213A11 11 0 0 1 224 117V128H140.63V117A11 11 0 0 1 151.63 106Z"/><path d="M13 172H27A5 5 0 0 1 32 177V243A5 5 0 0 1 27 248H13A5 5 0 0 1 8 243V177A5 5 0 0 1 13 172ZM93.81 172H107.81A5 5 0 0 1 112.81 177V243A5 5 0 0 1 107.81 248H93.81A5 5 0 0 1 88.81 243V177A5 5 0 0 1 93.81 172ZM93.81 232H136.19A5 5 0 0 1 141.19 237V243A5 5 0 0 1 136.19 248H93.81A5 5 0 0 1 88.81 243V237A5 5 0 0 1 93.81 232ZM152.19 172H166.19A5 5 0 0 1 171.19 177V243A5 5 0 0 1 166.19 248H152.19A5 5 0 0 1 147.19 243V177A5 5 0 0 1 152.19 172ZM152.19 172H217A5 5 0 0 1 222 177V183A5 5 0 0 1 217 188H152.19A5 5 0 0 1 147.19 183V177A5 5 0 0 1 152.19 172ZM152.19 202H209A5 5 0 0 1 214 207V213A5 5 0 0 1 209 218H152.19A5 5 0 0 1 147.19 213V207A5 5 0 0 1 152.19 202ZM152.19 232H217A5 5 0 0 1 222 237V243A5 5 0 0 1 217 248H152.19A5 5 0 0 1 147.19 243V237A5 5 0 0 1 152.19 232Z"/><path fill-rule="evenodd" d="M13 172H53.81A23 23 0 0 1 76.81 195V195A23 23 0 0 1 53.81 218H8V177A5 5 0 0 1 13 172ZM32 188H45.81A7 7 0 0 1 52.81 195V195A7 7 0 0 1 45.81 202H32V188Z"/><path fill-rule="evenodd" d="M8 202H59.81A23 23 0 0 1 82.81 225V225A23 23 0 0 1 59.81 248H13A5 5 0 0 1 8 243V202ZM32 218H51.81A7 7 0 0 1 58.81 225V225A7 7 0 0 1 51.81 232H32V218Z"/><rect x="228" y="228" width="20" height="20" rx="5" fill="#E8A020"/></svg><span>Estable Studio</span></span>
       <h2 style="margin-top:.75rem">Perfil al día. <em class="s">Nosotros lo dejamos listo.</em></h2>
       <p class="claro">Lo hace Estable Studio, del mismo dueño de ReviewsPR. ReviewsPR te manda el stand; Estable se encarga del perfil.</p>
 
@@ -131,7 +188,7 @@
     </div>
   </div>
 
-  <footer class="pie" style="margin-top:3rem"><span>ReviewsPR.com · Que Google lo sepa.</span><span>Hecho por Estable Studio</span></footer>
+  <footer class="pie" style="margin-top:3rem"><span>ReviewsPR.com · Que Google lo sepa.</span><span>Perfil al día es una colaboración de ReviewsPR y Estable Studio, del mismo dueño.</span></footer>
 </div>
 </body>
 </html>
