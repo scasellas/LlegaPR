@@ -60,7 +60,7 @@ net = contrib - refunds
 print(f'  Refunds: {a.refund*100:.0f}% of ${products:.2f} average products'
       f'{"":>37s}-${refunds:.2f}')
 print(f'  NET PER BUYER, before ads: ${net:.2f}')
-print(f'  Buyer pays for the card alone: ${a.card*(1+IVU)+SHIP:.2f}')
+print(f'  Buyer pays for the card alone: ${a.card+round(a.card*IVU+1e-9,2)+SHIP:.2f} (IVU rounded to the cent)')
 
 print(f'\n== Self-liquidating? Break-even ad cost per sale: ${net:.2f}')
 for cpa in [8, 10, 12, 15, 17, 20, 22, 25]:

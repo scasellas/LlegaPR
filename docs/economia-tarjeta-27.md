@@ -16,7 +16,7 @@ Review card $27 + shipping + IVU ─► Bumps at checkout: counter stand $29, do
 
 - **The card** is Tap Tag's Google Review Tap Card: credit-card size, chip and QR. The cheapest Tap Tag
   product with a QR, which phones without a chip, and people who don't know about tapping, need.
-- **The buyer pays $39.05** for the card alone: $27 + 11.5% IVU + $8.95 shipping. Today's stand comes
+- **The buyer pays $39.06** for the card alone: $27 + 11.5% IVU + $8.95 shipping. Today's stand comes
   to $50.21. Show the total on the page, before checkout.
 - **Both bumps ship in the same box**, so they add no shipping.
 - **The Profile fix** is done by Estable Studio, the same owner. It has its own refund rule; the 14-day
