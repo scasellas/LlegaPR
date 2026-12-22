@@ -12,7 +12,7 @@ The GHL API has no endpoint for funnels, pages or order forms; those are read-on
 |---|---|---|---|---|
 | Main | Stand ReviewsPR | `6b1c6f1039887f98c78dd2d7` | $37 (changed from $57 on 2026-12-12; the price is now named «Stand ReviewsPR», without «envío incluido»). Shipping $8.95 is charged apart, as in `docs/embudo/pago.html`; the product description in GHL still says «Envío incluido» | `6b1c6f1895ebbcdc7b24a5d9` |
 | Order bump | Segundo Stand ReviewsPR | `6b1c6f1139887f98c78dd2e3` | $29, compare-at $37 (changed 2026-12-12) | `6b1c6f191be8c39b4e9e7cd0` |
-| One-click upsell | **Perfil al día · ReviewsPR × Estable Studio** (service), created 2026-12-22 | `6b2ac0bf5624e1557ef47b12` | $79 (+ IVU, same tax as the products) | `6b2ac0e9a764e9e113462c59` |
+| One-click upsell | **Perfil Al Día · ReviewsPR × Estable Studio** (service), created 2026-12-22 | `6b2ac0bf5624e1557ef47b12` | $79 (+ IVU, same tax as the products) | `6b2ac0e9a764e9e113462c59` |
 
 The door sign (Letrero de Puerta ReviewsPR, Tap Tag Window Review Sticker, product `6b1d983d7b88d81e531a0405`, price `6b1d9846e35ff8f5912740ee`) was dropped the same day because Tap Tag only ships it with Tap Tag branding. It is still active in HighLevel: archive it once the funnel no longer uses it. No downsell and no sticker bump since 2026-12-12. The old products Paquete Mesas ($49, `6b1c6f11d551d196f36efbbb`) and Sticker ReviewsPR (1) ($19, `6b1c6f12d551d196f36efbd1`) were deleted from HighLevel on 2026-12-12, together with the two funnel B products (see «Embudo B»). HighLevel held three ReviewsPR products (the two above and the door sign) and the nine Estable Studio ones.
 
@@ -42,7 +42,7 @@ Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
    - In step 1 of the form, add the hidden custom field **ReviewsPR · Google Place ID** if your form version allows custom fields. Then, above the form, add a **Code (Custom JS/HTML)** element and paste all of `docs/embudo/ghl-buscador.html`. When the buyer picks a business, it fills that field and Business Name.
    - Near the button: «Incluye el envío de $8.95» and the guarantee line from `docs/embudo/pago.html`. Don't add a countdown or "quedan X".
    - Meta event (added 2026-12-19): paste `docs/embudo/ghl-pixel.html` in this step's Settings → Tracking code → Footer code. It sends AddPaymentInfo when «Continuar al pago» is tapped with step 1 filled. The homepage already sends InitiateCheckout when a button to this page is tapped (`sticker.js`).
-2. **Perfil al día** (one-click upsell, replaces the Letrero step 2026-12-22): product **Perfil al día · ReviewsPR × Estable Studio · $79**, copy in `docs/embudo/oto.html`. Yes or no → Gracias. No downsell. Must say who does it («Lo hace Estable Studio»; since 2026-12-22 buyers are not told it has the same owner), its own guarantee (full refund if Google won't give access) and that it shows as REVIEWSPR on the statement.
+2. **Perfil Al Día** (one-click upsell, replaces the Letrero step 2026-12-22): product **Perfil Al Día · ReviewsPR × Estable Studio · $79**, copy in `docs/embudo/oto.html`. Yes or no → Gracias. No downsell. Must say who does it («Lo hace Estable Studio»; since 2026-12-22 buyers are not told it has the same owner), its own guarantee (full refund if Google won't give access) and that it shows as REVIEWSPR on the statement.
 3. **Gracias**: on «yes», send them to Gracias with `?perfil=1` so the «revisa tu email hoy» block shows: paste the content of `docs/embudo/gracias.html`. That page reads `?placeid=&nombre=`. GHL won't add those itself, so add this code element at the top of the page:
 
 ```html
@@ -105,26 +105,26 @@ Automation → Workflows → New "ReviewsPR · Pedido".
    Pick the order-ID merge field from the trigger's list in the editor; the names above are the usual ones, so check them against the picker. `pedido` must be unique per order, because Tap Tag uses it so a repeated call doesn't place a second order.
 5. Add tag **pedido-enviado-a-taptag**.
 
-### Workflow: Perfil al día → Estable (2026-12-22, build by hand)
+### Workflow: Perfil Al Día → Estable (2026-12-22, build by hand)
 
-Automation → Workflows → New "ReviewsPR · Perfil al día". The order to Tap Tag doesn't change: `pedidos.js` ignores this product.
+Automation → Workflows → New "ReviewsPR · Perfil Al Día". The order to Tap Tag doesn't change: `pedidos.js` ignores this product.
 
-1. **Trigger:** Order Submitted / Payment Received with product **Perfil al día** (`6b2ac0bf5624e1557ef47b12`).
+1. **Trigger:** Order Submitted / Payment Received with product **Perfil Al Día** (`6b2ac0bf5624e1557ef47b12`).
 2. Add tag **perfil-al-dia**.
-3. **Internal notification** to Estable: «Perfil al día: {{contact.business_name}}», with name, email, phone and `https://www.google.com/maps/place/?q=place_id:{{contact.reviewspr__google_place_id}}`.
-4. **Emails.** All five are below, under «Perfil al día: the emails». Sender name **Estable Studio**, reply-to **support@estable.studio**, so replies (photos, «Llámenme», «Devuélvanme») reach Estable. Every email links the guide, **reviewspr.com/perfil** (`public/perfil.html`).
+3. **Internal notification** to Estable: «Perfil Al Día: {{contact.business_name}}», with name, email, phone and `https://www.google.com/maps/place/?q=place_id:{{contact.reviewspr__google_place_id}}`.
+4. **Emails.** All five are below, under «Perfil Al Día: the emails». Sender name **Estable Studio**, reply-to **support@estable.studio**, so replies (photos, «Llámenme», «Devuélvanme») reach Estable. Every email links the guide, **reviewspr.com/perfil** (`public/perfil.html`).
    - Same hour: **Email 1**.
    - Wait 3 days → if no tag **perfil-acceso**: **Email 2**.
-   - Wait 4 more days → if still no tag: **Email 3**, and an internal notification «Perfil al día: 7 días sin acceso, {{contact.business_name}}».
+   - Wait 4 more days → if still no tag: **Email 3**, and an internal notification «Perfil Al Día: 7 días sin acceso, {{contact.business_name}}».
    - Goal event: tag **perfil-acceso** added → leave the reminders.
-5. **Second workflow, «ReviewsPR · Perfil al día: acceso».** Trigger: tag **perfil-acceso** added (Estable adds it by hand after accepting Google's invitation) → **Email 4**.
+5. **Second workflow, «ReviewsPR · Perfil Al Día: acceso».** Trigger: tag **perfil-acceso** added (Estable adds it by hand after accepting Google's invitation) → **Email 4**.
 6. **Email 5** goes out by hand from Estable when the work is done, because it carries the list of changes. Then tag **perfil-listo**.
 
 Before publishing: make sure **support@estable.studio** is a Google account (any address can be one) and can accept Business Profile invitations. If Estable would rather use another address, change it in the emails and in `public/perfil.html` (it appears 3 times there).
 
-#### Perfil al día: the emails
+#### Perfil Al Día: the emails
 
-Created in HighLevel as HTML templates on 2026-12-22 (Marketing → Emails → Templates). Sender name «Estable Studio», from `hola@reviewspr.com` (the verified domain). Templates can't hold a reply-to, so set **reply-to support@estable.studio** in each workflow's Send Email step.
+Created in HighLevel as HTML templates on 2026-12-22 (renamed «Perfil Al Día · N» the same day) (Marketing → Emails → Templates). Sender name «Estable Studio», from `hola@reviewspr.com` (the verified domain). Templates can't hold a reply-to, so set **reply-to support@estable.studio** in each workflow's Send Email step.
 
 | Email | Template ID |
 |---|---|
@@ -134,10 +134,10 @@ Created in HighLevel as HTML templates on 2026-12-22 (Marketing → Emails → T
 | 4 · Ya tenemos acceso | `6b2ac750798285a9769fa25a` |
 | 5 · Listo (llenar a mano) | `6b2ac752c7e50c2f79c5e491`: the box of changes says «[LLENAR ANTES DE ENVIAR]»; duplicate it per client, never send it as is |
 
-**Email 1 · same hour.** Subject «Perfil al día: lo único que te toca». Preview «2 minutos y empezamos.»
+**Email 1 · same hour.** Subject «Perfil Al Día: lo único que te toca». Preview «2 minutos y empezamos.»
 > Hola {{contact.first_name}}:
 >
-> Gracias por pedir Perfil al día para {{contact.business_name}}. Somos Estable Studio y lo hacemos junto a ReviewsPR. En tu estado de cuenta sale como REVIEWSPR.
+> Gracias por pedir Perfil Al Día para {{contact.business_name}}. Somos Estable Studio y lo hacemos junto a ReviewsPR. En tu estado de cuenta sale como REVIEWSPR.
 >
 > Lo único que te toca es darnos acceso a tu perfil de Google. Son 2 minutos:
 >
@@ -245,7 +245,7 @@ Left to do by hand before publishing:
 
 ## Bridge to Estable Studio (decided 2026-12-21, not built)
 
-ReviewsPR and Estable Studio stay separate brands with separate funnels. Two links between them (2026-12-22): the one-click **Perfil al día** offer after paying (above), and, for buyers who opt in at checkout, a single P.D. about Estable's Launch (a website, with the $79 of Perfil al día credited) in the Delivery + 15 email. Nothing else from Estable reaches ReviewsPR buyers, and Estable's funnel doesn't sell stands. Changing the order form in HighLevel waits for the owner's yes.
+ReviewsPR and Estable Studio stay separate brands with separate funnels. Two links between them (2026-12-22): the one-click **Perfil Al Día** offer after paying (above), and, for buyers who opt in at checkout, a single P.D. about Estable's Launch (a website, with the $79 of Perfil Al Día credited) in the Delivery + 15 email. Nothing else from Estable reaches ReviewsPR buyers, and Estable's funnel doesn't sell stands. Changing the order form in HighLevel waits for the owner's yes.
 
 **Order form, under the details:**
 
@@ -280,7 +280,7 @@ Per order before ads: sticker alone $27 − $11.87 − $8.95 shipping − $1.08 
 
 1. **Landing:** `reviewspr.com` (`sticker.js`; the `/sticker` address was removed on 2026-12-12 and forwards to the home page). Shows the price. Put the order page URL in `PEDIDO_STICKER` before publishing; until then the button is marked demo.
 2. **Order page:** 2-step order form, product **Sticker de Reseñas** ($27), order bump **Stand de Counter (añadido)** ($37) with the text «Añade el stand de counter: se para solo, trae QR y llega en el mismo paquete». Same business-search snippet (`docs/embudo/ghl-buscador.html`) and hidden Place ID field as funnel A.
-3. **Perfil al día / Gracias:** the same pages as funnel A, copied into this funnel.
+3. **Perfil Al Día / Gracias:** the same pages as funnel A, copied into this funnel.
 
 ### Workflow «ReviewsPR · Pedido B»
 

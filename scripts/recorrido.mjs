@@ -98,7 +98,7 @@ async function enTrozos(p, nombre, alto = 2400) {
   datos.total = await p.locator('#total').textContent();
   await p.context().close();
 }
-// 4. La oferta después del pago (Perfil al día)
+// 4. La oferta después del pago (Perfil Al Día)
 {
   const p = await pagina(390, 844);
   await cargar(p, E + 'oto.html');
