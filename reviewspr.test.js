@@ -114,7 +114,7 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   // La portada es la página de venta del stand y se puede indexar.
   assert.match(portada, /Quiero el stand/);
   // Precios en la portada: el stand ($37) y el envío ($8.95), los dos desde la primera pantalla;
-  // el segundo stand y el letrero salen solo en el pago.
+  // el segundo stand sale solo en el pago.
   const precios = portada.match(/\$\d+(?:\.\d+)?/g);
   assert.ok(precios.length >= 1 && precios.every((p) => p === '$37' || p === '$8.95'), precios.join(' '));
   const hero = portada.slice(portada.indexOf('id="hero-h"'), portada.indexOf('id="problema"'));
@@ -195,7 +195,7 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   const sticker = await visitar(DB, '/');
   assert.equal(sticker.status, 200);
   const textoSticker = await sticker.text();
-  // La portada (sticker.js): el precio del stand y el envío, sin el segundo stand ni el letrero.
+  // La portada (sticker.js): el precio del stand y el envío, sin el segundo stand.
   assert.ok(textoSticker.match(/\$\d+(?:\.\d+)?/g).every((p) => p === '$37' || p === '$8.95'));
   assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
   // Pedidos en vivo (2026-12-15): sin formulario, todos los botones van directo a la página de pago.
@@ -331,19 +331,6 @@ test('embudo B: el sticker solo no lleva stand; con el stand añadido lleva uno'
   assert.deepEqual(items({ stands: '1', stickers: 4 }), [['TT-STAND-SM-WHT', 1], ['TT-STICKY-TAG', 4]]);
   assert.deepEqual(armarPedido({ ...B, stands: 0, stickers: 0 }, SKUS).problemas, ['pedido vacío: ni stands ni stickers']);
   assert.equal(armarPedido({ ...B, stands: 5, stickers: 1 }, SKUS).problemas[0], 'stands: número entero de 0 a 2');
-});
-
-test('el letrero de la puerta (la oferta después del pago) va en la misma caja', () => {
-  const skus = { ...SKUS, skuLetrero: 'TT-WINDOW' };
-  const items = (v) => armarPedido({ ...COMPRA, stickers: 0, letrero: v }, skus).pedido.items.map((i) => [i.sku, i.quantity]);
-  assert.deepEqual(items('sí'), [['TT-STAND-SM-WHT', 2], ['TT-WINDOW', 1]]);
-  assert.deepEqual(items(1), [['TT-STAND-SM-WHT', 2], ['TT-WINDOW', 1]]);
-  assert.deepEqual(items('no'), [['TT-STAND-SM-WHT', 2]]);
-  assert.deepEqual(items(undefined), [['TT-STAND-SM-WHT', 2]]);
-  assert.deepEqual(armarPedido({ ...COMPRA, stickers: 0, letrero: 'sí' }, SKUS).problemas, ['SKU_LETRERO: falta el SKU del letrero de la puerta']);
-  // Un campo vacío de HighLevel puede llegar como texto raro: es que no compró el letrero.
-  for (const raro of ['null', 'undefined', '[]', 'tal vez', '{{contact.reviewspr__letrero}}']) assert.deepEqual(items(raro), [['TT-STAND-SM-WHT', 2]], raro);
-  assert.equal(armarPedido({ ...COMPRA, letrero: 5 }, skus).problemas[0], 'letrero: número entero de 0 a 2 (llegó «5»)');
 });
 
 test('rechaza un pedido incompleto sin llamar a Tap Tag', () => {

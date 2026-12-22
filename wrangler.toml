@@ -27,7 +27,6 @@ TAPTAG_PRUEBA = "0"   # "0" = pedidos reales (desde 2026-12-15). "1" = pedidos d
 # Diseño estándar de Tap Tag (sin arte nuestro). Copia los SKUs de `node scripts/taptag.js catalogo`.
 SKU_STAND = "TT-STAND-SM-WHT"     # Standup Sign pequeño, blanco
 SKU_STICKER = "TT-STICKY-WHT"     # Review Sticky Tag
-SKU_LETRERO = "TT-WINDOW-STICKER" # Window Review Sticker (el letrero de la puerta)
 
 # Antes de `wrangler dev` y `wrangler deploy` se construye dist/ (scripts/construir.mjs): una copia de
 # public/ más el blog (/blog/), /sitemap.xml y lo de redes (/social/), hechos con content/.

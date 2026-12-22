@@ -3,13 +3,12 @@
 # Unit economics of the $37 stand funnel. Costs from docs/embudo-taptag.md; take rates are assumptions.
 IVU=0.115; FEE_P=0.029; FEE_F=0.30
 STAND, STICKER, SHIP = 20.97, 11.87, 8.95
-SIGN = 20.97   # Window Review Sticker, partner price 1-9
 REFUND=0.07   # share of buyers who use the guarantee (assumption, same as earlier model)
 
 def fee(amount_products, ship=0.0, fixed=True):
     return FEE_P*(amount_products*(1+IVU)+ship) + (FEE_F if fixed else 0)
 
-def per_buyer(front=37, b2_price=29, b2_take=0.14, sign_price=29, sign_take=0.15, refund=REFUND, verbose=False):
+def per_buyer(front=37, b2_price=29, b2_take=0.14, refund=REFUND, verbose=False):
     rows=[]
     # front order: stand + shipping, one charge
     f=fee(front, SHIP)
@@ -17,9 +16,7 @@ def per_buyer(front=37, b2_price=29, b2_take=0.14, sign_price=29, sign_take=0.15
     # the only bump: second stand, same charge, same box
     f2=fee(b2_price,fixed=False); m2=b2_price-STAND-f2
     rows.append((f'Bump: 2nd stand ${b2_price}',b2_take,b2_price,STAND,round(f2,2),m2))
-    # the only one-click offer after paying: door sign (Tap Tag Window Review Sticker), new charge, same box
-    fs=fee(sign_price); ms=sign_price-SIGN-fs
-    rows.append((f'OTO: door sign ${sign_price}',sign_take,sign_price,SIGN,round(fs,2),ms))
+    # no one-click offer after paying (the door sign was dropped 2026-12-22)
     contrib=sum(t*m for _,t,_,_,_,m in rows)
     products=sum(t*p for _,t,p,_,_,_ in rows)
     refunds=refund*products   # products refunded; Tap Tag cost and Stripe fees are lost

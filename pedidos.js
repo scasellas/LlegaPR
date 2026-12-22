@@ -18,7 +18,7 @@ import { asignarEnlace, enlaceDelStand, urlCuenta } from './cuenta.js';
 //   CUENTA_SECRETO        firma los enlaces de la cuenta del cliente (ver cuenta.js)
 // Variables (wrangler.toml → [vars]):
 //   TAPTAG_PRUEBA         "1" = pedidos de prueba (se revisan, no se cobran ni se envían)
-//   SKU_STAND, SKU_STICKER, SKU_LETRERO   SKUs de Tap Tag con su diseño estándar de Google (sin arte nuestro).
+//   SKU_STAND, SKU_STICKER   SKUs de Tap Tag con su diseño estándar de Google (sin arte nuestro).
 //                              Sácalos de `node scripts/taptag.js catalogo`.
 
 export const TAPTAG_API = 'https://fkvjikytizswjgkyqmdm.supabase.co/functions/v1/partner-orders';
@@ -26,12 +26,10 @@ export const TAPTAG_API = 'https://fkvjikytizswjgkyqmdm.supabase.co/functions/v1
 // Productos listos de Tap Tag, con su diseño estándar de Google: no llevan arte nuestro.
 //   stand:   Standup Sign pequeño, blanco, 4 × 2.75 in ($20.97 de 1 a 9)
 //   sticker: Review Sticky Tag ($11.87 de 1 a 9, $8.48 de 10 en adelante)
-//   letrero: Window Review Sticker, el letrero de la puerta ($20.97 de 1 a 9)
 // El SKU exacto de cada uno sale del catálogo (scripts/taptag.js) y va en wrangler.toml.
 
 const MAX_STICKERS = 10;
 const MAX_STANDS = 2;
-const MAX_LETREROS = 2;
 
 // Enlace directo para dejar reseña en Google. Va igual en cada producto: a todos por igual.
 export function enlaceResena(placeId) {
@@ -41,13 +39,13 @@ export function enlaceResena(placeId) {
 // Convierte el aviso de HighLevel en el pedido de Tap Tag. Devuelve { pedido } o { problemas }.
 // Lo que manda HighLevel (cuerpo personalizado del webhook del flujo):
 //   pedido, nombre, apellido, negocio, place_id, direccion1, direccion2, ciudad, zip,
-//   telefono, stickers (0 a 10), letrero (0 a 2, el de la puerta: la oferta después del pago)
+//   telefono, stickers (0 a 10)
 //   y los stands de una de dos formas:
 //     embudo A (stand $57): segundo_stand (true/false o «si»/«sí») → 1 o 2 stands
 //     embudo B (sticker $27): stands (0 o 1, el stand añadido); stickers ya incluye el del frente
 // enlace: lo que se programa en el chip y el QR. Con el embudo es reviewspr.com/<negocio>/resena
 // (cuenta los usos y se puede cambiar); sin él, el enlace de Google directo.
-export function armarPedido(d, { skuStand, skuSticker, skuLetrero, prueba = false, enlace } = {}) {
+export function armarPedido(d, { skuStand, skuSticker, prueba = false, enlace } = {}) {
   const problemas = [];
   const txt = (v) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
 
@@ -76,17 +74,10 @@ export function armarPedido(d, { skuStand, skuSticker, skuLetrero, prueba = fals
     const segundo = d?.segundo_stand === true || ['true', 'si', 'sí', 'yes', '1'].includes(String(d?.segundo_stand ?? '').trim().toLowerCase());
     stands = segundo ? 2 : 1;
   }
-  const sv = d?.letrero, letreroTxt = String(sv ?? '').trim().toLowerCase();
-  // Igual que «segundo_stand»: solo cuenta si dice que sí o trae un número. Un campo vacío de
-  // HighLevel puede llegar como texto raro ("null", "[]"...): eso es que no compró el letrero
-  // (el workflow «extras» siempre escribe "si" cuando lo compra).
-  const letreros = sv === true || ['si', 'sí', 'yes', 'true'].includes(letreroTxt) ? 1 : /^-?\d+(\.\d+)?$/.test(letreroTxt) ? Number(letreroTxt) : 0;
-  if (!Number.isInteger(letreros) || letreros < 0 || letreros > MAX_LETREROS) problemas.push(`letrero: número entero de 0 a 2 (llegó «${String(sv ?? '')}»)`);
-  if (stands === 0 && stickers === 0 && !letreros) problemas.push('pedido vacío: ni stands ni stickers');
+  if (stands === 0 && stickers === 0) problemas.push('pedido vacío: ni stands ni stickers');
 
   if (stands > 0 && !skuStand) problemas.push('SKU_STAND: falta el SKU del stand');
   if (stickers > 0 && !skuSticker) problemas.push('SKU_STICKER: falta el SKU del sticker');
-  if (letreros > 0 && !skuLetrero) problemas.push('SKU_LETRERO: falta el SKU del letrero de la puerta');
   if (problemas.length) return { problemas };
 
   const review_link = enlace || enlaceResena(placeId);
@@ -96,7 +87,6 @@ export function armarPedido(d, { skuStand, skuSticker, skuLetrero, prueba = fals
   const items = [];
   if (stands > 0) items.push({ sku: skuStand, quantity: stands, business, review_link });
   if (stickers > 0) items.push({ sku: skuSticker, quantity: stickers, business, review_link });
-  if (letreros > 0) items.push({ sku: skuLetrero, quantity: letreros, business, review_link });
 
   const pedido = {
     order_id: orderId,
@@ -129,7 +119,7 @@ export async function recibirPedido(request, env, ctx) {
   let datos;
   try { datos = await request.json(); } catch { return json({ ok: false, error: 'El cuerpo no es JSON.' }, 400); }
 
-  const opciones = { skuStand: env.SKU_STAND, skuSticker: env.SKU_STICKER, skuLetrero: env.SKU_LETRERO, prueba: env.TAPTAG_PRUEBA === '1' };
+  const opciones = { skuStand: env.SKU_STAND, skuSticker: env.SKU_STICKER, prueba: env.TAPTAG_PRUEBA === '1' };
   const revisado = armarPedido(datos, opciones);
   if (revisado.problemas) return json({ ok: false, error: 'Pedido incompleto.', problemas: revisado.problemas }, 400);
 

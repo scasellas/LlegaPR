@@ -1,6 +1,6 @@
 // ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37, más el envío
-// ($8.95, a costo), que se cobra en el pago. Al pagar se puede añadir un segundo stand ($29 en vez de $37);
-// después del pago, una oferta de un clic: el letrero de puerta ($29). Las cuentas: docs/economia-stand-37.md.
+// ($8.95, a costo), que se cobra en el pago. Al pagar se puede añadir un segundo stand ($29 en vez de $37).
+// No hay oferta después del pago. Las cuentas: docs/economia-stand-37.md.
 // La portada es una página de venta (gancho, problema, cómo funciona, la oferta, la garantía, para quién,
 // preguntas, cierre con P.D.). Precios en la portada: el stand ($37) y el envío ($8.95), los dos a la vista
 // desde la primera pantalla (2026-12-19: el 93 % de las visitas de los anuncios se iba sin tocar el botón,

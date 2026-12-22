@@ -98,21 +98,14 @@ async function enTrozos(p, nombre, alto = 2400) {
   datos.total = await p.locator('#total').textContent();
   await p.context().close();
 }
-// 4. La oferta después del pago (letrero de puerta)
-{
-  const p = await pagina(390, 844);
-  await cargar(p, E + 'oto.html');
-  await enTrozos(p, 'oto');
-  await p.context().close();
-}
-// 5. Gracias
+// 4. Gracias
 {
   const p = await pagina(390, 844);
   await cargar(p, E + 'gracias.html');
   await enTrozos(p, 'gracias');
   await p.context().close();
 }
-// 6. Correos, uno por uno
+// 5. Correos, uno por uno
 {
   const p = await pagina(900, 900);
   await cargar(p, E + 'correos.html');
@@ -130,7 +123,7 @@ async function enTrozos(p, nombre, alto = 2400) {
   }
   await p.context().close();
 }
-// 7. La cuenta del dueño (miembros): usos del stand. Números de muestra, marcados como ejemplo.
+// 6. La cuenta del dueño (miembros): usos del stand. Números de muestra, marcados como ejemplo.
 {
   const { paginaCuenta } = await import(path.join(RAIZ, 'cuenta.js'));
   const destino = 'https://search.google.com/local/writereview?placeid=EJEMPLO';
