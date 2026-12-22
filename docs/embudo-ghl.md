@@ -124,6 +124,16 @@ Before publishing: make sure **support@estable.studio** is a Google account (any
 
 #### Perfil al día: the emails
 
+Created in HighLevel as HTML templates on 2026-12-22 (Marketing → Emails → Templates). Sender name «Estable Studio», from `hola@reviewspr.com` (the verified domain). Templates can't hold a reply-to, so set **reply-to support@estable.studio** in each workflow's Send Email step.
+
+| Email | Template ID |
+|---|---|
+| 1 · Acceso (al pagar) | `6b2ac70f74ad9c7d7c375011` |
+| 2 · Recordatorio (día 3) | `6b2ac74e74ad9c7d7c375984` |
+| 3 · Último aviso (día 7) | `6b2ac74f761e704496950b44` |
+| 4 · Ya tenemos acceso | `6b2ac750798285a9769fa25a` |
+| 5 · Listo (llenar a mano) | `6b2ac752c7e50c2f79c5e491`: the box of changes says «[LLENAR ANTES DE ENVIAR]»; duplicate it per client, never send it as is |
+
 **Email 1 · same hour.** Subject «Perfil al día: lo único que te toca». Preview «2 minutos y empezamos.»
 > Hola {{contact.first_name}}:
 >
