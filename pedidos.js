@@ -7,7 +7,7 @@
 //    la etapa y el rastreo, y cuando sale ("shipped") se lo pasamos a HighLevel, que
 //    manda el correo "Tu stand ya salió". Tap Tag nunca le escribe al comprador.
 //
-import { crearRastreo } from './entregas.js';
+import { crearRastreo, telefonoDelPedido } from './entregas.js';
 import { asignarEnlace, enlaceDelStand, urlCuenta } from './cuenta.js';
 
 // Secretos (npx wrangler secret put, nunca en el código):
@@ -183,6 +183,13 @@ export async function recibirPedido(request, env, ctx) {
     slug,
   ).run();
 
+  // Aparte y sin tumbar el pedido: si la base no tiene la columna todavía, el pedido sale igual.
+  const telefono = String(datos.telefono ?? '').trim();
+  if (telefono) {
+    await env.DB.prepare('UPDATE pedidos SET telefono = ? WHERE order_id = ?').bind(telefono, pedido.order_id).run()
+      .catch((e) => console.error('No se guardó el teléfono de', pedido.order_id, e));
+  }
+
   if (!cuerpo.ok) {
     // 402 = falta depósito, 400/422 = datos. Nada se creó; se corrige y se reenvía.
     console.error('Tap Tag rechazó el pedido', pedido.order_id, res.status, cuerpo);
@@ -242,13 +249,14 @@ export async function recibirAvisoTapTag(request, env, ctx) {
   if (aviso.type === 'order.shipped' && !aviso.test && env.HIGHLEVEL_ENVIO_URL) {
     const fila = await env.DB.prepare('SELECT email, negocio, slug FROM pedidos WHERE order_id = ?').bind(o.order_id).first();
     const cuenta = fila?.slug && env.CUENTA_SECRETO ? await urlCuenta(env.CUENTA_SECRETO, fila.slug) : null;
+    const telefono = await telefonoDelPedido(env.DB, o.order_id);
     ctx.waitUntil(fetch(env.HIGHLEVEL_ENVIO_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         pedido: o.order_id, email: fila?.email ?? null, negocio: fila?.negocio ?? null,
         rastreo_empresa: t.company ?? null, rastreo_numero: t.number ?? null, rastreo_url: t.url ?? null, enviado: o.shipped_at ?? null,
-        cuenta,
+        cuenta, telefono,
       }),
     }).catch((e) => console.error('HighLevel no recibió el envío:', e)));
   }

@@ -66,12 +66,14 @@ CREATE TABLE IF NOT EXISTS pedidos (
   estado_envio    TEXT,                      -- último estado de USPS según EasyPost: in_transit, delivered, return_to_sender, ...
   entregado       TEXT,                      -- fecha ISO en que USPS lo marcó entregado; aquí empieza la garantía
   slug            TEXT,                      -- su enlace: reviewspr.com/<slug>/resena (ver cuenta.js)
+  telefono        TEXT,                      -- para que HighLevel encuentre el contacto si cambió de email
   creado          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
   actualizado     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
 
 -- Entregas de webhook ya procesadas (X-TapTag-Delivery), para ignorar repeticiones.
 -- Base que ya existía antes de las cuentas: npx wrangler d1 execute reviewspr --remote --command "ALTER TABLE pedidos ADD COLUMN slug TEXT"
+-- Y antes del teléfono: npx wrangler d1 execute reviewspr --remote --command "ALTER TABLE pedidos ADD COLUMN telefono TEXT"
 CREATE INDEX IF NOT EXISTS pedidos_slug ON pedidos (slug);
 
 CREATE TABLE IF NOT EXISTS avisos_taptag (

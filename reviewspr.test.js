@@ -411,6 +411,7 @@ test('/api/pedidos envía a Tap Tag y guarda el pedido; /api/taptag guarda el ra
     assert.equal(hl.length, 1);
     assert.equal(JSON.parse(hl[0].init.body).email, 'ana@example.com');
     assert.equal(JSON.parse(hl[0].init.body).cuenta, respuesta.cuenta);
+    assert.equal(JSON.parse(hl[0].init.body).telefono, COMPRA.telefono);
 
     // La misma entrega repetida no manda otro correo.
     assert.deepEqual(await (await worker.fetch(aviso(), env, ctx)).json(), { ok: true, repetido: true });
@@ -456,12 +457,12 @@ test('la fecha de entrega es la del escaneo "delivered"', () => {
 
 test('al llegar: guarda la fecha, empieza el conteo de la garantía y avisa a HighLevel una sola vez', async () => {
   const { db, DB } = nuevaBase();
-  pedidoEnviado(db);
+  pedidoEnviado(db, { slug: 'cafe-la-plaza', telefono: '+17875550100' });
   const avisos = [];
   const fetchReal = globalThis.fetch;
   globalThis.fetch = async (url, init) => { avisos.push({ url: String(url), body: JSON.parse(init.body) }); return new Response('ok'); };
   try {
-    const env = { DB, HIGHLEVEL_ENTREGA_URL: 'https://hl.example/entrega' };
+    const env = { DB, HIGHLEVEL_ENTREGA_URL: 'https://hl.example/entrega', CUENTA_SECRETO: 'cuenta-x' };
     assert.equal(await aplicarEstado(env, '1042', { status: 'in_transit' }), false);
     assert.equal(db.prepare('SELECT estado_envio FROM pedidos').get().estado_envio, 'in_transit');
     assert.equal(await aplicarEstado(env, '1042', ENTREGADO), true);
@@ -469,7 +470,46 @@ test('al llegar: guarda la fecha, empieza el conteo de la garantía y avisa a Hi
     assert.equal(db.prepare('SELECT entregado FROM pedidos').get().entregado, '2026-12-19T17:42:00Z');
     assert.deepEqual({ ...db.prepare('SELECT * FROM places').get() }, { business: 'pedido-1042', place_id: 'ChIJabc123XYZ_-', desde: '2026-12-19T17:42:00Z' });
     assert.equal(avisos.length, 1);
-    assert.deepEqual(avisos[0].body, { pedido: '1042', email: 'ana@example.com', negocio: 'Café La Plaza', entregado: '2026-12-19T17:42:00Z' });
+    assert.deepEqual(avisos[0].body, { pedido: '1042', email: 'ana@example.com', negocio: 'Café La Plaza', entregado: '2026-12-19T17:42:00Z',
+      cuenta: await urlCuenta('cuenta-x', 'cafe-la-plaza'), telefono: '+17875550100' });
+  } finally { globalThis.fetch = fetchReal; }
+});
+
+test('dos pedidos del mismo cliente: cada aviso de entrega lleva la cuenta de su propio negocio', async () => {
+  const { db, DB } = nuevaBase();
+  pedidoEnviado(db, { order_id: 'A', email: 'viejo@example.com', negocio: 'Barra Uno', slug: 'barra-uno', tracker_id: 'trk_a' });
+  pedidoEnviado(db, { order_id: 'B', email: 'nuevo@example.com', negocio: 'Barra Dos', slug: 'barra-dos', tracker_id: 'trk_b' });
+  const avisos = [];
+  const fetchReal = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { avisos.push(JSON.parse(init.body)); return new Response('ok'); };
+  try {
+    const env = { DB, HIGHLEVEL_ENTREGA_URL: 'https://hl.example/entrega', CUENTA_SECRETO: 'cuenta-x' };
+    await aplicarEstado(env, 'A', ENTREGADO);
+    await aplicarEstado(env, 'B', ENTREGADO);
+    assert.deepEqual(avisos.map((a) => [a.pedido, a.email, a.cuenta]), [
+      ['A', 'viejo@example.com', await urlCuenta('cuenta-x', 'barra-uno')],
+      ['B', 'nuevo@example.com', await urlCuenta('cuenta-x', 'barra-dos')],
+    ]);
+  } finally { globalThis.fetch = fetchReal; }
+});
+
+test('sin la columna «telefono», el pedido y la entrega salen igual', async () => {
+  const { db, DB } = nuevaBase();
+  db.exec('ALTER TABLE pedidos DROP COLUMN telefono');
+  const llamadas = [];
+  const fetchReal = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    llamadas.push({ url: String(url), body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ ok: true, stage: 'in_production' }), { status: 201 });
+  };
+  try {
+    const env = { DB, TAPTAG_KEY: 'k', PEDIDOS_SECRETO: 'clave-hl', CUENTA_SECRETO: 'cuenta-x', HIGHLEVEL_ENTREGA_URL: 'https://hl.example/entrega', SKU_STAND: SKUS.skuStand, SKU_STICKER: SKUS.skuSticker };
+    const res = await worker.fetch(new Request('https://reviewspr.com/api/pedidos', { method: 'POST', headers: { 'X-ReviewsPR-Clave': 'clave-hl' }, body: JSON.stringify(COMPRA) }), env, { waitUntil() {} });
+    assert.equal(res.status, 200);
+    assert.equal(await aplicarEstado(env, '1042', ENTREGADO), true);
+    const aviso = llamadas.find((l) => l.url === 'https://hl.example/entrega').body;
+    assert.equal(aviso.telefono, null);
+    assert.match(aviso.cuenta, /cafe-la-plaza/);
   } finally { globalThis.fetch = fetchReal; }
 });
 

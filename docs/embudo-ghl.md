@@ -114,11 +114,23 @@ Each order's stand is programmed with `reviewspr.com/<negocio>/resena`, which fo
 ```
 npx wrangler secret put CUENTA_SECRETO
 npx wrangler d1 execute reviewspr --remote --command "ALTER TABLE pedidos ADD COLUMN slug TEXT"
+npx wrangler d1 execute reviewspr --remote --command "ALTER TABLE pedidos ADD COLUMN telefono TEXT"
 ```
 
-`CUENTA_SECRETO` is any long random text. Without it the Worker refuses orders (503), so no stand ships without an account. Changing it later breaks every account link already sent; the stands keep working. The `ALTER TABLE` is only for a database created before this change.
+`CUENTA_SECRETO` is any long random text. Without it the Worker refuses orders (503), so no stand ships without an account. Changing it later breaks every account link already sent; the stands keep working. The `ALTER TABLE` lines are only for a database created before each column. Orders and notices work without `telefono`; they just go out without the phone.
 
 The shipping and delivery notices come back on their own: the Worker posts to `HIGHLEVEL_ENVIO_URL` on shipping and to `HIGHLEVEL_ENTREGA_URL` on delivery. Create two "Inbound Webhook" workflows, put their URLs in those secrets, and have the delivery one add the **entregado** tag that starts the post-delivery emails.
+
+### Repeat customers: one card per order (2026-12-22)
+
+A customer can order more than once, for another business and with another email. HighLevel keeps one contact (matched by phone or email) and that contact only holds the latest order's data, so everything that moves a card goes by **order number**, never by "the contact's latest card":
+
+- **Pedido** creates a new card for every order. The account blocks duplicate opportunities, so the step has "allow duplicate" turned on; the account setting stays off because Estable's pipelines share the account. The card's **source** is `ReviewsPR · Pedido <order id>`. (A custom opportunity field can't be used: workflow steps reject it.)
+- **Enlace listo, Envío and Entrega** find the contact by email or phone, save the notice's `pedido` in the contact field **ReviewsPR · Pedido del último aviso** (`contact.reviewspr__pedido_del_ltimo_aviso`, id `O3M6X0K4pfv0hS7EaIlz`), and remove their tag before adding it. Without the removal, a second order's tag isn't new and nothing moves.
+- **Pipeline** (`c699aaa5-ab11-42c2-90d1-dcfa3d9b0e99`), started by those tags, finds the card whose source has that order number and moves it.
+- **Entrega** saves the order's own `cuenta` again before each of its three emails, because another order may have replaced it during the waits. If the notice has no `cuenta`, it keeps the saved one.
+
+The shipping and delivery notices carry `pedido`, `email`, `negocio`, `cuenta` and `telefono`. A card made by hand needs the same source text, or the notices won't move it.
 
 ### Drafts created by API (2026-12-12)
 
@@ -127,10 +139,10 @@ Made through HighLevel's own MCP server (`leadconnector`), all in **draft**, in 
 | Workflow | ID | What it does |
 |---|---|---|
 | ReviewsPR · Pedido | `713c1938-7cf9-4d2b-b6ef-a29aac5a29f7` | Order with Stand ReviewsPR → wait 15 min → if Place ID → POST `/api/pedidos` → wait 5 min → if the contact has no **pedido-enviado-a-taptag** tag: internal notification "Pedido NO salió a Tap Tag" + tag **pedido-no-salio**. No Place ID → internal notification. (Since 2026-12-16 the tag and the reset of Segundo stand / Letrero happen in Enlace listo, which only runs when the Worker confirms the order. Before that, a failed webhook still got tagged as sent.) |
-| ReviewsPR · Enlace listo | `9de1e44f-fce5-4824-a46f-e9799c21976f` | Inbound webhook from the Worker after Tap Tag accepts an order → find contact → save enlace and cuenta → tag **pedido-enviado-a-taptag** → Segundo stand and Letrero back to `no` → email "Tu enlace está listo". |
+| ReviewsPR · Enlace listo | `9de1e44f-fce5-4824-a46f-e9799c21976f` | Inbound webhook from the Worker after Tap Tag accepts an order → find contact → save pedido, enlace and cuenta → tag **pedido-enviado-a-taptag** → Segundo stand and Letrero back to `no` → email "Tu enlace está listo". |
 | ReviewsPR · Pedido: extras | `1de51d16-877d-4173-ba00-4411d7af049d` | Order with Segundo Stand → field `si`; order with Letrero de Puerta → field `si`. Runs during the 15-minute wait. |
-| ReviewsPR · Envío | `0c005f1a-3ba8-4016-be46-dae651189e6f` | Inbound webhook → find contact by email → save `cuenta` and `rastreo_url` → "Portal: crear el Stand del cliente" (added later the same day by the Client Apps work, workflow version 2) → tag `enviado` → email "Tu stand salió". |
-| ReviewsPR · Entrega | `5e9b1055-4872-4f3c-aead-9b170f748770` | Inbound webhook → find contact by email → tag `entregado` → "Llegó tu stand" → 3 days → "Entrega + 3" → 4 days → "Entrega + 7". |
+| ReviewsPR · Envío | `0c005f1a-3ba8-4016-be46-dae651189e6f` | Inbound webhook → find contact by email or phone → save `pedido`, `cuenta` and `rastreo_url` → "Portal: crear el Stand del cliente" (added later the same day by the Client Apps work, workflow version 2) → tag `enviado` → email "Tu stand salió". |
+| ReviewsPR · Entrega | `5e9b1055-4872-4f3c-aead-9b170f748770` | Inbound webhook → find contact by email or phone → save `pedido` → tag `entregado` → save `cuenta` (again before each email) → "Llegó tu stand" → 3 days → "Entrega + 3" → 4 days → "Entrega + 7". |
 
 Email templates (HTML): Tu stand salió `6b1dfc99893918d8329f8484`, Llegó tu stand `6b1dfc9a3c50bae04fb81b08`, Entrega + 3 `6b1dfc9b46d98dfa5a3cf109`, Entrega + 7 `6b1dfc9c91c1d9b06d27456b`. New contact field **ReviewsPR · Rastreo** (`contact.reviewspr__rastreo`, id `562ITmY9U2CwsFnFNqPi`).
 

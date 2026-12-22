@@ -17,8 +17,13 @@
 //   conteo de reseñas (base el día que llegó, chequeo a los 15 días) y HighLevel recibe
 //   el aviso para mandar "Llegó tu stand" y seguir con +3, +7 y +15.
 //
+// El aviso lleva la cuenta de ESTE pedido y el teléfono: un cliente puede tener varios pedidos,
+// con otro negocio y otro email, y el contacto de HighLevel solo guarda los datos del último.
+//
 // Secretos: EASYPOST_KEY (clave de API), EASYPOST_FIRMA (webhook_secret del webhook),
 //           HIGHLEVEL_ENTREGA_URL (webhook entrante del flujo de HighLevel "llegó").
+
+import { urlCuenta } from './cuenta.js';
 
 export const EASYPOST_API = 'https://api.easypost.com/v2';
 const DIA = 24 * 60 * 60 * 1000;
@@ -48,6 +53,17 @@ export async function crearRastreo(env, orderId, numero, empresa) {
   return t;
 }
 
+// El teléfono del comprador, para que HighLevel encuentre el contacto aunque ya tenga otro email.
+// Nunca tumba un aviso: si la base todavía no tiene la columna (ver schema.sql), devuelve null.
+export async function telefonoDelPedido(DB, orderId) {
+  try {
+    return (await DB.prepare('SELECT telefono FROM pedidos WHERE order_id = ?').bind(orderId).first())?.telefono ?? null;
+  } catch (e) {
+    console.error('No se leyó el teléfono de', orderId, e);
+    return null;
+  }
+}
+
 // Fecha de entrega: el escaneo "delivered" más reciente; si no viene, la última actualización.
 export function fechaEntrega(t) {
   const d = (t.tracking_details || []).filter((x) => x.status === 'delivered' && x.datetime).map((x) => x.datetime).sort().pop();
@@ -57,7 +73,7 @@ export function fechaEntrega(t) {
 // Guarda el estado del rastreador en el pedido. Si es la primera vez que dice "delivered",
 // arranca la garantía y avisa a HighLevel. Devuelve true si acaba de marcarse entregado.
 export async function aplicarEstado(env, orderId, t) {
-  const fila = await env.DB.prepare('SELECT order_id, email, negocio, place_id, entregado, prueba FROM pedidos WHERE order_id = ?').bind(orderId).first();
+  const fila = await env.DB.prepare('SELECT order_id, email, negocio, place_id, entregado, prueba, slug FROM pedidos WHERE order_id = ?').bind(orderId).first();
   if (!fila) return false;
   await env.DB.prepare(`UPDATE pedidos SET estado_envio = ?, actualizado = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE order_id = ?`)
     .bind(t.status || null, orderId).run();
@@ -73,9 +89,11 @@ export async function aplicarEstado(env, orderId, t) {
     await env.DB.prepare('INSERT OR IGNORE INTO places (business, place_id, desde) VALUES (?, ?, ?)')
       .bind(negocioDePedido(orderId), fila.place_id, cuando).run();
     if (env.HIGHLEVEL_ENTREGA_URL) {
+      const cuenta = fila.slug && env.CUENTA_SECRETO ? await urlCuenta(env.CUENTA_SECRETO, fila.slug) : null;
+      const telefono = await telefonoDelPedido(env.DB, orderId);
       const res = await fetch(env.HIGHLEVEL_ENTREGA_URL, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pedido: orderId, email: fila.email, negocio: fila.negocio, entregado: cuando }),
+        body: JSON.stringify({ pedido: orderId, email: fila.email, negocio: fila.negocio, entregado: cuando, cuenta, telefono }),
       }).catch((e) => ({ ok: false, error: e }));
       if (!res.ok) console.error('HighLevel no recibió la entrega de', orderId, res.status ?? res.error);
     }
