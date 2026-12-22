@@ -112,25 +112,90 @@ Automation → Workflows → New "ReviewsPR · Perfil al día". The order to Tap
 1. **Trigger:** Order Submitted / Payment Received with product **Perfil al día** (`6b2ac0bf5624e1557ef47b12`).
 2. Add tag **perfil-al-dia**.
 3. **Internal notification** to Estable: «Perfil al día: {{contact.business_name}}», with name, email, phone and `https://www.google.com/maps/place/?q=place_id:{{contact.reviewspr__google_place_id}}`.
-4. **Email to the buyer, the same hour**, from Estable Studio (reply-to Estable). Subject «Perfil al día: lo único que te toca». Preview: «2 minutos y empezamos.» Body:
-   > Hola {{contact.first_name}}:
-   >
-   > Gracias por pedir Perfil al día. Lo hacemos nosotros, Estable Studio, con ReviewsPR. En tu estado de cuenta sale como REVIEWSPR.
-   >
-   > Lo único que te toca: darnos acceso a tu perfil de Google.
-   >
-   > 1. Entra a business.google.com con la cuenta de tu negocio.
-   > 2. Toca los tres puntos ⋮ → Configuración del perfil → Personas y acceso.
-   > 3. Toca Agregar, escribe [email de Estable] y escoge Administrador.
-   >
-   > Si quieres, contesta este email con las fotos que quieres que salgan primero.
-   >
-   > Desde que tengamos acceso, en 5 días laborables queda al día, y te mandamos la lista de lo que cambiamos. Después nos puedes quitar el acceso.
-   >
-   > Si Google no te deja darnos acceso, contesta este email y te devolvemos los $79.
-   >
-   > — Estable Studio
-5. **Wait 3 days** → if no tag **perfil-acceso**: one reminder email. Add the tag by hand when access arrives; tag **perfil-listo** when done.
+4. **Emails.** All five are below, under «Perfil al día: the emails». Sender name **Estable Studio**, reply-to **support@estable.studio**, so replies (photos, «Llámenme», «Devuélvanme») reach Estable. Every email links the guide, **reviewspr.com/perfil** (`public/perfil.html`).
+   - Same hour: **Email 1**.
+   - Wait 3 days → if no tag **perfil-acceso**: **Email 2**.
+   - Wait 4 more days → if still no tag: **Email 3**, and an internal notification «Perfil al día: 7 días sin acceso, {{contact.business_name}}».
+   - Goal event: tag **perfil-acceso** added → leave the reminders.
+5. **Second workflow, «ReviewsPR · Perfil al día: acceso».** Trigger: tag **perfil-acceso** added (Estable adds it by hand after accepting Google's invitation) → **Email 4**.
+6. **Email 5** goes out by hand from Estable when the work is done, because it carries the list of changes. Then tag **perfil-listo**.
+
+Before publishing: make sure **support@estable.studio** is a Google account (any address can be one) and can accept Business Profile invitations. If Estable would rather use another address, change it in the emails and in `public/perfil.html` (it appears 3 times there).
+
+#### Perfil al día: the emails
+
+**Email 1 · same hour.** Subject «Perfil al día: lo único que te toca». Preview «2 minutos y empezamos.»
+> Hola {{contact.first_name}}:
+>
+> Gracias por pedir Perfil al día para {{contact.business_name}}. Somos Estable Studio y lo hacemos junto a ReviewsPR. En tu estado de cuenta sale como REVIEWSPR.
+>
+> Lo único que te toca es darnos acceso a tu perfil de Google. Son 2 minutos:
+>
+> 1. Abre google.com/search?q=my+business con la cuenta de Google de tu negocio.
+> 2. Toca ⋮ Más, después Configuración del Perfil de Negocio, después Personas y acceso.
+> 3. Toca Agregar y escribe support@estable.studio.
+> 4. En Acceso, escoge Administrador y toca Invitar.
+>
+> Si algo no sale igual, la guía completa está aquí: reviewspr.com/perfil
+>
+> Desde que tengamos acceso, en 5 días laborables tu perfil queda al día y te mandamos la lista de lo que cambiamos.
+>
+> Si quieres, contesta este email con las fotos que quieres que salgan primero.
+>
+> Si Google no te deja darnos acceso, contesta y te devolvemos los $79.
+>
+> Estable Studio
+
+**Email 2 · day 3, no access yet.** Subject «¿Te salió lo del acceso?» Preview «Casi siempre es la cuenta de Google.»
+> Hola {{contact.first_name}}:
+>
+> Todavía no nos llega la invitación a tu perfil de Google. Casi siempre es una de dos cosas:
+>
+> - Entraste con otra cuenta de Google. Prueba con la del negocio o la personal.
+> - Tu cuenta es administradora, no propietaria. Solo el propietario puede invitar.
+>
+> Los pasos están aquí: reviewspr.com/perfil
+>
+> Si prefieres, contesta con un número y una hora, y te llamamos para hacerlo juntos.
+>
+> Estable Studio
+
+**Email 3 · day 7, still no access.** Subject «Tu perfil: ¿te llamamos?» Preview «O te devolvemos los $79. Tú decides.»
+> Hola {{contact.first_name}}:
+>
+> Pasó una semana y todavía no podemos entrar a tu perfil de Google. Contesta con una palabra:
+>
+> - «Llámenme»: te llamamos y lo hacemos juntos en 5 minutos.
+> - «Devuélvanme»: te devolvemos los $79 y el IVU a la misma tarjeta.
+>
+> No te vamos a escribir más sobre esto. Cuando estés listo, contesta este email.
+>
+> Estable Studio
+
+**Email 4 · tag perfil-acceso.** Subject «Ya tenemos acceso a tu perfil». Preview «En 5 días laborables queda al día.»
+> Hola {{contact.first_name}}:
+>
+> Gracias. Ya entramos al perfil de {{contact.business_name}}.
+>
+> En 5 días laborables queda al día, y te mandamos la lista de lo que cambiamos. Si hay algo que quieres que cambiemos, o algo que no quieres que toquemos, contesta este email.
+>
+> Estable Studio
+
+**Email 5 · done, sent by hand.** Subject «Tu perfil está al día». Preview «Esto es lo que cambiamos.»
+> Hola {{contact.first_name}}:
+>
+> Terminamos. Esto es lo que cambiamos en tu perfil de Google:
+>
+> - Horario: [antes → ahora]
+> - [Teléfono, dirección, categorías, servicios, descripción, fotos: solo lo que cambió]
+>
+> Google revisa algunos cambios y puede tardar unos días en enseñarlos. Si en una semana algo no sale, contesta y lo miramos.
+>
+> Para que siga al día: cuando cambies el horario, o cierres un feriado, cámbialo también en Google. Y contesta las reseñas que te traiga el stand.
+>
+> Ya nos puedes quitar el acceso: Personas y acceso, escoge Estable Studio y toca Quitar persona. Lo que arreglamos se queda.
+>
+> Estable Studio
 
 Capacity: Estable takes at most 5 a week. If a week fills up, turn off the upsell step in the funnel until there's room, so the 5-day promise holds.
 

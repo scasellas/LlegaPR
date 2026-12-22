@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil al día: cómo darnos acceso · ReviewsPR × Estable Studio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  /* La guía que reciben quienes compran Perfil al día (email del día 0). Mismo diseño de colaboración
+     que la oferta (docs/embudo/oto.html): ReviewsPR cálida, Estable en cobalto con Fraunces. */
+  :root { --sal:#F4EFE6; --tinta:#14110F; --gris:#6B635A; --linea:#E4DCCF; --flamboyan:#FF4A1C; --sol:#FFC400; --bien:#1F8A4C;
+    --cobalto:#2E27B5; --cobalto-noche:#1A1666; --oro:#E8A020; --mono:"DM Mono", ui-monospace, monospace; --serif:Fraunces, Georgia, serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--sal); color:var(--tinta); font:17px/1.6 "Bricolage Grotesque", system-ui, sans-serif; }
+  .hoja { max-width:42rem; margin:0 auto; padding:1.5rem 1.25rem 4rem; }
+  a { color:var(--tinta); }
+  .mono { font:500 .75rem/1.3 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+
+  .collab { display:flex; align-items:center; gap:.85rem; flex-wrap:wrap; }
+  .collab a { display:inline-flex; align-items:center; gap:.45rem; text-decoration:none; min-height:44px; }
+  .collab .rpr { font-weight:800; font-stretch:85%; font-size:1.25rem; letter-spacing:-.03em; }
+  .collab .rpr svg { width:1rem; height:auto; }
+  .collab .rpr em { font-family:"Instrument Serif", Georgia, serif; font-style:italic; font-weight:400; color:var(--flamboyan); }
+  .collab .est-lock { font-family:var(--serif); font-size:1.2rem; color:var(--cobalto-noche); }
+  .teja { display:grid; place-items:center; width:1.9rem; height:1.9rem; background:var(--cobalto); color:#fff; border-radius:.4rem; }
+  .teja svg { width:72%; height:72%; }
+  .por { color:var(--gris); font-size:1.3rem; }
+
+  h1 { font-weight:800; font-stretch:78%; letter-spacing:-.045em; line-height:.95; font-size:clamp(2.3rem,7vw,3.4rem); margin:2.25rem 0 .75rem; text-wrap:balance; }
+  .lead { font-size:1.15rem; color:#3B342F; margin:0; }
+  h2 { font-size:1.35rem; letter-spacing:-.02em; line-height:1.15; margin:2.75rem 0 .75rem; }
+  p { margin:.5rem 0; }
+
+  .copiar { margin-top:1.75rem; background:var(--cobalto-noche); color:#F6F5FC; border-radius:1.1rem; padding:1.25rem; display:grid; gap:.75rem; }
+  .copiar .fila { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; justify-content:space-between; }
+  .copiar code { font:500 1.15rem/1.3 var(--mono); background:rgba(255,255,255,.1); padding:.55rem .75rem; border-radius:.6rem; word-break:break-all; }
+  .copiar button { font:700 1rem var(--texto, inherit); font-family:inherit; background:var(--sol); color:var(--tinta); border:0; border-radius:99px; padding:.7rem 1.2rem; min-height:44px; cursor:pointer; }
+  .copiar .rol { color:#C9C7E6; font-size:.95rem; }
+  .copiar .rol b { color:#fff; }
+
+  ol.pasos { list-style:none; counter-reset:p; padding:0; margin:1rem 0 0; display:grid; gap:.9rem; }
+  ol.pasos li { counter-increment:p; display:grid; grid-template-columns:2rem 1fr; gap:.75rem; align-items:start; }
+  ol.pasos li::before { content:counter(p); display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--tinta); color:var(--sol); font:500 .875rem/1 var(--mono); }
+  .ui { font-weight:700; white-space:nowrap; }
+  .listo { margin-top:1.25rem; background:#E6F3EA; border-radius:.9rem; padding:1rem 1.1rem; }
+
+  .problema { background:#fff; border:1px solid var(--linea); border-radius:1rem; padding:1rem 1.15rem; margin-top:.75rem; }
+  .problema b { display:block; }
+  .problema p { margin:.25rem 0 0; color:#3B342F; }
+
+  ul.limpia { padding-left:1.15rem; margin:.5rem 0; }
+  ul.limpia li { margin:.35rem 0; }
+
+  .garantia { margin-top:2.75rem; border:2px solid var(--tinta); border-radius:1rem; padding:1rem 1.15rem; background:#fff; }
+  footer { margin-top:3rem; padding-top:1.25rem; border-top:1px solid var(--linea); display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; justify-content:space-between; color:var(--gris); font-size:.9rem; }
+  footer a { color:var(--gris); }
+</style>
+</head>
+<body>
+<main class="hoja">
+  <div class="collab">
+    <a class="rpr" href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a>
+    <span class="por" aria-hidden="true">×</span>
+    <a class="est-lock" href="https://estable.studio/" aria-label="Estable Studio"><span class="teja"><svg class="est" viewBox="8 8 240 240" aria-hidden="true" fill="currentColor"><path d="M13 8H27A5 5 0 0 1 32 13V79A5 5 0 0 1 27 84H13A5 5 0 0 1 8 79V13A5 5 0 0 1 13 8ZM13 8H93.32A5 5 0 0 1 98.32 13V19A5 5 0 0 1 93.32 24H13A5 5 0 0 1 8 19V13A5 5 0 0 1 13 8ZM13 38H85.32A5 5 0 0 1 90.32 43V49A5 5 0 0 1 85.32 54H13A5 5 0 0 1 8 49V43A5 5 0 0 1 13 38ZM13 68H93.32A5 5 0 0 1 98.32 73V79A5 5 0 0 1 93.32 84H13A5 5 0 0 1 8 79V73A5 5 0 0 1 13 68ZM126.32 8H243A5 5 0 0 1 248 13V19A5 5 0 0 1 243 24H134.32A6 6 0 0 0 128.32 30V32A6 6 0 0 0 134.32 38H226A22 22 0 0 1 248 60V62A22 22 0 0 1 226 84H109.32A5 5 0 0 1 104.32 79V73A5 5 0 0 1 109.32 68H218A6 6 0 0 0 224 62V60A6 6 0 0 0 218 54H126.32A22 22 0 0 1 104.32 32V30A22 22 0 0 1 126.32 8Z"/><path d="M13 90H105.63A5 5 0 0 1 110.63 95V101A5 5 0 0 1 105.63 106H13A5 5 0 0 1 8 101V95A5 5 0 0 1 13 90ZM50.32 90H68.32A5 5 0 0 1 73.32 95V161A5 5 0 0 1 68.32 166H50.32A5 5 0 0 1 45.32 161V95A5 5 0 0 1 50.32 90Z"/><path fill-rule="evenodd" d="M116.63 161V130A40 40 0 0 1 156.63 90H208A40 40 0 0 1 248 130V161A5 5 0 0 1 243 166H229A5 5 0 0 1 224 161V144H140.63V161A5 5 0 0 1 135.63 166H121.63A5 5 0 0 1 116.63 161ZM151.63 106H213A11 11 0 0 1 224 117V128H140.63V117A11 11 0 0 1 151.63 106Z"/><path d="M13 172H27A5 5 0 0 1 32 177V243A5 5 0 0 1 27 248H13A5 5 0 0 1 8 243V177A5 5 0 0 1 13 172ZM93.81 172H107.81A5 5 0 0 1 112.81 177V243A5 5 0 0 1 107.81 248H93.81A5 5 0 0 1 88.81 243V177A5 5 0 0 1 93.81 172ZM93.81 232H136.19A5 5 0 0 1 141.19 237V243A5 5 0 0 1 136.19 248H93.81A5 5 0 0 1 88.81 243V237A5 5 0 0 1 93.81 232ZM152.19 172H166.19A5 5 0 0 1 171.19 177V243A5 5 0 0 1 166.19 248H152.19A5 5 0 0 1 147.19 243V177A5 5 0 0 1 152.19 172ZM152.19 172H217A5 5 0 0 1 222 177V183A5 5 0 0 1 217 188H152.19A5 5 0 0 1 147.19 183V177A5 5 0 0 1 152.19 172ZM152.19 202H209A5 5 0 0 1 214 207V213A5 5 0 0 1 209 218H152.19A5 5 0 0 1 147.19 213V207A5 5 0 0 1 152.19 202ZM152.19 232H217A5 5 0 0 1 222 237V243A5 5 0 0 1 217 248H152.19A5 5 0 0 1 147.19 243V237A5 5 0 0 1 152.19 232Z"/><path fill-rule="evenodd" d="M13 172H53.81A23 23 0 0 1 76.81 195V195A23 23 0 0 1 53.81 218H8V177A5 5 0 0 1 13 172ZM32 188H45.81A7 7 0 0 1 52.81 195V195A7 7 0 0 1 45.81 202H32V188Z"/><path fill-rule="evenodd" d="M8 202H59.81A23 23 0 0 1 82.81 225V225A23 23 0 0 1 59.81 248H13A5 5 0 0 1 8 243V202ZM32 218H51.81A7 7 0 0 1 58.81 225V225A7 7 0 0 1 51.81 232H32V218Z"/><rect x="228" y="228" width="20" height="20" rx="5" fill="#E8A020"/></svg></span>Estable Studio</a>
+  </div>
+
+  <span class="mono" style="display:block;margin-top:2.25rem;color:var(--gris)">Perfil al día</span>
+  <h1 style="margin-top:.5rem">Danos acceso a tu perfil de Google.</h1>
+  <p class="lead">Son 2 minutos y es lo único que te toca. Lo demás lo hacemos nosotros.</p>
+
+  <div class="copiar">
+    <span class="mono" style="color:#C9C7E6">El correo que vas a invitar</span>
+    <div class="fila"><code id="correo">support@estable.studio</code><button type="button" id="boton-copiar">Copiar</button></div>
+    <p class="rol" style="margin:0">Con el rol <b>Administrador</b>, no Propietario.</p>
+  </div>
+
+  <h2>Desde la computadora o el celular</h2>
+  <p>Entra con la cuenta de Google que maneja tu negocio.</p>
+  <ol class="pasos">
+    <li><div>Abre <a href="https://www.google.com/search?q=my+business">google.com/search?q=my+business</a>. Arriba sale tu negocio.</div></li>
+    <li><div>Toca <span class="ui">⋮ Más</span>, después <span class="ui">Configuración del Perfil de Negocio</span>, después <span class="ui">Personas y acceso</span>.</div></li>
+    <li><div>Arriba a la izquierda, toca <span class="ui">Agregar</span>.</div></li>
+    <li><div>Escribe <b>support@estable.studio</b>.</div></li>
+    <li><div>En <span class="ui">Acceso</span>, escoge <span class="ui">Administrador</span>.</div></li>
+    <li><div>Toca <span class="ui">Invitar</span>.</div></li>
+  </ol>
+  <p class="listo"><b>Ya está.</b> Nosotros aceptamos la invitación y Google te manda un email cuando lo hacemos. Desde ese día, en 5 días laborables tu perfil queda al día.</p>
+
+  <h2>Por qué Administrador</h2>
+  <p>Un administrador puede arreglar el horario, las fotos y lo demás. No puede añadir ni quitar a nadie, ni borrar tu perfil. Tu perfil sigue siendo tuyo, y cuando terminemos nos puedes quitar.</p>
+
+  <h2>Si algo no sale igual</h2>
+  <div class="problema"><b>Abro el enlace y no sale mi negocio.</b><p>Entraste con otra cuenta de Google. Prueba con las otras que tengas: la del negocio, la personal o la de quien te montó el perfil.</p></div>
+  <div class="problema"><b>Veo mi negocio, pero no me sale «Agregar».</b><p>Solo un propietario puede invitar. Si tú eres administrador, pídeselo a quien sea el propietario. Google también dice que, si no sale en el navegador, lo busques en la app de Google Maps.</p></div>
+  <div class="problema"><b>Nunca he manejado mi perfil, o no sé quién lo hizo.</b><p>Contesta el email que te mandamos. Te ayudamos a pedirle el perfil a Google.</p></div>
+  <p style="margin-top:1rem">Cualquier otra cosa, contesta el email o escribe a <a href="mailto:support@estable.studio">support@estable.studio</a>. Si prefieres, te llamamos.</p>
+
+  <h2>Mientras tanto, si quieres</h2>
+  <ul class="limpia">
+    <li>Contesta el email con las fotos que quieres que salgan primero: tu local por fuera, por dentro, tu trabajo.</li>
+    <li>Dinos qué días cierras en los feriados.</li>
+  </ul>
+
+  <h2>Qué hacemos y qué no</h2>
+  <ul class="limpia">
+    <li>Ponemos al día el horario, el teléfono, la dirección, las categorías, los servicios, la descripción y las fotos.</li>
+    <li>Solo con información verdadera de tu negocio. No le cambiamos el nombre para meterle palabras.</li>
+    <li>Antes de borrar algo, te preguntamos.</li>
+    <li>Al terminar te mandamos la lista de lo que cambiamos.</li>
+  </ul>
+
+  <h2>Cuando terminemos</h2>
+  <p>Nos puedes quitar el acceso por el mismo camino: <span class="ui">Personas y acceso</span>, escoge Estable Studio y toca <span class="ui">Quitar persona</span>. Lo que arreglamos se queda.</p>
+
+  <div class="garantia"><b>Si Google no te deja darnos acceso, te devolvemos los $79 y el IVU.</b> Contesta el email y lo hacemos. Esta garantía es aparte de la de tu stand.</div>
+
+  <footer><span>Perfil al día es una colaboración de ReviewsPR y Estable Studio.</span><span><a href="/terminos#perfil">Términos</a> · <a href="/privacidad">Privacidad</a></span></footer>
+</main>
+<script>
+  // Copia el correo para pegarlo en Google. Si el navegador no deja, el correo se ve escrito.
+  document.getElementById('boton-copiar').addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(document.getElementById('correo').textContent); e.target.textContent = 'Copiado ✓'; }
+    catch { e.target.textContent = 'Cópialo a mano'; }
+  });
+</script>
+</body>
+</html>
