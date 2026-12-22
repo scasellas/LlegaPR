@@ -1,4 +1,4 @@
-# The $27 review card: does it pay for its own ads? (2026-12-22)
+# The $39 review card: does it pay for its own ads? (2026-12-22)
 
 Every number here comes from `scripts/economia_tarjeta.py` (run `python3 scripts/economia_tarjeta.py`).
 **Take rates, refunds and the cost per sale are guesses until real orders come in.** After the first
@@ -10,14 +10,16 @@ ads pay for themselves, and any Profile fix that turns into a Launch Client with
 ## The offer
 
 ```
-Review card $27 + shipping + IVU ─► Bumps at checkout: counter stand $29, door sign $29
-                                 ─► One-click after paying: Perfil al día · ReviewsPR × Estable Studio, $79 ─► Gracias
+Review card $39 all-in      ─► Bumps at checkout: counter stand $29, door sign $29
+                            ─► One-click after paying: Perfil al día · ReviewsPR × Estable Studio, $79 ─► Gracias
 ```
 
 - **The card** is Tap Tag's Google Review Tap Card: credit-card size, chip and QR. The cheapest Tap Tag
   product with a QR, which phones without a chip, and people who don't know about tapping, need.
-- **The buyer pays $39.06** for the card alone: $27 + 11.5% IVU + $8.95 shipping. Today's stand comes
-  to $50.21. Show the total on the page, before checkout.
+- **The page says $39, IVU and shipping included** (changed 2026-12-22). Today's stand comes to $50.21.
+  The checkout and the receipt list each charge:
+  card $26.95 + IVU $3.10 + shipping $8.95 = **$39.00**. Bumps show "$29 + IVU" (stand and door sign
+  are $32.34 each with IVU).
 - **Both bumps ship in the same box**, so they add no shipping.
 - **The Profile fix** is done by Estable Studio, the same owner. It has its own refund rule; the 14-day
   guarantee covers only the card and the bumps.
@@ -37,28 +39,28 @@ Review card $27 + shipping + IVU ─► Bumps at checkout: counter stand $29, do
 
 | Item | Takes it (guess) | Price | Cost | Stripe | Margin each | Per buyer |
 |---|---|---|---|---|---|---|
-| Card | 100% | $27 | $13.97 | $1.43 | $11.60 | $11.60 |
+| Card | 100% | $26.95 | $13.97 | $1.43 | $11.55 | $11.55 |
 | Bump: counter stand | 30% | $29 | $20.97 | $0.94 | $7.09 | $2.13 |
 | Bump: door sign | 15% | $29 | $20.97 | $0.94 | $7.09 | $1.06 |
 | One-click: Profile fix | 7% | $79 | — | $2.85 | $76.15 | $5.33 |
-| Refunds (7% of $40.05 average products) | | | | | | −$2.80 |
-| **Net per buyer** | | | | | | **$17.32** |
+| Refunds (7% of $40.00 average products) | | | | | | −$2.80 |
+| **Net per buyer** | | | | | | **$17.27** |
 
-With weaker take rates (stand 15%, door sign 10%, fix 3%): **$13.26**. With stronger ones (40%, 20%,
-10%): **$20.36**.
+With weaker take rates (stand 15%, door sign 10%, fix 3%): **$13.21**. With stronger ones (40%, 20%,
+10%): **$20.31**.
 
-**The Profile fix is worth $5.33 a buyer.** Without it, each buyer leaves $11.99. It also costs the
+**The Profile fix is worth $5.33 a buyer.** Without it, each buyer leaves $11.94. It also costs the
 owner 60–90 minutes each, which isn't counted in dollars here.
 
 ## Ads: the stop line is about $17 a sale
 
 | Ads cost per sale | Per buyer | 30 buyers |
 |---|---|---|
-| $10 | +$7.32 | +$219 |
-| $15 | +$2.32 | +$69 |
-| **$17** | **+$0.32** | **+$9** |
-| $20 | −$2.68 | −$81 |
-| $22 (the stand's base case) | −$4.68 | −$141 |
+| $10 | +$7.27 | +$218 |
+| $15 | +$2.27 | +$68 |
+| **$17** | **+$0.27** | **+$8** |
+| $20 | −$2.73 | −$82 |
+| $22 (the stand's base case) | −$4.73 | −$142 |
 
 - **Under about $17 a sale, the funnel pays for its own ads.**
 - **Over it, it doesn't.** The stand's base case guessed $22 a sale. A $39 card should convert better

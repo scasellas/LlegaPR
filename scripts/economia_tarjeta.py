@@ -18,7 +18,7 @@ STAND = 20.97               # Tap Tag small standup sign, partner price
 SIGN = 20.97                # Tap Tag window review sticker (door sign), partner price
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument('--card', type=float, default=27, help='card price before shipping and IVU (default 27)')
+p.add_argument('--card', type=float, default=26.95, help='card price before shipping and IVU (default 26.95: $39.00 all-in)')
 p.add_argument('--stand-price', type=float, default=29, help='bump: counter stand price (default 29)')
 p.add_argument('--door-price', type=float, default=29, help='bump: door sign price (default 29)')
 p.add_argument('--fix-price', type=float, default=79, help='one-click offer: Profile fix price (default 79)')
