@@ -122,6 +122,20 @@ Automation → Workflows → New "ReviewsPR · Perfil Al Día". The order to Tap
 
 Before publishing: make sure **support@estable.studio** is a Google account (any address can be one) and can accept Business Profile invitations. If Estable would rather use another address, change it in the emails and in `public/perfil.html` (it appears 3 times there).
 
+#### Perfil Al Día: the upsell page
+
+The funnel «ReviewsPR · Stand» has three steps: Pago (`/`), Letrero (`/letrero`), Gracias (`/gracias`). Reuse the Letrero step:
+
+1. Step settings: rename it «Perfil Al Día», path `/perfil-al-dia`.
+2. Products tab of the step: remove the door sign, add **Perfil Al Día · ReviewsPR × Estable Studio**, price $79.
+3. Edit the page: delete the door-sign content. Add one section with a **Custom JS/HTML** element and paste all of `docs/embudo/ghl-perfil.html` (built by `node scripts/ghl-perfil.mjs` from `oto.html`; rerun it after editing the offer).
+4. Below it, a second section with two native **Buttons**:
+   - text `PERFIL-SI`, Action **One click up/down sell product** → Perfil Al Día;
+   - text `PERFIL-NO`, Action **Go to next step**.
+   The snippet hides both and presses them when the buyer taps the page's own «Sí» / «No, gracias». In the editor they stay visible; on the live page they don't.
+5. «Sí» leaves `reviewspr_perfil=1` in sessionStorage; Gracias shows the «mira tu email hoy» block on that or `?perfil=1`, so the upsell's redirect needs no parameter.
+6. Save, publish, and buy once in test mode: say yes, check that Gracias shows the block, the order has both products and the Perfil workflow fired.
+
 #### Perfil Al Día: live in HighLevel (2026-12-22)
 
 Both workflows were built through the API and published, in the ReviewsPR folder:
@@ -135,7 +149,7 @@ Emails go from «Estable Studio» <hola@reviewspr.com>; replies land in hola@. E
 Templates 1 and 4 use `{{contact.company_name}}`, the field the order form fills.
 
 Still by hand in the builder (the API can't edit funnel pages or order forms):
-the upsell step with the $79 product, its yes → Gracias `?perfil=1`, the Estable opt-in checkbox,
+the upsell step (see «Perfil Al Día: the upsell page»), the Estable opt-in checkbox,
 and removing the door-sign bump.
 
 #### Perfil Al Día: the emails

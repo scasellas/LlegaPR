@@ -124,7 +124,7 @@
   });
 })();
 </script>
-<script>/* Solo lo ve quien compró Perfil Al Día. */ if (/[?&]perfil=1/.test(location.search)) document.getElementById('perfil').hidden = false;</script>
+<script>/* Solo lo ve quien compró Perfil Al Día. */ var p = /[?&]perfil=1/.test(location.search); try { p = p || sessionStorage.getItem('reviewspr_perfil') === '1'; } catch (e) {} if (p) document.getElementById('perfil').hidden = false;</script>
 <script>/* Solo lo ve quien dijo que sí al panel. */ if (/[?&]panel=1/.test(location.search)) document.getElementById('panel').hidden = false;</script>
 </body>
 </html>
