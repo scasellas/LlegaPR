@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espera: tu perfil de Google</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.pasos { display: flex; gap: .5rem; align-items: center; justify-content: center; margin: 1.5rem 0 0; font-size: .875rem; flex-wrap: wrap; }
+.pasos span { padding: .35rem .8rem; border-radius: 999px; background: var(--papel); border: 1px solid var(--linea); color: var(--gris); }
+.pasos .hecho { background: var(--bien); border-color: var(--bien); color: var(--papel); }
+.pasos .ahora { background: var(--tinta); border-color: var(--tinta); color: var(--sol); font-weight: 700; }
+.cabeza { text-align: center; padding: 2rem 0 1rem; }
+.cabeza .alerta { display: inline-block; background: var(--sol); font-weight: 800; padding: .45rem 1rem; border-radius: .7rem; transform: rotate(-2deg); }
+.cabeza h1 { margin: 1.25rem auto 0; max-width: 16ch; font-size: clamp(2.3rem, 6vw, 4.2rem); }
+.cabeza h1 em.s { color: var(--flamboyan); }
+.cabeza p { margin: 1.25rem auto 0; max-width: 38rem; font-size: 1.15rem; color: #3B342F; }
+
+.antes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.perfil { background: var(--papel); border-radius: 1.25rem; padding: 1.25rem; border: 1px solid var(--linea); display: grid; gap: .7rem; align-content: start; }
+.perfil .cab { display: flex; justify-content: space-between; align-items: center; }
+.perfil .tag { font: 500 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .35rem .6rem; border-radius: 99px; }
+.perfil.mal .tag { background: #F6E2DD; color: #A3321A; }
+.perfil.bien .tag { background: #DCF0E3; color: var(--bien); }
+.perfil .nombre { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+.fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
+.fotos i { aspect-ratio: 1; border-radius: .5rem; background: var(--linea); }
+.perfil.bien .fotos i:nth-child(1) { background: #E7A27C; } .perfil.bien .fotos i:nth-child(2) { background: #C96B43; }
+.perfil.bien .fotos i:nth-child(3) { background: #8E5A3C; } .perfil.bien .fotos i:nth-child(4) { background: #F2C48D; }
+.dato { display: flex; gap: .6rem; font-size: .925rem; align-items: baseline; }
+.dato .ic { width: 1.1rem; text-align: center; font-weight: 800; }
+.perfil.mal .dato .ic { color: #C0392B; }
+.perfil.bien .dato .ic { color: var(--bien); }
+.perfil.mal .dato span:last-child { color: var(--gris); }
+
+.oferta { margin-top: 2.5rem; background: var(--tinta); color: var(--sal); border-radius: 1.75rem; padding: clamp(1.5rem, 5vw, 3rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
+.oferta h2 em.s { color: var(--sol); }
+.lista { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: .65rem; }
+.lista li { padding-left: 1.75rem; position: relative; }
+.lista li::before { content: "★"; position: absolute; left: 0; color: var(--sol); }
+.caja-precio { align-self: start; background: var(--papel); color: var(--tinta); border-radius: 1.25rem; padding: 1.5rem; display: grid; gap: .9rem; align-content: start; }
+.caja-precio .precio { display: flex; align-items: baseline; gap: .5rem; }
+.caja-precio .precio small { font-size: 1rem; color: var(--gris); }
+.caja-precio .precio b { font-size: 4.5rem; font-weight: 800; font-stretch: 76%; letter-spacing: -.05em; line-height: 1; }
+.caja-precio .nota { font-size: .875rem; color: var(--gris); }
+.caja-precio .nota b { color: var(--tinta); }
+
+@media (max-width: 780px) { .antes, .oferta { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Portada</a><a href="pago.html">Pago</a><b>3 Perfil al día</b><a href="oto-panel.html">4 Panel</a><a href="gracias.html">5 Gracias</a><a href="correos.html">6 Correos</a></div>
+
+<div class="envoltura">
+  <div class="marca"><a href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a></div>
+  <div class="pasos" aria-label="Progreso"><span class="hecho">✓ Pago</span><span class="ahora">2 · Tu perfil</span><span>3 · Tu stand</span></div>
+
+  <div class="cabeza">
+    <span class="alerta">¡Pago recibido! No cierres esta página.</span>
+    <h1>Tu stand va a traer reseñas. <em class="s">¿Adónde llegan?</em></h1>
+    <p>Llegan a tu perfil de Google. Si ahí el horario, las fotos o el teléfono están mal, la gente lee lo bueno y no te encuentra. Lo dejamos al día por $79.</p>
+  </div>
+
+  <div class="antes">
+    <div class="perfil mal">
+      <div class="cab"><span class="nombre">Un perfil sin atender</span><span class="tag">Lo bueno se pierde</span></div>
+      <div class="fotos"><i></i><i></i><i></i><i></i></div>
+      <div class="dato"><span class="ic">✕</span><span>Horario viejo: llegan y está cerrado</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Un teléfono que nadie contesta</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Fotos de otros, o de hace años</span></div>
+      <div class="dato"><span class="ic">✕</span><span>Sin descripción ni servicios</span></div>
+    </div>
+    <div class="perfil bien">
+      <div class="cab"><span class="nombre">Perfil al día</span><span class="tag">Lo encuentran</span></div>
+      <div class="fotos"><i></i><i></i><i></i><i></i></div>
+      <div class="dato"><span class="ic">✓</span><span>Horario de hoy, feriados incluidos</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Teléfono y dirección correctos</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Tus fotos primero</span></div>
+      <div class="dato"><span class="ic">✓</span><span>Qué haces, dicho claro y en español</span></div>
+    </div>
+  </div>
+
+  <div class="oferta">
+    <div>
+      <span class="mono" style="color:var(--sol)">Oferta única · solo en esta página</span>
+      <h2 style="margin-top:.75rem">Perfil al día <em class="s">· ReviewsPR × Estable Studio</em></h2>
+      <p class="gris" style="margin-top:1rem;font-size:1.0625rem">Lo hace Estable Studio, del mismo dueño de ReviewsPR. ReviewsPR te manda el stand; Estable te arregla el perfil.</p>
+      <ul class="lista">
+        <li>Horario, teléfono y dirección correctos, también los días feriados</li>
+        <li>Las categorías y los servicios que de verdad tienes</li>
+        <li>Una descripción en español que dice qué haces, sin inventos</li>
+        <li>Tus fotos ordenadas: las tuyas primero (nos mandas las que quieras)</li>
+        <li>Hoy te escribimos para que nos des acceso a tu perfil. Lo dejamos al día en 5 días laborables después</li>
+      </ul>
+      <p class="gris" style="margin-top:1.25rem;font-size:.95rem">No prometemos que subas en Google: nadie puede. Lo que sí: que lo que la gente lea de tu negocio esté bien.</p>
+    </div>
+    <div class="caja-precio">
+      <span class="mono gris">Se añade a tu orden con un clic</span>
+      <div class="precio"><b>$79</b><small>+ IVU</small></div>
+      <p class="nota"><b>Tiene su propia garantía.</b> No entra en la de 14 días del stand: si Google no te da acceso a tu perfil, te devolvemos los $79 completos. En tu estado de cuenta sale como REVIEWSPR.</p>
+      <a class="boton ancho" href="gracias.html?perfil=1">Sí, pon mi perfil al día<small>Se cobra a la misma tarjeta</small></a>
+      <a class="enlace-no" href="gracias.html">No gracias, solo el stand</a>
+    </div>
+  </div>
+
+  <footer class="pie" style="margin-top:3rem"><span>ReviewsPR.com · Que Google lo sepa.</span><span>Hecho por Estable Studio</span></footer>
+</div>
+</body>
+</html>

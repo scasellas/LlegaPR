@@ -58,7 +58,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
 </style>
 </head>
 <body>
-<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Portada</a><b>Pago</b><a href="oto-panel.html">3 Panel</a><a href="gracias.html">4 Gracias</a><a href="correos.html">5 Correos</a></div>
+<div class="borrador"><span>Borrador del embudo ·</span><a href="index.html">Mapa</a><a href="anuncios.html">1 Anuncios</a><a href="https://reviewspr.com/">2 Portada</a><b>Pago</b><a href="oto.html">3 Perfil al día</a><a href="oto-panel.html">4 Panel</a><a href="gracias.html">5 Gracias</a><a href="correos.html">6 Correos</a></div>
 
 <div class="envoltura">
   <div class="marca"><a href="https://reviewspr.com/" aria-label="ReviewsPR"><svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#14110F" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg><span>Reviews<em>PR</em></span></a></div>
@@ -70,7 +70,7 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
   </div>
 
   <div class="pago">
-    <form id="pedido" onsubmit="event.preventDefault(); location.href = 'gracias.html';">
+    <form id="pedido" onsubmit="event.preventDefault(); location.href = 'oto.html';">
       <fieldset>
         <legend>1. Tu negocio</legend>
         <label>Búscalo como sale en Google Maps
@@ -103,6 +103,11 @@ input:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; border
         <img src="img/stand-counter.webp" width="640" height="800" alt="El stand de reseñas sobre un counter." loading="lazy">
       </label>
 
+      <label class="chico-gris" style="display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0">
+        <input type="checkbox" name="ofertas_estable" style="margin-top:.25rem">
+        <span>Quiero recibir ofertas de Estable Studio, el negocio de páginas web y perfiles de Google del mismo dueño de ReviewsPR. Me puedo dar de baja cuando quiera.</span>
+      </label>
+      <p class="chico-gris">Usamos tus datos para enviarte el pedido y los avisos de tu stand.</p>
 
       <fieldset>
         <legend>3. Pago</legend>

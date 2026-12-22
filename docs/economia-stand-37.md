@@ -1,6 +1,6 @@
 # The money at $37: bumps, ads and affiliates (2026-12-12)
 
-**Update 2026-12-22: the door sign is gone.** Tap Tag only ships its Window Review Sticker with Tap Tag branding, so the offer after paying was dropped. The numbers below are rerun without it: **$12.39 a buyer before ads (was $13.11), stop line about $12 a sale.**
+**Update 2026-12-22: the door sign is gone, Perfil al día replaces it.** Tap Tag only ships its Window Review Sticker with Tap Tag branding, so it was dropped. The one-click offer after paying is now **Perfil al día · ReviewsPR × Estable Studio, $79 + IVU** (see «Perfil al día» below). Without it each buyer leaves **$12.39** before ads; with it, at a guessed 1 in 15 taking it, **$17.47**. **Keep the ads stop line at about $12 a sale until 30 sales show the real take rate**, then move it up toward $17 if it holds.
 
 Every number here comes from `scripts/economia.py` (run `python3 scripts/economia.py`). Costs are the ones already confirmed in `docs/embudo-taptag.md`. **Take rates and the refund rate are guesses until real orders come in**; replace them with real numbers after the first 30–50 sales.
 
@@ -18,7 +18,7 @@ Every number here comes from `scripts/economia.py` (run `python3 scripts/economi
 
 ## Per buyer, before ads
 
-The offer (changed 2026-12-22): the stand and **one** bump at checkout (a second stand). Nothing after paying: the door sign was dropped. No sticker bump, no sticker pack, no downsell.
+The offer (changed 2026-12-22): the stand, **one** bump at checkout (a second stand), and **one** offer after paying (Perfil al día, $79, below). The door sign was dropped. The table below leaves Perfil al día out, so it shows the floor. No sticker bump, no sticker pack, no downsell.
 
 | Item | Takes it (guess) | Price | Cost | Stripe | Margin each | Per buyer |
 |---|---|---|---|---|---|---|
@@ -30,6 +30,22 @@ The offer (changed 2026-12-22): the stand and **one** bump at checkout (a second
 The stand itself makes almost all of it; the second stand adds about $1. The door sign added about $0.72 a buyer at a guessed 15% take, so dropping it costs little.
 
 **The door sign (dropped 2026-12-22)** was Tap Tag's Window Review Sticker at $20.97. Tap Tag only ships it with Tap Tag branding, so it is out of the offer.
+
+## Perfil al día: $79 (2026-12-22)
+
+The one-click offer after paying. Estable Studio (same owner) puts the buyer's Google Business Profile in order: hours, phone, address, categories, services, description and photos. ReviewsPR charges it (shows as REVIEWSPR); it never goes to Tap Tag.
+
+| Take rate (guess) | Per buyer from Perfil | Net per buyer |
+|---|---|---|
+| 3% | $2.28 | $14.68 |
+| **1 in 15 (6.7%)** | **$5.08** | **$17.47** |
+| 10% | $7.62 | $20.01 |
+
+- **Margin:** $79 − $2.85 Stripe (on $79 + IVU) = $76.15. No product cost; it costs the owner 60–90 minutes, not counted here. At the hourly rate that's about $50–75 an hour.
+- **Refunds:** its own rule, not the 14-day guarantee. Full $79 + IVU back only if Google won't give the owner access. Not in the 7% refund line, which is products only.
+- **Capacity:** at 1–2 stands a day and 1 in 15 taking it, about 1 a week. Estable's cap is 5 a week; past that, pause the offer in the funnel rather than miss the 5-day promise.
+- **Next step for the buyer:** Estable's Launch (a website), with the $79 credited. Offered in the Delivery + 15 P.D., only to buyers who ticked the Estable box.
+- **IVU:** charged on the service like on the products. Ask the accountant whether a service to a business takes 11.5% or the 4% business-to-business rate.
 
 ## The second stand: $29
 
