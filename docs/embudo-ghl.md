@@ -42,7 +42,7 @@ Sites → Funnels → New funnel "ReviewsPR · Stand". Steps:
    - In step 1 of the form, add the hidden custom field **ReviewsPR · Google Place ID** if your form version allows custom fields. Then, above the form, add a **Code (Custom JS/HTML)** element and paste all of `docs/embudo/ghl-buscador.html`. When the buyer picks a business, it fills that field and Business Name.
    - Near the button: «Incluye el envío de $8.95» and the guarantee line from `docs/embudo/pago.html`. Don't add a countdown or "quedan X".
    - Meta event (added 2026-12-19): paste `docs/embudo/ghl-pixel.html` in this step's Settings → Tracking code → Footer code. It sends AddPaymentInfo when «Continuar al pago» is tapped with step 1 filled. The homepage already sends InitiateCheckout when a button to this page is tapped (`sticker.js`).
-2. **Perfil al día** (one-click upsell, replaces the Letrero step 2026-12-22): product **Perfil al día · ReviewsPR × Estable Studio · $79**, copy in `docs/embudo/oto.html`. Yes or no → Gracias. No downsell. Must show «Lo hace Estable Studio, del mismo dueño de ReviewsPR», its own guarantee (full refund if Google won't give access) and that it shows as REVIEWSPR on the statement.
+2. **Perfil al día** (one-click upsell, replaces the Letrero step 2026-12-22): product **Perfil al día · ReviewsPR × Estable Studio · $79**, copy in `docs/embudo/oto.html`. Yes or no → Gracias. No downsell. Must say who does it («Lo hace Estable Studio»; since 2026-12-22 buyers are not told it has the same owner), its own guarantee (full refund if Google won't give access) and that it shows as REVIEWSPR on the statement.
 3. **Gracias**: on «yes», send them to Gracias with `?perfil=1` so the «revisa tu email hoy» block shows: paste the content of `docs/embudo/gracias.html`. That page reads `?placeid=&nombre=`. GHL won't add those itself, so add this code element at the top of the page:
 
 ```html
@@ -115,7 +115,7 @@ Automation → Workflows → New "ReviewsPR · Perfil al día". The order to Tap
 4. **Email to the buyer, the same hour**, from Estable Studio (reply-to Estable). Subject «Perfil al día: lo único que te toca». Preview: «2 minutos y empezamos.» Body:
    > Hola {{contact.first_name}}:
    >
-   > Gracias por pedir Perfil al día. Lo hacemos nosotros, Estable Studio, del mismo dueño de ReviewsPR. En tu estado de cuenta sale como REVIEWSPR.
+   > Gracias por pedir Perfil al día. Lo hacemos nosotros, Estable Studio, con ReviewsPR. En tu estado de cuenta sale como REVIEWSPR.
    >
    > Lo único que te toca: darnos acceso a tu perfil de Google.
    >
@@ -175,7 +175,7 @@ ReviewsPR and Estable Studio stay separate brands with separate funnels. Two lin
 **Order form, under the details:**
 
 - Replace «Tus datos solo se usan para enviarte el pedido.» with «Usamos tus datos para enviarte el pedido y los avisos de tu stand.»
-- Add a checkbox, **unticked**, not required: «Quiero recibir ofertas de Estable Studio, el negocio de páginas web y perfiles de Google del mismo dueño de ReviewsPR. Me puedo dar de baja cuando quiera.»
+- Add a checkbox, **unticked**, not required: «Quiero recibir ofertas de Estable Studio, un estudio de páginas web y perfiles de Google que trabaja con ReviewsPR. Me puedo dar de baja cuando quiera.»
 - It maps to a new contact field: **ReviewsPR · Ofertas Estable**, `contact.reviewspr__ofertas_estable`, checkbox.
 
 **Workflow:** in the Delivery + 15 email, show the P.D. only when `reviewspr__ofertas_estable` is checked (an if/else branch with two versions of the email). A reply of «web» goes to the owner by hand.
