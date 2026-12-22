@@ -122,6 +122,22 @@ Automation → Workflows → New "ReviewsPR · Perfil Al Día". The order to Tap
 
 Before publishing: make sure **support@estable.studio** is a Google account (any address can be one) and can accept Business Profile invitations. If Estable would rather use another address, change it in the emails and in `public/perfil.html` (it appears 3 times there).
 
+#### Perfil Al Día: live in HighLevel (2026-12-22)
+
+Both workflows were built through the API and published, in the ReviewsPR folder:
+
+| Workflow | ID | Trigger | Does |
+|---|---|---|---|
+| ReviewsPR · Perfil Al Día | `d7e49c04-276c-4f3f-8702-b9d80e66bfd0` | Order submitted with product `6b2ac0bf5624e1557ef47b12` (fires on the upsell too) | Clears `perfil-acceso`/`perfil-listo`, tags `perfil-al-dia`, notifies the team (with a Maps link from the Place ID), sends email 1; day 3 without `perfil-acceso` sends email 2; day 7 without it sends email 3 and a second notification |
+| ReviewsPR · Perfil Al Día · Acceso | `ad551a41-e018-45b4-acb7-a200e31987e3` | Tag `perfil-acceso` added | Sends email 4 |
+
+Emails go from «Estable Studio» <hola@reviewspr.com>; replies land in hola@. Email 5 stays manual.
+Templates 1 and 4 use `{{contact.company_name}}`, the field the order form fills.
+
+Still by hand in the builder (the API can't edit funnel pages or order forms):
+the upsell step with the $79 product, its yes → Gracias `?perfil=1`, the Estable opt-in checkbox,
+and removing the door-sign bump.
+
 #### Perfil Al Día: the emails
 
 Created in HighLevel as HTML templates on 2026-12-22 (renamed «Perfil Al Día · N» the same day) (Marketing → Emails → Templates). Sender name «Estable Studio», from `hola@reviewspr.com` (the verified domain). Templates can't hold a reply-to, so set **reply-to support@estable.studio** in each workflow's Send Email step.
