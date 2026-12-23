@@ -57,7 +57,9 @@ briefs:
     researched_at: 2026-12-13
 
   - key: como-pedir-resenas-sin-que-sea-incomodo
-    status: briefed
+    status: published
+    post: como-pedir-resenas-sin-que-sea-incomodo
+    published: 2026-12-23
     category: pedir-resenas
     cluster: pedir-resenas
     pillar: false
@@ -73,7 +75,7 @@ briefs:
     pain_point: "Asking feels awkward, so it happens only when the owner remembers and the customer seems in a good mood; then the customer says yes and forgets at home. From the brand's notes (English forums, 2026-12): \"Ask right after the good moment, not days later.\""
     questions: ["¿Qué le digo a un cliente para pedirle una reseña?", "¿Cuándo es el mejor momento para pedirla?", "¿Está mal pedir reseñas?", "¿Se puede pedir por mensaje?", "¿Y si me dice que sí y no la deja?"]
     angle: "It stops being awkward when it stops being a favor asked of one person and becomes what the business says to everyone: one short line, the same for all, at the moment of paying, with the way to do it right there. Give the exact words («¿Nos dejas tu reseña? Es aquí mismo.») and the versions for a message. Explain why the same line for everyone is also the rule: no «si te gustó», no reading the customer's face first. HUB SECTION: pedírsela a todos, igual."
-    serp_notes: "2026-12-13 es-PR (OpenSEO): AI overview, People also ask and a video before the first result. Google's help page «Sugerencias para obtener más opiniones» ranks 5. The rest: vendor guides about email templates, a machine-translated Reddit thread. Gap: the in-person line at the register, said the same to everyone. Winnability 3."
+    serp_notes: "2026-12-23 es-PR (Firecrawl web search): vendor and agency guides fill the top (step lists with message templates for email, SMS and WhatsApp, several in usted), plus a translated Reddit thread and an Instagram carousel. Format: how-to with copyable lines. Several frame the ask around the happy customer («cuando el cliente salió contento», «esperamos que esté satisfecho»). Gap unchanged: the one short in-person line at the register, the same for everyone, and why that is also Google's rule. 2026-12-13 es-PR (OpenSEO): AI overview, People also ask and a video before the first result. Google's help page «Sugerencias para obtener más opiniones» ranks 5. The rest: vendor guides about email templates, a machine-translated Reddit thread. Gap: the in-person line at the register, said the same to everyone. Winnability 3."
     notes: "Scored 2026-12-13: demand 2 (OpenSEO: no Puerto Rico volume; US Spanish 10/mo for «como pedir reseñas en google»; autocomplete suggests both) x value 5 x winnability 3 x pain 3 = 90. The line to say is from docs/marca/voz.md. Never suggest asking only when the customer looks happy. Research 2026-12-13: forums show the awkwardness is less about asking than about follow-through (\"How do you actually get customers to leave Google reviews without being annoying about it?\", US 2026). The message versions now have their own post (blog:como-pedir-resenas-por-whatsapp): keep one short example here and link it. Several forum answers use «si te gustó» as the line: never."
     researched: true
     researched_at: 2026-12-13
