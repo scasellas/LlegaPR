@@ -9,7 +9,7 @@ export const PORTADA = '/';
 /** Las secciones de la portada a las que se puede enlazar (los id de sticker.js). */
 export const SECCIONES_PORTADA = ['#como', '#oferta', '#garantia', '#preguntas', '#pedir'];
 /** Páginas fijas de public/ (Cloudflare las sirve sin .html). */
-export const PAGINAS_FIJAS = ['/terminos', '/privacidad'];
+export const PAGINAS_FIJAS = ['/terminos', '/privacidad', '/perfil'];
 
 export const NOMBRE_CORTO = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const FECHA = /^\d{4}-\d{2}-\d{2}$/;

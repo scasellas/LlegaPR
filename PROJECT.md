@@ -63,6 +63,7 @@ In Spanish: *servicio de reseñas*. The business that gets you reviews and answe
 | **AI answers reviews.** Suggested: 4–5 stars publish on their own; 1–3 stars wait for the owner's OK. | 2026-12-10 |
 | **Customers opt in to ReviewsPR**, not to each business. One opt-in covers every ReviewsPR business they visit; texts come from ReviewsPR's number. Review requests go only for businesses the person actually visited. | 2026-12-10 |
 | **Owners can log in** from the start: a trimmed, ReviewsPR-branded HighLevel with only Reviews switched on. Scan numbers appear inside it as a menu link to a small ReviewsPR page. Own dashboard only later. | 2026-12-10 |
+| **New homepage (2026-12-23):** the sales page was redesigned and now shows the full price in the first screen, **$51.24** (stand $37, shipping $8.95, IVU $5.29), with the breakdown as a receipt. This replaces showing $37 + shipping. The numbers are constants at the top of `sticker.js`: change them there if a price changes in HighLevel. The second stand and Perfil Al Día still appear only in the funnel. The unused order form on the homepage was removed (the search in HighLevel uses `/api/negocios` as before). `/perfil`, the access guide for Perfil Al Día buyers, is live, and Terms and Privacy cover that service. | 2026-12-23 |
 
 ## The product
 

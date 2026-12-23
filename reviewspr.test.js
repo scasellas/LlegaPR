@@ -7,7 +7,7 @@ import worker from './worker.js';
 import { crearEnlace, qrSVG } from './scripts/nuevo.js';
 import { datosDesdeD1 } from './panel.js';
 import { paginaEntrar } from './entrar.js';
-import { paginaSticker } from './sticker.js';
+import { TOTAL, paginaSticker } from './sticker.js';
 import { contarResenas, resenasNuevas, tocaContar } from './resenasGoogle.js';
 import { buscarNegocios } from './buscarNegocios.js';
 import { urlCuenta, usos, nombreCorto, nombreLibre, destinoPermitido } from './cuenta.js';
@@ -113,13 +113,18 @@ test('página principal, enlace desconocido y robots.txt', async () => {
   const portada = await inicio.text();
   // La portada es la página de venta del stand y se puede indexar.
   assert.match(portada, /Quiero el stand/);
-  // Precios en la portada: el stand ($37) y el envío ($8.95), los dos desde la primera pantalla;
-  // el segundo stand y el letrero salen solo en el pago.
+  // Precios en la portada: el total desde la primera pantalla y su desglose (stand, envío, IVU);
+  // $14.24 es lo que la garantía no devuelve y $0 el QR gratis de Google. El segundo stand ($29) y
+  // Perfil Al Día ($79) salen solo en el embudo.
+  assert.equal(TOTAL, '51.24');
   const precios = portada.match(/\$\d+(?:\.\d+)?/g);
-  assert.ok(precios.length >= 1 && precios.every((p) => p === '$37' || p === '$8.95'), precios.join(' '));
+  const permitidos = ['$51.24', '$37', '$37.00', '$8.95', '$5.29', '$14.24', '$0'];
+  assert.ok(precios.length >= 1 && precios.every((p) => permitidos.includes(p)), precios.join(' '));
+  // Un solo pago: nada que suene a cuota al mes.
+  assert.doesNotMatch(portada, /\$[\d.]+ al mes/);
   const hero = portada.slice(portada.indexOf('id="hero-h"'), portada.indexOf('id="problema"'));
-  assert.match(hero, /Quiero el stand por \$37/);
-  assert.match(hero, /Un solo pago, sin mensualidad · \+ \$8\.95 de envío/);
+  assert.match(hero, /Quiero el stand por \$51\.24/);
+  assert.match(hero, /Envío e IVU incluidos\. Un solo pago\./);
   // Meta: InitiateCheckout al tocar un botón que va al pago.
   assert.match(portada, /fbq\('track', 'InitiateCheckout', \{ value: 37, currency: 'USD'/);
   assert.doesNotMatch(portada, /noindex/);
@@ -195,18 +200,16 @@ test('el panel cuenta las visitas de un negocio en hora de Puerto Rico', async (
   const sticker = await visitar(DB, '/');
   assert.equal(sticker.status, 200);
   const textoSticker = await sticker.text();
-  // La portada (sticker.js): el precio del stand y el envío, sin el segundo stand ni el letrero.
-  assert.ok(textoSticker.match(/\$\d+(?:\.\d+)?/g).every((p) => p === '$37' || p === '$8.95'));
-  assert.match(textoSticker, /te devolvemos lo que pagaste por los productos de esa orden\. El envío y el IVU no se devuelven/);
+  // La portada (sticker.js): la garantía dice qué se devuelve y qué no.
+  assert.match(textoSticker, /Si no llega ni una reseña nueva, te devolvemos los \$37/);
+  assert.match(textoSticker, /<b>\$14\.24<\/b>Envío e IVU\. Esto no se devuelve\./);
   // Pedidos en vivo (2026-12-15): sin formulario, todos los botones van directo a la página de pago.
   assert.doesNotMatch(textoSticker, /Los pedidos abren pronto|href="#pedir"/);
-  assert.equal((textoSticker.match(/href="https:\/\/pedidos\.reviewspr\.com\/" data-pedido/g) || []).length, 5);
+  assert.equal((textoSticker.match(/href="https:\/\/pedidos\.reviewspr\.com\/" data-pedido/g) || []).length, 6);
   // Sin enlace de pago es una demo: los botones bajan al cierre, que avisa.
   assert.match(paginaSticker({ pedido: '' }), /Los pedidos abren pronto/);
-  assert.doesNotMatch(textoSticker, /<form|<a[^>]+href="#form-pedido"/);
+  assert.doesNotMatch(textoSticker, /<form/);
   assert.doesNotMatch(textoSticker, /Tú no dices nada|caja/);
-  assert.match(paginaSticker({ pedido: '', formulario: true }), /el botón todavía no lleva al pago/);
-  assert.match(paginaSticker({ pedido: 'https://pago.example/b', formulario: true }), /<form[^>]+action="https:\/\/pago\.example\/b"/);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM visits WHERE use = 'demo'").get().n, 0);
 });
 

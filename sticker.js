@@ -1,82 +1,30 @@
-// ReviewsPR: la portada (embudo B). La oferta de entrada es el Stand de counter a $37, más el envío
-// ($8.95, a costo), que se cobra en el pago. Al pagar se puede añadir un segundo stand ($29 en vez de $37);
-// después del pago, una oferta de un clic: el letrero de puerta ($29). Las cuentas: docs/economia-stand-37.md.
-// La portada es una página de venta (gancho, problema, cómo funciona, la oferta, la garantía, para quién,
-// preguntas, cierre con P.D.). Precios en la portada: el stand ($37) y el envío ($8.95), los dos a la vista
-// desde la primera pantalla (2026-12-19: el 93 % de las visitas de los anuncios se iba sin tocar el botón,
-// con el precio escondido más abajo). El segundo stand y las ofertas después del pago salen solo en el
-// embudo (pago, upsell), no aquí. Ver docs/embudo-ghl.md, «Embudo B».
+// ReviewsPR: la portada, que es la página de venta del stand. Diseño aprobado el 2026-12-23.
+// Un solo producto y un solo botón: el Stand de counter. La portada enseña el total que se cobra
+// ($51.24: el stand, el envío y el IVU) y su desglose, para que el pago no traiga sorpresas.
+// El segundo stand ($29) y Perfil Al Día ($79) salen solo en el embudo de HighLevel, no aquí.
+// Las cuentas: docs/economia-stand-37.md. El embudo: docs/embudo-ghl.md.
 //
-// Diseño: el kit de la skill design-taste-frontend, servido desde public/assets (wrangler [assets]).
-// Las fotos (public/img) son fotos reales del stand. Plan y reparto en docs/sales-page-engine/redisenio.md.
+// El blog toma de aquí las letras, los iconos, la barra y el pie (sitio/paginas.mjs): el CSS que va
+// desde «La barra y el pie» hasta el final de su <style>, el pin y el <footer class="pie">.
 
 // El enlace «Blog» del pie sale solo cuando el blog tiene artículos (lo decide la construcción).
 import { HAY_BLOG } from './blog-estado.js';
 // Adónde va el botón: la página de pago del embudo en HighLevel (en vivo desde 2026-12-15).
-// Vacío = demo: el botón baja al cierre, que avisa que los pedidos abren pronto.
+// Vacío = demo: los botones bajan al cierre, que avisa que los pedidos abren pronto.
 export const PEDIDO_STICKER = 'https://pedidos.reviewspr.com/';
 
-// El formulario de pedido al pie. Apagado por ahora: los botones bajan al cierre, que avisa que los pedidos
-// abren pronto. Para volver a ponerlo: true.
-export const CON_FORMULARIO = false;
-
+// Los mismos números que cobra HighLevel. Si cambia un precio allá, cambia aquí.
 export const PRECIO_STAND = 37;
-export const PRECIO_STICKER_ANADIDO = 19;
-// Lo paga el cliente aparte, a costo. Se dice en la portada junto al precio, para que no sorprenda en el pago.
-export const ENVIO = '8.95';
+export const ENVIO = '8.95'; // a costo
+export const IVU = '5.29'; // 11.5 % del stand y del envío, redondeado por línea
+export const TOTAL = (PRECIO_STAND + Number(ENVIO) + Number(IVU)).toFixed(2);
+// La garantía devuelve el stand; el envío y el IVU no.
+const NO_SE_DEVUELVE = (Number(ENVIO) + Number(IVU)).toFixed(2);
 
 const escapar = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const PIN = `<svg class="pin" viewBox="0 0 24 30" aria-hidden="true"><path fill="currentColor" d="M0.72 16.11A12 12 0 1 1 23.27 16.11C21.23 21.74 14.7 26.79 12.45 29.46Q12 30 11.55 29.46C9.3 26.79 2.77 21.74 0.72 16.11Z"/><circle cx="7.75" cy="12" r="2.1" fill="#FFC400"/><path d="M11.1 8.29A5 5 0 0 1 11.1 15.72M13.81 5.28A9.05 9.05 0 0 1 13.81 18.73" fill="none" stroke="#FFC400" stroke-width="2.1" stroke-linecap="round"/></svg>`;
-
-const FLECHA = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
-
-const PREGUNTAS = [
-  ['¿Hay mensualidad?', 'No. Pagas el stand y es tuyo. La cuenta para ver cuántas veces lo usan viene incluida, sin pagar más.'],
-  ['¿Qué necesito para que funcione?', 'Un perfil de negocio en Google, el que sale en Maps. Si no lo tienes, lo creas gratis.'],
-  ['¿Funciona con todos los celulares?', 'Los iPhone desde el XR y casi todos los Android: lo acercan y listo. Los demás escanean el QR. Nadie baja una app.'],
-  ['¿Cuánto tarda en llegar?', 'Sale el próximo día laborable y llega por correo en 1 a 2 semanas, a cualquier pueblo de Puerto Rico.'],
-  ['¿Está en español?', 'El stand dice «Tap or Scan», en inglés. La frase la dices tú, en español.'],
-  ['¿Y si alguien deja una reseña mala?', 'Se le pide a todos igual, así que tu perfil enseña tu negocio de verdad. Contesta con calma: la gente también lee cómo contestas.'],
-];
-
-// Comparado con las otras maneras de conseguir un stand o un QR de reseñas. Solo lo que se puede comprobar:
-// Amazon y eBay revisados el 2026-12-11 y 2026-12-12 (docs/marca/competencia.md); los programas con mensualidad,
-// el 2026-12-12 (NiceJob publica $95 y $135 al mes; Podium, $399+ al mes con contrato anual, según terceros).
-// Sin marcas ni precios ajenos en la página: cambian y no los controlamos.
-const COLUMNAS = ['ReviewsPR', 'Amazon o eBay', 'El QR gratis de Google', 'Programas con mensualidad'];
-const COMPARA = [
-  ['Lo que pagas', ['$37. Sin mensualidad', 'Un pago, según el vendedor', 'Nada', 'Cada mes, mientras lo uses']],
-  ['Cómo lo pones a funcionar', ['Llega programado: escoges tu negocio al pedir', 'Depende del vendedor: algunos llegan en blanco y los programas tú con una app', 'Lo buscas en tu perfil de Google, lo bajas y lo imprimes', 'Te registras y subes a tus clientes; por lo general piden la reseña por texto o email']],
-  ['Lo que ve el cliente en el counter', ['Un stand firme con chip y QR', 'Un stand o una tarjeta con chip y QR', 'Un papel con un QR, sin chip', 'Por lo general, nada: la petición le llega después al celular']],
-  ['Cambiar adónde lleva y ver cuántas veces lo usan', ['Desde tu cuenta, sin mensualidad', 'Depende del vendedor', 'No: siempre lleva a tu página y no cuenta los escaneos', 'Sí, en su plataforma']],
-  ['Si no llegan reseñas', ['14 días de garantía: te devolvemos lo que pagaste', 'La política de devoluciones de la tienda', 'No pagaste nada', 'Sigues pagando cada mes hasta que canceles']],
-];
-
-// Lo que llega con la orden: cada parte quita un obstáculo entre el cliente contento y la reseña.
-const OFERTA = [
-  ['El stand', 'Chip y código QR en una pieza firme que se para sola en el counter.'],
-  ['Programado con tu negocio', 'Lo escoges al pedir. No configuras nada.'],
-  ['Tu cuenta gratis', 'Mira cuántas veces usan el stand y cambia adónde lleva. Sin mensualidad.'],
-  ['Garantía de 14 días', 'Si no llega ni una reseña nueva, te devolvemos lo que pagaste.'],
-];
-
-// La cuenta que viene con el stand (cuenta.js): usos, números al detalle y cambiar adónde lleva.
-// Solo lo que ya funciona. Sin conteo de reseñas: eso no se enseña.
-const CUENTA = [
-  ['Ve cuántas veces lo usan', 'Hoy, en 7 días, en 30 días y desde que lo pusiste. Y las últimas 8 semanas, para ver si va subiendo.'],
-  ['Mira cuándo y desde dónde', 'Qué días y a qué hora lo usan más, de qué pueblos y con qué celular. Así sabes cuándo recordarle a tu equipo que pida la reseña.'],
-  ['Cambia adónde lleva, sin comprar otro stand', '¿Te mudaste o quieres reseñas en Facebook, Yelp o TripAdvisor? Lo cambias tú en la cuenta y el mismo stand lleva al sitio nuevo.'],
-  ['Sin mensualidad', 'Viene con el stand. No pagas más, ni ahora ni después.'],
-];
-
-const NEGOCIOS = [
-  ['Restaurantes, cafeterías y food trucks', 'Pagan contentos, con el celular en la mano.'],
-  ['Barberías, salones y spas', 'Se van mirándose en el espejo. Ese es el momento.'],
-  ['Tiendas, colmados y farmacias', 'Todo el mundo pasa por la registradora.'],
-  ['Talleres, clínicas y oficinas', 'Donde cobras o entregas, ahí va el stand.'],
-];
 
 // Pixel de Meta (el mismo dataset que pedidos.reviewspr.com): manda PageView en la portada, para que
 // Meta cuente las visitas que llegan de los anuncios, e InitiateCheckout cuando tocan un botón que va al
@@ -89,15 +37,14 @@ fbq('init','${PIXEL_ID}');fbq('track','PageView');
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1"></noscript>`;
 
 // aviso: una línea encima de la barra (la usa el Worker para «Este enlace no existe o ya terminó.»).
-export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false, formulario = CON_FORMULARIO, aviso = '', blog = HAY_BLOG } = {}) {
+
+export function paginaSticker({ pedido = PEDIDO_STICKER, indexar = false, aviso = '', blog = HAY_BLOG } = {}) {
   const demo = !pedido;
   const destino = demo ? '#pedir' : escapar(pedido);
-  const ancla = formulario ? '#form-pedido' : demo ? '#pedir' : destino;
-  const avisoDemo = demo ? '<span class="t-small aviso-demo">Demo: el botón todavía no lleva al pago y no envía nada</span>' : '';
   const titulo = 'Stand de reseñas de Google para tu counter · ReviewsPR';
   const descripcion = 'Un stand con chip y código QR para donde cobras. Tu cliente acerca el celular y se abre tu página de reseñas en Google. Llega programado a cualquier pueblo de Puerto Rico.';
   return `<!DOCTYPE html>
-<html lang="es" data-type="product" data-radius="soft" data-buttons="arrow" data-motion>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -111,129 +58,192 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 <link rel="icon" href="/img/icono-32.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="#f4efe6">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&text=PR&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/ui/cards.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/assets/layout/layout.css">
 <style>
-:root {
-  --p-bg: #f4efe6; --p-surface: #ffffff; --p-ink: #14110f; --p-muted: #5e574f;
-  --p-accent: #ff4a1c; --p-accent-ink: #111111; --p-action: #ff4a1c; --p-action-ink: #111111;
-  --p-inv-bg: #14110f; --p-inv-surface: #201d1b; --p-inv-ink: #f4efe6; --p-inv-muted: #a8a29b;
-  --p-inv-accent: #ff4a1c; --p-inv-accent-ink: #111111; --p-inv-action: #ff4a1c; --p-inv-action-ink: #111111;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-text: "Figtree", system-ui, sans-serif;
-  /* la marca ReviewsPR: Bricolage en 800, estrecha (docs/marca) */
-  --display-weight: 800;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.045em;
-  --display-stretch: 82%;
-}
-</style>
-<link rel="stylesheet" href="/assets/ui/base.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js">
-<link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/picture-develops/moment.js">
-<style>
-/* el logo: el pin y ReviewsPR, con PR en Instrument Serif */
-.nav__logo .pin { width: auto; height: 1.15em; color: var(--ink); }
-.nav__logo em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
-.aviso-demo { color: var(--muted); }
-:focus-visible { outline-color: var(--ink); }
-.confianza { margin: 0; color: var(--muted); }
-.nav__actions { margin-left: auto; }
-/* las fotos de las secciones */
-.foto { margin: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
-.foto > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-#oferta .develop { height: min(560px, var(--ly-fit, 560px)); }
-#garantia .foto, #para-ti .foto { aspect-ratio: 4 / 3; }
-#problema .frame { aspect-ratio: auto; }
-/* 4 pasos contra 1 toque, en la letra de la marca */
-.rows--grande .rows__value { font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1; align-self: center; }
-.rows--grande li:first-child .rows__value { color: var(--muted); text-decoration: line-through; text-decoration-thickness: .08em; }
-/* la oferta: cada parte con su marca, y el precio debajo */
-.precio { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
-.precio__num { font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; }
-/* el precio en la primera pantalla: en el botón, y el envío justo debajo */
-.hero-precio { color: var(--ink); font-weight: 500; }
-/* En el celular, la barra de abajo («Pedir mi stand por $37») hace de botón fijo. El botón de la barra de
-   arriba se esconde ahí: si no, system.js lo ve siempre en pantalla y nunca enseña la de abajo. */
-@media (max-width: 639px) { .barra .pastilla { display: none; } }
-.pd { max-width: 60ch; color: var(--p-inv-muted); }
-/* la comparación: filas en la rejilla, la columna de ReviewsPR en negrita */
-.compara { margin-top: var(--s-2); }
-.compara__fila { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
-.compara__fila > * { grid-column: auto; }
-.compara__fila:last-child { border-bottom: 0; }
-.compara__cab { padding-block: 0 var(--s-2); font-weight: 600; border-bottom: 0; }
-.compara__cab .compara__q { color: var(--muted); font-weight: 500; }
-.compara__q { font-weight: 500; }
-.compara .compara__yo { font-weight: 600; }
-.compara__col { display: none; }
-@media (max-width: 639px) {
-  .compara__cab { display: none; }
-  .compara__fila { grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s-2) var(--s-4); }
-  .compara__fila > .compara__q { grid-column: 1 / -1; font-size: var(--t-lead); }
-  .compara__fila > [role="cell"] { grid-column: 2; }
-  .compara__col { display: block; grid-column: 1; font-size: var(--t-small); color: var(--muted); font-weight: 500; }
-}
-/* la cuenta de ejemplo: una tarjeta como la de cuenta.js, con números marcados de ejemplo */
-.cuenta__ceja { margin: 0; font-size: var(--t-small); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #E03C0E; }
-.cuenta-demo { margin: 0; display: grid; gap: var(--s-3); align-content: center; }
-.cuenta-demo figcaption { color: var(--muted); text-align: center; }
-.cuenta-demo__card { display: grid; gap: var(--s-4); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgba(20, 17, 15, .35); max-width: 30rem; width: 100%; justify-self: center; }
-.cuenta-demo__cab { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); margin: 0; padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
-.cuenta-demo__cab span { color: var(--muted); }
-.cuenta-demo__nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); margin: 0; }
-.cuenta-demo__nums div { padding: var(--s-3); border-radius: var(--r-sm, 10px); background: var(--bg); }
-.cuenta-demo__nums dt { font-size: var(--t-small); color: var(--muted); }
-.cuenta-demo__nums dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 82%; letter-spacing: -0.04em; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
-.cuenta-demo__sub { margin: 0; font-size: var(--t-small); color: var(--muted); }
-.cuenta-demo__barras { display: flex; align-items: flex-end; gap: 6px; height: 88px; }
-.cuenta-demo__barras span { flex: 1; height: calc(var(--h) * 1%); min-height: 4px; border-radius: 4px 4px 0 0; background: #FFC400; }
-.cuenta-demo__barras span:last-child { background: #FF4A1C; }
-.cuenta-demo__destino { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); font-weight: 600; }
-.cuenta-demo__destino small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
-.cuenta-demo__btn { padding: .5rem 1rem; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: var(--t-small); }
-/* los tres pasos: foto, número, título y dos líneas; todos a la vista */
-.como { display: grid; gap: var(--s-8); }
-.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8) var(--gutter); }
-.paso { display: grid; gap: var(--s-2); align-content: start; }
-.paso .foto { aspect-ratio: 4 / 3; margin-bottom: var(--s-2); }
-.paso__n { font-size: var(--t-small); font-weight: 600; color: var(--muted); }
-.paso h3, .paso p { margin: 0; }
-@media (min-width: 900px) { .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* el pedido al pie: el formulario sobre el fondo oscuro */
-.pago { align-items: start; row-gap: var(--s-8); }
-.pedido { padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
-.pedido__cab { display: grid; gap: var(--s-1); margin: 0; padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
-.pedido__cab span { display: flex; justify-content: space-between; gap: var(--s-4); color: var(--muted); }
-.pedido__cab span b { color: var(--ink); }
-.pedido__nota { margin: 0; color: var(--muted); }
-.pedido__garantia { margin: 0; color: var(--ink); font-weight: 500; }
-.pedido .btn--ancho { width: 100%; justify-content: center; }
-.despues { margin-top: var(--s-2); }
-.despues .rows__name { color: var(--ink); font-weight: 600; }
-#form-pedido { scroll-margin-top: calc(var(--nav-h, 72px) + var(--s-4)); }
-.buscador { position: relative; }
-.buscador__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
-.buscador__lista[hidden] { display: none; }
-.buscador__lista button { width: 100%; min-height: 44px; padding: var(--s-2) var(--s-3); text-align: left; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
-.buscador__lista button:hover, .buscador__lista button:focus-visible { border-color: var(--ink); }
-.buscador__lista small { display: block; color: var(--muted); }
-.buscador__ok { margin: 0; color: var(--muted); }
-.buscador__ok:empty { display: none; }
-@media (max-width: 639px) { .pedido { padding: var(--s-4); } }
-@media (min-width: 1024px) { .faq--dos { columns: 2; column-gap: var(--gutter); } .faq--dos .faq__item { break-inside: avoid; } }
+:root{color-scheme:light;--rojo:#ff4a1c;--tinta:#14110f;--sal:#f4efe6;--sol:#ffc400;--papel:#fff;--gris:#5e574f;--linea:#ddd3c4;
+--d:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--t:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sal);color:var(--tinta);font:400 17px/1.55 var(--t);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2{font-family:var(--d);font-weight:800;font-stretch:78%;letter-spacing:-.025em;line-height:.96;text-wrap:balance}
+h1{font-size:clamp(2.75rem,5.9vw,5.4rem)}
+h2{font-size:clamp(2.2rem,4.7vw,4.1rem)}
+h3{font:700 1.3rem/1.2 var(--d);font-stretch:88%;letter-spacing:-.015em}
+.banda{padding:clamp(64px,8vw,112px) max(5vw,20px)}
+.w{max-width:1200px;margin-inline:auto}
+.lead{font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.5;max-width:38em;text-wrap:pretty}
+.chico{font-size:.95rem;line-height:1.5}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.oscuro :focus-visible{outline-color:var(--sol)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:14px 30px;border-radius:99px;background:var(--rojo);color:var(--tinta);font:700 1.13rem/1.15 var(--t);text-decoration:none;text-align:center;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.btn.t{background:var(--tinta);color:var(--papel)}
 
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 1.5rem/1 var(--d);font-stretch:85%;letter-spacing:-.04em;text-decoration:none;min-height:44px}
+.logo svg{width:22px}.logo em{font:italic 400 1.6rem/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+
+/* Portada */
+.hero{background:var(--sal);position:relative;padding:clamp(24px,3.4vw,52px) max(5vw,20px) 0;overflow:clip}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:104px;background:var(--tinta)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+.hero-t{padding-bottom:140px}
+.hero .lead{margin:24px 0 30px;font-weight:500;max-width:29em}
+.hero .chico{margin-top:14px;font-weight:600}
+.escena{position:relative;align-self:end;height:clamp(440px,48vw,640px);margin-bottom:34px}
+.stand{position:absolute;bottom:0;left:-2%;height:93%;width:auto;max-width:none;filter:drop-shadow(0 18px 14px rgba(20,17,15,.35))}
+.cel{position:absolute;right:-1%;top:17%;height:62%;aspect-ratio:9/18.6;background:var(--tinta);border-radius:34px;padding:9px;transform:rotate(9deg);box-shadow:-14px 22px 34px rgba(20,17,15,.35);animation:toca 1.1s .35s cubic-bezier(.2,.8,.2,1) both}
+.pan{height:100%;background:#fff;border-radius:26px;padding:30px 16px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.35}
+.pan b{font-size:17px}
+.pan i{font-style:normal;color:var(--gris)}
+.est{display:flex;gap:4px}.est svg{flex:1;max-width:32px}
+.campo{flex:1;border:1.5px solid #c9c2b8;border-radius:10px;padding:10px;color:var(--gris)}
+.pub{background:#e9e5de;border-radius:99px;padding:10px;text-align:center;font-weight:700}
+.ondas{position:absolute;left:59%;top:-3%;width:29%;overflow:visible}
+.ondas path{fill:none;stroke:var(--rojo);stroke-width:9;stroke-linecap:round;animation:onda .5s both}
+.ondas path:nth-child(1){animation-delay:1.05s}.ondas path:nth-child(2){animation-delay:1.2s}.ondas path:nth-child(3){animation-delay:1.35s}
+@keyframes toca{from{transform:translate(90px,60px) rotate(20deg)}}
+@keyframes onda{from{opacity:0}}
+.datos{position:relative;z-index:1;background:var(--tinta);color:var(--sal);padding:0 max(5vw,20px) 30px}
+.datos ul{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.datos li{font-size:1rem;line-height:1.35}.datos b{display:block;font:700 1.25rem/1.25 var(--d);font-stretch:88%;color:var(--papel)}
+
+/* 4 contra 1 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(36px,5vw,64px);border-radius:28px;overflow:hidden}
+.vs>div{padding:clamp(26px,3.6vw,48px)}
+.vs .a{background:#e6ddcf}.vs .b{background:var(--rojo);display:flex;flex-direction:column}
+.num{font:800 clamp(7rem,17vw,15rem)/.78 var(--d);font-stretch:75%;letter-spacing:-.06em;margin:22px 0 26px;display:flex;align-items:flex-end;gap:.08em}
+.num span{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1;letter-spacing:-.01em}
+.a ol{counter-reset:p}.a li{counter-increment:p;padding:11px 0;border-top:1.5px solid #c9bda9;display:flex;gap:14px;font-weight:500}
+.a li::before{content:counter(p);font-weight:700}
+.b .lead{font:700 clamp(1.35rem,2.3vw,1.95rem)/1.2 var(--d);font-stretch:88%;letter-spacing:-.01em;margin-top:auto}
+.dos{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,64px);align-items:end}
+
+/* Pasos */
+.blanco{background:var(--papel)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,30px);margin-top:clamp(36px,5vw,60px)}
+.pasos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;margin-bottom:20px}
+.pasos p{margin-top:8px;max-width:30em}
+.frase{font:700 clamp(1.25rem,1.8vw,1.55rem)/1.22 var(--d);font-stretch:88%;letter-spacing:-.015em}
+
+/* Precio */
+.sol{background:var(--sol)}
+.precio{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.recibo{background:#fff;padding:34px 30px 46px;transform:rotate(-2deg);filter:drop-shadow(0 18px 20px rgba(90,60,0,.28));clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.recibo .logo{font-size:1.35rem;margin-bottom:12px}.recibo .logo svg{color:var(--rojo)}.recibo .logo em{color:var(--rojo)}
+.recibo dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1.5px dashed #cfc7bb}
+.recibo dd{font-weight:700;font-variant-numeric:tabular-nums}
+.recibo .total{border-top:3px solid var(--tinta);align-items:baseline;font-weight:700}
+.recibo .total dd{font:800 clamp(3rem,6vw,4rem)/1 var(--d);font-stretch:78%;letter-spacing:-.04em}
+.recibo .btn{width:100%;margin-top:16px}
+.recibo .chico{margin-top:14px;text-align:center}
+.razones{margin-top:34px}
+.razones li{padding:20px 0;border-top:2px solid var(--tinta)}
+.razones p{max-width:34em;margin-top:4px}
+
+/* Cuenta */
+.oscuro{background:var(--tinta);color:var(--sal)}
+.cuenta{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,88px);align-items:center}
+.cuenta .lead{margin-top:22px;color:#d8cfc3}
+.cuenta .puntos{margin-top:28px}.puntos li{padding:14px 0;border-top:1px solid #4a433d}
+.panel{background:var(--sal);color:var(--tinta);border-radius:28px;padding:clamp(20px,2.6vw,34px)}
+.panel header{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.panel header span{color:var(--gris);font-weight:500}
+.per{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 26px}
+.per div{background:#fff;border-radius:16px;padding:14px 16px}
+.per dt{font-size:.95rem;color:var(--gris)}.per dd{font:800 clamp(2rem,4vw,3.2rem)/1 var(--d);font-stretch:80%;letter-spacing:-.03em;margin-top:6px}
+.barras{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,1vw,10px);align-items:end;height:150px;margin-top:12px}
+.barras span{height:calc(var(--h)*1.9%);background:var(--sol);border-radius:8px 8px 3px 3px}.barras span:last-child{background:var(--rojo)}
+.dest{border:0;padding:0;margin:26px 0 0}.dest legend{font-weight:700;padding:0;margin-bottom:10px}
+.dest div{display:flex;flex-wrap:wrap;gap:8px}
+.dest button{min-height:46px;padding:8px 18px;border-radius:99px;border:2px solid var(--tinta);background:none;color:inherit;font:600 1rem/1 var(--t);cursor:pointer}
+.dest button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.dest p{margin-top:12px;font-weight:600}
+.cuenta figcaption{margin-top:14px;color:#bdb3a7}
+
+/* Garantia */
+.gar a{display:inline-flex;align-items:center;min-height:44px}
+.gar{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.dias{font:800 clamp(11rem,29vw,25rem)/.72 var(--d);font-stretch:75%;letter-spacing:-.07em;color:var(--rojo);margin-left:-.03em}
+.dias span{display:block;font-size:.27em;line-height:1;letter-spacing:-.01em;color:var(--tinta);margin-top:.28em}
+.dev{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 20px}
+.dev div{border-radius:18px;padding:18px 20px;background:#fff}.dev div:last-child{background:#e6ddcf}
+.dev b{display:block;font:800 2.4rem/1 var(--d);font-stretch:80%;letter-spacing:-.03em;margin-bottom:6px}
+
+/* Cual te conviene */
+.cual{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;margin-top:clamp(34px,4.5vw,56px);align-items:stretch}
+.cual article{padding:28px 26px;border-radius:24px;background:var(--sal);display:flex;flex-direction:column;gap:12px}
+.cual .n{background:var(--sol)}
+.cual b.p{font:800 2.1rem/1 var(--d);font-stretch:80%;letter-spacing:-.03em}
+.cual p.si{font-weight:600;margin-top:auto;padding-top:14px;border-top:1.5px solid rgba(20,17,15,.25)}
+
+/* Preguntas */
+.faq{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(28px,5vw,80px);align-items:start}
+.faq .lead{margin-top:18px}
+details{border-top:2px solid var(--tinta)}details:last-child{border-bottom:2px solid var(--tinta)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font:700 1.22rem/1.25 var(--d);font-stretch:88%}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.9rem/1 var(--t);flex:none}details[open] summary::after{content:"\\2212"}
+details p{padding:0 40px 22px 0;max-width:40em}
+
+/* Cierre */
+.fin{background:var(--sol);overflow:clip;padding-bottom:0}
+.fin .w{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,80px);align-items:end}
+.fin h2{font-size:clamp(2.8rem,7vw,6.2rem)}
+.fin .lead{margin:22px 0 28px;font-weight:500}
+.fin-t{padding-bottom:clamp(56px,7vw,96px)}
+.luego{display:grid;gap:0;margin-top:34px}.luego li{display:grid;grid-template-columns:9.5em 1fr;gap:14px;padding:12px 0;border-top:1.5px solid rgba(20,17,15,.35)}
+.fin img{width:min(100%,430px);margin:0 auto;filter:drop-shadow(0 14px 18px rgba(20,17,15,.35))}
+.movil{display:none}
+
+@media(max-width:900px){
+ .hero .w,.dos,.vs,.precio,.cuenta,.gar,.faq,.fin .w{grid-template-columns:minmax(0,1fr)}
+ .hero-t{padding-bottom:0}.escena{height:min(112vw,560px);width:min(100%,520px);margin-inline:auto}
+ .datos ul{grid-template-columns:1fr 1fr}
+ .cual{grid-template-columns:minmax(0,1fr)}.cual .n{order:-1}
+ .recibo{max-width:440px}
+ .fin img{width:min(78%,340px)}
+}
+@media(max-width:640px){
+ body{padding-bottom:78px}
+ .banda{padding-block:60px}
+ .hero .btn,.fin .btn{width:100%}
+ .pasos{grid-template-columns:minmax(0,1fr);gap:36px}.pasos img{aspect-ratio:5/4;margin-bottom:16px}.pasos li:first-child img{object-position:50% 25%}
+ .luego li{grid-template-columns:minmax(0,1fr);gap:2px}
+ .cel{border-radius:26px;padding:7px}.pan{border-radius:20px;padding:20px 11px 11px;gap:8px;font-size:13px}.pan b{font-size:15px}
+ .movil{display:block;position:fixed;inset:auto 0 0;z-index:10;background:var(--sal);padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--linea)}
+ .movil .btn{width:100%;min-height:54px}.movil.off{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.hero .btn.t{background:var(--rojo);color:var(--tinta)}
+#problema{background:var(--papel)}#como{background:var(--sal)}
+
+/* Empiezas hoy y las dudas */
+.hoy{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.hoy .lead{margin:22px 0 30px;color:#d8cfc3}
+.chat{background:#efe7da;color:var(--tinta);border-radius:28px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px;font-size:1.08rem}
+.quien{border-bottom:1px solid #d3c7b5;padding-bottom:12px}
+.globo{align-self:flex-end;max-width:86%;background:#d6f3c4;border-radius:18px 18px 4px 18px;padding:14px 16px 10px;line-height:1.4}
+.globo.de{align-self:flex-start;background:#fff;border-radius:18px 18px 18px 4px}
+.globo small{display:block;text-align:right;color:#5b5a50;font-size:.8rem;margin-top:4px}.globo u{color:#0b5c8a}
+.nota{text-align:center;color:var(--gris);font-size:.9rem}
+.dudas{margin-top:clamp(30px,4vw,52px)}
+.dudas li{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(14px,4vw,64px);padding:clamp(26px,3.4vw,44px) 0;border-top:2px solid var(--tinta);align-items:start}
+.piensa{font:800 clamp(1.7rem,3.1vw,2.7rem)/1.04 var(--d);font-stretch:80%;letter-spacing:-.02em;text-wrap:balance}
+.dudas h3{font-size:1.45rem}.dudas li div p{margin-top:8px;max-width:34em}
+.recibo dd{flex:none}
+@media(max-width:900px){.hoy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.dudas li{grid-template-columns:minmax(0,1fr)}.hoy .btn{width:100%}}
+@media(max-width:640px){.pasos{gap:26px}.pasos li{display:grid;grid-template-columns:116px 1fr;column-gap:18px;align-content:start}.pasos img,.pasos li:first-child img{grid-row:1/3;aspect-ratio:4/5;margin:0;border-radius:16px;object-position:78% 50%}.pasos li>:nth-child(2){align-self:end}.pasos li:nth-child(2) img{object-position:74% 50%!important}}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:12px;top:12px;z-index:50;background:var(--papel);padding:12px 18px;border-radius:99px}
+</style>
+<style>
 /* ---------- La barra y el pie, con sus propios colores (aparte del kit) ---------- */
 .aviso { margin: 0; padding: .8rem clamp(1.25rem, 4vw, 3.5rem); background: #FFC400; color: #14110F; font-weight: 700; text-align: center; }
 .barra, .pie { --b-tinta: #14110F; --b-sal: #F4EFE6; --b-flamboyan: #FF4A1C; --b-flamboyan-tx: #E03C0E; --b-sol: #FFC400; --b-borde: clamp(1.25rem, 4vw, 3.5rem); --b-curva: cubic-bezier(.16, 1, .3, 1);
@@ -267,13 +277,15 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:t
 .pie.vivo.visto .gigante > * { transform: none; }
 
 </style>
+<style>
+/* Solo en la portada: el pie va sin el nombre gigante y, en el celular, la barra de arriba no tapa. */
+.pie { padding-bottom: 28px; } .pie .fila a { display: inline-block; padding: 8px 0; } .pie .gigante { display: none; }
+@media (max-width: 640px) { .barra { position: static; } .barra .pastilla { display: none; } }
+</style>
 ${indexar ? PIXEL_META : ''}
 </head>
 <body>
-<!-- type: product (site-kind other). Página de venta: gancho, problema, cómo funciona, la oferta con
-     el precio, la garantía, para quién es, preguntas y cierre con P.D. Un solo botón: Quiero el stand.
-     deal: hero photo (data-calm right), moment picture-develops (#oferta); #como son tres pasos fijos, sin moment -->
-<!-- La barra y el pie llevan su propio CSS (.barra, .pie), aparte del kit. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="est" viewBox="0 0 24 24"><path d="M12 2.8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8z" fill="none" stroke="#8b8378" stroke-width="1.6" stroke-linejoin="round"/></symbol></svg>
 ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
 <header class="barra">
   <a class="skip-link" href="#top">Ir al contenido</a>
@@ -281,284 +293,169 @@ ${aviso ? `<p class="aviso" role="status">${escapar(aviso)}</p>` : ''}
   <nav aria-label="Principal">
     <a href="#como">Cómo funciona</a>
     <a href="#cuenta">Tu cuenta</a>
-    <a href="#oferta">Qué recibes</a>
+    <a href="#oferta">El precio</a>
     <a href="#garantia">Garantía</a>
     <a href="#preguntas">Preguntas</a>
-    <a class="pastilla" href="${ancla}" data-pedido>Quiero el stand</a>
+    <a class="pastilla" href="${destino}" data-pedido>Pedir mi stand</a>
   </nav>
 </header>
 
 <main id="top">
-  <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
-    <img class="hero__bg" src="/img/hero-registradora.webp" srcset="/img/hero-registradora-800.webp 800w, /img/hero-registradora.webp 2400w" sizes="100vw" alt="El stand de reseñas, blanco con el logo de Google, el chip y el código QR, sobre el counter al lado de la registradora" width="2400" height="1695" style="--ly-pos: 30% 55%; --ly-pos-phone: 32% 50%" fetchpriority="high" data-source="client" data-subject="el stand">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h">Tus clientes ya están contentos.</h1>
-        <p class="hero__lead">Falta que lo digan en Google. Con este stand de reseñas en tu counter, el cliente acerca el celular al pagar y le sale tu página para dejarte la reseña. Sin app. Sin buscarte. Sin «después lo hago».</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${ancla}" data-pedido>Quiero el stand por $${PRECIO_STAND}${FLECHA}</a></div>
-        <p class="t-small confianza hero-precio">Un solo pago, sin mensualidad · + $${ENVIO} de envío · Llega programado · Garantía de 14 días</p>
-      </div>
-    </div></div>
-  </section>
+<section class="hero" aria-labelledby="hero-h"><div class="w">
+  <div class="hero-t">
+    <h1 id="hero-h">Tus clientes ya están contentos. Falta que lo digan en Google.</h1>
+    <p class="lead">Pon este stand donde cobras. Tu cliente acerca el celular y le sale tu página para dejarte la reseña. Sin app y sin buscarte.</p>
+    <a class="btn t" href="${destino}" data-pedido>Quiero el stand por $${TOTAL}</a>
+    <p class="chico">Envío e IVU incluidos. Un solo pago.</p>
+  </div>
+  <div class="escena" role="img" aria-label="Un celular se acerca al chip del stand de reseñas y se abre la página para escribir una reseña. La pantalla es un ejemplo.">
+    <img class="stand" src="/img/stand-solo.webp" width="658" height="782" alt="" fetchpriority="high">
+    <svg class="ondas" viewBox="0 0 160 100" aria-hidden="true"><path d="M52 92a40 40 0 0 1 56 0"/><path d="M34 70a66 66 0 0 1 92 0"/><path d="M16 48a92 92 0 0 1 128 0"/></svg>
+    <div class="cel" aria-hidden="true"><div class="pan"><b>Tu negocio</b><i>¿Cómo te fue?</i>
+      <div class="est"><svg viewBox="0 0 24 24"><use href="#est"/></svg><svg viewBox="0 0 24 24"><use href="#est"/></svg><svg viewBox="0 0 24 24"><use href="#est"/></svg><svg viewBox="0 0 24 24"><use href="#est"/></svg><svg viewBox="0 0 24 24"><use href="#est"/></svg></div>
+      <div class="campo">Cuenta cómo te fue</div><div class="pub">Publicar</div></div></div>
+  </div>
+</div></section>
+<div class="datos"><ul class="w">
+  <li><b>Empiezas hoy</b>Tu enlace te llega por email.</li>
+  <li><b>Sin mensualidad</b>Pagas una vez.</li>
+  <li><b>14 días de garantía</b>Desde que te llega.</li>
+  <li><b>A cualquier pueblo</b>En 1 a 2 semanas.</li>
+</ul></div>
 
-  <section class="section" id="problema" aria-labelledby="problema-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-5">
-        <h2 id="problema-h">Te dicen «qué bueno todo». Y se van sin dejar la reseña.</h2>
-        <p class="t-lead">No es que no quieran. Es que en la casa son cuatro pasos, y se les olvida. Y cada reseña cuenta: según Google, más reseñas y buenas notas pueden subirte cuando alguien busca un negocio cerca.</p>
-        <ul class="rows rows--grande">
-          <li><span class="rows__name">En la casa, después</span><p>Abrir Google, buscarte, encontrar las reseñas, tocar «Escribir reseña».</p><span class="rows__value">4 pasos</span></li>
-          <li><span class="rows__name">En el counter, al pagar</span><p>Acercar el celular.</p><span class="rows__value">1 toque</span></li>
-        </ul>
-      </div>
-      <div class="frame frame--split frame--photo span-6 start-7">
-        <img class="frame__img" src="/img/stand-dos.webp" srcset="/img/stand-dos-700.webp 700w, /img/stand-dos.webp 900w" sizes="(max-width: 639px) 100vw, 50vw" alt="El stand de reseñas de pie, con el logo de Google, el dibujo del celular y el código QR" width="900" height="1366" loading="lazy" data-source="client" data-subject="el stand de frente">
-      </div>
-    </div>
-  </section>
+<section class="banda" id="problema" aria-labelledby="h-prob"><div class="w">
+  <div class="dos"><h2 id="h-prob">Te dicen «qué bueno todo». Y se van sin dejar la reseña.</h2>
+  <p class="lead">No es que no quieran. Es que en la casa son cuatro pasos, y se les olvida.</p></div>
+  <div class="vs">
+    <div class="a"><h3>En la casa, después</h3><p class="num">4<span>pasos</span></p>
+      <ol><li>Abrir Google</li><li>Buscar tu negocio</li><li>Encontrar las reseñas</li><li>Tocar «Escribir reseña»</li></ol></div>
+    <div class="b"><h3>En tu counter, al pagar</h3><p class="num">1<span>toque</span></p>
+      <p class="lead">Acerca el celular y ya está en tu página. Mientras más fácil es, más probable es que te la dejen.</p></div>
+  </div>
+</div></section>
 
-  <!-- Tres pasos a la vista, sin efecto de scroll: en computadora van uno al lado del otro; en el celular, uno debajo del otro. -->
-  <section class="section" id="como" aria-labelledby="como-h">
-    <div class="wrap como">
-      <div class="stack-4"><h2 id="como-h">La reseña se pide en el counter, no en la casa</h2><p class="t-lead">Tres pasos. Tú solo haces uno: decir una frase.</p></div>
-      <ol class="pasos">
-        <li class="paso">
-          <figure class="foto"><img src="/img/stand-escritorio.webp" alt="Dos stands de reseñas sobre un mostrador, al lado de una computadora" width="1200" height="900" loading="lazy"></figure>
-          <span class="paso__n">Paso 1 de 3</span>
-          <h3>Lo pones donde cobras</h3>
-          <p>Al lado de la registradora, de frente al cliente. Llega programado: lo sacas del paquete y funciona.</p>
-        </li>
-        <li class="paso">
-          <figure class="foto"><img src="/img/paso-mesa.webp" srcset="/img/paso-mesa-700.webp 700w, /img/paso-mesa.webp 1400w" sizes="(max-width: 899px) 100vw, 33vw" alt="El stand de reseñas sobre una mesa de madera en la terraza de un restaurante" width="1400" height="924" loading="lazy"></figure>
-          <span class="paso__n">Paso 2 de 3</span>
-          <h3>Al cobrar, dices una frase</h3>
-          <p>«Si te gustó, acerca el celular aquí y déjanos una reseña.» Tú o quien esté cobrando.</p>
-        </li>
-        <li class="paso">
-          <figure class="foto"><img src="/img/paso-toque.webp" srcset="/img/paso-toque-700.webp 700w, /img/paso-toque.webp 2000w" sizes="(max-width: 899px) 100vw, 33vw" alt="De cerca: el dibujo del celular sobre el chip, las palabras Tap or Scan y el código QR del stand" width="2000" height="1152" loading="lazy"></figure>
-          <span class="paso__n">Paso 3 de 3</span>
-          <h3>El cliente acerca el celular</h3>
-          <p>Le sale tu página de reseñas. Sin app. ¿Su celular no tiene chip? Escanea el QR.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+<section class="banda" id="como" aria-labelledby="h-como"><div class="w">
+  <h2 id="h-como">Tú solo dices una frase</h2>
+  <ol class="pasos">
+    <li><img src="/img/stand-counter.webp" srcset="/img/stand-counter-700.webp 700w, /img/stand-counter.webp 880w" sizes="(max-width: 640px) 120px, 33vw" width="700" height="864" alt="El stand sobre el counter de granito de un restaurante" loading="lazy"><h3>Lo pones donde cobras</h3><p>Al lado de la registradora, de frente al cliente.</p></li>
+    <li><img src="/img/paso-mesa.webp" srcset="/img/paso-mesa-700.webp 700w, /img/paso-mesa.webp 1400w" sizes="(max-width: 640px) 120px, 33vw" width="1400" height="924" alt="El stand sobre una mesa de madera en la terraza de un restaurante" loading="lazy" style="object-position:72% 50%"><p class="frase" style="margin-top:0">«Si tienes un minutito, nos ayuda mucho una reseña en Google.»</p><p>La dices tú o quien esté cobrando. La misma para todos.</p></li>
+    <li><img src="/img/paso-toque.webp" srcset="/img/paso-toque-700.webp 700w, /img/paso-toque.webp 2000w" sizes="(max-width: 640px) 120px, 33vw" width="2000" height="1152" alt="De cerca: el dibujo del celular y el código QR del stand" loading="lazy" style="object-position:38% 50%"><h3>El cliente acerca el celular</h3><p>Le sale tu página de reseñas. Si su celular no lee el chip, escanea el QR.</p></li>
+  </ol>
+</div></section>
 
-  <section class="section" id="cuenta" aria-labelledby="cuenta-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-5">
-        <p class="cuenta__ceja">Incluida con tu stand</p>
-        <h2 id="cuenta-h">Tu cuenta gratis: mira cuántas veces lo usan y cambia adónde lleva</h2>
-        <p class="t-lead">Otros stands se venden y ya. El tuyo viene con una cuenta para ti, sin mensualidad. El enlace te llega por email cuando sale tu stand.</p>
-        <ul class="rows">
-          ${CUENTA.map(([n, d]) => `<li><span class="rows__name">${n}</span><p>${d}</p></li>`).join('\n          ')}
-        </ul>
-        <p class="t-small confianza">Un uso es cada vez que alguien abre tu enlace con el chip o el QR.</p>
-      </div>
-      <figure class="cuenta-demo span-6 start-7">
-        <div class="cuenta-demo__card" role="img" aria-label="Así se ve tu cuenta: usos de hoy, de 7 días y de 30 días, una gráfica de 8 semanas y el botón para cambiar adónde lleva el stand. Números de ejemplo.">
-          <p class="cuenta-demo__cab"><b>Tu cuenta</b><span>Tu negocio</span></p>
-          <dl class="cuenta-demo__nums">
-            <div><dt>Hoy</dt><dd>6</dd></div>
-            <div><dt>7 días</dt><dd>38</dd></div>
-            <div><dt>30 días</dt><dd>151</dd></div>
-          </dl>
-          <p class="cuenta-demo__sub">Usos por semana</p>
-          <div class="cuenta-demo__barras"><span style="--h:22"></span><span style="--h:30"></span><span style="--h:28"></span><span style="--h:41"></span><span style="--h:37"></span><span style="--h:45"></span><span style="--h:52"></span><span style="--h:38"></span></div>
-          <div class="cuenta-demo__destino"><span><small>Tu stand lleva a</small>Reseñas de Google</span><span class="cuenta-demo__btn">Cambiar</span></div>
-        </div>
-        <figcaption class="t-small">Números de ejemplo. Los de tu cuenta salen de tu stand.</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="banda oscuro" aria-labelledby="h-hoy"><div class="w hoy">
+  <div><h2 id="h-hoy">Empiezas hoy, antes de que llegue el stand</h2>
+    <p class="lead">Pagas y hoy mismo te llega por email tu enlace de reseñas. Mándaselo por WhatsApp a tus clientes de esta semana, con un mensaje como este.</p>
+    <a class="btn" href="${destino}" data-pedido>Quiero empezar hoy</a></div>
+  <div class="chat" role="img" aria-label="Ejemplo de un mensaje de WhatsApp que pide una reseña con el enlace del negocio">
+    <p class="quien"><b>Cliente de hoy</b></p>
+    <p class="globo">¡Gracias por visitarnos! ¿Nos dejas tu reseña en Google? Nos ayuda muchísimo:<br><u>tu enlace de reseñas</u><small>4:12 p. m.</small></p>
+    <p class="globo de">¡Claro! Ahora mismo.<small>4:15 p. m.</small></p>
+    <p class="nota">Conversación de ejemplo</p>
+  </div>
+</div></section>
 
-  <section class="section" id="oferta" aria-labelledby="oferta-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-5">
-        <h2 id="oferta-h">Esto es todo lo que te llega</h2>
-        <ul class="rows oferta">
-          ${OFERTA.map(([n, d]) => `<li><span class="rows__name">${n}</span><p>${d}</p></li>`).join('\n          ')}
-        </ul>
-        <div class="precio">
-          <span class="precio__num">$${PRECIO_STAND}</span>
-          <a class="btn btn--primary" href="${ancla}" data-pedido>Quiero el stand${FLECHA}</a>
-        </div>
-        <p class="t-small confianza">Sin mensualidad · + $${ENVIO} de envío a cualquier pueblo · Sale el próximo día laborable</p>
-      </div>
-      <figure class="foto develop span-6 start-7" data-moment="picture-develops"><img src="/img/stand-counter.webp" srcset="/img/stand-counter-700.webp 700w, /img/stand-counter.webp 880w" sizes="(max-width: 639px) 100vw, 50vw" alt="El stand sobre el counter de granito de un restaurante" width="880" height="1086" loading="lazy" data-source="client" data-subject="el stand en un counter"></figure>
-    </div>
-  </section>
+<section class="banda" aria-labelledby="h-dudas"><div class="w">
+  <h2 id="h-dudas">Lo que quizás estás pensando</h2>
+  <ol class="dudas">
+    <li><p class="piensa">«Eso es un letrero más.»</p><div><h3>Un letrero espera. Esto se usa al pagar.</h3><p>En ese momento tu cliente está frente a ti, ya sabe cómo le fue y casi siempre tiene el celular a la mano. Dos horas después, tu negocio es una cosa más en su día.</p></div></li>
+    <li><p class="piensa">«Me da pena pedir una reseña.»</p><div><h3>Señalar es más fácil que pedir.</h3><p>Dices una frase corta y señalas el stand. Es la misma para todos, así que nadie siente que lo escogiste.</p></div></li>
+    <li><p class="piensa">«Mis clientes no saben de tecnología.»</p><div><h3>Si sabe pagar con el celular, sabe usar esto.</h3><p>Es el mismo gesto: acercarlo. Y si prefiere la cámara, ahí está el código QR.</p></div></li>
+  </ol>
+</div></section>
 
-  <section class="section" id="compara" aria-labelledby="compara-h">
-    <div class="wrap">
-      <div class="section-head stack-4"><h2 id="compara-h">Comparado con Amazon, eBay, Google y los programas de reseñas</h2>
-        <p class="t-lead">Todos te pueden llevar a la reseña. La diferencia está en quién lo deja listo, cuánto pagas y qué pasa si no funciona.</p></div>
-      <div class="compara" role="table" aria-labelledby="compara-h">
-        <div class="grid compara__fila compara__cab" role="row"><span class="compara__q" role="columnheader">Qué comparas</span>${COLUMNAS.map((c, i) => `<span class="${i ? '' : ' compara__yo'}" role="columnheader">${c}</span>`).join('')}</div>
-        ${COMPARA.map(([q, v]) => `<div class="grid compara__fila" role="row"><span class="compara__q" role="rowheader">${q}</span>${v.map((t, i) => `<span class="compara__col${i ? '' : ' compara__yo'}" aria-hidden="true">${COLUMNAS[i]}</span><span class="${i ? '' : 'compara__yo'}" role="cell">${t}</span>`).join('')}</div>`).join('\n        ')}
-      </div>
-    </div>
-  </section>
+<section class="banda sol" id="oferta" aria-labelledby="h-precio"><div class="w precio">
+  <div class="recibo">
+    <span class="logo">${PIN}<span>Reviews<em>PR</em></span></span>
+    <dl><div><dt>El stand programado y tu cuenta</dt><dd>$${PRECIO_STAND}.00</dd></div><div><dt>Envío a cualquier pueblo</dt><dd>$${ENVIO}</dd></div><div><dt>IVU</dt><dd>$${IVU}</dd></div><div class="total"><dt>Total</dt><dd>$${TOTAL}</dd></div></dl>
+    <a class="btn" href="${destino}" data-pedido>Quiero el stand</a>
+    <p class="chico">Pagas una sola vez. El stand es tuyo.</p>
+  </div>
+  <div><h2 id="h-precio">Todo esto por $${TOTAL}</h2>
+    <ul class="razones">
+      <li><h3>El stand, programado con tu negocio</h3><p>Escoges tu negocio al pedir. Lo sacas del paquete y lo pones. No configuras nada.</p></li>
+      <li><h3>Tu enlace de reseñas, hoy</h3><p>Te llega por email para que empieces por WhatsApp sin esperar el correo.</p></li>
+      <li><h3>Tu cuenta, sin mensualidad</h3><p>Ves cuántas veces lo usan. Y si mañana quieres mandar a la gente a Facebook, Yelp o Tripadvisor, lo cambias ahí.</p></li>
+      <li><h3>Ayuda por email para arrancar</h3><p>Dónde ponerlo, qué decir y qué revisar en los primeros días.</p></li>
+      <li><h3>14 días para verlo funcionar</h3><p>Si no llega ni una reseña nueva, te devolvemos los $${PRECIO_STAND}. Y te quedas con el stand.</p></li>
+    </ul></div>
 
-  <section class="section ground-brand" id="garantia" style="--p-accent: #ffc400" aria-labelledby="garantia-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-5">
-        <h2 id="garantia-h">14 días. Si no llega ni una reseña nueva, te devolvemos lo que pagaste.</h2>
-        <p class="t-lead">Si en los 14 días después de que te llegue no llega ni una reseña nueva a tu perfil de Google, te devolvemos lo que pagaste por los productos de esa orden. El envío y el IVU no se devuelven. Lo que te llegó, te lo quedas.</p>
-        <ul class="rows">
-          <li><span class="rows__name">Contestas el email de tu orden</span><p>Dentro de los 30 días después de que te llegó.</p></li>
-          <li><span class="rows__name">Miramos tu perfil de Google</span><p>Si en esos 14 días no llegó ni una reseña nueva, te reembolsamos.</p></li>
-        </ul>
-        <p class="t-small">Una vez por negocio. <a href="/terminos#garantia">Lee las reglas completas de la garantía</a>.</p>
-      </div>
-      <figure class="foto span-6 start-7"><img src="/img/stand-esquina.webp" srcset="/img/stand-esquina-700.webp 700w, /img/stand-esquina.webp 960w" sizes="(max-width: 639px) 100vw, 50vw" alt="De cerca: la esquina del stand con los círculos de colores y el símbolo del chip" width="960" height="720" loading="lazy" data-source="client" data-subject="la esquina del stand"></figure>
-    </div>
-  </section>
+</div></section>
 
-  <section class="section" id="para-ti" aria-labelledby="para-ti-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-5">
-        <h2 id="para-ti-h">Es para ti si cobras en un counter</h2>
-        <ul class="rows">
-          ${NEGOCIOS.map(([n, d]) => `<li><span class="rows__name">${n}</span><p>${d}</p></li>`).join('\n          ')}
-        </ul>
-        <p>No es para ti si tu negocio no tiene perfil en Google, o si nadie pasa por donde cobras.</p>
-      </div>
-      <figure class="foto span-6 start-7"><img src="/img/stand-base.webp" srcset="/img/stand-base-700.webp 700w, /img/stand-base.webp 900w" sizes="(max-width: 639px) 100vw, 50vw" alt="La base doblada del stand, de lado, sobre una mesa" width="900" height="540" loading="lazy" data-source="client" data-subject="la base del stand"></figure>
-    </div>
-  </section>
+<section class="banda oscuro" id="cuenta" aria-labelledby="h-cuenta"><div class="w cuenta">
+  <div><h2 id="h-cuenta">Mira cuántas veces lo tocan</h2>
+    <p class="lead">Tu stand trae una cuenta, sin mensualidad. Si los usos bajan, sabes que toca recordarle a tu equipo que pida la reseña.</p>
+    <ul class="puntos"><li>Qué días y a qué hora lo usan más</li><li>Desde qué pueblos y con qué celular</li><li>Cómo van las últimas 8 semanas</li></ul></div>
+  <figure><div class="panel">
+    <header>Tu cuenta<span>Tu negocio</span></header>
+    <dl class="per"><div><dt>Hoy</dt><dd>6</dd></div><div><dt>7 días</dt><dd>38</dd></div><div><dt>30 días</dt><dd>151</dd></div></dl>
+    <b>Usos por semana</b>
+    <div class="barras" aria-hidden="true"><span style="--h:22"></span><span style="--h:30"></span><span style="--h:28"></span><span style="--h:41"></span><span style="--h:37"></span><span style="--h:45"></span><span style="--h:52"></span><span style="--h:38"></span></div>
+    <fieldset class="dest"><legend>¿Adónde lleva tu stand? Prueba.</legend><div id="dest"><button type="button" aria-pressed="true">Google</button><button type="button" aria-pressed="false">Facebook</button><button type="button" aria-pressed="false">Yelp</button><button type="button" aria-pressed="false">Tripadvisor</button></div><p id="dest-t" aria-live="polite">El mismo stand ahora abre tu página en Google.</p></fieldset>
+  </div><figcaption class="chico">Números de ejemplo. Un uso es cada vez que abren tu enlace. No cuenta reseñas.</figcaption></figure>
+</div></section>
 
-  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="preguntas-h">Preguntas antes de pedir</h2></div>
-      <div class="faq faq--dos">
-        ${PREGUNTAS.map(([q, a]) => `<div class="faq__item"><h3>${q}</h3><p>${a}</p></div>`).join('\n        ')}
-      </div>
-    </div>
-  </section>
+<section class="banda" id="garantia" aria-labelledby="h-gar"><div class="w gar">
+  <p class="dias" aria-hidden="true">14<span>días</span></p>
+  <div><h2 id="h-gar">Si no llega ni una reseña nueva, te devolvemos los $${PRECIO_STAND}</h2>
+    <div class="dev"><div><b>$${PRECIO_STAND}.00</b>Te lo devolvemos. Y te quedas con el stand.</div><div><b>$${NO_SE_DEVUELVE}</b>Envío e IVU. Esto no se devuelve.</div></div>
+    <p>Los 14 días cuentan desde que te llega. Contestas el email de tu orden, miramos tu perfil de Google y te reembolsamos. Tienes hasta 30 días después de la entrega para pedirlo. Una vez por negocio.</p>
+    <p class="chico" style="margin-top:12px"><a href="/terminos#garantia">Lee las reglas de la garantía</a></p></div>
+</div></section>
+
+<!-- Aquí va la foto y la cita del primer cliente que dé permiso. Nunca una inventada. -->
+
+<section class="banda blanco" aria-labelledby="h-cual"><div class="w">
+  <h2 id="h-cual">¿Y si compro otro?</h2>
+  <p class="lead" style="margin-top:18px">Hay opciones más baratas. Esto es lo que cambia.</p>
+  <div class="cual">
+    <article><h3>El QR de Google</h3><b class="p">$0</b><p>Lo buscas en tu perfil, lo bajas y lo imprimes. No trae chip y no te dice cuántos lo escanean.</p><p class="si">Escógelo si no quieres gastar nada.</p></article>
+    <article><h3>Un stand de Amazon</h3><b class="p">Más barato</b><p>Algunos llegan en blanco y los programas tú. La cuenta y la garantía dependen del vendedor.</p><p class="si">Escógelo si no te molesta programarlo.</p></article>
+    <article class="n"><h3>ReviewsPR</h3><b class="p">$${TOTAL} en total</b><p>Llega programado con tu negocio. Trae tu cuenta y 14 días de garantía. Te contesta una persona, en español.</p><p class="si">Escógelo si lo quieres sacar del paquete y empezar.</p></article>
+  </div>
+</div></section>
+
+<section class="banda" id="preguntas" aria-labelledby="h-faq"><div class="w faq">
+  <div><h2 id="h-faq">Antes de pedir</h2><p class="lead">Es para negocios que cobran en persona: restaurantes, barberías, salones, tiendas, talleres y clínicas.</p><p class="lead">No es para ti si tu negocio no sale en Google o si nadie pasa por donde cobras.</p></div>
+  <div>
+    <details open><summary>¿Me garantizan más reseñas?</summary><p>No te prometemos un número. El stand le quita pasos al cliente, y eso ayuda. Pero alguien tiene que pedirla al cobrar.</p></details>
+    <details><summary>¿Funciona con todos los celulares?</summary><p>Los iPhone desde el XR y casi todos los Android: lo acercan y listo. Los demás escanean el QR. Nadie baja una app.</p></details>
+    <details><summary>¿Qué necesito para usarlo?</summary><p>Un perfil de negocio en Google, el que sale en Maps. Si no lo tienes, lo creas gratis.</p></details>
+    <details><summary>¿El stand está en español?</summary><p>El stand dice «Tap or Scan», en inglés. La frase la dices tú, en español.</p></details>
+    <details><summary>¿Y si alguien deja una reseña mala?</summary><p>Puede pasar. Se le pide a todos igual, así que tu perfil enseña tu negocio de verdad. Contesta con calma: la gente también lee cómo contestas.</p></details>
+    <details><summary>¿Hay que pagar algo después?</summary><p>No. Pagas una vez. El stand es tuyo y la cuenta viene incluida.</p></details>
+  </div>
+</div></section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="pedir" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta">
-      <div class="grid pago">
-        <div class="span-6 stack-4"><h2 id="close-h">Ponlo en tu counter esta semana</h2><p class="t-lead">El stand programado, tu cuenta para ver los usos (incluida, sin mensualidad) y 14 días de garantía. Por $${PRECIO_STAND}.</p>
-          <ol class="rows despues" aria-label="Lo que pasa cuando pides">
-            <li><span class="rows__name">Hoy</span><p>Escoges tu negocio y pagas. Te llega el recibo por email.</p></li>
-            <li><span class="rows__name">El próximo día laborable</span><p>Sale tu stand, ya programado con tu página de reseñas.</p></li>
-            <li><span class="rows__name">En 1 a 2 semanas</span><p>Llega por correo. Lo pones donde cobras y empiezas a pedir la reseña.</p></li>
-          </ol>
-          <p class="pd">P.D. Cada cliente contento que se va sin dejar la reseña es una reseña perdida. Y si en 14 días no llega ni una, te devolvemos lo que pagaste (no el envío ni el IVU).</p></div>
-        <!-- El pedido, paso 1: el negocio (buscado en Google por /api/negocios) y quién pide. «Pedir mi stand» manda
-             estos datos en la URL a la página de pago de HighLevel (PEDIDO_STICKER), que trae la dirección y la tarjeta.
-             Sin PEDIDO_STICKER es una demo: revisa los campos y no envía nada. -->
-        ${formulario ? `<form class="form span-6 pedido" id="form-pedido" ${demo ? 'data-demo' : `action="${destino}"`} method="get" data-fix="Revisa {n} campos." novalidate aria-labelledby="pedido-t">
-          <p class="pedido__cab"><b id="pedido-t">Tu pedido</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p>
-          <div class="field field--full buscador"><label for="p-negocio">Tu negocio, como sale en Google</label>
-            <input id="p-negocio" name="company_name" type="text" autocomplete="organization" required placeholder="Ej.: Panadería La Esquina, Caguas" aria-describedby="p-negocio-err p-negocio-ok" aria-autocomplete="list" aria-controls="p-lista">
-            <input type="hidden" name="reviewspr__google_place_id" id="p-place">
-            <ul class="buscador__lista" id="p-lista" role="listbox" aria-label="Negocios en Google" hidden></ul>
-            <p class="t-small buscador__ok" id="p-negocio-ok" aria-live="polite"></p>
-            <p class="field__error" id="p-negocio-err" hidden>Escribe el nombre de tu negocio.</p></div>
-          <div class="field"><label for="p-nombre">Tu nombre y apellido</label>
-            <input id="p-nombre" type="text" autocomplete="name" required pattern=".*\\S\\s+\\S.*" aria-describedby="p-nombre-err">
-            <input type="hidden" name="first_name" id="p-first"><input type="hidden" name="last_name" id="p-last">
-            <p class="field__error" id="p-nombre-err" hidden>Escribe tu nombre y tu apellido.</p></div>
-          <div class="field"><label for="p-email">Email</label>
-            <input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="p-email-err">
-            <p class="field__error" id="p-email-err" hidden>Escribe un email con @, como tu@negocio.com.</p></div>
-          <div class="btn-row"><button class="btn btn--primary btn--ancho" type="submit">Pedir mi stand por $${PRECIO_STAND}${FLECHA}</button>${avisoDemo}</div>
-          <p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad · Sale el próximo día laborable</p>
-          <p class="t-small">Al pedir aceptas los <a href="/terminos">Términos y condiciones</a> y la <a href="/privacidad">Política de privacidad</a>.</p>
-          <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small pedido__nota">En el siguiente paso pones la dirección y la tarjeta; ahí se suman el envío y el IVU. Te escribimos por email sobre tu orden, nunca por texto.</p>
-        </form>` : !demo ? `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Tu pedido</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="pedido__nota">Escoges tu negocio y pagas en la próxima página. Ahí se suman el envío ($${ENVIO}) y el IVU.</p><a class="btn btn--primary btn--ancho" href="${destino}" data-pedido>Pedir mi stand${FLECHA}</a><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>` : `<div class="span-6 pedido stack-4"><p class="pedido__cab"><b>Los pedidos abren pronto</b><span>Stand de reseñas, programado con tu negocio <b>$${PRECIO_STAND}</b></span></p><p class="t-small pedido__garantia">Garantía de 14 días · Sin mensualidad</p></div>`}
-      </div>
-    </div>
-  </div>
-</footer>
+<section class="banda fin" id="pedir" aria-labelledby="h-fin"><div class="w">
+  <div class="fin-t"><h2 id="h-fin">Que Google lo sepa.</h2>
+    <p class="lead">Tu stand programado, tu cuenta y 14 días de garantía. $${TOTAL} en total.</p>
+    ${demo ? '<p class="lead"><b>Los pedidos abren pronto.</b></p>' : `<a class="btn t" href="${destino}" data-pedido>Pedir mi stand</a>`}
+    <ol class="luego"><li><b>Hoy</b>Escoges tu negocio y pagas. Tu enlace de reseñas te llega por email y ya funciona.</li><li><b>Próximo día laborable</b>Sale tu stand, ya programado.</li><li><b>En 1 a 2 semanas</b>Te llega por correo y lo pones donde cobras.</li></ol></div>
+  <img src="/img/stand-solo.webp" width="658" height="782" alt="El stand de reseñas" loading="lazy">
+</div></section>
 
 <footer class="pie">
   <div class="fila">
     <span>ReviewsPR.com · Que Google lo sepa.</span>
     <span>&copy; 2026 ReviewsPR. No estamos afiliados con Google; Google es marca de Google LLC.</span>
-    <span>${blog ? '<a href="/blog/">Blog</a> · ' : ''}<a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a></span>
+    <span>${blog ? '<a href="/blog/">Blog</a> · ' : ''}<a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a> · <a href="mailto:hola@reviewspr.com">hola@reviewspr.com</a></span>
     <!-- El crédito de Estable (public/esensee-credit.js, el mismo de los sitios de clientes). Sin el script queda el enlace. -->
     <esensee-credit lang="es"><a href="https://estable.studio/">Built by Estable Studio</a></esensee-credit>
   </div>
   <div class="gigante" aria-hidden="true">${PIN}<span>Reviews<em>PR</em></span></div>
 </footer>
-
-<nav class="actionbar" aria-label="Pedido">
-  <a class="btn btn--primary" href="${ancla}" data-pedido>Pedir mi stand por $${PRECIO_STAND}</a>
-</nav>
+<div class="movil"><a class="btn" href="${destino}" data-pedido>Pedir mi stand por $${TOTAL}</a></div>
 
 <script type="module" src="/esensee-credit.js"></script>
-<script type="module" src="/assets/system.js"></script>
-<script type="module" src="/assets/motion/motion.js"></script>
-<script type="module" src="/assets/layout/layout.js"></script>
 <script type="module">
-// El pedido: buscar el negocio en Google (nuestro /api/negocios; la clave no sale del servidor) y, en la demo,
-// no enviar nada. system.js revisa los campos antes; este oyente corre después.
-// El pie: el nombre gigante sube cuando entra en pantalla.
-const pie = document.querySelector('.pie');
-if (pie && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  pie.classList.add('vivo');
-  new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { pie.classList.add('visto'); o.disconnect(); } }, { threshold: .15 }).observe(pie);
-}
-const form = document.getElementById('form-pedido');
-if (form) {
-const q = document.getElementById('p-negocio'), lista = document.getElementById('p-lista');
-const place = document.getElementById('p-place'), ok = document.getElementById('p-negocio-ok');
-const sesion = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
-let espera, ultima = '';
-const cerrar = () => { lista.hidden = true; lista.textContent = ''; };
-const escoger = (n) => {
-  q.value = n.nombre; place.value = n.placeId; cerrar();
-  ok.textContent = 'Tu stand llega programado con ' + n.nombre + (n.lugar ? ', ' + n.lugar : '') + '.';
-  try { sessionStorage.setItem('reviewspr_negocio', JSON.stringify({ placeid: n.placeId, nombre: n.nombre })); } catch {}
-};
-q.addEventListener('input', () => {
-  place.value = ''; ok.textContent = '';
-  clearTimeout(espera);
-  const texto = q.value.trim();
-  if (texto.length < 3) { cerrar(); return; }
-  espera = setTimeout(async () => {
-    ultima = texto;
-    try {
-      const r = await fetch('/api/negocios?q=' + encodeURIComponent(texto) + '&sesion=' + sesion);
-      const d = await r.json();
-      if (ultima !== texto) return;
-      lista.textContent = '';
-      (d.negocios || []).forEach((n) => {
-        const li = document.createElement('li'), b = document.createElement('button');
-        b.type = 'button'; b.setAttribute('role', 'option');
-        b.append(n.nombre); const sm = document.createElement('small'); sm.textContent = n.lugar; b.append(sm);
-        b.addEventListener('click', () => { escoger(n); q.focus(); });
-        li.append(b); lista.append(li);
-      });
-      lista.hidden = !lista.children.length;
-    } catch { cerrar(); }
-  }, 250);
-});
-q.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
-const nombre = document.getElementById('p-nombre');
-const partir = () => {
-  const p = nombre.value.trim().split(/\\s+/);
-  document.getElementById('p-first').value = p.shift() || '';
-  document.getElementById('p-last').value = p.join(' ');
-};
-nombre.addEventListener('input', partir);
-document.querySelectorAll('a[href="#form-pedido"]').forEach((a) => a.addEventListener('click', () => {
-  setTimeout(() => q.focus({ preventScroll: true }), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600);
-}));
-form.addEventListener('submit', (e) => {
-  partir();
-  if (e.defaultPrevented || !form.hasAttribute('data-demo')) return;
-  e.preventDefault();
-  form.querySelector('[data-form-status]').textContent = 'Demo: no se envió nada. Cuando el pago esté conectado, este botón te lleva a poner la dirección y la tarjeta.';
-});
-}
+// La cuenta de ejemplo: los botones cambian adónde «lleva» el stand. Y en el celular, la barra de abajo
+// se esconde mientras hay otro botón de pedir en pantalla.
+{const b=[...document.querySelectorAll('#dest button')],t=document.getElementById('dest-t');
+b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));t.textContent='El mismo stand ahora abre tu página en '+x.textContent+'.'}));
+const m=document.querySelector('.movil'),v=new Set,ob=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));m.classList.toggle('off',v.size>0)});
+document.querySelectorAll('main .btn, .fin .btn').forEach(x=>ob.observe(x))}
 // Afiliados: ?am_id= (HighLevel) o ?r= se guarda 30 días y viaja al pago con el pedido.
 // Ver docs/economia-stand-37.md. Solo se guarda el código, nada del visitante.
 const AFIL = 'reviewspr_afiliado', DIAS30 = 30 * 864e5;
@@ -567,13 +464,7 @@ try {
   const codigo = (u.get('am_id') || u.get('r') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
   if (codigo) localStorage.setItem(AFIL, JSON.stringify({ codigo, hasta: Date.now() + DIAS30 }));
   const guardado = JSON.parse(localStorage.getItem(AFIL) || 'null');
-  if (guardado && guardado.hasta > Date.now()) {
-    for (const n of ['am_id', 'r']) {
-      const h = document.createElement('input');
-      h.type = 'hidden'; h.name = n; h.value = guardado.codigo;
-      if (form) form.append(h);
-    }
-  } else if (guardado) localStorage.removeItem(AFIL);
+  if (guardado && guardado.hasta <= Date.now()) localStorage.removeItem(AFIL);
   const pasar = new URLSearchParams();
   for (const [k, v] of u) if (/^(utm_[a-z]+|fbclid|gclid)$/.test(k)) pasar.set(k, v.slice(0, 200));
   if (guardado && guardado.hasta > Date.now()) { pasar.set('am_id', guardado.codigo); pasar.set('r', guardado.codigo); }
