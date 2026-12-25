@@ -288,7 +288,9 @@ briefs:
 
   # ---- Cluster: responder-resenas (category responder-resenas) ----
   - key: como-responder-resenas-de-google
-    status: briefed
+    status: published
+    post: como-responder-resenas-de-google
+    published: 2026-12-25
     category: responder-resenas
     cluster: responder-resenas
     pillar: true
@@ -305,7 +307,7 @@ briefs:
     pain_point: "Reviews sit unanswered for months; the owner answers only the bad ones, in anger, or none at all because they don't know how."
     questions: ["¿Hay que responder todas las reseñas?", "¿Cómo se responde una reseña en Google?", "¿Qué le contesto a una reseña buena?", "¿Qué le contesto a una reseña mala?", "¿Puedo editar o borrar mi respuesta?"]
     angle: "Where to tap (from Google's help page that day, phone and computer), then how to write it in the owner's own voice: grateful, specific, short, never defensive. Sample replies an owner here would actually write, for a good review, a short one with no text, a fair complaint and an unfair one, each marked as an example. The reply is read by the next customer more than by the one who wrote it: say that as common sense, not as a statistic. What not to do: argue, give out a customer's details, offer something to change the review."
-    serp_notes: "2026-12-13 es-PR (OpenSEO), checked as «cómo responder reseñas de google»: AI overview, a video, People also ask. Top: machine-translated Reddit threads, guides selling AI reply tools, a «6 trucos infalibles» post from 2024, a page on replying to a review with no text. Gap: replies in a Puerto Rico owner's own voice, and a reply to a review with no text. Winnability 3."
+    serp_notes: "2026-12-25 es-PR (Firecrawl web search, «responder reseñas google»): Google's own «Gestionar reseñas de clientes» help page is first, then a business.google.com page, a Spain agency guide (Spain Spanish, vosotros, unsourced percentages, sells reply tools), a help-community thread, template guides with stiff usted replies («[nombre del cliente]»), and a video on removing reviews. Format: how-to with sample replies for good and bad reviews. Gap: none says Google's own tip that you don't have to thank every reviewer publicly, none covers a review with no text, none writes replies in a Puerto Rico owner's voice or a realistic weekly routine. 2026-12-13 es-PR (OpenSEO), checked as «cómo responder reseñas de google»: AI overview, a video, People also ask. Top: machine-translated Reddit threads, guides selling AI reply tools, a «6 trucos infalibles» post from 2024, a page on replying to a review with no text. Gap: replies in a Puerto Rico owner's own voice, and a reply to a review with no text. Winnability 3."
     notes: "HUB OUTLINE: dónde se responde; responder las buenas; responder una reseña sin texto; responder una queja con razón; responder una injusta; qué no escribir nunca; cuándo reportar una reseña; cada cuánto revisar. Scored 2026-12-13: demand 3 (OpenSEO: 10/mo Puerto Rico for «responder reseñas google»; autocomplete has 6 variants) x value 3 x winnability 3 x pain 3 = 81. Sample reply style from docs/marca/voz.md: «¡Gracias, María! Nos alegra que el café llegara caliente. Te esperamos el sábado.» (an example name, said to be one). ReviewsPR does not answer reviews for the owner: never imply the stand or ReviewsPR replies. Never suggest offering a refund or gift in exchange for changing or deleting a review. Research 2026-12-13: target changed to «responder reseñas google», the variant with measured Puerto Rico volume; write the headline and H2 in natural words («cómo responder las reseñas de Google»). From r/PuertoRico (2026), an owner: «aunque a veces con el ajetreo los veo varios días después, pero igual se contestan.»: a \"cada cuánto revisar\" section that's realistic for a busy owner."
     researched: true
     researched_at: 2026-12-13
