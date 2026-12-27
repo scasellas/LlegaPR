@@ -1,6 +1,6 @@
 # Audience research: ReviewsPR blog
 
-> First research run: 2026-12-13 (`research.last_research` in `pipeline.config.yaml`). Every
+> Research runs: 2026-12-13 (first), 2026-12-27 (`research.last_research` in `pipeline.config.yaml`). Every
 > section below was rewritten from what owners wrote this year (2025-2026) in public: the Google
 > Business Profile help community in Spanish, Reddit (r/smallbusiness, r/GoogleMyBusiness,
 > r/PuertoRico), Google's autocomplete for Puerto Rico, and live Puerto Rico search results read
@@ -10,9 +10,50 @@
 > Spanish phrases below are mostly from owners in Spain and Latin America writing in Google's help
 > community; the English ones are from US forums. Quote them as what owners say, never as what
 > owners in Puerto Rico say. The best Puerto Rico source is still the one we don't have yet:
-> Salvador's notes (`content-pipeline/notes/`, empty on 2026-12-13).
+> Salvador's notes (`content-pipeline/notes/`, still empty on 2026-12-27).
 
-## New this round (2026-12-13)
+## New this round (2026-12-27)
+
+Pain points, phrases and questions that weren't here on 2026-12-13:
+
+- **"Unplug the tap device."** The sharpest new objection to the stand, and it comes from
+  people who sound like experts. In a 2026 US thread an owner whose in-store tap/scan device was
+  logging 15-20 uses a week saw 20+ reviews go unpublished in a week; the replies said Google's
+  filter holds back reviews written at the business, on the store wifi, on a store device or in
+  a burst, and told him to text the link after the customer leaves: "unplug the tap device
+  today", "you should remove that from your review gen flow". A volunteer expert in Google's
+  Spanish help community lists the same guess: «si el cliente estaba conectado a la red Wi-Fi
+  del negocio al escribirla» (2026). **None of this is on a Google page** read 2026-12-27
+  (business answers 10313341 and 3474122, in Spanish). Posts never call the counter safe or
+  unsafe; they say what Google's pages say, and that the rest is guesses. Salvador should know
+  this objection exists: buyers may have read it.
+- **The customer who can't get past the sign-in.** «los clientes desean hacer una reseña pero no
+  desean loguearse» (help community); autocomplete for Puerto Rico: «escribir reseña google sin
+  cuenta», «como dejar una reseña en google anonima». Google's page says the customer has to be
+  signed in to a Google account and can create one with an email that isn't Gmail.
+- **«He escrito varias veces y no recibo respuesta alguna.»** (help community, 2026). Support
+  silence again, now with removals that come back after Google reinstates them: "Google confirmed
+  the removals were spam-filter errors and reinstated about two dozen reviews, then the removals
+  started again a few weeks later" (US, 2026).
+- **Reviews in waves.** "They might get several in a short stretch and then nothing for weeks";
+  the answer owners give each other: "the ask only happens when someone remembers. Make it part
+  of how every job ends" (US, 2026). Supports the «a todos igual, siempre» line.
+- **«Sí, la dejo luego», confirmed again,** with the same fix: one message with the link, the
+  next day. "most people genuinely mean yes in the moment and then forget the second they walk
+  away" / "One nudge is enough, more than that starts to feel pushy" (US, 2026).
+- **Bought reviews are sold openly in Spanish results** («Compra reseñas reales y positivas en
+  Google... Servicio seguro, rápido y con garantía», a seller's snippet in Puerto Rico results);
+  and «reseñas de familiares» and staff show up as what volunteers blame for removals.
+- **Questions owners type** (autocomplete, gl=pr, new this round): «reseñas de google me salen en
+  ingles» (4 variants, very Puerto Rico; not briefed: it's about Google's translation setting, a
+  candidate for Salvador), «reseña google pendiente», «responder reseñas positivas ejemplos»,
+  «denunciar reseña falsa en google», «reseña falsa delito» (not answered: legal advice),
+  «google maps borra reseñas», «cuántas reseñas se pueden poner en google».
+- **Bad advice, still everywhere:** "Ask for how was their experience then if they say positive
+  things then gently ask them to leave a Google review" and a prize drawing for reviewers, both
+  posted as tips in 2026 threads. Both break `compliance` (SAME ASK, INCENTIVES).
+
+## Earlier round (2026-12-13)
 
 Pain points, phrases and questions that weren't in the starter:
 
@@ -71,7 +112,10 @@ sellers, and much of it breaks Google's rules.
    reviews don't ever show up even though I've seen people get the confirmation" (US, 2026) /
    "The one bad one don't ever seem to fall off" (US, 2026). In February 2025 the count dropped
    for many businesses at once; volunteers in the community said the counter, not the reviews,
-   was wrong. A post may say only what Google's own pages say. Maps to reglas-de-google.
+   was wrong. 2026-12-27: confirmed and louder, now tied to reviews written at the business
+   ("New reviews get filtered within days of posting", US 2026; «ha eliminado casi 30 reviews
+   legítimos sin ninguna razón válida», help community 2025). A post may say only what Google's
+   own pages say. Maps to reglas-de-google.
 3. **The customer says yes and forgets** (4, confirmed). "some people still say "sure, I'll do
    it later" and never do." / "They’re happy in the moment and then it evaporates." (US, 2026).
    Maps to pedir-resenas.
@@ -97,7 +141,11 @@ sellers, and much of it breaks Google's rules.
 9. **Not knowing how to answer a review, or finding time to** (3, confirmed in Puerto Rico).
    «aunque a veces con el ajetreo los veo varios días después, pero igual se contestan.»
    (r/PuertoRico, 2026). Maps to responder-resenas.
-10. **Not knowing where the link or the QR is** (3, confirmed). Autocomplete is full of it
+10. **The customer gets stuck on the way** (3, new 2026-12-27): can't find the business, is
+    asked to sign in, has no Google account. "Ive seen people keep finding the Google business
+    profile for a minute then leave it" (US, 2026); «no desean loguearse» (help community).
+    Maps to pedir-resenas.
+10b. **Not knowing where the link or the QR is** (3, confirmed). Autocomplete is full of it
     («obtener enlace reseñas google», «sacar qr reseñas google»); the top results are free link
     generators. "Google literally gives you a review link and encourages its use with a big
     button saying "Get More Reviews"" (US, 2026). Maps to pedir-resenas.
@@ -114,9 +162,12 @@ sellers, and much of it breaks Google's rules.
 - **"The moment passes before they scan it" / "they won't stop to scan".** Honest answer: that's
   why the ask goes where they already stop, at the register while paying, and it's one step. And
   for the ones who say «luego», send the same link by message. No numbers, no promise.
-- **"Reviews from QR codes get filtered."** A US forum fear. Nobody outside Google knows; a post
-  says what Google's page says about why reviews don't show, and never promises that reviews left
-  from the stand stay up.
+- **"Reviews from QR codes get filtered." / "Unplug the tap device."** A US forum fear, louder in
+  2026 and repeated by volunteer experts (same wifi, same place, a burst). Nobody outside Google
+  knows; Google's pages (read 2026-12-27) don't say it. A post says what Google's page says about
+  why reviews don't show, never promises that reviews left from the stand stay up, and never
+  calls the forum guess false either. For the customer who'd rather do it at home, the same link
+  goes by message.
 - **«¿Y si me dejan una reseña mala?»** Everyone gets the same ask, so the owner sees the real
   picture; Google's rules don't allow asking only the happy ones. A calm reply is what the next
   customer reads. (Starter line, kept: confirmed as the fear behind "ask the regulars".)
@@ -155,7 +206,15 @@ already ask sometimes, and are stuck on follow-through, missing reviews and what
 know the rules; those who do learned them from another forum comment, not from Google's page.
 Unaware owners don't write in forums, so the sources can't measure them.
 
-## Keywords (OpenSEO, Puerto Rico, Spanish, 2026-12-13)
+## Keywords (OpenSEO, Puerto Rico, Spanish)
+
+2026-12-27: 30 candidates checked. Measured at 10/month: «como dejar una reseña en google»,
+«dejar reseña en google», «link para dejar reseña en google», «responder reseñas positivas
+ejemplos» (banned phrase, never a target), «comprar reseñas google». Everything else came back 0
+or empty, including every «no aparecen» and «desaparecen» variant. No saved keywords in the
+project yet.
+
+2026-12-13:
 
 Puerto Rico search volume is tiny or not reported for almost every review query. Measured at
 10/month: «reseñas de google», «qr reseñas google», «responder reseñas google», «se puede borrar
@@ -173,6 +232,24 @@ clientes» and help-community threads rank for the disappearing-reviews question
 
 ## Sources used (types and counts, no usernames)
 
+Round 2026-12-27:
+
+- Reddit: 6 threads read in full through a data provider (r/smallbusiness 2, r/GoogleMyBusiness
+  2, r/localseo 1, r/growmybusiness 1; about 75 comments, 2026), about 30 more from titles and
+  snippets (r/PuertoRico searched: nothing on reviews this round).
+- Google Business Profile help community, Spanish: 3 threads read in full (2022, 2025, 2026),
+  about 30 more from titles and snippets.
+- Google's own help pages, Spanish: business answers 3474122 and 10313341 read in full.
+- Google autocomplete for Puerto Rico in Spanish: 30 seeds.
+- Puerto Rico search results through OpenSEO: 3 queries; web search results on 8 queries.
+- Facebook and Instagram posts in search (local sellers' and marketers' own ads): read for what
+  owners are offered, not quoted as owners.
+- Operator notes: none yet.
+
+About 160 snippets this round. Sales pitches for review tools in comments were left out.
+
+Round 2026-12-13:
+
 - Google Business Profile help community, Spanish: 3 threads read in full (2025-2026), about 15
   more read from titles and snippets.
 - Reddit: 5 threads read in full through a data provider (r/smallbusiness 3, r/GoogleMyBusiness 2,
@@ -188,4 +265,4 @@ About 110 snippets in all. Comments that were sales pitches for review tools wer
 
 ## Last updated
 
-2026-12-13 (first research run).
+2026-12-27 (second research run). Previous: 2026-12-13.
