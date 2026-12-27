@@ -122,7 +122,7 @@ briefs:
     questions: ["¿Google da un código QR para reseñas?", "¿Cómo imprimo el QR de reseñas de mi negocio?", "¿Dónde pongo el QR?", "¿Qué diferencia hay entre el QR y un stand con chip?", "¿Todos los celulares leen el QR?"]
     angle: "The honest comparison, starting with the free option done well: how to get Google's QR (its own page says to print and display it), how to print it so it's read, where to put it. Then, plainly, what a stand adds and what it doesn't: it's the same destination; the difference is a tap as well as a scan, something made for the counter instead of a taped sheet, and (ours) arriving already programmed with the guarantee. No claim that a stand gets more reviews than a printed QR: we have no numbers. This is the one post where the stand is part of the topic; it still gets exactly one home link, no price."
     serp_notes: "2026-12-13 es-PR (OpenSEO): AI overview, People also ask. Top: a browser extension, a machine-translated Reddit thread, QR generators that download a PNG, how-tos. No result compares Google's free QR with something on the counter, or says where to put it. Winnability 3."
-    notes: "Scored 2026-12-13: demand 3 (OpenSEO: 10/mo Puerto Rico for «qr reseñas google»; autocomplete has 10 variants) x value 5 x winnability 3 x pain 3 = 135. Buying searches (stand de reseñas, placa de reseñas) are reserved for the home page (config, home_link.reserved_intents): this post targets the QR question, not the purchase. Name no stand seller and no marketplace. Don't say the stand's text is in Spanish. Check on Google's page whether the QR can be made from a phone or only a computer before saying either. Research 2026-12-13: target changed to «qr reseñas google», the variant with measured Puerto Rico volume. New objection to answer honestly, without numbers: \"the moment passes before they scan it\" and \"Customers carrying hot drinks won't stop to scan a QR code\" (US, 2026). Also a forum fear that reviews from QR codes get filtered: say only what Google's page says about why reviews don't show, and never promise reviews from the stand stay up. Reserved: «placa qr reseñas google», «cartel qr reseñas google» (buying searches, home page only)."
+    notes: "Research 2026-12-27: the objection grew. US forums now tell owners to drop in-store tap or scan and send the link later, because reviews left at the business can be held back; this is forum advice, not on any Google page read 2026-12-27. The post never claims either way; it can say Google's page asks that nobody be pressured to leave it while at the business, and that a customer who says «luego» can get the same link by message (blog:como-pedir-resenas-por-whatsapp). Scored 2026-12-13: demand 3 (OpenSEO: 10/mo Puerto Rico for «qr reseñas google»; autocomplete has 10 variants) x value 5 x winnability 3 x pain 3 = 135. Buying searches (stand de reseñas, placa de reseñas) are reserved for the home page (config, home_link.reserved_intents): this post targets the QR question, not the purchase. Name no stand seller and no marketplace. Don't say the stand's text is in Spanish. Check on Google's page whether the QR can be made from a phone or only a computer before saying either. Research 2026-12-13: target changed to «qr reseñas google», the variant with measured Puerto Rico volume. New objection to answer honestly, without numbers: \"the moment passes before they scan it\" and \"Customers carrying hot drinks won't stop to scan a QR code\" (US, 2026). Also a forum fear that reviews from QR codes get filtered: say only what Google's page says about why reviews don't show, and never promise reviews from the stand stay up. Reserved: «placa qr reseñas google», «cartel qr reseñas google» (buying searches, home page only)."
     researched: true
     researched_at: 2026-12-13
 
@@ -169,6 +169,29 @@ briefs:
     notes: "Scored 2026-12-13: demand 1 (no tool or autocomplete signal) x value 4 x winnability 4 x pain 3 = 48. From docs/marca/mensajes.md, 'For the staff': «Señalas el stand. Nada más.» Never suggest quotas, contests or rewards for reviews collected. Research 2026-12-13: forum owners recommend exactly what this post warns against: \"I incentivize my team with 50 dollars per named review.\" and a staff contest where \"only the happy ones and enthusiastic\" are asked (US, 2026). Keep priority low: little search demand; it earns its place as a hub section and an answer to a common bad idea."
     researched: true
     researched_at: 2026-12-13
+
+  - key: como-dejar-una-resena-en-google
+    status: briefed
+    category: pedir-resenas
+    cluster: pedir-resenas
+    pillar: false
+    priority: 4
+    headline_es: "Cómo dejar una reseña en Google: los pasos para explicárselo a tu cliente"
+    primary_keyword_es: cómo dejar una reseña en google
+    secondary_keywords_es: ["dejar reseña en google", "link para dejar reseña en google", "escribir reseña google sin cuenta"]
+    keyword_volume_es: 10
+    keyword_source: openseo
+    links: ["blog:como-conseguir-el-enlace-de-resenas-de-google", "blog:como-pedir-resenas-por-whatsapp"]
+    reader_intent: "The owner wants something to send or show the customer who says «¿y cómo se hace?», or the customer who can't get past the sign-in screen."
+    funnel_stage: problem-aware
+    topic_type: how-to
+    pain_point: "The customer is willing and gets stuck: they can't find the business, they're asked to sign in, they don't know they need a Google account. «los clientes desean hacer una reseña pero no desean loguearse» (Google help community, Spanish, read 2026-12-27); \"Ive seen people keep finding the Google business profile for a minute then leave it\" (US forum, 2026)."
+    questions: ["¿Cómo se deja una reseña en Google desde el celular?", "¿Se puede dejar una reseña sin cuenta de Google?", "¿Hace falta Gmail para dejar una reseña?", "¿Se puede dejar una reseña anónima?", "¿Cómo sé si mi reseña se publicó?"]
+    angle: "Written for the owner to share: the steps from the customer's side, on an iPhone and an Android, from the business's link or QR (one step) and from Google Maps (the four steps the link saves). Then the wall most posts skip: Google's page says the customer must be signed in to a Google account and can create one with an email that isn't Gmail (business answer 3474122, read 2026-12-27). No anonymous reviews. A short message the owner can paste in WhatsApp with the link. Check every screen on a phone the day of writing; say only what Google's own help (maps answer 6230175) says."
+    serp_notes: "2026-12-27 es-PR (OpenSEO, depth 10): AI overview, People also ask. Top: Google Maps help «Añadir, editar o eliminar reseñas» (Android and desktop versions), YouTube tutorials, a 2025 post pushing third-party link generators, a 2022 guide, business.google.com. Format: step-by-step with screenshots or video. Gap: nobody writes it for the owner to send, nobody answers the sign-in and no-Gmail question, nothing for Puerto Rico. Google's own page ranks: winnability 3."
+    notes: "New brief from research 2026-12-27. demand 3 (OpenSEO: 10/mo Puerto Rico for «como dejar una reseña en google», «dejar reseña en google» and «link para dejar reseña en google»; autocomplete has 9 variants including «anonima») x value 3 x winnability 3 x pain 3 = 81. The stand appears once, at the end, as what opens the page in one step; never say it skips the sign-in. Never suggest the owner writes the review for the customer or on the customer's phone, or hands them a phone or tablet of the business (FAKE rule and Google's policy on pressure while at the business). Name no link generator. Don't promise the review will show (blog:por-que-desaparecen-mis-resenas-de-google, once published)."
+    researched: true
+    researched_at: 2026-12-27
 
   # ---- Cluster: reglas-de-resenas (category reglas-de-google) ----
   - key: como-pedir-resenas-por-whatsapp
@@ -272,19 +295,41 @@ briefs:
     priority: 2
     headline_es: "¿Por qué desaparecen mis reseñas de Google?"
     primary_keyword_es: por qué desaparecen mis reseñas de google
-    secondary_keywords_es: ["mis clientes dicen que dejaron la reseña y no aparece", "reseñas de google no aparecen", "desaparecen reseñas google", "google borró mis reseñas"]
+    secondary_keywords_es: ["mis clientes dicen que dejaron la reseña y no aparece", "mis reseñas de google no aparecen", "google maps borra reseñas", "reseña google pendiente"]
     keyword_volume_es: null
     keyword_source: free-signals
-    links: ["blog:reglas-de-google-para-pedir-resenas", "blog:se-puede-borrar-una-resena-de-google"]
+    links: ["blog:reglas-de-google-para-pedir-resenas", "blog:se-puede-borrar-una-resena-de-google", "blog:resenas-de-familiares-empleados-o-compradas"]
     reader_intent: "A customer says they left a review and it never showed, or the review count dropped overnight."
     funnel_stage: problem-aware
     pain_point: "Real reviews vanish or never appear, with no notice and nobody to ask; the owner thinks Google is punishing them or that a competitor did it."
-    questions: ["¿Por qué Google borra reseñas reales?", "¿Por qué la reseña de mi cliente no aparece?", "¿Se pueden recuperar las reseñas que desaparecieron?", "¿Varias reseñas desde el mismo wifi o el mismo día son un problema?", "¿A quién le reclamo?"]
+    questions: ["¿Por qué Google borra reseñas reales?", "¿Por qué la reseña de mi cliente no aparece?", "¿Se pueden recuperar las reseñas que desaparecieron?", "¿Varias reseñas desde el mismo wifi o el mismo día son un problema?", "¿Las reseñas que dejan en el negocio se pierden?", "¿A quién le reclamo?"]
     angle: "What Google itself says about missing reviews, from its help page opened that day: its automated checks, the reasons it lists, and what an owner can do (and can't). Separate what Google states from what owners guess: do not present forum theories (same wifi, too many in one day, a review from inside the shop) as fact; if Google's page doesn't say it, the post says nobody outside Google knows. What helps: reviews from real customers, asked the same way over time, nothing in exchange."
     serp_notes: "2026-12-13 es-PR (OpenSEO): AI overview, People also ask. Top: a video post, a forum thread («Hoy he perdido 8 reseñas»), help-community threads from 2022 and 2025, a guide from February 2025. Mostly forums and old posts: winnable if the post sticks to Google's own page (business answer 10313341 is the one volunteers cite). Winnability 4."
-    notes: "Scored 2026-12-13: demand 3 (no Puerto Rico volume; the loudest pain in Spanish sources: one help-community thread had 270 «Tengo la misma pregunta») x value 4 x winnability 4 x pain 5 = 240. Sensitive for the product: owners will ask whether reviews left at the counter get removed. Say only what Google's page says; never promise that reviews left from the stand stay up, and never suggest tricks (ask them to use mobile data, to wait) as if Google required them. HUB SECTION: por qué desaparecen reseñas. Research 2026-12-13: moved up to priority 1 of its category after the pillar. Verbatim (Google help community, Spanish): «Yo ya no sé qué más hacer.»; «son reseñas reales de personas reales y no se les paga» (2025); «Desaparecen reseñas positivas del negocio solo dejando las negativas.» (2026); support answers «con un email genérico». Forum theories to NOT present as fact: same wifi, QR codes, new accounts, wording like \"highly recommend\". Separate what Google's page says from the February 2025 count drop that volunteers said was the counter, not the reviews (say it only if a Google page says it)."
+    notes: "Scored 2026-12-13: demand 3 (no Puerto Rico volume; the loudest pain in Spanish sources: one help-community thread had 270 «Tengo la misma pregunta») x value 4 x winnability 4 x pain 5 = 240. Sensitive for the product: owners will ask whether reviews left at the counter get removed. Say only what Google's page says; never promise that reviews left from the stand stay up, and never suggest tricks (ask them to use mobile data, to wait) as if Google required them. HUB SECTION: por qué desaparecen reseñas. Research 2026-12-13: moved up to priority 1 of its category after the pillar. Verbatim (Google help community, Spanish): «Yo ya no sé qué más hacer.»; «son reseñas reales de personas reales y no se les paga» (2025); «Desaparecen reseñas positivas del negocio solo dejando las negativas.» (2026); support answers «con un email genérico». Forum theories to NOT present as fact: same wifi, QR codes, new accounts, wording like \"highly recommend\". Separate what Google's page says from the February 2025 count drop that volunteers said was the counter, not the reviews (say it only if a Google page says it). Research 2026-12-27: re-checked; OpenSEO still reports no Puerto Rico volume for any variant (score unchanged, 240). Google's page (business answer 10313341, read 2026-12-27 in Spanish) lists: reviews are checked against policy and that can take a few days; merged profiles take a few days; old phones or software can fail to post; reviews removed for breaking policy are not restored; Google can temporarily turn off reviews on some profiles or categories. That list is what the post says. Answer 3474122 notes the customer must be signed in to a Google account. NEW and loud in 2026 US forums: owners told to «unplug the tap device» because reviews left in the store, on the store wifi or in a burst get held back; volunteer experts in the Spanish community say the same («si el cliente estaba conectado a la red Wi-Fi del negocio al escribirla», 2026). None of that is on a Google page: the post says these are guesses from volunteers, not Google's rules, and never tells the reader the stand or the counter is safe or unsafe. New verbatim: «He escrito varias veces y no recibo respuesta alguna.» (help community, 2026); «ha eliminado casi 30 reviews legítimos sin ninguna razón válida» (2025); \"Google confirmed the removals were spam-filter errors and reinstated about two dozen reviews, then the removals started again\" (US, 2026). What an owner can do, from the volunteers and Google's form: ask the customer to check the review from their own account, take a screenshot, use the «Falta una reseña» support form, reply to the same case instead of opening new ones."
     researched: true
-    researched_at: 2026-12-13
+    researched_at: 2026-12-27
+
+  - key: resenas-de-familiares-empleados-o-compradas
+    status: briefed
+    category: reglas-de-google
+    cluster: reglas-de-resenas
+    pillar: false
+    priority: 3
+    headline_es: "Reseñas de familiares, empleados o compradas: lo que Google no permite"
+    primary_keyword_es: comprar reseñas google
+    secondary_keywords_es: ["reseñas de familiares google", "pueden mis empleados dejarme una reseña", "reseñas falsas google"]
+    keyword_volume_es: 10
+    keyword_source: openseo
+    links: ["blog:por-que-desaparecen-mis-resenas-de-google", "blog:puedo-ofrecer-descuento-por-resena-en-google"]
+    reader_intent: "A new or slow business is tempted to «arrancar» the profile with reviews from family, staff or a seller who offers them, and wants to know if it's allowed or risky."
+    funnel_stage: problem-aware
+    pain_point: "Few reviews feel like a bad first impression, and sellers offer «reseñas reales» for money. «Compra reseñas reales y positivas en Google... Servicio seguro, rápido y con garantía» (a seller's own search snippet, es-PR results 2026-12-27, quoted only as what owners are offered). Volunteers in Google's Spanish help community list «Empleados, familiares o amigos cercanos» among what makes reviews disappear (2025)."
+    questions: ["¿Mi familia me puede dejar una reseña en Google?", "¿Y mis empleados?", "¿Se pueden comprar reseñas de Google?", "¿Qué pasa si Google las detecta?", "¿Cómo arranco un perfil nuevo sin reseñas?"]
+    angle: "The plain no, from the rules' own pages: Google's Maps content policy on fake engagement and conflicts of interest (support.google.com/contributionpolicy, the sections opened that day) and the FTC's 2024 rule on fake reviews and insider reviews (16 CFR Part 465, ecfr.gov), quoting only what each says. What Google says it can do to a profile (business answer 14114287 on restrictions). Then the honest way to start from zero: ask every real customer the same way, from the first week, with the link or the QR. No number, no timeline."
+    serp_notes: "2026-12-27 es-PR (OpenSEO, depth 10) for «comprar reseñas google»: AI overview, People also ask. Top 5: sellers of reviews (Spain, Argentina, an Instagram account), a machine-translated Reddit thread, a Google Maps community thread on bought reviews, one 2026 post on the risks. The searcher is often shopping; the gap is a clear, sourced no written for a small business, with what to do instead. Winnability 3: the sellers are thin pages. Name no seller."
+    notes: "New brief from research 2026-12-27; the cluster's spoke «reseñas compradas o de familiares». demand 3 (OpenSEO: 10/mo Puerto Rico for «comprar reseñas google»; autocomplete has 8 country variants) x value 3 x winnability 3 x pain 3 = 81. Compliance: the FAKE rule is the whole post; never describe how to buy, trade or move reviews, never name a seller, no penalty amounts or legal advice (LAW: only what Google's and the FTC's pages say, linked; «reseña falsa delito» from autocomplete is not answered beyond that). Open the FTC rule's text the day of writing for whether it covers reviews by relatives or staff; say only what it says. Don't promise a review from staff gets removed or that a profile gets punished: say what the pages say Google may do."
+    researched: true
+    researched_at: 2026-12-27
 
   # ---- Cluster: responder-resenas (category responder-resenas) ----
   - key: como-responder-resenas-de-google
@@ -375,3 +420,25 @@ briefs:
     notes: "New brief from research 2026-12-13. demand 2 (autocomplete only) x value 2 x winnability 3 x pain 3 = 36. Never imply ReviewsPR or the stand answers reviews (product_truth: it doesn't). No claim that Google penalizes or rewards AI replies unless its own page says so. HUB SECTION: cada cuánto revisar."
     researched: true
     researched_at: 2026-12-13
+
+  - key: como-responder-resenas-positivas
+    status: briefed
+    category: responder-resenas
+    cluster: responder-resenas
+    pillar: false
+    priority: 3
+    headline_es: "Cómo contestar una reseña buena en Google, con ejemplos que no suenan a plantilla"
+    primary_keyword_es: responder reseñas google ejemplos
+    secondary_keywords_es: ["cómo contestar una reseña buena en google", "respuestas a reseñas de google ejemplos", "responder reseñas google"]
+    keyword_volume_es: null
+    keyword_source: openseo
+    links: ["blog:como-responder-resenas-de-google", "blog:responder-resenas-con-inteligencia-artificial"]
+    reader_intent: "The good reviews are coming in and the owner doesn't know what to write back, or writes the same «¡Gracias!» to every one."
+    funnel_stage: problem-aware
+    pain_point: "No time and no words: «aunque a veces con el ajetreo los veo varios días después, pero igual se contestan» (r/PuertoRico, 2026). Owners copy templates that sound like a hotel chain («Nos alegramos de que esté satisfecho con nuestra empresa»)."
+    questions: ["¿Hay que contestar todas las reseñas buenas?", "¿Qué le pongo a una reseña de solo estrellas, sin texto?", "¿Pongo el nombre del cliente?", "¿Puedo invitarlo a volver con una oferta?", "¿Cuánto me tardo en contestar?"]
+    angle: "Short, with one real detail, in tú, signed with a name: Google's page says replies should be brief, that it isn't necessary to thank every reviewer publicly, to act «como un amigo, no como un vendedor» and not offer deals or promotions to people who already are customers (business answer 3474122, read 2026-12-27). So: answer when there is something to add, never paste the same line, no offers. Six before-and-after examples for a cafetería, a barbería, a taller, marked as examples, written the way people talk here, no «estimado cliente», no «5 estrellas» as a goal. What not to put in a reply: the customer's private details, anything they didn't say."
+    serp_notes: "2026-12-27 es-PR (OpenSEO, depth 10): AI overview, People also ask. Top 10: listicles of 20 to 40 template replies (2024-2026), several from review-software sellers, one with English names left in («Hola John»), templates in usted. Format: list of examples. Gap: examples in Puerto Rican tú, Google's own advice that not every review needs a public thanks, and why the same line on every review reads as nobody answering. Winnability 3."
+    notes: "New brief from research 2026-12-27; the cluster's spoke «responder las buenas». The pillar (in pull request #14) has a section on it: this post goes deeper with examples, and links back. demand 3 (OpenSEO: the measured search is «responder reseñas positivas ejemplos», 10/mo Puerto Rico, and «responder reseñas google ejemplos» has no Puerto Rico volume; autocomplete has both) x value 2 x winnability 3 x pain 3 = 54. Target is the clean variant because «reseñas positivas» is in style.banned_words and the keyword must appear in the title, description, first paragraph and an H2; the post says «reseñas buenas» and never uses the measured phrase. The SERP above was checked on the measured phrase. Never offer anything in a reply (INCENTIVES). Don't say replying improves the ranking or the stars."
+    researched: true
+    researched_at: 2026-12-27
