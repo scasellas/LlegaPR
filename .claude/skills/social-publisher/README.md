@@ -113,7 +113,8 @@ in order; a Reel's poster and stills, with the video on the preview), and the ed
 Spanish reviewer's results. **Merge it to publish** on both channels. **Close it to reject**; a
 comment saying why becomes a rule for every later post.
 
-Later, one change lets the Routine merge its own pull request once the checks pass
+Since 2026-12-29 the Routine merges its own pull request once the checks pass, so nothing waits for
+you; the merge instructions above apply only with `approval: each`
 (`content-pipeline/ROUTINES.md`, "Switching to automatic merging").
 
 ## 4. The Reel's voice (ElevenLabs)

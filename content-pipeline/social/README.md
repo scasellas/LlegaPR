@@ -52,9 +52,9 @@ Puerto Rican Spanish.
    format (the 4:5 image, the slides, or the Reel and its poster), and looks at every one.
 3. A Reel's script is attacked first: two critics try to break it, the writer fixes it, and two
    new critics attack the fix (`../review/adversarial.md`). Then an independent editor reviews
-   both versions, compliance first, and the Spanish reviewer reads them line by line. Then a pull
-   request (the approval card: a preview link, both versions, the images, the reviews) waits for
-   Salvador. Merge to publish, close to reject.
+   both versions, compliance first, and the Spanish reviewer reads them line by line. Then it
+   opens a pull request (a preview link, both versions, the images, the reviews) and merges it once
+   `Checks` is green (`publish.approval: none`; with `each`, it waits for Salvador to merge).
 4. Once merged, the site lists the post in `/social/instagram.xml`, `/social/facebook.xml` and
    `/social/all.xml`, and writes each item's JSON file (`/social/items/<guid>.json`). One Make
    scenario, "ReviewsPR social", watches `/social/all.xml`, reads that file and posts from it at
@@ -65,7 +65,7 @@ If anything fails, nothing goes out, and the report says why.
 ## Timing
 
 The blog Routine opens its pull request Mondays, Wednesdays and Fridays at 6:51; the post is live
-a few minutes after Salvador merges it. This Routine runs every day at 8:30: if the post was
+a few minutes after it merges. This Routine runs every day at 8:30: if the post was
 merged by then, it's shared the same day; if not, the next day's run picks it up (the 14-day
 window leaves room). Make checks the feed every day at 12:00 and 15:00, so a social post approved
 before noon is on both accounts at noon.

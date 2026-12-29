@@ -72,7 +72,8 @@ so.
 
 ## Approving
 
-While `publish.approval` is `each`, nothing goes out without you: each post is a pull request.
+Since 2026-12-29 `publish.approval` is `none`: each run merges its own post once the reviews and the
+checks pass. When it is `each`, nothing goes out without you: each post is a pull request.
 Merge to publish, close to reject; a comment saying why becomes a rule
 (`content-pipeline/review/approval.md`).
 
