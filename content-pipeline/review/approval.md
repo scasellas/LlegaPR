@@ -1,9 +1,10 @@
-# Approval: Salvador approves each post
+# Approval: automatic, or Salvador approves each post
 
-`publish.approval: each` (with `auto_merge: false`) in `pipeline.config.yaml` (blog and research)
-and `social/social.config.yaml` (social). That is how this repository starts. A run never merges
-its own post. It opens a pull request that works as the approval card, and the post goes out when
-Salvador merges it.
+`publish.approval` in `pipeline.config.yaml` (blog and research) and `social/social.config.yaml`
+(social) decides. Since 2026-12-29 it is `none` with `auto_merge: true`: a run merges its own pull
+request once the reviews pass and `Checks` is green ("Switching modes", below). With `each` (and
+`auto_merge: false`) a run never merges its own post, and it goes out when Salvador merges it.
+Either way the pull request is written as the card below; it is the record of what was reviewed.
 
 ## The pull request is the approval card
 
@@ -11,6 +12,7 @@ Title: `Blog: <title>` or `Social: <the Facebook post's first line>`. Body, in t
 reads on a phone:
 
 1. **Approve:** "Merge to publish. Close to reject; a comment saying why teaches the next run."
+   With `approval: none`: "Merges itself once Checks is green. A comment teaches the next run."
 2. **The editor's summary and scores** (`editor.md`), with its compliance line (pass, and what it
    checked), and the Spanish review's result and how many fixes it led to (`spanish.md`). For a
    Reel, also the adversarial revisions (`adversarial.md`): how many rounds, the hook before and
@@ -52,6 +54,8 @@ The run's report links to the pull request.
 
 ## Waiting for approval
 
+With `approval: each`. With `approval: none`, follow "A pull request left open" instead.
+
 - A pending post pull request blocks the next run of the same pipeline (preflight "already
   published today" treats an open post pull request as a post): nothing piles up, nothing
   double-posts. The report says "waiting for your approval of #N".
@@ -60,6 +64,27 @@ The run's report links to the pull request.
   brief is still `briefed` on `main` (the change to `briefs.yaml` lived only on the closed
   branch), so it is back in line with nothing to undo.
 - A post merged a day or two after it was written keeps the date the run gave it.
+
+## A pull request left open
+
+With `approval: none`, a pull request from an earlier run of the same Routine (its own branch
+prefix: `claude/blog-`, `claude/social-`, `claude/research-` or `claude/seo-retune-`) is still open
+only because that run couldn't merge it, or because it dates from `approval: each`. Settle it
+before planning, so it never blocks the Routine for good.
+
+The repository is public, so first check it is really this Routine's: its branch is in
+`scasellas/LlegaPR` itself (not a fork), it was opened by `scasellas`, and it changes only the files
+this Routine may change. If any of that fails, never merge or close it: ignore it and report it.
+
+
+- **Salvador commented on it or asked for changes:** don't merge it. Turn the note into a rule
+  ("Learning from reviews"), close it with a comment saying so, and carry on.
+- **Its card shows every review passed, it merges cleanly and `Checks` is green:** bring it up to
+  date with `main`, wait for `Checks` again, merge it (squash) and confirm `main` published. Then
+  carry on from the updated `main`. If the post is dated today, that was today's post: stop there.
+- **Anything else:** older than `publish.stale_after_days`, close it with the comment "Closed: it
+  couldn't be merged for N days; a fresh one follows", and carry on. Newer than that, publish
+  nothing and report exactly what blocks it.
 
 ## Learning from reviews
 
@@ -80,8 +105,8 @@ himself, and is not turned into a rule.
 
 ## Switching modes
 
-- `approval: each` (now): every post waits for a merge.
-- `approval: none` with `auto_merge: true`: every Routine merges its own pull request (squash)
+- `approval: each`: every post waits for a merge.
+- `approval: none` with `auto_merge: true` (now, since 2026-12-29): every Routine merges its own pull request (squash)
   once the GitHub check named `Checks` is green, then confirms the Cloudflare build of `main`
   published it. The editor, the Spanish reviewer and the adversarial rounds still gate every
   post. The switch is one commit that sets those two keys in both `pipeline.config.yaml` and

@@ -33,7 +33,9 @@ this file disagree about a field's name or a limit, it wins.
   `--no-voice`; say so in the report and on the approval card. Never ask for or print a key.
 - **0c Already posted today (STOP, not a failure).** If `content/social/<today>-*.md` exists
   (today in `cfg.pipeline.timezone`), or an open pull request from another social run exists,
-  there's nothing to do: report it. A rerun after a failure never posts twice.
+  there's nothing to do: report it. A rerun after a failure never posts twice. With
+  `cfg.publish.approval: none`, first settle the open pull request, before "Nothing to share" too:
+  `cfg.review.approval`, "A pull request left open".
 - **0d Feeds (SOFT).** Fetch each `cfg.channels.<channel>.feed`. Unreachable (or a sandbox proxy
   blocks it): a report line, not a failure.
 
@@ -210,11 +212,11 @@ the whole script as one take, so changing one line re-reads all of it.
 2. One commit with only: the post file and its images (and a Reel's video and poster) in
    `content/social/images/`. Message: `Social: <the Facebook post's first line>`.
 3. Push, and open a pull request into main titled the same.
-4. `cfg.publish.approval: each` (or `auto_merge: false`), which is how this repository starts:
+4. `cfg.publish.approval: each` (or `auto_merge: false`):
    don't merge. Write the pull request as the approval card (`cfg.review.approval`: one link to
    the post's preview page, every version's full text, the images, the editor's scores and
    compliance line, the Spanish review) and stop; Salvador merges it to publish.
-   `approval: none` with `auto_merge: true`: bring the branch up to date with main and re-run the
+   `approval: none` with `auto_merge: true` (the current setting): bring the branch up to date with main and re-run the
    checks; if another run published first ("ya publica el", "ya se compartió"), close the pull
    request, delete the branch, and report it. Otherwise merge (squash) once the GitHub check named
    `Checks` is green. The pull request's Cloudflare build is only a preview and never blocks; the

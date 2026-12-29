@@ -35,8 +35,8 @@ without buying anything. Each post links once to the home page, which sells the 
 5. An independent editor reviews it, compliance first (`review/editor.md`); then a Puerto Rican
    Spanish reviewer reads it line by line (`review/spanish.md`). It is fixed and reviewed again
    until both pass.
-6. Opens a pull request, the approval card, and stops. Merge it and the post is live a few
-   minutes later.
+6. Opens a pull request with the reviews in it and merges it once the `Checks` GitHub check is
+   green. The post is live a few minutes later.
 
 If any step fails, nothing is published and the report says why.
 
@@ -58,13 +58,16 @@ when 10 or more days have passed), the blog (Monday, Wednesday and Friday at 6:5
 
 ## Approving posts
 
+Posts go out on their own since 2026-12-29 (`publish.approval: none`): a run merges its own pull
+request once the reviews pass and `Checks` is green. A comment on any of them still becomes a rule
+for every later post. To approve each one again, set `approval: each` and `auto_merge: false` in
+both configs (`ROUTINES.md`, "Switching to automatic merging"). Then:
+
 - The run's report links to a pull request that shows the post, its preview and the reviews.
   **Merge it to publish. Close it to reject**; a comment saying why becomes a rule for every
   later post (`feedback.md`).
 - While a post waits, that pipeline doesn't start another, so nothing piles up or double-posts.
   After 3 days unapproved, the next run replaces it with a fresh one.
-- Later, one change lets every Routine merge its own pull request once the `Checks` GitHub check
-  is green (`ROUTINES.md`, "Switching to automatic merging"; `review/approval.md`).
 
 ## Research
 

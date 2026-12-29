@@ -6,9 +6,10 @@
 # This file is also where the product's facts live: there is no facts file in the site code.
 # A run states only what brand.product_truth, brand.guarantee and compliance say.
 
-config_version: 1
+config_version: 2
 changelog:
   - "2026-12-13: initial config for ReviewsPR, written from PROJECT.md, docs/marca/voz.md, docs/marca/mensajes.md, docs/marca/competencia.md and docs/copy-stand.md. Spanish only; the home page is the only page a post links to besides other posts; approval: each and auto_merge: false for the first supervised runs. To let every Routine merge its own pull request once the \"Checks\" GitHub check is green: set publish.approval: none and publish.auto_merge: true here and in social/social.config.yaml, in one commit (ROUTINES.md, \"Switching to automatic merging\")"
+  - "2026-12-29: automatic merging. Salvador asked for every Routine to run without waiting for him: publish.approval each -> none and publish.auto_merge false -> true, here and in social/social.config.yaml. Every Routine merges its own pull request (squash) once the \"Checks\" GitHub check is green; the editor, the Spanish reviewer and the adversarial rounds still gate every post. stale_after_days now also covers a pull request a run could not merge (review/approval.md, \"A pull request left open\")"
 
 pipeline:
   slug: reviewspr-blog
@@ -322,9 +323,9 @@ images:
   allowed_host: null
 
 publish:
-  auto_merge: false                 # true = the run merges its own pull request once "Checks" is green
-  approval: each                    # each = Salvador merges every post | none = runs merge their own (review/approval.md, "Switching modes")
-  stale_after_days: 3               # only used with approval: each
+  auto_merge: true                  # true = the run merges its own pull request once "Checks" is green
+  approval: none                    # each = Salvador merges every post | none = runs merge their own (review/approval.md, "Switching modes")
+  stale_after_days: 3               # a post pull request open longer than this is closed and its topic goes back in line
   checks:
     github: "Checks"                       # tests, post checks, build, site checks
     cloudflare: "Workers Builds: reviewspr"   # the pull request's is a preview; main's is what publishes

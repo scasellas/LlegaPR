@@ -2,9 +2,10 @@
 # social-publisher skill (.claude/skills/social-publisher) and by the site's build, which takes
 # each channel's `chars` from here. No secrets here.
 
-config_version: 1
+config_version: 2
 changelog:
   - "2026-12-13: initial config for ReviewsPR. Instagram (@reviewspr) and Facebook (the Page \"Reviewspr\"), Spanish only; blog shares only (mix.only: [blog]), in three Instagram formats in turn (carousel, photo, Reel); one Make scenario, \"ReviewsPR social\", on /social/all.xml; the Reel's voice is Danny on ElevenLabs; approval: each and auto_merge: false for the first supervised runs. To let the Routine merge its own pull request once the \"Checks\" GitHub check is green: set publish.approval: none and publish.auto_merge: true here and in ../pipeline.config.yaml, in one commit (../ROUTINES.md, \"Switching to automatic merging\")"
+  - "2026-12-29: automatic merging. Salvador asked for every Routine to run without waiting for him: publish.approval each -> none and publish.auto_merge false -> true, here and in ../pipeline.config.yaml. Every Routine merges its own pull request (squash) once the \"Checks\" GitHub check is green; the editor, the Spanish reviewer and the adversarial rounds still gate every post. stale_after_days now also covers a pull request a run could not merge (../review/approval.md, \"A pull request left open\")"
 
 # While true, a run publishes nothing and reports "paused", and the research Routine skips social ideas.
 paused: false
@@ -105,9 +106,9 @@ publish:
   scenario: "ReviewsPR social"
   automation_check: "Every day, 12:00 and 15:00 Puerto Rico time"   # a post approved before a check goes out at that check
   branch: main
-  auto_merge: false                 # true = the run merges its own pull request once "Checks" is green
-  approval: each                    # each = Salvador merges every post | none = the run merges its own (../review/approval.md, "Switching modes")
-  stale_after_days: 3               # only used with approval: each
+  auto_merge: true                  # true = the run merges its own pull request once "Checks" is green
+  approval: none                    # each = Salvador merges every post | none = the run merges its own (../review/approval.md, "Switching modes")
+  stale_after_days: 3               # a post pull request open longer than this is closed and its topic goes back in line
 
 review:
   adversarial: ../review/adversarial.md   # a Reel's script: two critics try to break it, at least two rounds, before the editor
